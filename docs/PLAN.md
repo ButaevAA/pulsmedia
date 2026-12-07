@@ -283,3 +283,20 @@ Taxminiy muddat: yopiq preview gacha 5–7 hafta.
 ## 10. Hozircha doiradan tashqarida
 
 Premium to‘lov va pulli ruxsat, monitoring workerlari, avtomatik nashr, ijtimoiy tarmoqqa haqiqiy post yuborish, production deploy.
+
+## 11. Kontent va funksiya qo‘shimchalari (2026-12-07 da tasdiqlandi)
+
+V26 dizayni va menyusi o‘zgarmaydi. V26 da shabloni yo‘q yangi sahifa turlari mavjud V26 layout va komponentlaridan yig‘iladi (yangi vizual uslub yaratilmaydi).
+
+| Qo‘shimcha | Qanday quriladi | V26 shabloni | Bosqich |
+| --- | --- | --- | --- |
+| Yangi mavzular: Kredit va ipoteka, Kriptovalyuta va raqamli aktivlar, Regulyatsiya (MB qarorlari), Kartalar va P2P o‘tkazmalar, IPO va fond bozori | Topic kolleksiyasiga seed (3 tilda). Mavzular qatorida qaysilari chiqishi va tartibi CMSdan; qator V26 dagi sig‘imda qoladi, qolganlari /mavzular sahifasida | Mavzular qatori, mavzu sahifasi | 3–4 |
+| “Raqamda” rubrikasi: haftalik bitta raqam va izohi | Article formati “raqam va grafik” + rubrika; maydonlar: raqam, birlik, davr, taqqoslash bazasi, manba; Dataset’ga bog‘lanadi | Maqola + Puls Data grafigi | 4, 6 |
+| Bank mahsulotlari taqqoslashi (depozit, karta, kredit) | Yangi Comparison turi: Product’lar jadvali, filtr/saralash, “amal qilish sanasi va manbasi”, eskirganlik ogohlantirishi; doimiy URL (/uz/taqqoslash/depozitlar/) | Valyuta sahifasidagi bank jadvali + Puls Data jadvali | 6 |
+| Lug‘at (glossariy): “BNPL nima?”, “Murobaha nima?” | Yangi GlossaryTerm kolleksiyasi: atama, qisqa ta’rif, to‘liq izoh, misol, tegishli mavzu va materiallar, 3 tilda alohida slug (/uz/lugat/bnpl/, /ru/slovar/bnpl/, /en/glossary/bnpl/); JSON-LD DefinedTerm; maqola matnida atamaga havola taklifi | Axborot sahifasi (Tahririy siyosat) + mavzu kartalari | 4 |
+| MB qarorlari va qonunlar tushuntirishi (“Bu siz uchun nimani anglatadi”) | Article formati “amaliy izoh” + Regulyatsiya mavzusi; Document’ga (qaror matni, manba) bog‘lanadi; Asosiy fikrlar shu savolga javob beradi | Maqola + hujjat sahifasi | 4 |
+| MB kurslari cbu.uz’dan avtomatik | Payload Jobs: rasmiy cbu.uz JSON’dan har kuni (va kun davomida bir necha marta) olish, ExchangeRate’ga yozish, manba va olingan vaqtni ko‘rsatish; olish muvaffaqiyatsiz bo‘lsa eski kurs “joriy” deb ko‘rsatilmaydi | Valyuta sahifasi, bozor qatori | 6 |
+| Tongi Puls Telegram’ga bir vaqtda | DigestEdition nashr bo‘lganda Telegram matni avtomatik tayyorlanadi (SocialPost). 1-bosqich: CMSda nusxalash/eksport; bot token berilgach: rejalashtirilgan vaqtda avtomatik yuborish, holat haqiqiy javobga qarab | — (CMS ichida) | 7, keyin API |
+| Tashkilot sahifalari avtomatik to‘ldiriladi | Materialga Organization bog‘langanda tashkilot sahifasining Yangiliklar/Mahsulotlar/Hujjatlar/Data tablari avtomatik yangilanadi; muharrir matnda tashkilot nomini kiritsa bog‘lash taklif qilinadi; sahifa title/description shablondan (“Kapitalbank yangiliklari — puls.”) | Tashkilot sahifasi (6 tab) | 3–4 |
+
+Kontent modeliga qo‘shiladi: **Comparison** (tur, mahsulotlar, ustunlar, amal qilish sanasi, manba), **GlossaryTerm** (yuqoridagi maydonlar), Article’ga **rubric** maydoni. Bank mahsulot stavkalari ham shartli seed’dan emas, haqiqiy tekshirilgan manbadan kiritiladi.
