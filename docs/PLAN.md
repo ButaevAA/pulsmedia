@@ -266,7 +266,7 @@ Manba: SEO/GEO tadqiqot hisoboti (https://claude.ai/artifact/WnHM8aB3rk1GSvSXjUj
 | T10 | O‘zbekcha normallashtirish: matnda U+02BB (o‘, g‘); sayt qidiruvi o‘ / o' / o‘ va kirill yozuvini bir xil topadi; slug’lar ASCII; lug‘at atamalari uchun alias’lar | qidiruv, CMS |
 | T13 | Organization alternateName faqat haqiqiy ishlatiladigan nomlar | JSON-LD |
 
-**2-bosqich:** T9 Dataset JSON-LD va CSV litsenziyasi (CC BY 4.0 taklif, Abdulla tasdiqlaydi); T11 “jonli sahifa” turi (doimiy URL, joriy holat + sanali yangilanishlar jurnali); T12 CMSda bot loglari paneli. Keyinroq, ma’lumot talabni ko‘rsatsa va siz qaror qilsangiz: o‘zbek kirill (uz-Cyrl) versiyasi.
+**2-bosqich:** T9 Dataset JSON-LD va CSV litsenziyasi (CC BY 4.0, Abdulla tasdiqladi 2026-12-07); T11 “jonli sahifa” turi (doimiy URL, joriy holat + sanali yangilanishlar jurnali); T12 CMSda bot loglari paneli. Keyinroq, ma’lumot talabni ko‘rsatsa va siz qaror qilsangiz: o‘zbek kirill (uz-Cyrl) versiyasi.
 
 **O‘lchash (7.6 ga qo‘shimcha):** Bing Webmaster AI Performance, Yandex (Alisa) AI ko‘rinishi, analitikada alohida “AI referral” kanali, oylik qo‘lda tekshiruv paneli (20 savol × 3 til × 5 assistent, usul va cheklovi bilan qayd).
 
