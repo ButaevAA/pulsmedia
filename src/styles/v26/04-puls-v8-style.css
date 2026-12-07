@@ -1,0 +1,125 @@
+/* V26 dan aynan ko‘chirilgan (04-puls-v8-style.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+/* V8: shorter chrome, first-paragraph reading and contextual channel offers. */
+#pulsnotes-public-v1 .v5-demo{min-height:24px;padding:3px 24px;font-size:11px;flex-wrap:nowrap;gap:8px}
+#pulsnotes-public-v1 .v5-demo-extra{display:none}
+#pulsnotes-public-v1 .p7-channel-top{padding:7px 24px}
+#pulsnotes-public-v1 .p7-top-inner{grid-template-columns:minmax(0,1fr) 106px auto;gap:20px}
+#pulsnotes-public-v1 .p7-top-copy .v5-kicker,#pulsnotes-public-v1 .p7-top-action small{display:none}
+#pulsnotes-public-v1 .p7-top-copy h2{font-size:23px;margin:0 0 4px;line-height:1.15}
+#pulsnotes-public-v1 .p7-top-copy p{font-size:14px}
+#pulsnotes-public-v1 .p7-top-art{width:106px;height:59px}
+#pulsnotes-public-v1 .v5-header{padding:12px 24px;gap:16px}
+#pulsnotes-public-v1 .v5-wordmark{font-size:43px}
+#pulsnotes-public-v1 .v5-tagline{font-size:12px;margin-top:4px}
+#pulsnotes-public-v1 .p7-header-telegram{background:#fff!important;color:#0274b6!important;border:1px solid #bdd1de!important}
+#pulsnotes-public-v1 .v5-nav{margin-inline:24px}
+#pulsnotes-public-v1 .v5-nav>a{padding-block:11px;font-size:14px}
+#pulsnotes-public-v1 .v5-marketbar{margin-inline:24px}
+#pulsnotes-public-v1 .v5-market{padding-block:7px;font-size:12px}
+#pulsnotes-public-v1 .v5-topicsbar{padding:8px 24px 0;font-size:12px}
+#pulsnotes-public-v1 .v5-main{padding-top:16px}
+#pulsnotes-public-v1 .v6-editionbar{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:0 0 12px;margin-bottom:18px;border-bottom:1px solid #111}
+#pulsnotes-public-v1 .v6-editionbar>div{display:none}
+#pulsnotes-public-v1 .v6-editionbar>a{padding:4px 0;border:0}
+#pulsnotes-public-v1 .v6-editionbar>a>span{font-size:19px;display:inline}
+#pulsnotes-public-v1 .v6-editionbar small{display:none}
+#pulsnotes-public-v1 .v6-editionbar>a:last-child{margin-left:auto}
+#pulsnotes-public-v1 .p8-edition-note{font-size:12px;color:#626c73;margin-right:auto}
+#pulsnotes-public-v1 .p8-provenance{display:inline-flex;font:600 11px/1.4 Arial,sans-serif;letter-spacing:.02em;color:#496573;margin-left:7px;text-transform:none}
+#pulsnotes-public-v1 .p8-provenance-real{color:#0274b6}
+#pulsnotes-public-v1 .p8-source-link{font-size:13px;display:inline-flex;align-items:center;gap:6px;color:#0274b6;min-height:32px}
+#pulsnotes-public-v1 .p8-demo-separator{border-top:2px solid #111;padding:19px 0 0;margin-top:34px}
+#pulsnotes-public-v1 .p8-demo-separator h2{font:700 25px/1.25 Georgia,serif}
+#pulsnotes-public-v1 .p8-demo-separator p{font-size:14px;color:#64727b;margin-top:8px}
+#pulsnotes-public-v1 .p8-cta-mini{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;margin:22px 0;border-block:1px solid #d5e0e7;background:#fff}
+#pulsnotes-public-v1 .p8-cta-mini strong{display:block;font:600 19px/1.3 Georgia,serif}
+#pulsnotes-public-v1 .p8-cta-mini p{font:14px/1.5 Arial,sans-serif;color:#4e6d78;margin-top:5px}
+#pulsnotes-public-v1 .p8-cta-mini .v5-btn{color:#0274b6;background:#fff;border:1px solid #a9c5d5;min-height:44px;font-size:14px;white-space:normal;flex-shrink:0}
+#pulsnotes-public-v1 .p8-cta-main{padding:24px;margin:30px 0;background:#f1f6f9;border:1px solid #d0dfe8;border-top:3px solid #0274b6;display:flex;align-items:center;justify-content:space-between;gap:24px}
+#pulsnotes-public-v1 .p8-cta-main h2{font:700 27px/1.2 Georgia,serif;margin:5px 0 9px!important;letter-spacing:-.35px}
+#pulsnotes-public-v1 .p8-cta-main p{font:16px/1.6 Arial,sans-serif;color:#4e6d78}
+#pulsnotes-public-v1 .p8-cta-main .v5-btn{white-space:normal;line-height:1.4;font-size:14px;min-height:46px;flex-shrink:0}
+#pulsnotes-public-v1 .p8-cta-main small{display:block;font:12px/1.5 Arial,sans-serif;color:#4e6d78;margin-top:8px}
+#pulsnotes-public-v1 .p8-channel-side{padding:21px;background:#f4f7f9;border:1px solid #d9e3e9}
+#pulsnotes-public-v1 .p8-channel-side h2{font:700 24px/1.22 Georgia,serif;margin:10px 0}
+#pulsnotes-public-v1 .p8-channel-side p{font-size:15px;line-height:1.6;color:#4e6d78;margin-bottom:15px}
+#pulsnotes-public-v1 .p8-channel-side .v5-btn{background:#fff;color:#0274b6;border:1px solid #a9c5d5;white-space:normal;font-size:14px;width:100%}
+#pulsnotes-public-v1 .p8-channel-side small{display:block;font-size:12px;color:#4e6d78;margin-top:9px}
+#pulsnotes-public-v1 .p8-post-preview{border-left:3px solid #0274b6;padding:15px 16px;background:#fff;margin:18px 0}
+#pulsnotes-public-v1 .p8-post-preview small{display:block;font-size:12px;color:#4e6d78;margin-bottom:8px}
+#pulsnotes-public-v1 .p8-post-preview h3{font:700 22px/1.25 Georgia,serif;margin-bottom:9px}
+#pulsnotes-public-v1 .p8-post-preview p{font-size:15px;line-height:1.6;margin:0 0 9px;color:#4e6d78}
+#pulsnotes-public-v1 .p8-post-preview a{font-size:14px;color:#0274b6;display:inline-flex;align-items:center;min-height:40px}
+#pulsnotes-public-v1 .p7-channel-card h2{font-size:27px}
+#pulsnotes-public-v1 .p7-channel-card img{height:180px;margin-top:12px}
+#pulsnotes-public-v1 .pn-community{padding-block:35px;min-height:460px}
+#pulsnotes-public-v1 .pn-community h2{font-size:40px}
+#pulsnotes-public-v1 .pn-community .p8-post-preview{max-width:510px;margin:20px 0}
+#pulsnotes-public-v1 .p8-toc{margin:18px 0}
+#pulsnotes-public-v1 .p8-toc>summary{font-size:14px;min-height:44px;cursor:pointer;padding:10px 0;color:#4e6d78}
+#pulsnotes-public-v1 .p8-toc .v6-toc{margin:0 0 16px;border-top:0}
+#pulsnotes-public-v1 .p8-keypoints{margin:22px 0;font:16px/1.65 Arial,sans-serif;background:#f4f7f9;border:1px solid #dce5eb}
+#pulsnotes-public-v1 .p8-keypoints>summary{font-size:14px;font-weight:600;cursor:pointer;padding:12px 15px;min-height:46px}
+#pulsnotes-public-v1 .p8-keypoints ul{margin:0;padding:0 20px 16px 35px}
+#pulsnotes-public-v1 .p8-keypoints li{margin:8px 0}
+#pulsnotes-public-v1 .p8-email-options{border-top:1px solid #dce2e6;padding:14px 0;margin-top:24px}
+#pulsnotes-public-v1 .p8-email-options>summary{font-size:14px;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;color:#4e6d78}
+#pulsnotes-public-v1 .p8-real-source{font:16px/1.7 Arial,sans-serif;padding:22px;border:1px solid #dce5eb;background:#fafcfd;margin:28px 0}
+#pulsnotes-public-v1 .p8-real-source h2{font:700 26px/1.2 Georgia,serif;margin-bottom:15px}
+#pulsnotes-public-v1 .p8-real-source a{display:block;color:#0274b6;overflow-wrap:anywhere;margin:9px 0;font-size:16px}
+#pulsnotes-public-v1 .p8-real-source p{font-size:14px;color:#4e6d78;margin-top:12px}
+@media(max-width:1050px){#pulsnotes-public-v1 .p8-cta-main{display:block}#pulsnotes-public-v1 .p8-cta-main>div:last-child{margin-top:17px}}
+@media(min-width:761px) and (max-width:920px){#pulsnotes-public-v1 .p7-top-inner{grid-template-columns:minmax(0,1fr) 80px auto;gap:14px}#pulsnotes-public-v1 .p7-top-art{width:80px;height:60px}#pulsnotes-public-v1 .p7-top-copy h2{font-size:21px}}
+@media(max-width:760px){
+ #pulsnotes-public-v1 .v5-demo{padding:3px 14px;min-height:24px;font-size:10px}
+ #pulsnotes-public-v1 .v5-demo>span:nth-child(2){display:inline;font-size:10px}
+ #pulsnotes-public-v1 .p7-channel-top{padding:6px 14px}
+ #pulsnotes-public-v1 .p7-top-inner{grid-template-columns:48px minmax(0,1fr) auto;gap:8px}
+ #pulsnotes-public-v1 .p7-top-art{width:48px;height:52px;grid-row:1;grid-column:1}
+ #pulsnotes-public-v1 .p7-top-copy{grid-row:1;grid-column:2}
+ #pulsnotes-public-v1 .p7-top-copy h2{font-size:17px;line-height:1.2;margin:0}
+ #pulsnotes-public-v1 .p7-top-copy p{display:none}
+ #pulsnotes-public-v1 .p7-top-action{grid-row:1;grid-column:3}
+ #pulsnotes-public-v1 .p7-top-action .v5-btn{min-height:44px;font-size:13px;padding:8px 10px;max-width:110px;line-height:1.3}
+ #pulsnotes-public-v1 .v5-header{padding:8px 14px;min-height:60px}
+ #pulsnotes-public-v1 .v5-wordmark{font-size:32px}
+ #pulsnotes-public-v1 .v5-nav{margin:0;padding-inline:14px}
+ #pulsnotes-public-v1 .v5-nav>a{padding:10px 8px}
+ #pulsnotes-public-v1 .p7-context>summary{min-height:37px!important;padding:8px 14px!important;font-size:13px!important}
+ #pulsnotes-public-v1 .v5-main{padding-top:12px}
+ #pulsnotes-public-v1 .v6-editionbar{gap:13px;padding-bottom:8px;margin-bottom:13px;flex-wrap:nowrap}
+ #pulsnotes-public-v1 .v6-editionbar>a{min-height:35px;padding:7px 0}
+ #pulsnotes-public-v1 .v6-editionbar>a:nth-of-type(2){padding-left:13px}
+ #pulsnotes-public-v1 .v6-editionbar>a>span{font-size:16px}
+ #pulsnotes-public-v1 .p8-edition-note{display:none}
+ #pulsnotes-public-v1 .v5-homehead{margin-bottom:11px}
+ #pulsnotes-public-v1 .v5-lead h1{font-size:33px}
+ #pulsnotes-public-v1 .v5-byline{padding-block:10px;margin-top:14px}
+ #pulsnotes-public-v1 .v5-read-deck{font-size:17px;margin-top:13px}
+ #pulsnotes-public-v1 .p7-share-mobile{padding-block:7px;min-height:53px}
+ #pulsnotes-public-v1 .p7-reader-options{margin-bottom:8px}
+ #pulsnotes-public-v1 .p7-reader-options>summary{font-size:13px;min-height:44px;padding-block:10px}
+ #pulsnotes-public-v1 .p8-toc{margin:0 0 14px;border-bottom:1px solid #dce2e6}
+ #pulsnotes-public-v1 .p8-toc>summary{padding:10px 2px;font-size:14px}
+ #pulsnotes-public-v1 .p8-toc .v6-toc{margin-bottom:12px}
+ #pulsnotes-public-v1 .p8-keypoints{margin:20px 0}
+ #pulsnotes-public-v1 .p8-reading-photo{margin:21px 0}
+ #pulsnotes-public-v1 .p8-reading-photo img{height:190px;max-height:190px;object-fit:cover}
+ #pulsnotes-public-v1 .p8-reading-photo figcaption{font-size:12px}
+ #pulsnotes-public-v1 .p8-cta-mini{display:block;margin:21px 0;padding:15px 0}
+ #pulsnotes-public-v1 .p8-cta-mini strong{font-size:19px}
+ #pulsnotes-public-v1 .p8-cta-mini .v5-btn{margin-top:12px}
+ #pulsnotes-public-v1 .p8-cta-main{padding:20px 18px;margin:25px 0}
+ #pulsnotes-public-v1 .p8-cta-main h2{font-size:25px}
+ #pulsnotes-public-v1 .p8-cta-main .v5-btn{width:100%}
+ #pulsnotes-public-v1 .p7-channel-card{padding:20px}
+ #pulsnotes-public-v1 .p7-channel-card img{height:160px;max-height:160px}
+ #pulsnotes-public-v1 .pn-community{padding:25px 20px;gap:20px;min-height:0}
+ #pulsnotes-public-v1 .pn-community h2{font-size:33px}
+ #pulsnotes-public-v1 .pn-community .pn-phones{height:290px;min-height:0;max-width:250px}
+ #pulsnotes-public-v1 .pn-community .pn-phone{width:130px;height:266px;border-width:5px;border-radius:24px}
+ #pulsnotes-public-v1 .pn-community .p8-post-preview{padding:12px 14px}
+ #pulsnotes-public-v1 .p8-demo-separator h2{font-size:24px}
+ #pulsnotes-public-v1 .p8-source-link{font-size:13px}
+}
+@media(max-width:350px){#pulsnotes-public-v1 .v5-wordmark{font-size:28px}#pulsnotes-public-v1 .p7-top-art{display:none}#pulsnotes-public-v1 .p7-top-inner{grid-template-columns:minmax(0,1fr) auto;gap:12px}#pulsnotes-public-v1 .p7-top-copy{grid-column:1}#pulsnotes-public-v1 .p7-top-action{grid-column:2}#pulsnotes-public-v1 .p7-top-copy h2{font-size:17px}#pulsnotes-public-v1 .v5-read-title{font-size:31px}}

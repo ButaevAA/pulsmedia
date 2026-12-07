@@ -1,0 +1,70 @@
+/* V26 dan aynan ko‘chirilgan (13-puls-v25-house-campaign.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+/* V25: explicit preset sizes, one generated mockup asset, editable copy. */
+#pulsnotes-public-v1 .p25-top-slot{width:100%;margin:0 auto 30px;max-width:970px}
+#pulsnotes-public-v1 .p25-banner{display:block;overflow:hidden;max-width:100%;text-decoration:none;line-height:0;isolation:isolate}
+#pulsnotes-public-v1 .p25-banner svg{display:block;width:100%;height:auto;max-width:100%}
+#pulsnotes-public-v1 .p25-banner:focus-visible,#pulsnotes-public-v1 .p25-end-join:focus-visible,#pulsnotes-public-v1 .p25-section-promo a:focus-visible{outline:3px solid #0274b6;outline-offset:4px}
+#pulsnotes-public-v1 .p25-banner:hover{filter:brightness(.985)}
+#pulsnotes-public-v1 .p25-banner-leader{width:970px;aspect-ratio:970/250}
+#pulsnotes-public-v1 .p25-banner-rail{width:300px;height:500px;aspect-ratio:3/5}
+#pulsnotes-public-v1 .p25-banner-mobile{width:640px;aspect-ratio:32/15}
+#pulsnotes-public-v1 .p25-top-mobile{display:none}
+#pulsnotes-public-v1 .p25-right-slot{width:300px;max-width:100%;margin:25px auto;grid-column:1/-1}
+#pulsnotes-public-v1 .p25-mobile-slot{display:none;grid-column:1/-1;min-width:0}
+#pulsnotes-public-v1 .p25-list-main{min-width:0}
+#pulsnotes-public-v1 .p25-list-aside{min-width:0}
+#pulsnotes-public-v1 .p25-end{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px 24px;align-items:center;min-width:0;margin:26px 0;background:#edf5fa;border:1px solid #d7e6ef;padding:28px 30px;color:#111;overflow:hidden;isolation:isolate}
+#pulsnotes-public-v1 .p25-end-kicker{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;font-weight:600;color:#0274b6;grid-column:1}
+#pulsnotes-public-v1 .p25-end-kicker>g{display:none}
+#pulsnotes-public-v1 .p25-end-kicker{padding-left:0}
+#pulsnotes-public-v1 .p25-end h2{font:700 clamp(28px,3vw,36px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.6px;color:#111;margin:0;grid-column:1;max-width:750px}
+#pulsnotes-public-v1 .p25-end>p{font:16px/1.6 Arial,Helvetica,sans-serif;color:#4d6574;margin:0;grid-column:1}
+#pulsnotes-public-v1 .p25-end-phone{width:260px;max-width:none;height:auto;grid-column:2;grid-row:1/5;align-self:center;justify-self:center;pointer-events:none;filter:drop-shadow(0 7px 11px #17394b15)}
+#pulsnotes-public-v1 .p25-end-join{display:inline-flex;align-items:center;justify-content:center;gap:10px;justify-self:start;min-height:46px;max-width:100%;padding:12px 18px;background:#0274b6;border:1px solid #0274b6;border-radius:3px;color:#fff;text-decoration:none;font:600 16px/1.3 Arial,Helvetica,sans-serif;grid-column:1;transition:background .15s}
+#pulsnotes-public-v1 .p25-end-join:hover{background:#00649f}
+#pulsnotes-public-v1 .p25-end-join>g{display:none}
+#pulsnotes-public-v1 .p25-end-home{margin-top:32px}
+#pulsnotes-public-v1 .p25-section-promo{display:flex;align-items:center;gap:16px;padding:17px 20px;margin:24px 0;border-block:1px solid #d8e5ed;background:#f3f8fb;color:#111;min-width:0}
+#pulsnotes-public-v1 .p25-section-mark{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;background:#fff;border:1px solid #d3e1e9;border-radius:50%;font:700 28px/1 Georgia,serif;letter-spacing:-1.2px;color:#111}
+#pulsnotes-public-v1 .p25-section-promo>div{flex:1;min-width:0}
+#pulsnotes-public-v1 .p25-section-kicker{display:block;font:14px/1.3 Arial,sans-serif;color:#0274b6;margin-bottom:4px}
+#pulsnotes-public-v1 .p25-section-promo strong{display:block;font:500 16px/1.45 Arial,sans-serif}
+#pulsnotes-public-v1 .p25-section-promo>a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:0 0 auto;padding:9px 14px;border:1px solid #aacbdf;color:#0274b6;font:600 14px/1.3 Arial,sans-serif;text-decoration:none;border-radius:3px;background:#fff}
+@media(min-width:1180px){
+ #pulsnotes-public-v1 .v5-read-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;max-width:1120px;align-items:start}
+ #pulsnotes-public-v1 .v5-read-sidebar{display:grid;width:300px;min-width:0;padding-top:34px;gap:20px}
+ #pulsnotes-public-v1 .v5-read-sidebar>.p25-right-slot{margin:0 auto 6px}
+ #pulsnotes-public-v1 .v5-hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:32px}
+ #pulsnotes-public-v1 .v5-latest{display:block;min-width:0}
+ #pulsnotes-public-v1 .p25-list-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:32px}
+ #pulsnotes-public-v1 .p25-list-main>.v5-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #pulsnotes-public-v1 .p12-fx-layout{grid-template-columns:minmax(0,1fr) 300px;max-width:1150px;gap:32px}
+ #pulsnotes-public-v1 .p12-fx-aside{min-width:0}
+}
+@media(max-width:1179px){
+ #pulsnotes-public-v1 .p25-right-slot,#pulsnotes-public-v1 .p25-list-aside{display:none}
+ #pulsnotes-public-v1 .v5-read-sidebar{display:none}
+ #pulsnotes-public-v1 .v5-read-layout{display:block;max-width:800px}
+}
+@media(max-width:760px){
+ #pulsnotes-public-v1 .p25-top-desktop{display:none}
+ #pulsnotes-public-v1 .p25-top-mobile{display:block}
+ #pulsnotes-public-v1 .p25-top-slot{margin-bottom:24px;max-width:640px}
+ #pulsnotes-public-v1 .p25-mobile-slot{display:block;width:100%;max-width:640px;margin:22px auto}
+ #pulsnotes-public-v1 .p25-end{padding:22px 18px;grid-template-columns:minmax(0,1fr) 128px;gap:13px 12px;margin:24px 0}
+ #pulsnotes-public-v1 .p25-end-kicker{grid-column:1/-1;font-size:14px}
+ #pulsnotes-public-v1 .p25-end h2{grid-column:1/-1;font-size:28px;letter-spacing:-.5px}
+ #pulsnotes-public-v1 .p25-end>p{grid-column:1;grid-row:3;font-size:15px;line-height:1.5}
+ #pulsnotes-public-v1 .p25-end-phone{grid-column:2;grid-row:3;width:150px;align-self:center;justify-self:center}
+ #pulsnotes-public-v1 .p25-end-join{grid-column:1/-1;grid-row:4;justify-self:stretch;width:100%;min-height:46px;font-size:15px;padding-inline:10px}
+ #pulsnotes-public-v1 .p25-section-promo{padding:15px 12px;gap:11px;flex-wrap:wrap}
+ #pulsnotes-public-v1 .p25-section-promo>a{margin-left:55px;min-height:44px}
+ #pulsnotes-public-v1 .p25-section-promo strong{font-size:15px}
+}
+@media(max-width:360px){
+ #pulsnotes-public-v1 .p25-end{padding:18px 14px;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+ #pulsnotes-public-v1 .p25-end h2{font-size:25px}
+ #pulsnotes-public-v1 .p25-end-phone{width:126px}
+ #pulsnotes-public-v1 .p25-end>p{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#pulsnotes-public-v1 .p25-end-join{transition:none}}

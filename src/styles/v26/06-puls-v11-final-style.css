@@ -1,0 +1,38 @@
+/* V26 dan aynan ko‘chirilgan (06-puls-v11-final-style.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+/* Unified editorial masthead. */
+#pulsnotes-public-v1 .v5-demo,
+#pulsnotes-public-v1 .v5-header,
+#pulsnotes-public-v1 .p8-demo-separator{display:none}
+#pulsnotes-public-v1 .p7-channel-top.p11-masthead{background:#fff;border:0;margin:0;padding:0;color:#111}
+#pulsnotes-public-v1 .p11-masthead .p7-top-inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:28px;width:100%;max-width:none;min-height:0;padding:24px 24px 26px}
+#pulsnotes-public-v1 .p11-masthead-brand{min-width:0}
+#pulsnotes-public-v1 .p11-masthead-wordmark{display:inline-block;font:700 clamp(60px,7vw,94px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-5px;color:#111;text-decoration:none}
+#pulsnotes-public-v1 .p11-masthead-tagline{margin:11px 0 0;font:400 clamp(16px,1.42vw,21px)/1.4 Arial,sans-serif;letter-spacing:0;color:#555;max-width:760px}
+#pulsnotes-public-v1 .p11-masthead-tools{display:flex;flex-direction:column;align-items:flex-end;gap:15px}
+#pulsnotes-public-v1 .p11-utility-actions{display:flex;align-items:center;gap:7px;margin:0}
+#pulsnotes-public-v1 .p11-utility-actions>a.v5-btn{min-height:30px;padding:4px 7px;border:0;background:transparent;font-size:14px;color:#444}
+#pulsnotes-public-v1 .p11-utility-actions>a.v5-btn:hover{color:#0274b6;background:#f3f7fa}
+#pulsnotes-public-v1 .p11-masthead-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:12px 20px;font-size:16px;font-weight:600;line-height:1.35;white-space:nowrap;background:#0274b6;border:1px solid #0274b6;color:#fff}
+#pulsnotes-public-v1 .p11-masthead-cta:hover{background:#005f96;border-color:#005f96;color:#fff}
+#pulsnotes-public-v1 .p11-masthead-cta svg{width:18px;height:18px}
+#pulsnotes-public-v1 .p11-masthead-wordmark:focus-visible{outline:2px solid #0274b6;outline-offset:5px}
+@media(max-width:1000px){
+ #pulsnotes-public-v1 .p11-utility-actions .v5-header-label{display:none}
+ #pulsnotes-public-v1 .p11-utility-actions>a.v5-btn{width:32px;padding:6px}
+ #pulsnotes-public-v1 .p11-utility-actions .v5-header-premium{display:none}
+ #pulsnotes-public-v1 .p11-masthead-tagline{font-size:16px}
+ #pulsnotes-public-v1 .p11-masthead-wordmark{font-size:72px;letter-spacing:-4px}
+}
+@media(max-width:680px){
+ #pulsnotes-public-v1 .p11-masthead .p7-top-inner{display:flex;flex-direction:column;align-items:stretch;gap:13px;padding:18px 14px 16px}
+ #pulsnotes-public-v1 .p11-masthead-wordmark{font-size:56px;letter-spacing:-3.4px;padding-right:36px}
+ #pulsnotes-public-v1 .p11-masthead-tagline{margin-top:9px;font-size:16px;line-height:1.45}
+ #pulsnotes-public-v1 .p11-masthead-tools{display:contents}
+ #pulsnotes-public-v1 .p11-utility-actions{position:absolute;top:20px;right:14px}
+ #pulsnotes-public-v1 .p11-utility-actions>a{display:none!important}
+ #pulsnotes-public-v1 .p11-utility-actions .v5-mobile-toggle{display:inline-flex;width:36px;height:36px}
+ #pulsnotes-public-v1 .p11-masthead-cta{width:100%;min-height:44px;padding:11px 14px;font-size:16px}
+}
+@media(max-width:360px){
+ #pulsnotes-public-v1 .p11-masthead-wordmark{font-size:50px;letter-spacing:-3px}
+}

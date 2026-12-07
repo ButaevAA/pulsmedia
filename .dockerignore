@@ -1,0 +1,7 @@
+node_modules
+.next
+.env
+.git
+tests/visual/baselines
+tests/visual/output
+media

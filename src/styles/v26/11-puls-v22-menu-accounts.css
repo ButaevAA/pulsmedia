@@ -1,0 +1,26 @@
+/* V26 dan aynan ko‘chirilgan (11-puls-v22-menu-accounts.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+#pulsnotes-public-v1 #v5-nav>.p22-nav-account{
+ display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;
+ min-height:44px;padding:10px 0;border:0;border-bottom:2px solid transparent;
+ background:transparent;color:#444;font-size:13px;font-weight:500;line-height:1.4;
+ white-space:nowrap;text-decoration:none;
+}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-account svg{width:16px;height:16px;flex-shrink:0}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-account .v5-header-label{display:inline}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-premium{margin-left:auto}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-mypuls{color:#0274b6;background:#f0f7fb;padding-inline:9px;border-radius:2px}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-account:hover{color:#0274b6}
+#pulsnotes-public-v1 #v5-nav>.p22-nav-account[aria-current="page"]{color:#0274b6;border-bottom-color:#0274b6}
+#pulsnotes-public-v1 #v5-nav>.v5-nav-search{margin-left:0}
+@media(min-width:681px) and (max-width:1250px){
+ #pulsnotes-public-v1 #v5-nav{gap:0 15px;flex-wrap:wrap}
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-premium{margin-left:0}
+}
+@media(max-width:680px){
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-account{
+  margin-left:0;min-height:44px;width:100%;padding:10px 8px;white-space:normal;
+  border-bottom:0;border-top:1px solid #dce3e7;border-radius:0;
+ }
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-account .v5-header-label{display:inline!important;white-space:normal}
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-mypuls{background:transparent}
+}

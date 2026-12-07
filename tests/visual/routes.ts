@@ -1,0 +1,31 @@
+/**
+ * V26 yo‘li ↔ yangi sayt URL’i xaritasi.
+ * `site: null` — sahifa hali qurilmagan; vizual taqqoslash o‘tkazib yuboriladi.
+ * Har bosqichda sahifa tayyor bo‘lganda `site` to‘ldiriladi.
+ */
+export type VisualRoute = { name: string; v26: string; site: string | null }
+
+export const visualRoutes: VisualRoute[] = [
+  { name: 'home', v26: '#/', site: null },
+  { name: 'news', v26: '#/news', site: null },
+  { name: 'category-banklar', v26: '#/category/Banklar', site: null },
+  { name: 'ai', v26: '#/ai', site: null },
+  { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: null },
+  { name: 'topics', v26: '#/topics', site: null },
+  { name: 'topic-islamic', v26: '#/topic/islamic', site: null },
+  { name: 'bank-a', v26: '#/bank/bank-a', site: null },
+  { name: 'data', v26: '#/data', site: null },
+  { name: 'currency-usd', v26: '#/currency/usd', site: null },
+  { name: 'digest-morning', v26: '#/digest/morning/2026-11-28', site: null },
+  { name: 'digest-archive', v26: '#/digest-archive', site: null },
+  { name: 'search', v26: '#/search', site: null },
+  { name: 'saved', v26: '#/saved', site: null },
+  { name: 'mypuls', v26: '#/mypuls', site: null },
+  { name: 'author-founder', v26: '#/author/founder', site: null },
+  { name: 'premium', v26: '#/premium', site: null },
+  { name: 'about', v26: '#/about', site: null },
+  { name: 'not-found', v26: '#/xyz', site: null },
+]
+
+/** Tayyorlik mezonlaridagi kengliklar (PLAN.md 0-bo‘lim). */
+export const widths = [360, 390, 768, 1280, 1440] as const

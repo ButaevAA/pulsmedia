@@ -1,0 +1,77 @@
+/* V26 dan aynan ko‘chirilgan (12-puls-v24-refinements.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+/* Separate editorial destinations, the partner and personal destinations. */
+#pulsnotes-public-v1 #v5-nav{column-gap:18px}
+#pulsnotes-public-v1 #v5-nav>a.p12-fimple-nav,
+#pulsnotes-public-v1 #v5-nav>.p22-nav-premium{position:relative;padding-inline-start:17px}
+#pulsnotes-public-v1 #v5-nav>a.p12-fimple-nav::before,
+#pulsnotes-public-v1 #v5-nav>.p22-nav-premium::before{
+ content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);
+ width:1px;height:21px;background:#d7dee3;pointer-events:none;
+}
+
+/* Shared card metadata: byline, then date and reading time. */
+#pulsnotes-public-v1 .v5-metadata.p24-metadata{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;
+ gap:4px;margin-top:11px;min-width:0;font:400 13px/1.5 Arial,sans-serif;color:#606970;
+}
+#pulsnotes-public-v1 .p24-meta-author{font:400 13px/1.5 Arial,sans-serif;color:#4e6d78;text-decoration:none}
+#pulsnotes-public-v1 .p24-meta-author:hover{text-decoration:underline}
+#pulsnotes-public-v1 .p24-metadata>.p24-meta-details{
+ display:flex;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;
+ gap:3px 7px;min-width:0;max-width:100%;font:400 13px/1.5 Arial,sans-serif;color:#606970;
+}
+#pulsnotes-public-v1 .p24-meta-details time,
+#pulsnotes-public-v1 .p24-meta-reading{white-space:nowrap}
+#pulsnotes-public-v1 .v5-newsrow-meta{
+ display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;
+}
+#pulsnotes-public-v1 .v5-newsrow-meta>.p24-metadata{margin:0}
+#pulsnotes-public-v1 .v5-newsrow-meta>.v5-actions{justify-content:flex-start}
+
+/* The Telegram invitation is the first article-footer block. */
+#pulsnotes-public-v1 .p18-story-footer{border-top:0}
+#pulsnotes-public-v1 .p18-story-footer>.p18-channel{margin-top:0}
+#pulsnotes-public-v1 .p18-story-footer>.p18-author{border-top:1px solid #dce2e6}
+
+@media(min-width:681px) and (max-width:1250px){
+ #pulsnotes-public-v1 #v5-nav{column-gap:15px}
+}
+@media(max-width:760px){
+ /* Keep the 30px circles while allowing a 44px tap area. */
+ #pulsnotes-public-v1 .p17-social-row{gap:2px}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon{
+  flex:0 0 44px;width:44px;min-width:44px;max-width:44px;
+  height:44px;min-height:44px;padding:7px;background-clip:content-box;
+ }
+ #pulsnotes-public-v1 .p12-article .v5-sharebar>.p17-social-row{width:max-content;max-width:100%}
+ #pulsnotes-public-v1 .v5-meta-actions .p17-social-row{flex-shrink:0}
+
+ /* One lead recommendation and two compact rows. */
+ #pulsnotes-public-v1 .p18-next-grid{grid-template-columns:minmax(0,1fr);gap:0}
+ #pulsnotes-public-v1 .p18-next-primary{margin-bottom:19px}
+ #pulsnotes-public-v1 .p18-next-card:not(.p18-next-primary){
+  display:grid;grid-template-columns:76px minmax(0,1fr);align-items:start;
+  gap:12px;padding:16px 0;border-top:1px solid #e0e5e8;
+ }
+ #pulsnotes-public-v1 .p18-next-card:not(.p18-next-primary) .p18-next-image{
+  width:76px;height:76px;aspect-ratio:1;margin:0;
+ }
+ #pulsnotes-public-v1 .p18-next-card:not(.p18-next-primary) h3{
+  font-size:18px;line-height:1.25;letter-spacing:-.15px;margin-bottom:7px;
+ }
+ #pulsnotes-public-v1 .p18-next-card:not(.p18-next-primary) .p18-next-reason{
+  font-size:12px;line-height:1.4;margin-bottom:5px;
+ }
+ #pulsnotes-public-v1 .p18-next-meta{font-size:13px}
+}
+@media(max-width:680px){
+ #pulsnotes-public-v1 #v5-nav{column-gap:0}
+ #pulsnotes-public-v1 #v5-nav>a.p12-fimple-nav{
+  grid-column:1/-1;justify-content:flex-start;padding:10px 8px;
+  margin:7px 0;border-block:1px solid #dce3e7;
+ }
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-premium{padding-inline-start:8px}
+ #pulsnotes-public-v1 #v5-nav>a.p12-fimple-nav::before,
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-premium::before{display:none}
+ #pulsnotes-public-v1 #v5-nav>.p22-nav-account{border-top:0}
+}

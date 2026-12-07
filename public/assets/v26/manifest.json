@@ -1,0 +1,74 @@
+[
+  {
+    "name": "telegram-top-art",
+    "file": "telegram-top-art.webp",
+    "bytes": 27374,
+    "md5": "ce39acaf49241b9dca866463e7db12ad"
+  },
+  {
+    "name": "telegram-phone-plane",
+    "file": "telegram-phone-plane.webp",
+    "bytes": 28736,
+    "md5": "2676717476de8b94d08f3e2db4723241"
+  },
+  {
+    "name": "cover-business",
+    "file": "cover-business.webp",
+    "bytes": 155626,
+    "md5": "d6e3261b3609ba073d316322cb89ed8b"
+  },
+  {
+    "name": "cover-payments",
+    "file": "cover-payments.webp",
+    "bytes": 111998,
+    "md5": "9a3a6ab97650e37f05a95502f9f31b19"
+  },
+  {
+    "name": "cover-ai",
+    "file": "cover-ai.webp",
+    "bytes": 60452,
+    "md5": "911b97d8da91f998478e4d8e8cd6d1c6"
+  },
+  {
+    "name": "cover-security",
+    "file": "cover-security.webp",
+    "bytes": 82420,
+    "md5": "8ad397c1b4233e50ba5484865a36c165"
+  },
+  {
+    "name": "cover-tariffs",
+    "file": "cover-tariffs.webp",
+    "bytes": 70472,
+    "md5": "e38668635fc50eb3e1293b147449eee9"
+  },
+  {
+    "name": "cover-islamic",
+    "file": "cover-islamic.webp",
+    "bytes": 113448,
+    "md5": "eabcddccf30b36512a3f69afb097ef4a"
+  },
+  {
+    "name": "cover-commerce",
+    "file": "cover-commerce.webp",
+    "bytes": 106060,
+    "md5": "995cc4636e0ef6e3c339fd565c7dbabf"
+  },
+  {
+    "name": "cover-banking",
+    "file": "cover-banking.webp",
+    "bytes": 167380,
+    "md5": "ce445d52800b260c9a9c884923bcd329"
+  },
+  {
+    "name": "fimple-logo",
+    "file": "fimple-logo.png",
+    "bytes": 79100,
+    "md5": "ea602bfc7c00a42c0365683e815ed9ac"
+  },
+  {
+    "name": "puls-phones-mockup",
+    "file": "puls-phones-mockup.webp",
+    "bytes": 73912,
+    "md5": "a81363ab955bc5c4a636b26267ac6fb9"
+  }
+]
