@@ -24,7 +24,7 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'author-founder', v26: '#/author/founder', site: null },
   { name: 'premium', v26: '#/premium', site: null },
   { name: 'about', v26: '#/about', site: null },
-  { name: 'not-found', v26: '#/xyz', site: null },
+  { name: 'not-found', v26: '#/xyz', site: '/uz/xyz/' },
 ]
 
 /** Tayyorlik mezonlaridagi kengliklar (PLAN.md 0-bo‘lim). */

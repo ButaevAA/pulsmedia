@@ -1,0 +1,53 @@
+/**
+ * O‘zbekiston Markaziy banki rasmiy kurslari (cbu.uz JSON).
+ * Manba: https://cbu.uz/uz/arkhiv-kursov-valyut/veb-masteram/
+ * Xato bo‘lsa null qaytadi: eski yoki soxta kurs “joriy” deb ko‘rsatilmaydi.
+ */
+export type CbuRate = {
+  code: 'USD' | 'EUR' | 'RUB'
+  rate: number
+  diff: number
+  /** Kurs amal qiladigan sana (MB e’lon qilgan). */
+  date: Date
+}
+
+export type CbuSnapshot = { rates: CbuRate[]; fetchedAt: Date; source: string }
+
+const SOURCE = 'https://cbu.uz/uz/arkhiv-kursov-valyut/json/'
+const WANTED = ['USD', 'EUR', 'RUB'] as const
+
+type RawRate = { Ccy: string; Rate: string; Diff: string; Date: string }
+
+/** "07.12.2026" → Date (Asia/Samarkand yarim tuni). */
+export function parseCbuDate(value: string): Date | null {
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(value.trim())
+  if (!m) return null
+  return new Date(`${m[3]}-${m[2]}-${m[1]}T00:00:00+05:00`)
+}
+
+export function parseCbuResponse(data: unknown): CbuRate[] | null {
+  if (!Array.isArray(data)) return null
+  const rates: CbuRate[] = []
+  for (const code of WANTED) {
+    const row = (data as RawRate[]).find((r) => r?.Ccy === code)
+    if (!row) return null
+    const rate = Number(row.Rate)
+    const diff = Number(row.Diff)
+    const date = parseCbuDate(row.Date)
+    if (!Number.isFinite(rate) || !Number.isFinite(diff) || !date) return null
+    rates.push({ code, rate, diff, date })
+  }
+  return rates
+}
+
+export async function getCbuRates(): Promise<CbuSnapshot | null> {
+  try {
+    const res = await fetch(SOURCE, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(5000) })
+    if (!res.ok) return null
+    const rates = parseCbuResponse(await res.json())
+    if (!rates) return null
+    return { rates, fetchedAt: new Date(), source: SOURCE }
+  } catch {
+    return null
+  }
+}

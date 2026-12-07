@@ -1,0 +1,49 @@
+import type { Locale } from './i18n'
+
+/**
+ * Har til uchun URL bo‘laklari (ASCII slug, PLAN.md 7.1 / T10).
+ * Kalit — ichki nom, qiymat — o‘sha tildagi slug.
+ */
+export const pathSegments = {
+  news: { uz: 'yangiliklar', ru: 'novosti', en: 'news' },
+  editors: { uz: 'muharrir-tanlovi', ru: 'vybor-redaktsii', en: 'editors-picks' },
+  banks: { uz: 'banklar', ru: 'banki', en: 'banks' },
+  fintech: { uz: 'fintex', ru: 'fintekh', en: 'fintech' },
+  payments: { uz: 'tolovlar', ru: 'platezhi', en: 'payments' },
+  economy: { uz: 'iqtisodiyot', ru: 'ekonomika', en: 'economy' },
+  ai: { uz: 'si', ru: 'ii', en: 'ai' },
+  analysis: { uz: 'tahlil', ru: 'analitika', en: 'analysis' },
+  explainers: { uz: 'amaliy-izoh', ru: 'razbory', en: 'explainers' },
+  data: { uz: 'data', ru: 'data', en: 'data' },
+  topics: { uz: 'mavzular', ru: 'temy', en: 'topics' },
+  topic: { uz: 'mavzu', ru: 'tema', en: 'topic' },
+  organization: { uz: 'tashkilot', ru: 'organizatsiya', en: 'organization' },
+  currency: { uz: 'valyuta', ru: 'valyuta', en: 'currency' },
+  digest: { uz: 'dayjest', ru: 'daydzhest', en: 'digest' },
+  search: { uz: 'qidiruv', ru: 'poisk', en: 'search' },
+  saved: { uz: 'saqlanganlar', ru: 'sokhranennoe', en: 'saved' },
+  mypuls: { uz: 'mening-pulsim', ru: 'moi-puls', en: 'my-puls' },
+  premium: { uz: 'premium', ru: 'premium', en: 'premium' },
+  authors: { uz: 'authors', ru: 'authors', en: 'authors' },
+  about: { uz: 'haqida', ru: 'o-proekte', en: 'about' },
+  policy: { uz: 'tahririy-siyosat', ru: 'redaktsionnaya-politika', en: 'editorial-policy' },
+  corrections: { uz: 'tuzatishlar', ru: 'ispravleniya', en: 'corrections' },
+  contact: { uz: 'aloqa', ru: 'kontakty', en: 'contact' },
+} as const satisfies Record<string, Record<Locale, string>>
+
+export type PathKey = keyof typeof pathSegments
+
+/** Ichki sahifa manzili, oxirida slash bilan: href('ru', 'banks') → /ru/banki/ */
+export function href(locale: Locale, key?: PathKey, ...rest: string[]): string {
+  const parts = [locale, ...(key ? [pathSegments[key][locale]] : []), ...rest].filter(Boolean)
+  return '/' + parts.map(encodeURIComponent).join('/') + '/'
+}
+
+/** URL bo‘lagidan ichki nomni topadi (sahifa marshrutlari uchun). */
+export function keyForSegment(locale: Locale, segment: string): PathKey | undefined {
+  return (Object.keys(pathSegments) as PathKey[]).find((k) => pathSegments[k][locale] === segment)
+}
+
+export const TELEGRAM_URL = 'https://t.me/pulsnotes'
+export const FIMPLE_URL = 'https://fimple.co.uk/'
+export const FOUNDER_SLUG = 'abdulla-butaev'
