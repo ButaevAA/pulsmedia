@@ -233,8 +233,8 @@ Texnik qism poydevor, lekin topilishning o‘zi asosan original kontent va boshq
 AI Overviews / AI Mode Google-Extended bilan emas, Search Console’dagi alohida sozlama bilan boshqariladi. `/admin`, `/api`, draft va preview hamma botlar uchun yopiq (va autentifikatsiya bilan).
 
 **Indekslar va xabar berish:**
-- **Bing Webmaster Tools** (sayt tasdiqlash + sitemap) va **IndexNow**: nashr, yangilanish, slug o‘zgarishi va o‘chirishda avtomatik ping (kalit fayli serverda). ChatGPT qidiruvi ko‘p jihatdan Bing indeksiga tayanadi.
-- **Google News sitemap** (`/news-sitemap.xml`): faqat oxirgi 2 kunda nashr qilingan maqolalar, ko‘pi bilan 1000 ta; `news:name` = “puls.”, har til o‘z `news:language` bilan. **Google Publisher Center**da nashr profili (siz qilasiz).
+- **Bing Webmaster Tools** (sayt tasdiqlash + sitemap) va **IndexNow**: nashr, yangilanish, slug o‘zgarishi va o‘chirishda avtomatik ping (kalit fayli serverda). Bing indeksi Microsoft Copilot’da ishlatiladi; ChatGPT uchun bog‘liqlikni OpenAI rasman tasdiqlamagan.
+- **Google News sitemap** (`/news-sitemap.xml`): faqat oxirgi 2 kunda nashr qilingan maqolalar, ko‘pi bilan 1000 ta; `news:name` = “puls.”, har til o‘z `news:language` bilan. Google News’ga kirish avtomatik (Publisher Center 2024-04-25 dan yangi nashr qo‘shmaydi); natija Search Console’ning News hisobotida kuzatiladi.
 - Search Console va Bing tasdiqlash kodlari CMSdagi Sayt SEO sozlamalarida.
 
 **Wikidata (qo‘lda, siz yoki tahririyat):** puls. va Abdulla Butaev uchun yozuvlar, faqat tasdiqlangan faktlar va mustaqil manbalar bilan (Wikidata qoidalari bunga qarab yozuvni qabul qiladi yoki o‘chiradi). Yozuvlar paydo bo‘lgach ularning URL’lari JSON-LD `sameAs`ga CMS orqali qo‘shiladi.
@@ -246,6 +246,31 @@ AI Overviews / AI Mode Google-Extended bilan emas, Search Console’dagi alohida
 - **Tashqi eslatmalar:** LinkedIn postlaringiz, boshqa nashrlardagi intervyular, Telegram. Maqoladan LinkedIn/Telegram post tayyorlash (6-bo‘lim) shunga xizmat qiladi.
 
 Hech biri reyting yoki AI javobida chiqishni kafolatlamaydi.
+
+### 7.9 SEO/GEO tadqiqoti bo‘yicha qo‘shimchalar (2026-12-07)
+
+Manba: SEO/GEO tadqiqot hisoboti (https://claude.ai/artifact/WnHM8aB3rk1GSvSXjUjyqy, 3–7-bo‘limlar). V26 dizayni o‘zgarmaydi.
+
+**Ishga tushirishdan oldin:**
+
+| # | Ish | Qayerda |
+| --- | --- | --- |
+| T1 | Search Console’dagi “Search generative AI features” sozlamasi yoqilgan holda qoladi (AI Overviews / AI Mode uchun shart) | siz, Search Console |
+| T2 | Yandex Webmaster: tasdiqlash, sitemap, mintaqa = O‘zbekiston, IndexNow kaliti. CMS robots o‘chirgichlari: YandexBot va YandexAdditional (standart ruxsat). Yandex O‘zbekistondagi qidiruvning taxminan 17,5% i | siz + CMS |
+| T3 | robots meta: max-image-preview:large, max-snippet:-1. Nashrga tayyorlik maqolada nosnippet/noindex bo‘lsa nashrni to‘xtatadi | sayt + CMS |
+| T4 | Muqova ≥1200 px; JSON-LD image’da 16:9, 4:3, 1:1 variantlar (media crop’dan avtomatik) | media |
+| T5 | Premium materiallarda paywall markup: isAccessibleForFree + hasPart | JSON-LD |
+| T6 | CDN/WAF (masalan Cloudflare’ning 2026-09-15 dan amaldagi standart sozlamalari) qidiruv botlarini o‘tkazishini tekshirish: loglar va rasmiy IP ro‘yxatlari bo‘yicha 200 javob va SSR HTML | deploy |
+| T7 | RSS: har til, bo‘lim va mavzu uchun | sayt |
+| T8 | Barcha sanalar +05:00 bilan (Asia/Samarkand) | sayt, JSON-LD, sitemap |
+| T10 | O‘zbekcha normallashtirish: matnda U+02BB (o‘, g‘); sayt qidiruvi o‘ / o' / o‘ va kirill yozuvini bir xil topadi; slug’lar ASCII; lug‘at atamalari uchun alias’lar | qidiruv, CMS |
+| T13 | Organization alternateName faqat haqiqiy ishlatiladigan nomlar | JSON-LD |
+
+**2-bosqich:** T9 Dataset JSON-LD va CSV litsenziyasi (CC BY 4.0 taklif, Abdulla tasdiqlaydi); T11 “jonli sahifa” turi (doimiy URL, joriy holat + sanali yangilanishlar jurnali); T12 CMSda bot loglari paneli. Keyinroq, ma’lumot talabni ko‘rsatsa va siz qaror qilsangiz: o‘zbek kirill (uz-Cyrl) versiyasi.
+
+**O‘lchash (7.6 ga qo‘shimcha):** Bing Webmaster AI Performance, Yandex (Alisa) AI ko‘rinishi, analitikada alohida “AI referral” kanali, oylik qo‘lda tekshiruv paneli (20 savol × 3 til × 5 assistent, usul va cheklovi bilan qayd).
+
+**Sayt tashqarisida:** Telegram postlari va “Puls haqida” matnida Google Preferred Sources havolasi (google.com/preferences/source?q=pulsnotes.uz); boshqa nashrlarda ekspert izohlari; YouTube 2-bosqichda.
 
 ## 8. Tashqi bog‘liqliklar va ochiq savollar
 
@@ -290,7 +315,7 @@ V26 dizayni va menyusi o‘zgarmaydi. V26 da shabloni yo‘q yangi sahifa turlar
 
 | Qo‘shimcha | Qanday quriladi | V26 shabloni | Bosqich |
 | --- | --- | --- | --- |
-| Yangi mavzular: Kredit va ipoteka, Kriptovalyuta va raqamli aktivlar, Regulyatsiya (MB qarorlari), Kartalar va P2P o‘tkazmalar, IPO va fond bozori | Topic kolleksiyasiga seed (3 tilda). Mavzular qatorida qaysilari chiqishi va tartibi CMSdan; qator V26 dagi sig‘imda qoladi, qolganlari /mavzular sahifasida | Mavzular qatori, mavzu sahifasi | 3–4 |
+| Yangi mavzular: Kredit va ipoteka, Kriptovalyuta va raqamli aktivlar, Regulyatsiya (MB qarorlari), Kartalar va P2P o‘tkazmalar, IPO va fond bozori; tadqiqotdan: Firibgarlik va karta xavfsizligi, Pul o‘tkazmalari, Stavka va inflyatsiya (Islomiy moliya va BNPL/nasiya V26 da allaqachon bor). O‘xshash mavzular tahririyat qarori bilan birlashtirilishi mumkin | Topic kolleksiyasiga seed (3 tilda). Mavzular qatorida qaysilari chiqishi va tartibi CMSdan; qator V26 dagi sig‘imda qoladi, qolganlari /mavzular sahifasida | Mavzular qatori, mavzu sahifasi | 3–4 |
 | “Raqamda” rubrikasi: haftalik bitta raqam va izohi | Article formati “raqam va grafik” + rubrika; maydonlar: raqam, birlik, davr, taqqoslash bazasi, manba; Dataset’ga bog‘lanadi | Maqola + Puls Data grafigi | 4, 6 |
 | Bank mahsulotlari taqqoslashi (depozit, karta, kredit) | Yangi Comparison turi: Product’lar jadvali, filtr/saralash, “amal qilish sanasi va manbasi”, eskirganlik ogohlantirishi; doimiy URL (/uz/taqqoslash/depozitlar/) | Valyuta sahifasidagi bank jadvali + Puls Data jadvali | 6 |
 | Lug‘at (glossariy): “BNPL nima?”, “Murobaha nima?” | Yangi GlossaryTerm kolleksiyasi: atama, qisqa ta’rif, to‘liq izoh, misol, tegishli mavzu va materiallar, 3 tilda alohida slug (/uz/lugat/bnpl/, /ru/slovar/bnpl/, /en/glossary/bnpl/); JSON-LD DefinedTerm; maqola matnida atamaga havola taklifi | Axborot sahifasi (Tahririy siyosat) + mavzu kartalari | 4 |
