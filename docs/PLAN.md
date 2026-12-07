@@ -214,6 +214,39 @@ Natija: **Tayyor / Tuzatish kerak / Tekshirish kerak** (ball yo‘q), har birini
 
 Manbalar (qurish boshida qayta tekshiriladi): Google Search Central (AI qidiruvi, Article, ProfilePage, Organization, hreflang, canonical, page experience), schema.org (founder, Person, NewsMediaOrganization).
 
+### 7.8 Topilish: botlar, indekslar, tashqi signallar (2026-12-07 da qo‘shildi)
+
+Texnik qism poydevor, lekin topilishning o‘zi asosan original kontent va boshqa saytlardagi eslatmalarga bog‘liq. Rasmiy hujjatlar 2026-12-07 da tekshirildi.
+
+**robots.txt (CMS sozlamalarida tahrirlanadi, standart qiymatlar):**
+
+| Bot | Vazifasi | Standart |
+| --- | --- | --- |
+| Googlebot, Bingbot | Qidiruv indeksi | ruxsat |
+| OAI-SearchBot | ChatGPT qidiruvi; bloklansa saytimiz ChatGPT qidiruv javoblarida ko‘rsatilmaydi | ruxsat |
+| Claude-SearchBot | Claude qidiruv javoblari uchun indeks | ruxsat |
+| PerplexityBot | Perplexity qidiruvi | ruxsat |
+| GPTBot, ClaudeBot | Model o‘qitish (training) uchun yig‘ish; qidiruvda ko‘rinishga ta’sir qilmaydi | ruxsat (siz tasdiqladingiz; CMSda alohida o‘chirgich) |
+| Google-Extended | Gemini o‘qitish va Search’dan tashqari grounding; Google Search va reytingga ta’sir qilmaydi | ruxsat (alohida o‘chirgich) |
+| ChatGPT-User, Claude-User | Foydalanuvchi so‘rovi bilan sahifani ochadi | ruxsat |
+
+AI Overviews / AI Mode Google-Extended bilan emas, Search Console’dagi alohida sozlama bilan boshqariladi. `/admin`, `/api`, draft va preview hamma botlar uchun yopiq (va autentifikatsiya bilan).
+
+**Indekslar va xabar berish:**
+- **Bing Webmaster Tools** (sayt tasdiqlash + sitemap) va **IndexNow**: nashr, yangilanish, slug o‘zgarishi va o‘chirishda avtomatik ping (kalit fayli serverda). ChatGPT qidiruvi ko‘p jihatdan Bing indeksiga tayanadi.
+- **Google News sitemap** (`/news-sitemap.xml`): faqat oxirgi 2 kunda nashr qilingan maqolalar, ko‘pi bilan 1000 ta; `news:name` = “puls.”, har til o‘z `news:language` bilan. **Google Publisher Center**da nashr profili (siz qilasiz).
+- Search Console va Bing tasdiqlash kodlari CMSdagi Sayt SEO sozlamalarida.
+
+**Wikidata (qo‘lda, siz yoki tahririyat):** puls. va Abdulla Butaev uchun yozuvlar, faqat tasdiqlangan faktlar va mustaqil manbalar bilan (Wikidata qoidalari bunga qarab yozuvni qabul qiladi yoki o‘chiradi). Yozuvlar paydo bo‘lgach ularning URL’lari JSON-LD `sameAs`ga CMS orqali qo‘shiladi.
+
+**Kontent strategiyasi (tahririyat ishi, tizim qo‘llab-quvvatlaydi):**
+- **Original ma’lumot:** Puls Data, bank tariflari taqqoslashi, raqamli tahlillar; har raqamda manba, davr, birlik, CSV. AI javoblari aniq raqam va manbasi bor sahifalarni ko‘proq keltiradi.
+- **Rus tili to‘liq sifatda:** mintaqadagi qidiruv va AI so‘rovlarining katta qismi ruscha; RU varianti tarjima emas, to‘liq tahrirlangan matn bo‘lishi kerak.
+- **Muntazam nashr:** kuniga bir necha material, Tongi va Kechki Puls har kuni. CMS tahlil panelida nashr ritmi ko‘rinadi.
+- **Tashqi eslatmalar:** LinkedIn postlaringiz, boshqa nashrlardagi intervyular, Telegram. Maqoladan LinkedIn/Telegram post tayyorlash (6-bo‘lim) shunga xizmat qiladi.
+
+Hech biri reyting yoki AI javobida chiqishni kafolatlamaydi.
+
 ## 8. Tashqi bog‘liqliklar va ochiq savollar
 
 | Narsa | Nima kerak | Holat |
