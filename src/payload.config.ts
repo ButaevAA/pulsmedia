@@ -5,8 +5,16 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { Articles } from './collections/Articles'
+import { Authors } from './collections/Authors'
 import { Media } from './collections/Media'
+import { Organizations } from './collections/Organizations'
+import { Redirects } from './collections/Redirects'
+import { Sections } from './collections/Sections'
+import { Topics } from './collections/Topics'
 import { Users } from './collections/Users'
+import { Homepage } from './globals/Homepage'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -19,7 +27,13 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
   },
-  collections: [Users, Media],
+  collections: [Articles, Authors, Topics, Organizations, Sections, Media, Redirects, Users],
+  globals: [Homepage, SiteSettings],
+  jobs: {
+    // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
+    autoRun: [{ cron: '* * * * *', queue: 'default' }],
+    shouldAutoRun: () => process.env.PAYLOAD_DISABLE_JOBS !== '1',
+  },
   editor: lexicalEditor(),
   localization: {
     locales: [
@@ -36,6 +50,8 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || '' },
     migrationDir: path.resolve(dirname, 'migrations'),
+    // Sxema faqat migratsiyalar orqali o‘zgaradi (dev push o‘chirilgan).
+    push: false,
   }),
   sharp,
 })

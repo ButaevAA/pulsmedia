@@ -21,7 +21,9 @@
     "assets:extract": "node scripts/extract-v26-assets.mjs",
     "assets:optimize": "node scripts/optimize-images.mjs",
     "v26:baselines": "node scripts/capture-v26-baselines.mjs",
-    "test:visual": "playwright test"
+    "test:visual": "playwright test",
+    "seed": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/seed.ts",
+    "smoke:publish": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/smoke-publish-gate.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
