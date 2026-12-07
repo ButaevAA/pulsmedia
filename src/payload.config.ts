@@ -1,6 +1,8 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
+import { en } from '@payloadcms/translations/languages/en'
+import { ru } from '@payloadcms/translations/languages/ru'
 import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
@@ -23,10 +25,17 @@ export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   admin: {
     user: Users.slug,
+    // Gravatar o‘rniga standart avatar (tashqi so‘rovsiz).
+    avatar: 'default',
     meta: { titleSuffix: ' — puls. CMS' },
+    components: {
+      graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
+    },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
   },
+  // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
+  i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
   collections: [Articles, Authors, Topics, Organizations, Sections, Media, Redirects, Users],
   globals: [Homepage, SiteSettings],
   jobs: {

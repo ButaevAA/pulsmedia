@@ -149,7 +149,11 @@ export const Articles: CollectionConfig = {
               name: 'readiness',
               type: 'json',
               label: 'Oxirgi tekshiruv natijasi',
-              admin: { readOnly: true, description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.' },
+              admin: {
+                readOnly: true,
+                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.',
+                components: { Field: '/components/admin/ReadinessField#ReadinessField' },
+              },
             },
           ],
         },
