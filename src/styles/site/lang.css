@@ -1,0 +1,20 @@
+/*
+ * Umumiy til tanlovi (2026-12-07 da tasdiqlangan yagona yangi element).
+ * V26 menyu havolalari uslubida: Arial 14px, #111, urg‘u #0274b6, chiziq #d8d8d8, soyasiz.
+ */
+#pulsnotes-public-v1 .p26-lang{position:relative;display:flex;align-items:center}
+#pulsnotes-public-v1 .p26-lang>summary{list-style:none;cursor:pointer;padding:11px 8px;font:14px/1.4 Arial,Helvetica,sans-serif;color:#111;letter-spacing:.02em;display:flex;align-items:center;gap:4px;min-height:44px;box-sizing:border-box}
+#pulsnotes-public-v1 .p26-lang>summary::-webkit-details-marker{display:none}
+#pulsnotes-public-v1 .p26-lang>summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:3px}
+#pulsnotes-public-v1 .p26-lang>summary:hover,#pulsnotes-public-v1 .p26-lang[open]>summary{color:#0274b6}
+#pulsnotes-public-v1 .p26-lang>summary:focus-visible{outline:2px solid #0274b6;outline-offset:2px}
+#pulsnotes-public-v1 .p26-lang-menu{position:absolute;right:0;top:100%;z-index:20;margin:0;padding:4px 0;list-style:none;background:#fff;border:1px solid #d8d8d8;min-width:140px}
+#pulsnotes-public-v1 .p26-lang-menu a{display:block;padding:8px 14px;font:14px/1.4 Arial,Helvetica,sans-serif;color:#111;text-decoration:none;border:0}
+#pulsnotes-public-v1 .p26-lang-menu a:hover{color:#0274b6;background:#edf3f7}
+#pulsnotes-public-v1 .p26-lang-menu a[aria-current="true"]{color:#0274b6}
+@media(max-width:760px){
+  #pulsnotes-public-v1 .p26-lang{display:block}
+  #pulsnotes-public-v1 .p26-lang>summary{padding:10px 8px}
+  #pulsnotes-public-v1 .p26-lang-menu{position:static;border:0;padding:0 0 6px;min-width:0}
+  #pulsnotes-public-v1 .p26-lang-menu a{padding:8px}
+}
