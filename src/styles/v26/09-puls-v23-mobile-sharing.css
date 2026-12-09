@@ -1,0 +1,44 @@
+/* V26 dan aynan ko‘chirilgan (09-puls-v23-mobile-sharing.css). Qo‘lda o‘zgartirmang: tartib va qiymatlar dizayn manbai. */
+#pulsnotes-public-v1 .p17-social-row{display:none}
+@media(max-width:760px){
+ #pulsnotes-public-v1 .v5-card-share{display:none!important}
+ #pulsnotes-public-v1 .p17-social-row{
+  display:inline-flex!important;flex-direction:row;flex-wrap:nowrap;
+  align-items:center;justify-content:flex-start;gap:4px;
+  flex:0 0 auto;width:max-content;max-width:100%;margin:0;
+ }
+ #pulsnotes-public-v1 .v5-sharebar,
+ #pulsnotes-public-v1 .p12-article .v5-sharebar{
+  display:flex!important;flex-direction:row;flex-wrap:nowrap;
+  align-items:center;justify-content:flex-start;gap:0;
+ }
+ #pulsnotes-public-v1 .v5-sharebar>span:not(.p17-social-row),
+ #pulsnotes-public-v1 .v5-sharebar>a,
+ #pulsnotes-public-v1 .v5-sharebar>button{display:none!important}
+ #pulsnotes-public-v1 .v5-sharebar>.p17-social-row{width:max-content;margin:0}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  box-sizing:border-box;flex:0 0 36px;width:36px;min-width:36px;max-width:36px;
+  height:36px;min-height:36px;padding:3px;margin:0;gap:0;
+  border:0;border-radius:50%;box-shadow:none;
+  color:#fff;line-height:1;text-decoration:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+ }
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-instagram{
+  background:linear-gradient(135deg,#833ab4 0%,#e1306c 55%,#f77737 100%);
+ }
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-telegram{background:#229ed9}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-linkedin{background:#0a66c2}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-copy{background:#4e6d78}
+ /* 30px coloured circles inside 36px touch areas. */
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon{background-clip:content-box}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon svg{
+  display:block;width:16px;height:16px;color:inherit;flex-shrink:0;
+ }
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon:hover{filter:brightness(.92);color:#fff}
+ #pulsnotes-public-v1 .p17-social-row>.p17-share-icon:focus-visible{
+  outline:2px solid #111;outline-offset:3px;
+ }
+ #pulsnotes-public-v1 .v5-newsrow-meta{flex-wrap:wrap;row-gap:8px}
+ #pulsnotes-public-v1 .v5-card-bottom{flex-wrap:wrap;row-gap:8px}
+}

@@ -1,0 +1,550 @@
+{
+  "telegram-top-art": {
+    "width": 900,
+    "height": 600,
+    "variants": [
+      {
+        "file": "telegram-top-art-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 3428
+      },
+      {
+        "file": "telegram-top-art-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 5514
+      },
+      {
+        "file": "telegram-top-art-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 9004
+      },
+      {
+        "file": "telegram-top-art-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 13136
+      }
+    ]
+  },
+  "telegram-phone-plane": {
+    "width": 800,
+    "height": 800,
+    "variants": [
+      {
+        "file": "telegram-phone-plane-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 400,
+        "bytes": 5123
+      },
+      {
+        "file": "telegram-phone-plane-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 400,
+        "bytes": 8730
+      },
+      {
+        "file": "telegram-phone-plane-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 800,
+        "bytes": 12776
+      },
+      {
+        "file": "telegram-phone-plane-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 800,
+        "bytes": 21432
+      }
+    ]
+  },
+  "cover-business": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "cover-business-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 14294
+      },
+      {
+        "file": "cover-business-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 26002
+      },
+      {
+        "file": "cover-business-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 38056
+      },
+      {
+        "file": "cover-business-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 69062
+      },
+      {
+        "file": "cover-business-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 800,
+        "bytes": 71946
+      },
+      {
+        "file": "cover-business-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 132018
+      }
+    ]
+  },
+  "cover-payments": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "cover-payments-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 10586
+      },
+      {
+        "file": "cover-payments-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 18096
+      },
+      {
+        "file": "cover-payments-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 30390
+      },
+      {
+        "file": "cover-payments-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 48028
+      },
+      {
+        "file": "cover-payments-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 800,
+        "bytes": 57931
+      },
+      {
+        "file": "cover-payments-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 91520
+      }
+    ]
+  },
+  "cover-ai": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "cover-ai-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 6914
+      },
+      {
+        "file": "cover-ai-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 10538
+      },
+      {
+        "file": "cover-ai-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 17802
+      },
+      {
+        "file": "cover-ai-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 26668
+      },
+      {
+        "file": "cover-ai-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 800,
+        "bytes": 32119
+      },
+      {
+        "file": "cover-ai-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 49190
+      }
+    ]
+  },
+  "cover-security": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "file": "cover-security-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 7021
+      },
+      {
+        "file": "cover-security-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 10044
+      },
+      {
+        "file": "cover-security-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 21438
+      },
+      {
+        "file": "cover-security-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 29406
+      },
+      {
+        "file": "cover-security-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 800,
+        "bytes": 45873
+      },
+      {
+        "file": "cover-security-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 800,
+        "bytes": 68568
+      }
+    ]
+  },
+  "cover-tariffs": {
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "file": "cover-tariffs-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 225,
+        "bytes": 7266
+      },
+      {
+        "file": "cover-tariffs-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 12270
+      },
+      {
+        "file": "cover-tariffs-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 450,
+        "bytes": 18629
+      },
+      {
+        "file": "cover-tariffs-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 30044
+      },
+      {
+        "file": "cover-tariffs-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 33652
+      },
+      {
+        "file": "cover-tariffs-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 55658
+      }
+    ]
+  },
+  "cover-islamic": {
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "file": "cover-islamic-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 225,
+        "bytes": 10853
+      },
+      {
+        "file": "cover-islamic-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 19628
+      },
+      {
+        "file": "cover-islamic-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 450,
+        "bytes": 28403
+      },
+      {
+        "file": "cover-islamic-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 50208
+      },
+      {
+        "file": "cover-islamic-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 55902
+      },
+      {
+        "file": "cover-islamic-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 99076
+      }
+    ]
+  },
+  "cover-commerce": {
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "file": "cover-commerce-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 225,
+        "bytes": 9598
+      },
+      {
+        "file": "cover-commerce-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 17330
+      },
+      {
+        "file": "cover-commerce-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 450,
+        "bytes": 26183
+      },
+      {
+        "file": "cover-commerce-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 44276
+      },
+      {
+        "file": "cover-commerce-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 52496
+      },
+      {
+        "file": "cover-commerce-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 88680
+      }
+    ]
+  },
+  "cover-banking": {
+    "width": 1200,
+    "height": 675,
+    "variants": [
+      {
+        "file": "cover-banking-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 225,
+        "bytes": 12048
+      },
+      {
+        "file": "cover-banking-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 225,
+        "bytes": 19918
+      },
+      {
+        "file": "cover-banking-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 450,
+        "bytes": 36886
+      },
+      {
+        "file": "cover-banking-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 450,
+        "bytes": 65638
+      },
+      {
+        "file": "cover-banking-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 675,
+        "bytes": 81559
+      },
+      {
+        "file": "cover-banking-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 675,
+        "bytes": 147844
+      }
+    ]
+  },
+  "fimple-logo": {
+    "width": 2048,
+    "height": 840,
+    "variants": [
+      {
+        "file": "fimple-logo-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 164,
+        "bytes": 5042
+      },
+      {
+        "file": "fimple-logo-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 164,
+        "bytes": 7290
+      },
+      {
+        "file": "fimple-logo-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 328,
+        "bytes": 9352
+      },
+      {
+        "file": "fimple-logo-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 328,
+        "bytes": 14388
+      },
+      {
+        "file": "fimple-logo-1200.avif",
+        "format": "avif",
+        "width": 1200,
+        "height": 492,
+        "bytes": 13745
+      },
+      {
+        "file": "fimple-logo-1200.webp",
+        "format": "webp",
+        "width": 1200,
+        "height": 492,
+        "bytes": 22562
+      },
+      {
+        "file": "fimple-logo-1600.avif",
+        "format": "avif",
+        "width": 1600,
+        "height": 656,
+        "bytes": 19158
+      },
+      {
+        "file": "fimple-logo-1600.webp",
+        "format": "webp",
+        "width": 1600,
+        "height": 656,
+        "bytes": 30348
+      }
+    ]
+  },
+  "puls-phones-mockup": {
+    "width": 960,
+    "height": 640,
+    "variants": [
+      {
+        "file": "puls-phones-mockup-400.avif",
+        "format": "avif",
+        "width": 400,
+        "height": 267,
+        "bytes": 8367
+      },
+      {
+        "file": "puls-phones-mockup-400.webp",
+        "format": "webp",
+        "width": 400,
+        "height": 267,
+        "bytes": 19552
+      },
+      {
+        "file": "puls-phones-mockup-800.avif",
+        "format": "avif",
+        "width": 800,
+        "height": 533,
+        "bytes": 20834
+      },
+      {
+        "file": "puls-phones-mockup-800.webp",
+        "format": "webp",
+        "width": 800,
+        "height": 533,
+        "bytes": 49172
+      }
+    ]
+  }
+}

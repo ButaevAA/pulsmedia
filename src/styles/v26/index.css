@@ -1,0 +1,14 @@
+/* V26 uslublari asl tartibda (keyingi bloklar oldingilarini ustidan yozadi). */
+@import './01-base.css';
+@import './02-base.css';
+@import './03-puls-v7-style.css';
+@import './04-puls-v8-style.css';
+@import './05-puls-v11-style.css';
+@import './06-puls-v11-final-style.css';
+@import './07-puls-v12-style.css';
+@import './08-puls-v14-refinements.css';
+@import './09-puls-v23-mobile-sharing.css';
+@import './10-puls-v18-article-experience.css';
+@import './11-puls-v22-menu-accounts.css';
+@import './12-puls-v24-refinements.css';
+@import './13-puls-v25-house-campaign.css';
