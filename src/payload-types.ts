@@ -67,18 +67,32 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
+    articles: Article;
+    authors: Author;
+    topics: Topic;
+    organizations: Organization;
+    sections: Section;
     media: Media;
+    redirects: Redirect;
+    users: User;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    authors: AuthorsSelect<false> | AuthorsSelect<true>;
+    topics: TopicsSelect<false> | TopicsSelect<true>;
+    organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    redirects: RedirectsSelect<false> | RedirectsSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -87,15 +101,27 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('uz' | 'ru' | 'en') | ('uz' | 'ru' | 'en')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    homepage: Homepage;
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    homepage: HomepageSelect<false> | HomepageSelect<true>;
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'uz' | 'ru' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
   user: User;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      schedulePublish: TaskSchedulePublish;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -119,31 +145,139 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "articles".
  */
-export interface User {
+export interface Article {
   id: number;
-  name?: string | null;
-  role: 'admin' | 'editor' | 'author';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
+  /**
+   * Voqeaning mohiyatini aytadigan sarlavha.
+   */
+  title?: string | null;
+  lead?: string | null;
+  keyPoints?:
     | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
+        text: string;
+        id?: string | null;
       }[]
     | null;
-  password?: string | null;
-  collection: 'users';
+  /**
+   * Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.
+   */
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  cover?: (number | null) | Media;
+  /**
+   * Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.
+   */
+  translationStatus?: ('missing' | 'draft' | 'review' | 'ready') | null;
+  publishException?: {
+    enabled?: boolean | null;
+    reason?: string | null;
+  };
+  /**
+   * Bo‘sh qoldirilsa sarlavhadan yaratiladi (ASCII).
+   */
+  slug?: string | null;
+  /**
+   * Bo‘sh bo‘lsa sarlavha ishlatiladi. Uzunlik — faqat maslahat.
+   */
+  seoTitle?: string | null;
+  /**
+   * Bo‘sh bo‘lsa lead ishlatiladi.
+   */
+  seoDescription?: string | null;
+  ogTitle?: string | null;
+  ogDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  robots?: {
+    noindex?: boolean | null;
+    nosnippet?: boolean | null;
+  };
+  /**
+   * Bylinedagi haqiqiy muallif yoki Puls tahririyati.
+   */
+  authors?: (number | Author)[] | null;
+  editor?: (number | null) | Author;
+  approvedBy?: (number | null) | User;
+  sources?:
+    | {
+        name: string;
+        url: string;
+        publishedAt?: string | null;
+        checkedAt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  facts?:
+    | {
+        claim?: string | null;
+        claimType?: ('fact' | 'opinion' | 'estimate' | 'statement') | null;
+        period?: string | null;
+        unit?: string | null;
+        baseline?: string | null;
+        sourceUrl?: string | null;
+        checkedAt?: string | null;
+        verified?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.
+   */
+  readiness?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  section?: (number | null) | Section;
+  format?:
+    | (
+        | 'news'
+        | 'digest'
+        | 'analysis'
+        | 'opinion'
+        | 'numbers'
+        | 'explainer'
+        | 'review'
+        | 'case'
+        | 'interview'
+        | 'update'
+      )
+    | null;
+  rubric?: 'raqamda' | null;
+  topics?: (number | Topic)[] | null;
+  organizations?: (number | Organization)[] | null;
+  isPremium?: boolean | null;
+  workflow?: ('draft' | 'in_review' | 'approved') | null;
+  publishedAt?: string | null;
+  firstPublishedAt?: string | null;
+  /**
+   * Faqat haqiqiy yangilanishda (dateModified, lastmod).
+   */
+  contentUpdatedAt?: string | null;
+  correctionNote?: string | null;
+  readingTime?: number | null;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -220,6 +354,196 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors".
+ */
+export interface Author {
+  id: number;
+  /**
+   * Ruscha yozilishi muharrir tomonidan tasdiqlanadi.
+   */
+  name: string;
+  /**
+   * Masalan: abdulla-butaev (barcha tillarda bir xil)
+   */
+  slug: string;
+  kind: 'person' | 'organization';
+  isFounder?: boolean | null;
+  /**
+   * Barqaror ID, masalan https://pulsnotes.uz/#person-abdulla-butaev. O‘zgartirilmaydi.
+   */
+  jsonLdId?: string | null;
+  role?: string | null;
+  shortBio?: string | null;
+  bio?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  photo?: (number | null) | Media;
+  expertise?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  links?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Har fakt tasdiq manbasi bilan. Tasdiqlanmagan fakt kiritilmaydi.
+   */
+  facts?:
+    | {
+        text?: string | null;
+        source: string;
+        verifiedAt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  aliases?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  bioReviewedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  role: 'admin' | 'editor' | 'author';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections".
+ */
+export interface Section {
+  id: number;
+  key: 'banks' | 'fintech' | 'payments' | 'economy' | 'ai';
+  name: string;
+  description?: string | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics".
+ */
+export interface Topic {
+  id: number;
+  name: string;
+  /**
+   * ASCII, har tilda alohida
+   */
+  slug: string;
+  description?: string | null;
+  cover?: (number | null) | Media;
+  followable?: boolean | null;
+  inTopicsBar?: boolean | null;
+  order?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations".
+ */
+export interface Organization {
+  id: number;
+  name: string;
+  slug: string;
+  type: 'bank' | 'payments' | 'fintech' | 'regulator' | 'international';
+  aliases?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  profile?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  logo?: (number | null) | Media;
+  website?: string | null;
+  /**
+   * Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”
+   */
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects".
+ */
+export interface Redirect {
+  id: number;
+  from: string;
+  to: string;
+  reason?: ('slug' | 'manual' | 'unpublish') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -237,18 +561,134 @@ export interface PayloadKv {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: number;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'schedulePublish';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'schedulePublish') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: number | User;
+        relationTo: 'articles';
+        value: number | Article;
+      } | null)
+    | ({
+        relationTo: 'authors';
+        value: number | Author;
+      } | null)
+    | ({
+        relationTo: 'topics';
+        value: number | Topic;
+      } | null)
+    | ({
+        relationTo: 'organizations';
+        value: number | Organization;
+      } | null)
+    | ({
+        relationTo: 'sections';
+        value: number | Section;
       } | null)
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'redirects';
+        value: number | Redirect;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -294,28 +734,180 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "articles_select".
  */
-export interface UsersSelect<T extends boolean = true> {
-  name?: T;
-  role?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+export interface ArticlesSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  keyPoints?:
     | T
     | {
+        text?: T;
         id?: T;
-        createdAt?: T;
-        expiresAt?: T;
       };
+  body?: T;
+  cover?: T;
+  translationStatus?: T;
+  publishException?:
+    | T
+    | {
+        enabled?: T;
+        reason?: T;
+      };
+  slug?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  ogTitle?: T;
+  ogDescription?: T;
+  ogImage?: T;
+  robots?:
+    | T
+    | {
+        noindex?: T;
+        nosnippet?: T;
+      };
+  authors?: T;
+  editor?: T;
+  approvedBy?: T;
+  sources?:
+    | T
+    | {
+        name?: T;
+        url?: T;
+        publishedAt?: T;
+        checkedAt?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        claim?: T;
+        claimType?: T;
+        period?: T;
+        unit?: T;
+        baseline?: T;
+        sourceUrl?: T;
+        checkedAt?: T;
+        verified?: T;
+        id?: T;
+      };
+  readiness?: T;
+  section?: T;
+  format?: T;
+  rubric?: T;
+  topics?: T;
+  organizations?: T;
+  isPremium?: T;
+  workflow?: T;
+  publishedAt?: T;
+  firstPublishedAt?: T;
+  contentUpdatedAt?: T;
+  correctionNote?: T;
+  readingTime?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "authors_select".
+ */
+export interface AuthorsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  kind?: T;
+  isFounder?: T;
+  jsonLdId?: T;
+  role?: T;
+  shortBio?: T;
+  bio?: T;
+  photo?: T;
+  expertise?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  links?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        text?: T;
+        source?: T;
+        verifiedAt?: T;
+        id?: T;
+      };
+  aliases?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  bioReviewedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "topics_select".
+ */
+export interface TopicsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  cover?: T;
+  followable?: T;
+  inTopicsBar?: T;
+  order?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organizations_select".
+ */
+export interface OrganizationsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  type?: T;
+  aliases?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  profile?: T;
+  logo?: T;
+  website?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sections_select".
+ */
+export interface SectionsSelect<T extends boolean = true> {
+  key?: T;
+  name?: T;
+  description?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  order?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -405,11 +997,78 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "redirects_select".
+ */
+export interface RedirectsSelect<T extends boolean = true> {
+  from?: T;
+  to?: T;
+  reason?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
   key?: T;
   data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -445,6 +1104,143 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  lead?: (number | null) | Article;
+  editorsPicks?: (number | Article)[] | null;
+  dossiers?: (number | Topic)[] | null;
+  analysis?: (number | Article)[] | null;
+  explainers?: (number | Article)[] | null;
+  followTopics?: (number | Topic)[] | null;
+  timeline?: {
+    topic?: (number | null) | Topic;
+    items?: (number | Article)[] | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  siteName: string;
+  tagline?: string | null;
+  description?: string | null;
+  /**
+   * https, www’siz, oxirida slash siyosati: bor.
+   */
+  primaryDomain?: string | null;
+  telegramUrl?: string | null;
+  organizationSameAs?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  alternateNames?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  founder?: (number | null) | Author;
+  logo?: (number | null) | Media;
+  defaultOgImage?: (number | null) | Media;
+  homeTitle?: string | null;
+  homeDescription?: string | null;
+  sectionTitleTemplate?: string | null;
+  topicTitleTemplate?: string | null;
+  organizationTitleTemplate?: string | null;
+  authorTitleTemplate?: string | null;
+  crawlers?: {
+    searchBots?: boolean | null;
+    userFetchers?: boolean | null;
+    trainingBots?: boolean | null;
+    googleExtended?: boolean | null;
+    yandex?: boolean | null;
+  };
+  googleVerification?: string | null;
+  bingVerification?: string | null;
+  yandexVerification?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  lead?: T;
+  editorsPicks?: T;
+  dossiers?: T;
+  analysis?: T;
+  explainers?: T;
+  followTopics?: T;
+  timeline?:
+    | T
+    | {
+        topic?: T;
+        items?: T;
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  description?: T;
+  primaryDomain?: T;
+  telegramUrl?: T;
+  organizationSameAs?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  alternateNames?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  founder?: T;
+  logo?: T;
+  defaultOgImage?: T;
+  homeTitle?: T;
+  homeDescription?: T;
+  sectionTitleTemplate?: T;
+  topicTitleTemplate?: T;
+  organizationTitleTemplate?: T;
+  authorTitleTemplate?: T;
+  crawlers?:
+    | T
+    | {
+        searchBots?: T;
+        userFetchers?: T;
+        trainingBots?: T;
+        googleExtended?: T;
+        yandex?: T;
+      };
+  googleVerification?: T;
+  bingVerification?: T;
+  yandexVerification?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -452,6 +1248,26 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSchedulePublish".
+ */
+export interface TaskSchedulePublish {
+  input: {
+    type?: ('publish' | 'unpublish') | null;
+    locale?: string | null;
+    doc?: {
+      relationTo: 'articles';
+      value: number | Article;
+    } | null;
+    global?: string | null;
+    user?: {
+      relationTo: 'users';
+      value: number | User;
+    } | null;
+  };
+  output?: unknown;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

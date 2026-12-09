@@ -1,0 +1,199 @@
+import { APIError, type CollectionConfig } from 'payload'
+
+import { editorFieldOnly, isLoggedIn, ownOrEditor, publishedOrLoggedIn } from '../access'
+import { articleAfterChange, articleBeforeChange, articleBeforeValidate } from '../hooks/articles'
+import { contentFormats } from '../lib/content'
+
+/**
+ * Material (PLAN.md 5, 7.4): umumiy qatlam + har til varianti (localized).
+ * Nashr: Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.
+ * Nashrga tayyorlik serverda tekshiriladi (qo‘lda ham, rejalashtirilgan nashrda ham).
+ */
+export const Articles: CollectionConfig = {
+  slug: 'articles',
+  labels: { singular: 'Material', plural: 'Materiallar' },
+  admin: {
+    useAsTitle: 'title',
+    group: 'Kontent',
+    defaultColumns: ['title', 'section', 'format', 'workflow', '_status', 'publishedAt'],
+    listSearchableFields: ['title', 'lead'],
+  },
+  versions: {
+    drafts: { autosave: { interval: 2000 }, schedulePublish: true },
+    maxPerDoc: 100,
+  },
+  access: {
+    read: publishedOrLoggedIn,
+    create: isLoggedIn,
+    update: ownOrEditor,
+    delete: ({ req }) => (req.user as { role?: string } | null)?.role === 'admin',
+  },
+  hooks: {
+    beforeValidate: [articleBeforeValidate],
+    beforeChange: [articleBeforeChange],
+    afterChange: [articleAfterChange],
+  },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Kontent',
+          fields: [
+            { name: 'title', type: 'text', label: 'Sarlavha', localized: true, admin: { description: 'Voqeaning mohiyatini aytadigan sarlavha.' } },
+            { name: 'lead', type: 'textarea', label: 'Qisqa kirish (lead)', localized: true },
+            {
+              name: 'keyPoints',
+              type: 'array',
+              label: 'Asosiy fikrlar',
+              localized: true,
+              fields: [{ name: 'text', type: 'text', required: true }],
+            },
+            { name: 'body', type: 'richText', label: 'Matn', localized: true, admin: { description: 'Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.' } },
+            { name: 'cover', type: 'upload', relationTo: 'media', label: 'Muqova' },
+          ],
+        },
+        {
+          label: 'Tillar',
+          fields: [
+            {
+              name: 'translationStatus',
+              type: 'select',
+              label: 'Ushbu til holati',
+              localized: true,
+              defaultValue: 'missing',
+              options: [
+                { label: 'Yo‘q', value: 'missing' },
+                { label: 'Draft', value: 'draft' },
+                { label: 'Tahrirda', value: 'review' },
+                { label: 'Tayyor', value: 'ready' },
+              ],
+              admin: { description: 'Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.' },
+            },
+            {
+              name: 'publishException',
+              type: 'group',
+              label: 'Istisno: barcha tillarsiz nashr',
+              access: { update: editorFieldOnly },
+              fields: [
+                { name: 'enabled', type: 'checkbox', label: 'Istisno qilish' },
+                { name: 'reason', type: 'textarea', label: 'Sabab (majburiy)' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'SEO va ulashish',
+          fields: [
+            { name: 'slug', type: 'text', label: 'Slug', localized: true, index: true, admin: { description: 'Bo‘sh qoldirilsa sarlavhadan yaratiladi (ASCII).' } },
+            { name: 'seoTitle', type: 'text', label: 'SEO title', localized: true, admin: { description: 'Bo‘sh bo‘lsa sarlavha ishlatiladi. Uzunlik — faqat maslahat.' } },
+            { name: 'seoDescription', type: 'textarea', label: 'Meta description', localized: true, admin: { description: 'Bo‘sh bo‘lsa lead ishlatiladi.' } },
+            { name: 'ogTitle', type: 'text', label: 'OG title', localized: true },
+            { name: 'ogDescription', type: 'textarea', label: 'OG description', localized: true },
+            { name: 'ogImage', type: 'upload', relationTo: 'media', label: 'Ulashish rasmi', localized: true },
+            {
+              name: 'robots',
+              type: 'group',
+              label: 'Indekslash',
+              access: { update: editorFieldOnly },
+              fields: [
+                { name: 'noindex', type: 'checkbox', label: 'noindex (nashrni to‘xtatadi)' },
+                { name: 'nosnippet', type: 'checkbox', label: 'nosnippet (nashrni to‘xtatadi)' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Muallif va manbalar',
+          fields: [
+            { name: 'authors', type: 'relationship', relationTo: 'authors', hasMany: true, label: 'Muallif(lar)', admin: { description: 'Bylinedagi haqiqiy muallif yoki Puls tahririyati.' } },
+            { name: 'editor', type: 'relationship', relationTo: 'authors', label: 'Muharrir' },
+            { name: 'approvedBy', type: 'relationship', relationTo: 'users', label: 'Nashrga tasdiqlagan', admin: { readOnly: true } },
+            {
+              name: 'sources',
+              type: 'array',
+              label: 'Manbalar (ichki metama’lumot)',
+              fields: [
+                { name: 'name', type: 'text', label: 'Nashr / tashkilot', required: true },
+                { name: 'url', type: 'text', label: 'URL', required: true },
+                { name: 'publishedAt', type: 'date', label: 'Manba sanasi' },
+                { name: 'checkedAt', type: 'date', label: 'Tekshirilgan' },
+              ],
+            },
+            {
+              name: 'facts',
+              type: 'array',
+              label: 'Muhim faktlar va raqamlar',
+              fields: [
+                { name: 'claim', type: 'text', label: 'Fakt / raqam', localized: true },
+                { name: 'claimType', type: 'select', defaultValue: 'fact', options: [
+                  { label: 'Fakt', value: 'fact' },
+                  { label: 'Fikr', value: 'opinion' },
+                  { label: 'Taxmin', value: 'estimate' },
+                  { label: 'Kompaniya bayonoti', value: 'statement' },
+                ] },
+                { name: 'period', type: 'text', label: 'Davr' },
+                { name: 'unit', type: 'text', label: 'Birlik' },
+                { name: 'baseline', type: 'text', label: 'Taqqoslash bazasi' },
+                { name: 'sourceUrl', type: 'text', label: 'Manba URL' },
+                { name: 'checkedAt', type: 'date', label: 'Tekshirilgan' },
+                { name: 'verified', type: 'checkbox', label: 'Tahririyat tasdiqladi' },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Nashrga tayyorlik',
+          fields: [
+            {
+              name: 'readiness',
+              type: 'json',
+              label: 'Oxirgi tekshiruv natijasi',
+              admin: {
+                readOnly: true,
+                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.',
+                components: { Field: '/components/admin/ReadinessField#ReadinessField' },
+              },
+            },
+          ],
+        },
+      ],
+    },
+    // Yon panel
+    { name: 'section', type: 'relationship', relationTo: 'sections', label: 'Bo‘lim', admin: { position: 'sidebar' } },
+    { name: 'format', type: 'select', label: 'Janr', options: contentFormats.map((f) => ({ label: f.label, value: f.value })), admin: { position: 'sidebar' } },
+    { name: 'rubric', type: 'select', label: 'Rubrika', options: [{ label: 'Raqamda', value: 'raqamda' }], admin: { position: 'sidebar' } },
+    { name: 'topics', type: 'relationship', relationTo: 'topics', hasMany: true, label: 'Mavzular', admin: { position: 'sidebar' } },
+    { name: 'organizations', type: 'relationship', relationTo: 'organizations', hasMany: true, label: 'Tashkilotlar', admin: { position: 'sidebar' } },
+    { name: 'isPremium', type: 'checkbox', label: 'Premium', admin: { position: 'sidebar' } },
+    {
+      name: 'workflow',
+      type: 'select',
+      label: 'Tahririy holat',
+      defaultValue: 'draft',
+      options: [
+        { label: 'Draft', value: 'draft' },
+        { label: 'Tahrirda', value: 'in_review' },
+        { label: 'Tasdiqlangan', value: 'approved' },
+      ],
+      admin: { position: 'sidebar' },
+      hooks: {
+        beforeChange: [
+          ({ value, previousValue, req }) => {
+            const role = (req.user as { role?: string } | null)?.role
+            if (value === 'approved' && previousValue !== 'approved' && role === 'author') {
+              throw new APIError('Muallif materialni tasdiqlay olmaydi.', 403)
+            }
+            return value
+          },
+        ],
+      },
+    },
+    { name: 'publishedAt', type: 'date', label: 'Nashr vaqti', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
+    { name: 'firstPublishedAt', type: 'date', label: 'Birinchi nashr', admin: { position: 'sidebar', readOnly: true } },
+    { name: 'contentUpdatedAt', type: 'date', label: 'Mazmunli yangilanish', admin: { position: 'sidebar', description: 'Faqat haqiqiy yangilanishda (dateModified, lastmod).', date: { pickerAppearance: 'dayAndTime' } } },
+    { name: 'correctionNote', type: 'textarea', label: 'Tuzatish izohi', localized: true, admin: { position: 'sidebar' } },
+    { name: 'readingTime', type: 'number', label: 'O‘qish (daq.)', localized: true, admin: { position: 'sidebar', readOnly: true } },
+    { name: 'createdBy', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar', readOnly: true } },
+  ],
+}

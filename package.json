@@ -21,12 +21,15 @@
     "assets:extract": "node scripts/extract-v26-assets.mjs",
     "assets:optimize": "node scripts/optimize-images.mjs",
     "v26:baselines": "node scripts/capture-v26-baselines.mjs",
-    "test:visual": "playwright test"
+    "test:visual": "playwright test",
+    "seed": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/seed.ts",
+    "smoke:publish": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/smoke-publish-gate.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
     "@payloadcms/next": "3.94.2",
     "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/translations": "3.94.2",
     "@payloadcms/ui": "3.94.2",
     "graphql": "^16.8.1",
     "next": "16.5.0",
