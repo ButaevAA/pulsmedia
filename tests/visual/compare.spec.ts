@@ -6,6 +6,7 @@ import pixelmatch from 'pixelmatch'
 import { PNG } from 'pngjs'
 
 import { visualRoutes, widths } from './routes'
+import { settle, shotOptions } from './settle.mjs'
 
 // Yangi sayt sahifasini V26 etaloni bilan piksel bo‘yicha solishtiradi.
 // Avval: pnpm v26:baselines (etalonlar), sayt esa PLAYWRIGHT_BASE_URL da ishlab turishi kerak.
@@ -23,7 +24,8 @@ for (const route of visualRoutes) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(route.site!)
       await page.waitForLoadState('networkidle')
-      const actual = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled' }))
+      await settle(page)
+      const actual = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled', ...shotOptions(page) }))
       const expected = PNG.sync.read(readFileSync(baseline))
 
       expect(actual.height, 'sahifa balandligi V26 bilan bir xil bo‘lishi kerak').toBe(expected.height)

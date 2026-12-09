@@ -6,7 +6,7 @@ import { locales } from './i18n'
  * Natija: Tayyor / Tuzatish kerak (to‘suvchi) / Tekshirish kerak (ogohlantirish).
  */
 export type Issue = { code: string; locale?: Locale; message: string }
-export type Readiness = { status: 'ready' | 'fix' | 'review'; blocking: Issue[]; warnings: Issue[]; publishLocales: Locale[] }
+export type Readiness = { status: 'ready' | 'fix' | 'review'; blocking: Issue[]; warnings: Issue[]; publishLocales: Locale[]; readyLocales: Locale[] }
 
 export type ArticleVariant = {
   title?: string | null
@@ -88,5 +88,6 @@ export function checkReadiness(a: ArticleForCheck): Readiness {
     blocking,
     warnings,
     publishLocales: blocking.length ? [] : ready,
+    readyLocales: ready,
   }
 }

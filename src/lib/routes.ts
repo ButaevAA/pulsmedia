@@ -47,3 +47,17 @@ export function keyForSegment(locale: Locale, segment: string): PathKey | undefi
 export const TELEGRAM_URL = 'https://t.me/pulsnotes'
 export const FIMPLE_URL = 'https://fimple.co.uk/'
 export const FOUNDER_SLUG = 'abdulla-butaev'
+
+/** Bo‘lim kalitlari (maqola URL’ining birinchi bo‘lagi). */
+export const SECTION_KEYS = ['banks', 'fintech', 'payments', 'economy', 'ai'] as const
+export type SectionKey = (typeof SECTION_KEYS)[number]
+
+export function sectionKeyForSegment(locale: Locale, segment: string): SectionKey | undefined {
+  return SECTION_KEYS.find((k) => pathSegments[k][locale] === segment)
+}
+
+/** Maqola manzili: /{til}/{bo‘lim}/{slug}/ (PLAN.md 7.1). */
+export function articleHref(locale: Locale, section: string | undefined, slug: string | undefined | null): string {
+  if (!section || !slug || !(SECTION_KEYS as readonly string[]).includes(section)) return href(locale)
+  return href(locale, section as SectionKey, slug)
+}

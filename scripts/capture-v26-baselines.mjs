@@ -13,6 +13,8 @@ const only = process.argv[2]?.split(',')
 const outDir = 'tests/visual/baselines/v26'
 mkdirSync(outDir, { recursive: true })
 
+import { settle, shotOptions } from '../tests/visual/settle.mjs'
+
 const file = pathToFileURL(path.resolve('docs/design/Puls_V26.html')).href
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
@@ -20,20 +22,21 @@ const browser = await chromium.launch({
 })
 let count = 0
 for (const width of widths) {
-  const page = await browser.newPage({ viewport: { width, height: 900 } })
-  // V26 saqlanganlar/kuzatuvlarni localStorage’da saqlaydi: har safar toza holat.
-  await page.goto(file + '#/')
-  await page.evaluate(() => localStorage.clear())
-  await page.goto(file + '#/')
-  await page.waitForTimeout(800)
   for (const r of routes) {
     if (only && !only.includes(r.name)) continue
-    await page.evaluate((h) => (location.hash = h), r.v26)
-    await page.waitForTimeout(600)
-    await page.screenshot({ path: path.join(outDir, `${r.name}-${width}.png`), fullPage: true, animations: 'disabled' })
+    // Har sahifa yangi oynada: V26 ba’zi marshrutlarda DOM’ni o‘zgartiradi (masalan, maqolada
+    // kontekst panelini olib tashlaydi) va bu keyingi marshrutlarga o‘tib qolmasligi kerak.
+    const page = await browser.newPage({ viewport: { width, height: 900 } })
+    await page.goto(file + '#/')
+    await page.evaluate(() => localStorage.clear())
+    await page.goto(file + r.v26)
+    await page.reload()
+    await page.waitForTimeout(800)
+    await settle(page)
+    await page.screenshot({ path: path.join(outDir, `${r.name}-${width}.png`), fullPage: true, animations: 'disabled', ...shotOptions(page) })
+    await page.close()
     count++
   }
-  await page.close()
 }
 await browser.close()
 console.log(`${count} ta etalon skrinshot: ${outDir}`)

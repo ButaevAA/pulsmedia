@@ -1,0 +1,10 @@
+/*
+ * V26 da maqola rasmi JS bilan ko‘chiriladi: ≤760px da birinchi xatboshidan keyin.
+ * Bu yerda ikki nusxa SSR qilinadi (bir xil src — bitta yuklash) va CSS bilan
+ * bittasi ko‘rsatiladi: natija V26 bilan bir xil, sahifa sakramaydi.
+ */
+#pulsnotes-public-v1 .p26-photo-mobile{display:none}
+@media(max-width:760px){
+ #pulsnotes-public-v1 .p26-photo-desktop{display:none}
+ #pulsnotes-public-v1 .p26-photo-mobile{display:block}
+}

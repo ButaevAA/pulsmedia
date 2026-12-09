@@ -10,7 +10,7 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'news', v26: '#/news', site: null },
   { name: 'category-banklar', v26: '#/category/Banklar', site: null },
   { name: 'ai', v26: '#/ai', site: null },
-  { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: null },
+  { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: '/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/' },
   { name: 'topics', v26: '#/topics', site: null },
   { name: 'topic-islamic', v26: '#/topic/islamic', site: null },
   { name: 'bank-a', v26: '#/bank/bank-a', site: null },

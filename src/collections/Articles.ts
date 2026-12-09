@@ -51,6 +51,17 @@ export const Articles: CollectionConfig = {
             },
             { name: 'body', type: 'richText', label: 'Matn', localized: true, admin: { description: 'Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.' } },
             { name: 'cover', type: 'upload', relationTo: 'media', label: 'Muqova' },
+            {
+              name: 'related',
+              type: 'array',
+              label: 'O‘qishni davom ettiring',
+              maxRows: 3,
+              admin: { description: 'Maqola oxiridagi tavsiyalar (ixtiyoriy). Bo‘sh qolsa, umumiy mavzular bo‘yicha avtomatik tanlanadi.' },
+              fields: [
+                { name: 'article', type: 'relationship', relationTo: 'articles', required: true, label: 'Material' },
+                { name: 'reason', type: 'text', localized: true, label: 'Sabab (masalan: “Karta xavfsizligi sozlamalari”)' },
+              ],
+            },
           ],
         },
         {
@@ -193,7 +204,14 @@ export const Articles: CollectionConfig = {
     { name: 'firstPublishedAt', type: 'date', label: 'Birinchi nashr', admin: { position: 'sidebar', readOnly: true } },
     { name: 'contentUpdatedAt', type: 'date', label: 'Mazmunli yangilanish', admin: { position: 'sidebar', description: 'Faqat haqiqiy yangilanishda (dateModified, lastmod).', date: { pickerAppearance: 'dayAndTime' } } },
     { name: 'correctionNote', type: 'textarea', label: 'Tuzatish izohi', localized: true, admin: { position: 'sidebar' } },
-    { name: 'readingTime', type: 'number', label: 'O‘qish (daq.)', localized: true, admin: { position: 'sidebar', readOnly: true } },
+    { name: 'readingTime', type: 'number', label: 'O‘qish (daq., avtomatik)', localized: true, admin: { position: 'sidebar', readOnly: true } },
+    {
+      name: 'readingTimeOverride',
+      type: 'number',
+      label: 'O‘qish vaqti (qo‘lda)',
+      min: 1,
+      admin: { position: 'sidebar', description: 'Bo‘sh bo‘lsa, matn uzunligidan hisoblanadi.' },
+    },
     { name: 'createdBy', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar', readOnly: true } },
   ],
 }

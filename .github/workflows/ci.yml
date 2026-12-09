@@ -22,6 +22,8 @@ jobs:
       DATABASE_URL: postgres://puls:puls@localhost:5432/puls
       PAYLOAD_SECRET: ci-only-secret-not-for-production
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # V26 dagi MB kurslari (tashqi tarmoqsiz, vizual taqqoslash uchun).
+      CBU_FIXTURE: tests/fixtures/cbu-v26.json
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -35,11 +37,23 @@ jobs:
       - run: pnpm migrate
       - run: pnpm seed
       - run: pnpm smoke:publish
+      - run: pnpm seed:v26
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm v26:baselines
       - run: pnpm build
-      - name: Smoke test
+      - name: Smoke va vizual test (V26 bilan piksel taqqoslash)
         run: |
           pnpm start & sleep 8
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/xx/)" = 404
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/)" = 308
           curl -s http://localhost:3000/ru/ | grep -q '<html lang="ru"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/banklar/yoq-maqola/)" = 404
+          pnpm test:visual --trace off
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff
+          path: tests/visual/output/
+          if-no-files-found: ignore
