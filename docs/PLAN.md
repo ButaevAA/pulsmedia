@@ -325,3 +325,66 @@ V26 dizayni va menyusi o‘zgarmaydi. V26 da shabloni yo‘q yangi sahifa turlar
 | Tashkilot sahifalari avtomatik to‘ldiriladi | Materialga Organization bog‘langanda tashkilot sahifasining Yangiliklar/Mahsulotlar/Hujjatlar/Data tablari avtomatik yangilanadi; muharrir matnda tashkilot nomini kiritsa bog‘lash taklif qilinadi; sahifa title/description shablondan (“Kapitalbank yangiliklari — puls.”) | Tashkilot sahifasi (6 tab) | 3–4 |
 
 Kontent modeliga qo‘shiladi: **Comparison** (tur, mahsulotlar, ustunlar, amal qilish sanasi, manba), **GlossaryTerm** (yuqoridagi maydonlar), Article’ga **rubric** maydoni. Bank mahsulot stavkalari ham shartli seed’dan emas, haqiqiy tekshirilgan manbadan kiritiladi.
+
+## 12. GEO va AI Knowledge Layer (2026-12-10 da qo‘shildi)
+
+Manba: [`docs/Puls_Claude_GEO_AI_Knowledge_Layer_Addendum_V1.md`](Puls_Claude_GEO_AI_Knowledge_Layer_Addendum_V1.md) (GEO-01 … GEO-08). Bu bo‘lim 7-bo‘limni (SEO/GEO) va 9-bo‘limdagi qolgan bosqichlarni kengaytiradi; yangi mahsulot, yangi dizayn yoki parallel CMS yaratilmaydi. V26 dizayni o‘zgarmaydi: yangi public sahifalar (entity, regulyatsiya, glossariy, API hujjati, Knowledge Hub) mavjud V26 layout va komponentlaridan yig‘iladi (11-bo‘limdagi qoida).
+
+### 12.1 Mavjud holat (main, PR 1–6 dan keyin) — gap analysis
+
+| ID | Talab | Holat | Mavjud joy | Yetishmaydi |
+| --- | --- | --- | --- | --- |
+| GEO-01 | SSR, metadata, canonical, hreflang | **Qisman** | `generateMetadata` barcha sahifalarda, `components/site/alternates.ts`, `lib/i18n.ts` (+05:00), slug 301 (`hooks/articles.ts` → `Redirects`) | — |
+| GEO-01 | Sitemap, News Sitemap, robots.txt, RSS, IndexNow | **Yo‘q** | `SiteSettings` → “Botlar va indekslar” (o‘chirgichlar va tasdiqlash kodlari bor, lekin `robots.txt` generatsiya qilinmaydi) | `app/sitemap*`, `app/robots.ts`, `news-sitemap.xml`, RSS, IndexNow navbati va kalit fayli |
+| GEO-01 | JSON-LD | **Qisman** | Person/ProfilePage (`views/author.tsx`), Organization (`views/organization.tsx`, `views/about.tsx`), Dataset (`components/data/DataPage.tsx`) | Maqola `NewsArticle`/`Article`, `BreadcrumbList`, `WebSite`, paywall markup (T5) |
+| GEO-01 | Faktlar va manbalar | **Qisman** | `Articles` → `sources[]`, `facts[]` (claimType, davr, birlik, baza, manba URL, verified) | valyuta, qiymat, dalil locator, birlamchi/ikkilamchi, voqea / e’lon / kuchga kirish / oxirgi tekshiruv sanalari, intent va target entity, manbalar bitta jadvalda |
+| GEO-01 | SEO/GEO Quality Gate (0–10, ≥9) | **Qisman** | `lib/readiness.ts` (Tayyor / Tuzatish / Tekshirish, to‘suvchilar), `ReadinessField` | SEO va GEO rubrikasi, har til uchun ball, avtomatik va tahrirchi bahosi alohida, audit log |
+| GEO-02 | Knowledge Base (entity) | **Qisman** | `Organizations` (turi, aliaslar, profil, mahsulotlar, hujjatlar, mavzular) | litsenziya/regulyator/egalik, entity aloqalari, `Regulation`, `FinancialProduct` (+ shartlar, amal qilish sanasi), `GlossaryTerm` (11-bo‘limda rejalangan, hali yo‘q), `Research`, entity manbalari |
+| GEO-03 | Datasetlar | **Qisman** | `Datasets` (davrlar × seriyalar, birlik, valyuta, metodika, manba hujjati, `isSample`), CSV eksport CC BY 4.0, Dataset JSON-LD | versiyalar, observation darajasidagi manba, CSV import + validatsiya + dublikat, tasdiqlash, JSON eksport, hisoblangan ko‘rsatkich formulasi |
+| GEO-04 | AI crawler access | **Qisman** | CMS o‘chirgichlari (qidiruv / foydalanuvchi / training / Google-Extended / Yandex) | haqiqiy `robots.txt`, har host uchun alohida siyosat, verified bot (reverse DNS / rasmiy IP), WAF tekshiruvi, 200 + content-type testlari |
+| GEO-05 | GEO Analytics | **Yo‘q** | — (8-bosqichdagi Events jadvali ham hali yo‘q) | event jadvali, AI referral kanali, crawler loglari agregati, benchmark registry, KPI paneli |
+| GEO-06 | Same-URL Markdown | **Yo‘q** | `lib/lexical.ts` (matnni chiqarish) | `Accept: text/markdown` negotiation, deterministik renderer, `Vary: Accept`, ETag |
+| GEO-07 | Public Data API | **Yo‘q** | Payload REST `/api/*` (ichki, public emas) | `/api/v1/*` read-only, OpenAPI, kvota, CORS |
+| GEO-08 | agents.pulsnotes.uz | **Yo‘q** | `src/proxy.ts` (host routing qo‘shiladigan joy) | host routing, sahifalar, canonical strategiya, per-host robots/sitemap |
+
+### 12.2 Qarorlar (addendum va mavjud reja o‘rtasida)
+
+1. **Ball va holat birga.** 7.5 dagi “Tayyor / Tuzatish / Tekshirish” saqlanadi; ustiga har til uchun SEO va GEO bali (0–10) qo‘shiladi. Ikkalasi ≥ 9 bo‘lmasa yoki critical blocker bo‘lsa nashr to‘xtaydi. Ball faqat admin preview’da, public sahifada badge yo‘q. Avtomatik ball va tahrirchi bahosi alohida saqlanadi. Qisqa yangilikka FAQ yoki uzun tahlil majburlanmaydi.
+2. **Yagona entity modeli.** Yangi parallel `entities` kolleksiyasi o‘rniga `Organizations` kengaytiriladi (bank, fintex, to‘lov tizimi, regulyator); `Regulation`, `FinancialProduct`, `GlossaryTerm`, `Source` alohida kolleksiya, barchasi barqaror ID va aliaslar bilan. Tarjimalar Payload localization orqali, faktlar nusxalanmaydi.
+3. **Datasetlar.** Mavjud `Datasets` saqlanadi; `observations` (entity, davr, qiymat, birlik, valyuta, manba, versiya) alohida jadvalga o‘tadi, eski `series.values` migratsiya bilan ko‘chiriladi (destruktiv emas, rollback yoziladi).
+4. **Markdown** application darajasida deterministik renderer (Lexical → Markdown) bilan; Cloudflare hozir ishlatilmayapti (DNS ahost.uz da). Cloudflare ulansa ham editorial body bitta qoladi.
+5. **Public API yo‘li.** Payload `/api/*` ni egallagan; Next.js’da aniq segment catch-all’dan ustun, shuning uchun `src/app/(public-api)/api/v1/...` ishlaydi. `robots.txt` da `/api/` yopiq, `/api/v1/` ochiq. `api.pulsnotes.uz` DNS tayyor bo‘lgach shu marshrutga host routing.
+6. **Knowledge Hub** shu Next.js ilovasi ichida, `proxy.ts` da host bo‘yicha routing; alohida deploy yo‘q. Asosiy sayt sahifasining nusxasi bo‘lsa canonical asosiy saytga; kontenti yetarli bo‘lmagan sahifalar `noindex`.
+7. **Training botlar** — 2026-12-07 dagi qaror (ruxsat, CMS o‘chirgichi bilan) saqlanadi; qidiruv ruxsati training bilan aralashtirilmaydi.
+8. **Benchmark.** Addendumdagi 300 savollik registry (3 til × 100) asosiy; 7.9 dagi oylik qo‘lda panel (20 × 3 × 5) uning qismi. Barcha savollar tasdiqlanmaguncha registry “to‘liq” deb ko‘rsatilmaydi.
+9. Doiradan tashqarida: MCP server, `llms.txt`, faqat botlarga mo‘ljallangan sahifalar, DNS-only GEO, maxsus GEO TXT record.
+
+### 12.3 Qurish bosqichlari (PR 7 dan boshlab)
+
+Har bosqich alohida branch va PR; har birida unit/integration testlar, migratsiya + rollback izohi, `pnpm test:visual` (V26 regressiya) va qabul mezonlari (AC) tekshiruvi.
+
+| PR | Bosqich | Addendum | Ichida | AC |
+| --- | --- | --- | --- | --- |
+| 7 | **SEO poydevori va crawler access** | GEO-01 (4.1, 4.2), GEO-04 | `robots.txt` (SiteSettings’dan, har host), sitemap index + kontent sitemaplari (til, haqiqiy `lastmod`), `news-sitemap.xml` (2 kun, ≤1000), RSS (til / bo‘lim / mavzu, T7), maqola JSON-LD (`NewsArticle`/`Article`, author, publisher, `dateModified`, `inLanguage`, image 16:9 / 4:3 / 1:1), `BreadcrumbList`, `WebSite`, paywall markup (T5), robots meta (T3), tasdiqlash meta teglari, IndexNow navbati (publish / update / slug / delete, retry, log, kalit fayli), 404/410; testlar: 200 + content-type, draft sitemapda yo‘q | AC-02, AC-03 |
+| 8 | **Manba / fakt modeli va SEO/GEO Quality Gate** | GEO-01 (4.3, 4.4) | `Sources` kolleksiyasi (birlamchi/ikkilamchi, hujjat sanasi, locator), `facts[]` kengayadi (qiymat, valyuta, sanalar, fakt / hisob / baho / prognoz), intent va target entity maydonlari, `lib/seo-geo-score.ts` (rubrika, har til), tahrirchi bahosi, `seo-geo-audits` audit log, readiness bilan birlashadi (server va rejalashtirilgan nashrda) | AC-04, AC-12 |
+| 9 | **Knowledge Base** | GEO-02 | `Organizations` kengayadi (litsenziya/holat, regulyator, egalik, aloqalar, manbalar), `Regulations`, `FinancialProducts` (+ shartlar tarixi), `GlossaryTerms` (11-bo‘lim, `DefinedTerm`), Research formati; maqola ↔ entity havolalari; public sahifalar V26 dagi tashkilot / mahsulot / hujjat shablonlarida; yetishmagan qiymat `null`, raqamlar seed’da qotirilmaydi | AC-05 |
+| 10 | **Datasetlar v2** | GEO-03 | `dataset-versions`, `observations`, CSV import (validatsiya, dublikat, revision, tasdiq), JSON eksport, hisoblangan ko‘rsatkich (formula + inputlar), litsenziya/cheklovlar maydonlari, `series.values` migratsiyasi | AC-06 |
+| 11 | **Markdown va Public API** | GEO-06, GEO-07 | `Accept: text/markdown` → Markdown (title, lead, muallif, sanalar, jadval, birlik, manbalar, canonical), `Vary: Accept`, ETag, `*/*` → HTML; `/api/v1/` (entities, articles, datasets, observations, regulations, search), `openapi.json`, published-only, kvota, CORS, xato formati, public developer sahifasi; HTML ↔ Markdown ↔ JSON fakt mosligi testi | AC-07, AC-08, AC-13 |
+| 12 | **GEO Analytics** | GEO-05 | event jadvali (8-bosqichdagi Telegram CTA tahlili bilan bitta), AI referral kanali, crawler so‘rovlari agregati (faqat verified botlar “verified”), benchmark registry (prompt / run / response / citation), CSV import va eksport, KPI (maxraj 0 → N/A), “No data / Not connected” holatlari, platforma API kalitlari faqat server secrets’da, kvota | AC-10, AC-11 |
+| 13 | **Knowledge Hub** | GEO-08 | `agents.pulsnotes.uz` host routing, bo‘limlar (banks, fintech, payments, statistics, regulations, islamic-finance, research, glossary, datasets, questions, about), qidiruv, til, canonical/duplicate siyosati, per-host robots/sitemap, footer’dan havola | AC-09 |
+| 14 | **Sifat va deploy tayyorligi** | 13–15-bo‘limlar | regressiya (AC-01), xavfsizlik va performance ko‘rigi, uch til tekshiruvi, deploy checklist, DNS yo‘riqnomasi, GEO eksperiment dizayni (control / treatment), yakuniy hisobot (readiness rubrikasi bilan) | AC-01, AC-14, AC-15 |
+
+9-bo‘limdagi qolgan ishlar shu bosqichlarga qo‘shiladi: Telegram promolar va tahlil (8) → PR 12 bilan bitta event jadvali; ijtimoiy post eksporti va Comparison (10, 11) → PR 9–10 dan keyin alohida; vizual / Lighthouse / a11y (11) → PR 14.
+
+### 12.4 Tashqi bog‘liqliklar (GEO)
+
+| Narsa | Nima kerak | Holat |
+| --- | --- | --- |
+| Server 77.83.192.142 | SSH kirish (`puls_deploy` kaliti) | kalit hali qabul qilinmayapti (2026-12-10) |
+| DNS (ahost.uz) | `pulsnotes.uz`, `www` → 77.83.192.142 (tayyor); `agents`, `api` — hosting tayyor bo‘lgach | qisman |
+| Search Console, Bing Webmaster, Yandex Webmaster | tasdiqlash kodlari (CMS), API ruxsatlari (analytics uchun) | kerak |
+| IndexNow | kalit (server generatsiya qiladi) | deploy bilan |
+| AI platforma API’lari (benchmark) | qaysi platformalar, oylik byudjet, kalitlar | qaror kerak |
+| Cloudflare | ixtiyoriy; hozir ishlatilmayapti | qaror kerak |
+
+Hech biri citation, indekslanish yoki trafikni kafolatlamaydi; natija deploydan keyin real o‘lchov bilan baholanadi.
