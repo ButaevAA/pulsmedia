@@ -104,10 +104,14 @@ export interface Config {
   globals: {
     homepage: Homepage;
     'site-settings': SiteSetting;
+    'about-page': AboutPage;
+    'premium-page': PremiumPage;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'premium-page': PremiumPageSelect<false> | PremiumPageSelect<true>;
   };
   locale: 'uz' | 'ru' | 'en';
   widgets: {
@@ -553,6 +557,58 @@ export interface Organization {
   logo?: (number | null) | Media;
   website?: string | null;
   /**
+   * Sahifa sarlavhasi ostida va “Profil” blokida ko‘rinadi.
+   */
+  description?: string | null;
+  /**
+   * Masalan: “Davlat banki”. Bo‘sh bo‘lsa “Tashkilot”.
+   */
+  status?: string | null;
+  /**
+   * Bo‘sh bo‘lsa yozuvning oxirgi tahrir sanasi.
+   */
+  profileUpdatedAt?: string | null;
+  topics?: (number | Topic)[] | null;
+  products?:
+    | {
+        name: string;
+        /**
+         * Masalan: “Hisob va to‘lovlar”.
+         */
+        category?: string | null;
+        description?: string | null;
+        article?: (number | null) | Article;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  datasets?:
+    | {
+        name: string;
+        /**
+         * Masalan: “mlrd so‘m · 2023–2026”.
+         */
+        meta?: string | null;
+        /**
+         * Masalan: bank-assets.
+         */
+        datasetKey?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  documents?:
+    | {
+        title: string;
+        date?: string | null;
+        /**
+         * Masalan: “Ichki hujjat”, “Rasmiy hisobot”.
+         */
+        status?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”
    */
   seoTitle?: string | null;
@@ -932,6 +988,37 @@ export interface OrganizationsSelect<T extends boolean = true> {
   profile?: T;
   logo?: T;
   website?: T;
+  description?: T;
+  status?: T;
+  profileUpdatedAt?: T;
+  topics?: T;
+  products?:
+    | T
+    | {
+        name?: T;
+        category?: T;
+        description?: T;
+        article?: T;
+        url?: T;
+        id?: T;
+      };
+  datasets?:
+    | T
+    | {
+        name?: T;
+        meta?: T;
+        datasetKey?: T;
+        id?: T;
+      };
+  documents?:
+    | T
+    | {
+        title?: T;
+        date?: T;
+        status?: T;
+        url?: T;
+        id?: T;
+      };
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;
@@ -1219,6 +1306,90 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  title: string;
+  /**
+   * Sarlavha ostida; oxiriga “Asoschi — …” havolasi qo‘shiladi.
+   */
+  lead?: string | null;
+  showFounder?: boolean | null;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "premium-page".
+ */
+export interface PremiumPage {
+  id: number;
+  title: string;
+  lead?: string | null;
+  image?: (number | null) | Media;
+  productsTitle?: string | null;
+  products?:
+    | {
+        title: string;
+        text?: string | null;
+        /**
+         * Sayt ichidagi manzil, masalan /uz/mavzu/islomiy-moliya/.
+         */
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  plansTitle?: string | null;
+  plansLead?: string | null;
+  plans?:
+    | {
+        name: string;
+        text?: string | null;
+        features?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        note?: string | null;
+        featured?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  materialsTitle?: string | null;
+  compareTitle?: string | null;
+  compareFirstColumn?: string | null;
+  /**
+   * Ustunlar paketlar tartibida. Bitta qiymat kiritilsa, u barcha paketlar ustuniga cho‘ziladi.
+   */
+  compareRows?:
+    | {
+        label?: string | null;
+        values?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
@@ -1284,6 +1455,81 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   googleVerification?: T;
   bingVerification?: T;
   yandexVerification?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  showFounder?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "premium-page_select".
+ */
+export interface PremiumPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  image?: T;
+  productsTitle?: T;
+  products?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        link?: T;
+        id?: T;
+      };
+  plansTitle?: T;
+  plansLead?: T;
+  plans?:
+    | T
+    | {
+        name?: T;
+        text?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        note?: T;
+        featured?: T;
+        id?: T;
+      };
+  materialsTitle?: T;
+  compareTitle?: T;
+  compareFirstColumn?: T;
+  compareRows?:
+    | T
+    | {
+        label?: T;
+        values?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
