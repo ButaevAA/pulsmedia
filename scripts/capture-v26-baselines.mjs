@@ -34,6 +34,9 @@ async function sortCards(page) {
         const img = c.querySelector('img')
         if (img) img.loading = i === 0 ? 'eager' : 'lazy'
       })
+      // Mobil banner joyi (6-kartadan keyin) saralashdan keyin ham o‘sha joyda qolsin.
+      const slot = list.querySelector(':scope > .p25-mobile-slot')
+      if (slot && cards[5]) cards[5].after(slot)
     }
   }, publishedAt)
 }
