@@ -6,10 +6,24 @@ import { ListingView } from '@/components/listing/ListingView'
 import { getListing, payloadClient } from '@/lib/articles'
 import { getArticleDictionary } from '@/lib/dict-article'
 import { isLocale, type Locale } from '@/lib/i18n'
-import { href, sectionKeyForSegment, type SectionKey } from '@/lib/routes'
+import { href, keyForSegment, sectionKeyForSegment, type SectionKey } from '@/lib/routes'
+import * as savedView from '@/views/saved'
+import * as searchView from '@/views/search'
+import * as topicsIndexView from '@/views/topics-index'
 
 type Params = Promise<{ lang: string; section: string }>
-type Search = Promise<{ page?: string }>
+type Search = Promise<{ page?: string } & Record<string, string | string[] | undefined>>
+
+/** Bo‘lim/ro‘yxatdan boshqa bir bo‘lakli sahifalar. */
+const VIEWS = { topics: topicsIndexView, saved: savedView, search: searchView } as const
+
+async function viewFor(params: Params) {
+  const { lang, section } = await params
+  if (!isLocale(lang)) return null
+  const key = keyForSegment(lang, decodeURIComponent(section))
+  const view = key && key in VIEWS ? VIEWS[key as keyof typeof VIEWS] : null
+  return view ? { view, locale: lang as Locale } : null
+}
 
 /** SI sahifasi: “ai” bo‘limi + “Moliyaviy AI” mavzusidagi materiallar (V26 #/ai). */
 const AI_TOPIC_SLUG_UZ = 'moliyaviy-ai'
@@ -38,6 +52,8 @@ async function resolve(params: Params) {
 }
 
 export async function generateMetadata(props: { params: Params; searchParams: Search }): Promise<Metadata> {
+  const v = await viewFor(props.params)
+  if (v) return (await v.view.metadata(v.locale)) ?? {}
   const r = await resolve(props.params)
   if (!r) return {}
   const page = Number((await props.searchParams).page) || 1
@@ -49,6 +65,12 @@ export async function generateMetadata(props: { params: Params; searchParams: Se
 }
 
 export default async function SectionPage(props: { params: Params; searchParams: Search }) {
+  const v = await viewFor(props.params)
+  if (v) {
+    const out = await v.view.View({ locale: v.locale, searchParams: await props.searchParams })
+    if (!out) notFound()
+    return out
+  }
   const r = await resolve(props.params)
   if (!r) notFound()
   const page = Math.max(1, Number((await props.searchParams).page) || 1)
