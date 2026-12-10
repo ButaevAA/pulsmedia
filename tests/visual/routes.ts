@@ -13,7 +13,10 @@ export type VisualRoute = {
 
 export const visualRoutes: VisualRoute[] = [
   { name: 'home', v26: '#/', site: '/uz/' },
-  { name: 'news', v26: '#/news', site: null },
+  { name: 'news', v26: '#/news', site: '/uz/yangiliklar/' },
+  { name: 'analysis', v26: '#/category/Tahlil', site: '/uz/tahlil/', sortCards: true },
+  { name: 'explainers', v26: '#/category/Amaliy%20izoh', site: '/uz/amaliy-izoh/', sortCards: true },
+  { name: 'editors', v26: '#/editors', site: '/uz/muharrir-tanlovi/' },
   { name: 'category-banklar', v26: '#/category/Banklar', site: '/uz/banklar/', sortCards: true },
   { name: 'ai', v26: '#/ai', site: '/uz/si/' },
   { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: '/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/' },

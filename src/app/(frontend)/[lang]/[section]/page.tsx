@@ -4,9 +4,12 @@ import type { Where } from 'payload'
 
 import { ListingView } from '@/components/listing/ListingView'
 import { getListing, payloadClient } from '@/lib/articles'
-import { getArticleDictionary } from '@/lib/dict-article'
+import { formatLabels, getArticleDictionary } from '@/lib/dict-article'
+import { getListingDictionary } from '@/lib/dict-listing'
 import { isLocale, type Locale } from '@/lib/i18n'
-import { href, keyForSegment, sectionKeyForSegment, type SectionKey } from '@/lib/routes'
+import { getEditorsPicks } from '@/lib/listings'
+import { href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/routes'
+import type { Article } from '@/payload-types'
 import * as savedView from '@/views/saved'
 import * as searchView from '@/views/search'
 import * as topicsIndexView from '@/views/topics-index'
@@ -28,10 +31,43 @@ async function viewFor(params: Params) {
 /** SI sahifasi: “ai” bo‘limi + “Moliyaviy AI” mavzusidagi materiallar (V26 #/ai). */
 const AI_TOPIC_SLUG_UZ = 'moliyaviy-ai'
 
-async function resolve(params: Params) {
+/** Bo‘limdan tashqari ro‘yxatlar: lenta, janrlar, muharrir tanlovi. */
+const LISTING_KEYS = ['news', 'analysis', 'explainers', 'editors'] as const
+type ListingKey = (typeof LISTING_KEYS)[number]
+
+type Resolved = {
+  locale: Locale
+  key: PathKey
+  title: string
+  description: string
+  /** Sahifalanadigan ro‘yxat filtri yoki tayyor (sahifalanmaydigan) ro‘yxat. */
+  filter?: Where
+  items?: () => Promise<Article[]>
+}
+
+function resolveListing(locale: Locale, key: ListingKey): Resolved {
+  const t = getArticleDictionary(locale)
+  const l = getListingDictionary(locale)
+  switch (key) {
+    case 'news':
+      // V26 lentasi faqat manbasi bor haqiqiy xabarlar (nashr qoidasi ham manbani talab qiladi).
+      return { locale, key, title: l.newsTitle, description: l.newsDesc, filter: { and: [{ format: { equals: 'news' } }, { 'sources.url': { exists: true } }] } }
+    case 'analysis':
+      return { locale, key, title: formatLabels.analysis![locale], description: t.listingDesc, filter: { format: { equals: 'analysis' } } }
+    case 'explainers':
+      return { locale, key, title: formatLabels.explainer![locale], description: t.listingDesc, filter: { format: { equals: 'explainer' } } }
+    case 'editors':
+      return { locale, key, title: l.editorsTitle, description: l.editorsDesc, items: () => getEditorsPicks(locale) }
+  }
+}
+
+async function resolve(params: Params): Promise<Resolved | null> {
   const { lang, section } = await params
   if (!isLocale(lang)) return null
-  const key = sectionKeyForSegment(lang, decodeURIComponent(section))
+  const segment = decodeURIComponent(section)
+  const listingKey = keyForSegment(lang, segment)
+  if (listingKey && (LISTING_KEYS as readonly string[]).includes(listingKey)) return resolveListing(lang, listingKey as ListingKey)
+  const key = sectionKeyForSegment(lang, segment)
   if (!key) return null
   const payload = await payloadClient()
   const s = (await payload.find({ collection: 'sections', locale: lang, where: { key: { equals: key } }, limit: 1, depth: 0 })).docs[0]
@@ -44,7 +80,7 @@ async function resolve(params: Params) {
   }
   return {
     locale: lang as Locale,
-    key: key as SectionKey,
+    key,
     title: key === 'ai' ? t.aiTitle : s.name,
     description: key === 'ai' ? t.aiDesc : t.listingDesc,
     filter,
@@ -56,7 +92,7 @@ export async function generateMetadata(props: { params: Params; searchParams: Se
   if (v) return (await v.view.metadata(v.locale)) ?? {}
   const r = await resolve(props.params)
   if (!r) return {}
-  const page = Number((await props.searchParams).page) || 1
+  const page = r.items ? 1 : Number((await props.searchParams).page) || 1
   return {
     title: r.title,
     description: r.description,
@@ -73,8 +109,11 @@ export default async function SectionPage(props: { params: Params; searchParams:
   }
   const r = await resolve(props.params)
   if (!r) notFound()
+  if (r.items) {
+    return <ListingView locale={r.locale} title={r.title} description={r.description} items={await r.items()} page={1} totalPages={1} basePath={href(r.locale, r.key)} />
+  }
   const page = Math.max(1, Number((await props.searchParams).page) || 1)
-  const list = await getListing(r.locale, r.filter, page)
+  const list = await getListing(r.locale, r.filter ?? {}, page)
   if (page > 1 && !list.docs.length) notFound()
   return (
     <ListingView
