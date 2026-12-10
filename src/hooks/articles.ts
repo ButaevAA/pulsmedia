@@ -95,13 +95,17 @@ export const articleBeforeChange: CollectionBeforeChangeHook = async ({ data, re
     variants,
     slugConflicts,
   })
-  data.readiness = { ...readiness, checkedAt: new Date().toISOString() }
+  const fixture = !!req.context?.fixture
+  // Test bazasi (V26 namunalari): to‘suvchi muammo bo‘lsa ham tayyor tillar ko‘rsatiladi.
+  data.readiness = { ...readiness, ...(fixture ? { publishLocales: readiness.readyLocales } : {}), checkedAt: new Date().toISOString() }
+  data.liveLocales = fixture ? readiness.readyLocales : readiness.publishLocales
   const text = variants[locale]?.bodyText
   if (text) data.readingTime = readingMinutes(text)
 
   if (data._status === 'published') {
     if (user?.role === 'author') throw new APIError('Muallif nashr qila olmaydi: material muharrir tasdig‘iga yuboriladi.', 403)
-    if (readiness.blocking.length) {
+    // Faqat lokal API (seed skriptlari) context.fixture qo‘ya oladi; REST/GraphQL orqali mumkin emas.
+    if (readiness.blocking.length && !fixture) {
       const list = readiness.blocking.map((i) => (i.locale ? `[${i.locale.toUpperCase()}] ` : '') + i.message).join(' ')
       throw new APIError(`Nashrga tayyor emas: ${list}`, 400)
     }

@@ -76,5 +76,10 @@ await check('Slug o‘zgarsa — 301 yaratiladi', async () => {
 await check('Bir xil slug — bloklanadi', () =>
   payload.create({ collection: 'articles', locale: 'uz', data: { ...base, ...uz, slug: `stavka-${stamp}`, _status: 'published', publishException: { enabled: true, reason: 'test' } } as never, user: editor }), /Nashrga tayyor emas/)
 
+// Tozalash: test materiallari bazada qolmasin (vizual testlar so‘nggi yangiliklarga tayanadi).
+await payload.delete({ collection: 'articles', where: { title: { contains: String(stamp) } } })
+await payload.delete({ collection: 'redirects', where: { to: { contains: `stavka-${stamp}` } } })
+await payload.delete({ collection: 'users', where: { email: { contains: String(stamp) } } })
+
 console.log(failed ? `\n${failed} ta tekshiruv muvaffaqiyatsiz` : '\nHammasi o‘tdi')
 process.exit(failed ? 1 : 0)

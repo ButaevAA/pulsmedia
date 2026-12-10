@@ -1,7 +1,8 @@
 import { APIError, type CollectionConfig } from 'payload'
 
 import { editorFieldOnly, isLoggedIn, ownOrEditor, publishedOrLoggedIn } from '../access'
-import { articleAfterChange, articleBeforeChange, articleBeforeValidate } from '../hooks/articles'
+import { articleAfterChange, articleBeforeChange, articleBeforeValidate, articlePath } from '../hooks/articles'
+import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
 
 /**
@@ -17,6 +18,15 @@ export const Articles: CollectionConfig = {
     group: 'Kontent',
     defaultColumns: ['title', 'section', 'format', 'workflow', '_status', 'publishedAt'],
     listSearchableFields: ['title', 'lead'],
+    // Jonli ko‘rinish: tahrir paytida sayt sahifasi yonma-yon (autosave bilan yangilanadi).
+    livePreview: {
+      url: async ({ data, locale, req }) => {
+        const lang = previewLocale(locale)
+        const sectionId = data?.section && typeof data.section === 'object' ? data.section.id : data?.section
+        const section = sectionId ? await req.payload.findByID({ collection: 'sections', id: sectionId, depth: 0, req }).catch(() => null) : null
+        return previewURL(articlePath(lang, section?.key, data?.slug) ?? `/${lang}/`)
+      },
+    },
   },
   versions: {
     drafts: { autosave: { interval: 2000 }, schedulePublish: true },
@@ -51,6 +61,17 @@ export const Articles: CollectionConfig = {
             },
             { name: 'body', type: 'richText', label: 'Matn', localized: true, admin: { description: 'Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.' } },
             { name: 'cover', type: 'upload', relationTo: 'media', label: 'Muqova' },
+            {
+              name: 'related',
+              type: 'array',
+              label: 'O‘qishni davom ettiring',
+              maxRows: 3,
+              admin: { description: 'Maqola oxiridagi tavsiyalar (ixtiyoriy). Bo‘sh qolsa, umumiy mavzular bo‘yicha avtomatik tanlanadi.' },
+              fields: [
+                { name: 'article', type: 'relationship', relationTo: 'articles', required: true, label: 'Material' },
+                { name: 'reason', type: 'text', localized: true, label: 'Sabab (masalan: “Karta xavfsizligi sozlamalari”)' },
+              ],
+            },
           ],
         },
         {
@@ -190,10 +211,37 @@ export const Articles: CollectionConfig = {
       },
     },
     { name: 'publishedAt', type: 'date', label: 'Nashr vaqti', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
+    {
+      name: 'dateOnly',
+      type: 'checkbox',
+      label: 'Faqat sanani ko‘rsatish',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Manba faqat sanani bergan bo‘lsa: vaqt ko‘rsatilmaydi.' },
+    },
+    {
+      name: 'liveLocales',
+      type: 'select',
+      hasMany: true,
+      label: 'Nashr qilingan tillar',
+      index: true,
+      options: [
+        { label: 'UZ', value: 'uz' },
+        { label: 'RU', value: 'ru' },
+        { label: 'EN', value: 'en' },
+      ],
+      admin: { position: 'sidebar', readOnly: true, description: 'Nashrga tayyorlik tekshiruvidan avtomatik.' },
+    },
     { name: 'firstPublishedAt', type: 'date', label: 'Birinchi nashr', admin: { position: 'sidebar', readOnly: true } },
     { name: 'contentUpdatedAt', type: 'date', label: 'Mazmunli yangilanish', admin: { position: 'sidebar', description: 'Faqat haqiqiy yangilanishda (dateModified, lastmod).', date: { pickerAppearance: 'dayAndTime' } } },
     { name: 'correctionNote', type: 'textarea', label: 'Tuzatish izohi', localized: true, admin: { position: 'sidebar' } },
-    { name: 'readingTime', type: 'number', label: 'O‘qish (daq.)', localized: true, admin: { position: 'sidebar', readOnly: true } },
+    { name: 'readingTime', type: 'number', label: 'O‘qish (daq., avtomatik)', localized: true, admin: { position: 'sidebar', readOnly: true } },
+    {
+      name: 'readingTimeOverride',
+      type: 'number',
+      label: 'O‘qish vaqti (qo‘lda)',
+      min: 1,
+      admin: { position: 'sidebar', description: 'Bo‘sh bo‘lsa, matn uzunligidan hisoblanadi.' },
+    },
     { name: 'createdBy', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar', readOnly: true } },
   ],
 }

@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { Icon } from '@/components/Icon'
 import type { Dictionary } from '@/lib/dictionaries'
 import type { Locale } from '@/lib/i18n'
-import { FIMPLE_URL, href, type PathKey } from '@/lib/routes'
+import { FIMPLE_URL, href, type PathKey, SECTION_KEYS } from '@/lib/routes'
 
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { SavedCount } from './SavedCount'
@@ -30,6 +30,8 @@ export function MainNav({ locale, t }: { locale: Locale; t: Dictionary }) {
   const current = (key: PathKey | 'home') => {
     const target = link(key)
     if (key === 'home') return pathname === target ? 'page' : undefined
+    // V26: maqola sahifasida bo‘lim belgilanmaydi (maqola URL’i bo‘lim ichida bo‘lsa ham).
+    if ((SECTION_KEYS as readonly string[]).includes(key)) return pathname === target ? 'page' : undefined
     return pathname?.startsWith(target) ? 'page' : undefined
   }
 

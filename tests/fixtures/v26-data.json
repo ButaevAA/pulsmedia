@@ -1,0 +1,3406 @@
+{
+ "version": 24,
+ "date": "2026-11-28",
+ "articles": [
+  {
+   "id": "real-cybersecurity",
+   "slug": "banklar-kiberxavfsizligi-talablari-loyihasi",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "template": "regulation",
+   "imageKey": "security",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "source-cbu",
+   "sourceName": "Markaziy bank",
+   "sourceUrl": "https://cbu.uz/uz/press_center/releases/4997232/",
+   "sourceTitle": "Tijorat banklarining kiberxavfsizligiga doir talablar yangilanadi",
+   "publishedAt": "2026-11-23T12:00:00+05:00",
+   "sourceDateOnly": true,
+   "title": "Banklar kiberxavfsizligi talablarini yangilash loyihasi muhokamaga qo‘yildi",
+   "desc": "Markaziy bank masofaviy ish, bulut xizmatlari va kiberhodisalar haqida xabar berish tartibini takomillashtirishni taklif qilmoqda.",
+   "body": [
+    "Markaziy bank 23-noyabr kuni tijorat banklarining axborot va kiberxavfsizligi bo‘yicha minimal talablarini yangilash loyihasini e’lon qildi. Takliflar jamoatchilik muhokamasiga chiqarilgan; bu xabar ularni kuchga kirgan talablar sifatida taqdim etmaydi.",
+    "Loyihada masofadan ishlashda ko‘p bosqichli himoya, ayrim bulut xizmatlari va autsorsingdan foydalanish imkoniyatlari ko‘zda tutilgan. Regulyator bank siri hamda shaxsga doir mijoz ma’lumotlarini xalqaro bulutlarga uzatish cheklovi saqlanishini qayd etgan.",
+    "Takliflar orasida zaxira data-markazini asosiy markazdan kamida 200 kilometr uzoqda joylashtirish va kiberhodisani 24 soat ichida ma’lum qilish ham bor. Birinchi band uchun 2028-yil 1-yanvar muddati ko‘rsatilgan. Tafsilotlar va loyihaning huquqiy holatini asl manbadan tekshirish mumkin."
+   ],
+   "keypoints": [
+    "Hujjat — muhokamaga qo‘yilgan loyiha.",
+    "Masofaviy ish, bulut va autsorsing talablari ko‘rib chiqilmoqda.",
+    "Mijoz ma’lumotlari himoyasi bo‘yicha cheklovlar saqlanadi."
+   ],
+   "sourceStatus": "23-noyabrdagi e’lon: qaror loyihasi",
+   "time": "2 daqiqa",
+   "isReal": true,
+   "author": "editorial",
+   "premium": false,
+   "lang": "uz",
+   "documentIds": [],
+   "datasetIds": [],
+   "productIds": [],
+   "claims": [],
+   "translations": {},
+   "revisions": [],
+   "visual": "payments",
+   "sources": [
+    {
+     "title": "Tijorat banklarining kiberxavfsizligiga doir talablar yangilanadi",
+     "url": "https://cbu.uz/uz/press_center/releases/4997232/",
+     "type": "Asl manba",
+     "issuer": "Markaziy bank",
+     "published": "2026-11-23",
+     "location": "Manba sahifasi",
+     "status": "23-noyabrdagi e’lon: qaror loyihasi"
+    }
+   ]
+  },
+  {
+   "id": "real-apple-pay",
+   "slug": "xalq-uzcard-octobank-humo-apple-pay",
+   "cat": "To‘lovlar",
+   "genre": "Yangilik",
+   "template": "product",
+   "imageKey": "payments",
+   "topics": [
+    "payments",
+    "digital"
+   ],
+   "entity": "source-cbu",
+   "sourceName": "Markaziy bank",
+   "sourceUrl": "https://cbu.uz/uz/press_center/releases/4929726/",
+   "sourceTitle": "UZCARD va HUMO kartalari Apple Pay xizmatiga ulandi",
+   "publishedAt": "2026-11-17T12:00:00+05:00",
+   "sourceDateOnly": true,
+   "title": "Xalq bankining UZCARD va Octobankning HUMO kartalari Apple Pay’ga ulandi",
+   "desc": "17-noyabrdagi dastlabki bosqich ikki bank kartalarini qamrab oldi. Boshqa banklar tayyorgarligiga qarab qo‘shiladi.",
+   "body": [
+    "Markaziy bank xabariga ko‘ra, 2026-yil 17-noyabrdan milliy to‘lov tizimlari kartalarini Apple Pay orqali ishlatish imkoniyati kengaydi. Dastlab Xalq banki chiqargan UZCARD hamda Octobank chiqargan HUMO kartalari integratsiyaga kiritildi.",
+    "Mos kartani Apple Wallet’ga qo‘shib, xizmatni qo‘llab-quvvatlaydigan Apple qurilmasida kontaktsiz hisob-kitob qilish mumkin. Bu e’lon mamlakatdagi barcha UZCARD va HUMO kartalari bir vaqtda ulanganini anglatmaydi.",
+    "Regulyator qolgan banklar bosqichma-bosqich, texnik tayyorgarlik asosida qo‘shilishini bildirgan. Kartaning aynan o‘zi uchun xizmat mavjudligini uni chiqargan bankdan yoki Wallet orqali aniqlash mumkin. Xabar 17-noyabrdagi rasmiy e’lon asosida qisqartirib yozildi."
+   ],
+   "keypoints": [
+    "Dastlabki banklar — Xalq banki va Octobank.",
+    "Qamrov kartani chiqargan bankka bog‘liq.",
+    "Qolgan banklar bosqichma-bosqich ulanadi."
+   ],
+   "sourceStatus": "Rasmiy press-reliz",
+   "time": "2 daqiqa",
+   "isReal": true,
+   "author": "editorial",
+   "premium": false,
+   "lang": "uz",
+   "documentIds": [],
+   "datasetIds": [],
+   "productIds": [],
+   "claims": [],
+   "translations": {},
+   "revisions": [],
+   "visual": "payments",
+   "sources": [
+    {
+     "title": "UZCARD va HUMO kartalari Apple Pay xizmatiga ulandi",
+     "url": "https://cbu.uz/uz/press_center/releases/4929726/",
+     "type": "Asl manba",
+     "issuer": "Markaziy bank",
+     "published": "2026-11-17",
+     "location": "Manba sahifasi",
+     "status": "Rasmiy press-reliz"
+    }
+   ]
+  },
+  {
+   "id": "real-agentic-payments",
+   "slug": "truelayer-lloyds-papa-johns-agent-tolovi",
+   "cat": "Fintex",
+   "genre": "Yangilik",
+   "template": "product",
+   "imageKey": "ai",
+   "topics": [
+    "ai",
+    "payments"
+   ],
+   "entity": "source-finextra",
+   "sourceName": "Finextra",
+   "sourceUrl": "https://www.finextra.com/newsarticle/48825/truelayer-and-papa-johns-transact-ai-powered-agentic-pay-by-bank-payment",
+   "sourceTitle": "Truelayer and Papa John’s transact AI-powered agentic Pay by Bank payment",
+   "publishedAt": "2026-11-27T12:00:00+05:00",
+   "sourceDateOnly": true,
+   "title": "TrueLayer va Lloyds SI agenti orqali bank hisobidan to‘lovni sinadi",
+   "desc": "Buyuk Britaniyadagi Papa John’s buyurtmasi karta o‘rniga bank hisobidan to‘landi. Limit va tasdiq mijoz nazoratida qoldi.",
+   "body": [
+    "Finextra’ning 27-noyabrdagi xabariga ko‘ra, TrueLayer va Lloyds Bank ishtirokida Papa John’s buyurtmasi uchun sun’iy intellekt agenti yordamida Pay by Bank to‘lovi bajarildi. Xarid pulni kartadan emas, bevosita bank hisobidan o‘tkazish bilan yakunlangan.",
+    "Sinovda mijoz agent sarflashi mumkin bo‘lgan summani bank orqali cheklagan va operatsiyani bank ilovasida tasdiqlagan. Ruxsatni vaqt yoki savdogar bo‘yicha chegaralash, shuningdek uni bekor qilish imkoniyati ham ko‘rsatilgan.",
+    "Nashr tajriba FCA’ning Supercharged Sandbox muhitida o‘tkazilganini yozgan. Bu Buyuk Britaniyadagi sinov haqidagi xabar; xizmat O‘zbekistonda ishga tushgani yoki barcha mijozlarga taqdim etilgani haqida da’vo qilinmaydi."
+   ],
+   "keypoints": [
+    "To‘lov bank hisobidan o‘tkazilgan.",
+    "Agentning xarajat chegarasini mijoz belgilagan.",
+    "Xabar Buyuk Britaniyadagi sinovga tegishli."
+   ],
+   "sourceStatus": "Finextra tahririy xabari",
+   "time": "2 daqiqa",
+   "isReal": true,
+   "author": "editorial",
+   "premium": false,
+   "lang": "uz",
+   "documentIds": [],
+   "datasetIds": [],
+   "productIds": [],
+   "claims": [],
+   "translations": {},
+   "revisions": [],
+   "visual": "payments",
+   "sources": [
+    {
+     "title": "Truelayer and Papa John’s transact AI-powered agentic Pay by Bank payment",
+     "url": "https://www.finextra.com/newsarticle/48825/truelayer-and-papa-johns-transact-ai-powered-agentic-pay-by-bank-payment",
+     "type": "Asl manba",
+     "issuer": "Finextra",
+     "published": "2026-11-27",
+     "location": "Manba sahifasi",
+     "status": "Finextra tahririy xabari"
+    }
+   ]
+  },
+  {
+   "id": "real-ziina",
+   "slug": "ziina-series-b-52-million",
+   "cat": "Fintex",
+   "genre": "Yangilik",
+   "template": "financial",
+   "imageKey": "commerce",
+   "topics": [
+    "payments",
+    "digital"
+   ],
+   "entity": "source-finextra",
+   "sourceName": "Finextra",
+   "sourceUrl": "https://www.finextra.com/newsarticle/48835/uae-based-fintech-ziina-raises-52m",
+   "sourceTitle": "UAE-based fintech Ziina raises $52m",
+   "publishedAt": "2026-11-30T16:03:00Z",
+   "sourceDateOnly": false,
+   "title": "BAAdagi Ziina fintexi 52 million dollar investitsiya jalb qildi",
+   "desc": "Series B raundiga Altos Ventures va Spice Expeditions yetakchilik qildi. Mablag‘ yangi moliyaviy xizmatlarni rivojlantirishga yo‘naltiriladi.",
+   "body": [
+    "Finextra xabariga ko‘ra, Birlashgan Arab Amirliklaridagi Ziina kompaniyasi Series B bosqichida 52 million dollar jalb qildi. Raundni Altos Ventures va Spice Expeditions birgalikda boshqargan. Kompaniyaning jami jalb qilgan mablag‘i 82 million dollarga yetgani bildirilgan.",
+    "Ziina dastlab odamlar o‘rtasidagi to‘lov ilovasi sifatida ish boshlagan, keyin bizneslar va jismoniy shaxslarga xizmat ko‘rsatuvchi platformaga aylangan. Nashr kompaniyaning bank hisobidan to‘lov va raqamli karta yo‘nalishlarini ham qayd etadi.",
+    "Yangi sarmoya virtual IBAN, ko‘p valyutali hisoblar va biznes kreditlarini rivojlantirish, shuningdek jismoniy shaxslar uchun investitsiya hamda xalqaro pul o‘tkazmalari xizmatlarini kengaytirishga mo‘ljallangan. Bu xizmatlar bo‘yicha reja haqidagi bayonot bo‘lib, ularning barchasi ishga tushganini anglatmaydi."
+   ],
+   "keypoints": [
+    "Series B hajmi — 52 million dollar.",
+    "Raundga ikki investitsiya kompaniyasi yetakchilik qilgan.",
+    "Yangi xizmatlar investitsiyadan foydalanish rejasiga kiradi."
+   ],
+   "sourceStatus": "Finextra tahririy xabari",
+   "time": "2 daqiqa",
+   "isReal": true,
+   "author": "editorial",
+   "premium": false,
+   "lang": "uz",
+   "documentIds": [],
+   "datasetIds": [],
+   "productIds": [],
+   "claims": [],
+   "translations": {},
+   "revisions": [],
+   "visual": "payments",
+   "sources": [
+    {
+     "title": "UAE-based fintech Ziina raises $52m",
+     "url": "https://www.finextra.com/newsarticle/48835/uae-based-fintech-ziina-raises-52m",
+     "type": "Asl manba",
+     "issuer": "Finextra",
+     "published": "2026-11-30",
+     "location": "Manba sahifasi",
+     "status": "Finextra tahririy xabari"
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "cat": "Banklar",
+   "kind": "Mahsulot tahlili",
+   "title": "Kichik biznes bankingi bitta ilovaga yig‘ilmoqda",
+   "desc": "Hisob ochish, to‘lov va hisobot — tadbirkorning bir kunlik ishini yaxlit ko‘rish.",
+   "cover": "Biznes<br>banking",
+   "symbol": "landmark",
+   "time": "4 daqiqa",
+   "body": [
+    "Tadbirkor uchun bank ilovasining qiymati bir operatsiya bilan tugamaydi. Hisob ochish, to‘lov yuborish va kun yakunidagi hisobot ko‘pincha bitta ishning davomidir.",
+    "Jarayonning barcha bosqichlari birga ko‘rilganda foydalanuvchi qayerda vaqt yo‘qotishi, qayta hujjat yuborishi yoki yordam kutishi aniqroq ko‘rinadi. Mahsulotning amaliy qiymati shu to‘siqlar kamayishi bilan o‘lchanadi."
+   ],
+   "genre": "Tahlil",
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "slug": "kichik-biznes-bankingi-bitta-ilovaga-yigilmoqda",
+   "publishedAt": "2026-11-28T06:10:00+05:00",
+   "updatedAt": "2026-11-28T16:10:00+05:00",
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Hisob ochish, to‘lov va hisobot — tadbirkorning bir kunlik ishini yaxlit ko‘rish.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T06:10:00+05:00",
+     "kind": "Nashr",
+     "text": "Kichik biznesning hisob, to‘lov va hisobot jarayoni bo‘yicha tahlil."
+    },
+    {
+     "at": "2026-11-28T16:10:00+05:00",
+     "kind": "Aniqlashtirish",
+     "text": "Hisobning shartli oylik xarajatiga obuna va operatsiya komissiyasi birgalikda kirishi tushuntirildi."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "business-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ],
+   "calculation": {
+    "base": 5000,
+    "count": 12,
+    "fee": 1500,
+    "total": 23000,
+    "label": "Bir oylik shartli xizmat xarajati",
+    "formula": "5 000 + 12 × 1 500 = 23 000 so‘m",
+    "note": "Obuna + operatsiyalar soni × bitta operatsiya komissiyasi. Bu haqiqiy bank tarifi emas."
+   },
+   "translations": {
+    "ru": {
+     "title": "Банкинг для малого бизнеса объединяется в одном приложении",
+     "desc": "Счёт, платежи и отчётность — единый рабочий процесс предпринимателя.",
+     "body": [
+      "Ценность банковского приложения для предпринимателя определяется всем рабочим процессом: от открытия счёта до проверки итогового отчёта. Этот материал показывает, как может выглядеть такой анализ в Puls.",
+      "Сервис объединяет счета, платежи и документы в одном рабочем процессе.",
+      "При сравнении важно учитывать абонентскую плату, комиссии за операции, сроки и ограничения. Единая лента полезна, если по ней можно проверить не только отправку, но и окончательный результат платежа.",
+      "Условный месячный расход рассчитывается как 5 000 + 12 × 1 500 = 23 000 сумов. Формула иллюстрирует метод, а не реальный тариф.",
+      "Источники, история изменений и связанные данные доступны ниже. Иллюстрация создана с помощью ИИ."
+     ]
+    },
+    "en": {
+     "title": "Small business banking comes together in one application",
+     "desc": "Accounts, payments and reporting form a single working day for an entrepreneur.",
+     "body": [
+      "A banking application creates value across an entire working process, from opening an account to reviewing the final report.",
+      "The service brings accounts, payments and documents into one place.",
+      "A useful comparison includes subscription charges, transaction fees, processing times and restrictions. A shared activity feed should make it possible to check the final outcome of a payment.",
+      "The illustrative monthly cost is 5,000 + 12 × 1,500 = 23,000 soum. This explains a calculation method rather than a real tariff.",
+      "Sources, revision history and related data are available below. The editorial illustration was generated with AI."
+     ]
+    }
+   }
+  },
+  {
+   "id": "payment",
+   "cat": "To‘lovlar",
+   "kind": "Amaliy izoh",
+   "title": "To‘lovning oxirgi qadami ham mahsulotning bir qismi",
+   "desc": "Tasdiqlash, chek va xato holatlari foydalanuvchi tajribasini belgilaydi.",
+   "cover": "To‘lov<br>tajribasi",
+   "symbol": "scan-line",
+   "time": "3 daqiqa",
+   "body": [
+    "To‘lov boshlanganidan keyingi holatlar ham foydalanuvchi uchun muhim. U pul yechilganini, oluvchiga yetib borganini va chekni qayerdan topishini tushunishi kerak.",
+    "Muvaffaqiyatli va kutilayotgan operatsiyani bir xil ko‘rsatish chalkashlik tug‘diradi. Holat, keyingi qadam va yordamga murojaat qilish yo‘li ravshan bo‘lsa, foydalanuvchi vaziyatni boshqara oladi."
+   ],
+   "genre": "Amaliy izoh",
+   "visual": "payments",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "entity": "payment-c",
+   "slug": "tolovning-oxirgi-qadami-ham-mahsulotning-bir-qismi",
+   "publishedAt": "2026-11-28T08:20:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Tasdiqlash, chek va xato holatlari foydalanuvchi tajribasini belgilaydi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [
+    "merchant-pay"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T08:20:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "payment-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-payment-c",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "ai",
+   "cat": "Fintex",
+   "kind": "AI va texnologiya",
+   "title": "Bankdagi AI yordamchisi uchun mas’uliyat chegarasi",
+   "desc": "Tavsiyadan real operatsiyaga o‘tishda tasdiq va natijani tekshirish muhimlashadi.",
+   "cover": "AI &<br>moliya",
+   "symbol": "sparkles",
+   "time": "5 daqiqa",
+   "body": [
+    "Mijozga ma’lumot berish va uning nomidan operatsiya bajarish turli mas’uliyatni talab qiladi. Yordamchining vakolati, mijoz tasdig‘i va xato holatini tuzatish yo‘li oldindan aniq bo‘lishi kerak.",
+    "Mahsulotni baholashda faqat javobning tabiiyligi yetarli emas. Amallar tarixi va tekshiriladigan natija ham foydalanuvchi ishonchining bir qismidir."
+   ],
+   "genre": "Tahlil",
+   "visual": "ai",
+   "topics": [
+    "ai",
+    "digital"
+   ],
+   "entity": "bank-a",
+   "slug": "bankdagi-ai-yordamchisi-uchun-masuliyat-chegarasi",
+   "publishedAt": "2026-11-28T06:20:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Tavsiyadan real operatsiyaga o‘tishda tasdiq va natijani tekshirish muhimlashadi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "ai",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T06:20:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "ai-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "cat": "Iqtisodiyot",
+   "kind": "Amaliy izoh",
+   "title": "Mahsulot narxini to‘liq ko‘rish",
+   "desc": "Asosiy narx, davriy to‘lovlar va foydalanish shartlarini birga o‘qish.",
+   "cover": "Pul &<br>qiymat",
+   "symbol": "wallet",
+   "time": "3 daqiqa",
+   "body": [
+    "Mahsulotni tushunishda ko‘zga birinchi tashlangan narxdan tashqari, undan qaysi shartlarda foydalanish mumkinligi ham ahamiyatli.",
+    "Pulsning amaliy izohlari shartlarni bir joyga yig‘adi, misolning farazlarini ochiq ko‘rsatadi va xarajatni qaysi holat o‘zgartirishini tushuntiradi.",
+    "Maketdagi matn aniq mahsulot bo‘yicha moliyaviy hisob emas. Nashr misollari amaldagi shartlar va manbalarga tayangan holda tayyorlanadi."
+   ],
+   "genre": "Amaliy izoh",
+   "visual": "economics",
+   "topics": [
+    "economics",
+    "ux"
+   ],
+   "entity": "bank-b",
+   "slug": "mahsulot-narxini-toliq-korish",
+   "publishedAt": "2026-11-28T06:30:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Asosiy narx, davriy to‘lovlar va foydalanish shartlarini birga o‘qish.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "tariffs",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T06:30:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "cost-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "business-feed",
+   "cat": "Banklar",
+   "kind": "Qisqa yangilik",
+   "title": "Biznes kabinetida hisoblar bitta lentaga jamlandi",
+   "desc": "Operatsiyalar tarixi, holati va hujjatlar bir oynada ko‘rsatiladi.",
+   "cover": "Biznes<br>kabinet",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Biznes uchun bank kabinetining yangilangan ko‘rinishi tasvirlanadi. Hisoblar va operatsiyalar bir lentada ko‘rsatilishi foydalanuvchi jarayonining asosiy mavzusidir.",
+    "Operatsiya holati, to‘lov hujjati va o‘tgan amallarni izlash bir xil navigatsiya ichida joylashadi. Bu jarayon foydalanuvchining alohida oynalar orasida o‘tishini kamaytirishga qaratilgan."
+   ],
+   "genre": "Yangilik",
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "slug": "biznes-kabinetida-hisoblar-bitta-lentaga-jamlandi",
+   "publishedAt": "2026-11-28T10:10:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Operatsiyalar tarixi, holati va hujjatlar bir oynada ko‘rsatiladi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T10:10:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "business-feed-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "card-controls",
+   "cat": "Fintex",
+   "kind": "Qisqa yangilik",
+   "title": "Karta xavfsizligi sozlamalari bir joyga yig‘ildi",
+   "desc": "Limitlar, vaqtinchalik bloklash va xabarnomalar — yagona boshqaruv oynasida.",
+   "cover": "Karta<br>xavfsizligi",
+   "symbol": "wallet",
+   "time": "2 daqiqa",
+   "body": [
+    "Yangilanishda karta boshqaruviga oid funksiyalar bitta bo‘limga jamlangan. Foydalanuvchi qaysi sozlama faol ekanini ko‘ra oladi.",
+    "Sozlamani almashtirishda uning qaysi operatsiyaga va qachondan tatbiq etilishi aniq ko‘rsatilishi muhim. Mijoz tasdig‘i va natija holati alohida bosqichlar sifatida saqlanadi."
+   ],
+   "genre": "Yangilik",
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-b",
+   "slug": "karta-xavfsizligi-sozlamalari-bir-joyga-yigildi",
+   "publishedAt": "2026-11-28T10:35:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Limitlar, vaqtinchalik bloklash va xabarnomalar — yagona boshqaruv oynasida.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "security",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T10:35:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "card-controls-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "qr-receipts",
+   "cat": "To‘lovlar",
+   "kind": "Qisqa yangilik",
+   "title": "QR to‘lovlar uchun raqamli cheklar arxivi",
+   "desc": "To‘lovni sana, savdo nuqtasi va operatsiya holati bo‘yicha topish mumkin.",
+   "cover": "QR<br>to‘lovlar",
+   "symbol": "scan-line",
+   "time": "2 daqiqa",
+   "body": [
+    "Mahsulotda QR orqali qilingan to‘lovlar cheki alohida arxivda ko‘rsatiladi. Yangilik kartasida uning asosiy vazifasi qisqa yoritilgan.",
+    "To‘lov sanasi, oluvchi va holat bo‘yicha izlash foydalanuvchining kerakli operatsiyani qayta topish yo‘lini soddalashtiradi."
+   ],
+   "genre": "Yangilik",
+   "visual": "payments",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "entity": "payment-c",
+   "slug": "qr-tolovlar-uchun-raqamli-cheklar-arxivi",
+   "publishedAt": "2026-11-28T11:00:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "To‘lovni sana, savdo nuqtasi va operatsiya holati bo‘yicha topish mumkin.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [
+    "merchant-pay"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T11:00:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "qr-receipts-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-payment-c",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "support-tracking",
+   "cat": "Banklar",
+   "kind": "Qisqa yangilik",
+   "title": "Mijoz murojaatining holati ilovada ko‘rinadi",
+   "desc": "Yuborilgan so‘rov, javob va keyingi qadamlar bitta tarixda saqlanadi.",
+   "cover": "Mijoz<br>murojaati",
+   "symbol": "sparkles",
+   "time": "2 daqiqa",
+   "body": [
+    "Material mijozning bankka yuborgan murojaatini ilovada kuzatish jarayonini ko‘rsatadi.",
+    "Qabul qilingan, ko‘rib chiqilayotgan va yakunlangan murojaatlar turli holatlarda ifodalanadi. Javob va qo‘shimcha ma’lumot so‘rovi o‘z tarixiga bog‘lanadi."
+   ],
+   "genre": "Yangilik",
+   "visual": "ai",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-b",
+   "slug": "mijoz-murojaatining-holati-ilovada-korinadi",
+   "publishedAt": "2026-11-28T11:25:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Yuborilgan so‘rov, javob va keyingi qadamlar bitta tarixda saqlanadi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "ai",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T11:25:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "support-tracking-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "product-history",
+   "cat": "Banklar",
+   "kind": "Yangilik",
+   "title": "Bank mahsulotlarida shartlar tarixi ko‘rinadi",
+   "desc": "Eski va yangi shartlarni bir joyda taqqoslash uchun mahsulot kartasi.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Eski va yangi shartlarni bir joyda taqqoslash uchun mahsulot kartasi.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "genre": "Yangilik",
+   "slug": "bank-mahsulotlarida-shartlar-tarixi-korinadi",
+   "publishedAt": "2026-11-28T11:50:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Eski va yangi shartlarni bir joyda taqqoslash uchun mahsulot kartasi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "tariffs",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T11:50:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "product-history-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "islamic-documents",
+   "cat": "Fintex",
+   "kind": "Yangilik",
+   "title": "Islomiy moliyaga oid hujjatlar bitta mavzuda",
+   "desc": "Tushunchalar, hujjatlar va izohlarni vaqt bo‘yicha kuzatish.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Tushunchalar, hujjatlar va izohlarni vaqt bo‘yicha kuzatish.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "data",
+   "topics": [
+    "islamic"
+   ],
+   "entity": "bank-b",
+   "genre": "Yangilik",
+   "slug": "islomiy-moliyaga-oid-hujjatlar-bitta-mavzuda",
+   "publishedAt": "2026-11-28T12:15:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Tushunchalar, hujjatlar va izohlarni vaqt bo‘yicha kuzatish.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "islamic",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "regulation",
+   "revisions": [
+    {
+     "at": "2026-11-28T12:15:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "islamic-documents-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ],
+   "explanation": [
+    [
+     "Nima o‘zgardi",
+     "Hujjatlar mavzu bo‘yicha guruhlandi"
+    ],
+    [
+     "Maqomi",
+     "Hujjat; normativ qaror emas"
+    ],
+    [
+     "Kuzatuv sanasi",
+     "2026-yil 3-dekabr · rejalashtirilgan ko‘rib chiqish"
+    ],
+    [
+     "Asl band",
+     "Hujjatning “Qamrov” bo‘limi"
+    ]
+   ]
+  },
+  {
+   "id": "merchant-refunds",
+   "cat": "To‘lovlar",
+   "kind": "Yangilik",
+   "title": "Savdogar kabinetida qaytarish holatini kuzatish",
+   "desc": "To‘lov, qaytarish va yakuniy holat o‘zaro bog‘lanadi.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "To‘lov, qaytarish va yakuniy holat o‘zaro bog‘lanadi.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "payments",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "entity": "payment-c",
+   "genre": "Yangilik",
+   "slug": "savdogar-kabinetida-qaytarish-holatini-kuzatish",
+   "publishedAt": "2026-11-28T12:40:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "To‘lov, qaytarish va yakuniy holat o‘zaro bog‘lanadi.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [
+    "merchant-pay"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T12:40:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "merchant-refunds-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-payment-c",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "notification-controls",
+   "cat": "Fintex",
+   "kind": "Yangilik",
+   "title": "Moliyaviy xabarnomalarni boshqarish qulaylashdi",
+   "desc": "Operatsiya, xavfsizlik va xizmat xabarlarini alohida sozlash.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Operatsiya, xavfsizlik va xizmat xabarlarini alohida sozlash.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "ai",
+   "topics": [
+    "ai",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "genre": "Yangilik",
+   "slug": "moliyaviy-xabarnomalarni-boshqarish-qulaylashdi",
+   "publishedAt": "2026-11-28T13:05:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Operatsiya, xavfsizlik va xizmat xabarlarini alohida sozlash.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "security",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T13:05:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "notification-controls-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "bnpl-cashflow",
+   "cat": "Banklar",
+   "kind": "Tahlil",
+   "title": "Nasiya mahsulotida pul oqimini yaxlit ko‘rish",
+   "desc": "Mijoz, savdogar va moliyalashtiruvchi o‘rtasidagi jarayonlar.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "4 daqiqa",
+   "body": [
+    "Mijoz, savdogar va moliyalashtiruvchi o‘rtasidagi jarayonlar.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "economics",
+   "topics": [
+    "bnpl",
+    "islamic"
+   ],
+   "entity": "bank-b",
+   "genre": "Tahlil",
+   "slug": "nasiya-mahsulotida-pul-oqimini-yaxlit-korish",
+   "publishedAt": "2026-11-28T13:30:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": true,
+   "keypoints": [
+    "Mijoz, savdogar va moliyalashtiruvchi o‘rtasidagi jarayonlar.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "commerce",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T13:30:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "bnpl-cashflow-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "digital-journey",
+   "cat": "Fintex",
+   "kind": "Tahlil",
+   "title": "Raqamli bankda mijoz yo‘lini o‘lchash",
+   "desc": "Ilovaga kirishdan foydali operatsiyagacha bo‘lgan masofa.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "4 daqiqa",
+   "body": [
+    "Ilovaga kirishdan foydali operatsiyagacha bo‘lgan masofa.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "genre": "Tahlil",
+   "slug": "raqamli-bankda-mijoz-yolini-olchash",
+   "publishedAt": "2026-11-28T13:55:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Ilovaga kirishdan foydali operatsiyagacha bo‘lgan masofa.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T13:55:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "digital-journey-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "financial-comparison",
+   "cat": "Banklar",
+   "kind": "Tahlil",
+   "title": "Bank natijalarini teng davrlarda taqqoslash",
+   "desc": "Ko‘rsatkich, davr va o‘lchov birligi bir xil bo‘lishi kerak.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "4 daqiqa",
+   "body": [
+    "Ko‘rsatkich, davr va o‘lchov birligi bir xil bo‘lishi kerak.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "data",
+   "topics": [
+    "data",
+    "economics"
+   ],
+   "entity": "bank-b",
+   "genre": "Tahlil",
+   "slug": "bank-natijalarini-teng-davrlarda-taqqoslash",
+   "publishedAt": "2026-11-28T14:20:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": true,
+   "keypoints": [
+    "Ko‘rsatkich, davr va o‘lchov birligi bir xil bo‘lishi kerak.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "banking",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "financial",
+   "revisions": [
+    {
+     "at": "2026-11-28T14:20:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "financial-comparison-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ],
+   "explanation": [
+    [
+     "Ko‘rsatkich",
+     "Shartli aktivlar"
+    ],
+    [
+     "Davr",
+     "2023–2026"
+    ],
+    [
+     "Birlik",
+     "mlrd so‘m"
+    ],
+    [
+     "Taqqoslash bazasi",
+     "Ikki bank, bir xil shartli metodologiya"
+    ]
+   ]
+  },
+  {
+   "id": "tariff-reading",
+   "cat": "Iqtisodiyot",
+   "kind": "Amaliy izoh",
+   "title": "Komissiya va tariflarni birga o‘qish",
+   "desc": "Xizmat narxi, davriy to‘lov va foydalanish shartlarini ajratish.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Xizmat narxi, davriy to‘lov va foydalanish shartlarini ajratish.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "economics",
+   "topics": [
+    "economics",
+    "ux"
+   ],
+   "entity": "bank-a",
+   "genre": "Amaliy izoh",
+   "slug": "komissiya-va-tariflarni-birga-oqish",
+   "publishedAt": "2026-11-28T14:45:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Xizmat narxi, davriy to‘lov va foydalanish shartlarini ajratish.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "tariffs",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "template": "tariff",
+   "revisions": [
+    {
+     "at": "2026-11-28T14:45:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "tariff-reading-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-a",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ],
+   "explanation": [
+    [
+     "Oldin",
+     "Shartli xizmat haqi: 5 000 so‘m"
+    ],
+    [
+     "Endi",
+     "Ssenariyda: 7 000 so‘m"
+    ],
+    [
+     "Kimga tegishli",
+     "Faqat biznes hisobi foydalanuvchisiga"
+    ],
+    [
+     "Qachondan",
+     "2026-yil 1-dekabr · kelajakdagi sana"
+    ]
+   ]
+  },
+  {
+   "id": "card-limits",
+   "cat": "Banklar",
+   "kind": "Amaliy izoh",
+   "title": "Karta limitining qo‘llanishini tekshirish",
+   "desc": "Limit turi, amal qilish vaqti va tegishli operatsiya.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Limit turi, amal qilish vaqti va tegishli operatsiya.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "banking",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "entity": "bank-b",
+   "genre": "Amaliy izoh",
+   "slug": "karta-limitining-qollanishini-tekshirish",
+   "publishedAt": "2026-11-28T15:10:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Limit turi, amal qilish vaqti va tegishli operatsiya.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "security",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T15:10:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "card-limits-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-bank-b",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "receipt-status",
+   "cat": "To‘lovlar",
+   "kind": "Amaliy izoh",
+   "title": "Raqamli chek va to‘lov holatini ajratish",
+   "desc": "Chek, operatsiya tarixi va qaytarish ma’lumotini tushunish.",
+   "cover": "Puls<br>tushuntiradi",
+   "symbol": "landmark",
+   "time": "2 daqiqa",
+   "body": [
+    "Chek, operatsiya tarixi va qaytarish ma’lumotini tushunish.",
+    "Mavzuni o‘rganishda foydalanuvchining jarayoni, mavjud shartlar va natijani tekshirish imkoniyati birga ko‘riladi. Muhim da’volar asl hujjat, sana va tegishli joy bilan bog‘lanishi kerak.",
+    "Ma’lumotning qaysi davrga tegishli ekanini, qaysi holatlarda amal qilishini va nimasi hali tekshirilishi kerakligini ajratish o‘quvchiga vaziyatni tushunishga yordam beradi."
+   ],
+   "visual": "payments",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "entity": "payment-c",
+   "genre": "Amaliy izoh",
+   "slug": "raqamli-chek-va-tolov-holatini-ajratish",
+   "publishedAt": "2026-11-28T15:35:00+05:00",
+   "updatedAt": null,
+   "author": "editorial",
+   "premium": false,
+   "keypoints": [
+    "Chek, operatsiya tarixi va qaytarish ma’lumotini tushunish.",
+    "Davr, shartlar va jarayon birgalikda ko‘rsatiladi.",
+    "Muhim da’volar asl dalilga qaytarib tekshiriladi."
+   ],
+   "sources": [
+    {
+     "title": "Asosiy material",
+     "type": "Birlamchi material",
+     "issuer": "Material manbasi",
+     "published": "28-noyabr 2026",
+     "location": "Matn / sahifa / jadval",
+     "status": "Haqiqiy hujjat biriktirilmagan"
+    },
+    {
+     "title": "Qo‘shimcha tekshiruv",
+     "type": "Tahririy tekshiruv",
+     "issuer": "Puls tahririyati",
+     "published": "28-noyabr 2026",
+     "location": "Da’vo va kontekst",
+     "status": "Haqiqiy dalil biriktirilmagan"
+    }
+   ],
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [
+    "merchant-pay"
+   ],
+   "template": "product",
+   "revisions": [
+    {
+     "at": "2026-11-28T15:35:00+05:00",
+     "kind": "Nashr",
+     "text": "Materialning dastlabki tahriri."
+    }
+   ],
+   "disclosure": "",
+   "claims": [
+    {
+     "id": "receipt-status-c1",
+     "label": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi.",
+     "docId": "doc-payment-c",
+     "section": "scope",
+     "type": "Hujjat bayoni",
+     "status": "Tekshirish kerak"
+    }
+   ]
+  },
+  {
+   "id": "archive-2026-11-26-0",
+   "slug": "archive-2026-11-26-0",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Hisob hujjatlarini bir joyda ko‘rish · 26-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-26 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "digital"
+   ],
+   "entity": "bank-a",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-26T06:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-26-1",
+   "slug": "archive-2026-11-26-1",
+   "cat": "To‘lovlar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "To‘lov natijasini tekshirish jarayoni · 26-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-26 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "payments"
+   ],
+   "entity": "payment-c",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-26T06:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-26-2",
+   "slug": "archive-2026-11-26-2",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Mahsulot shartlarini birga o‘qish · 26-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-26 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "islamic"
+   ],
+   "entity": "bank-b",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-26T15:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "islamic",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-26-3",
+   "slug": "archive-2026-11-26-3",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Operatsiyalar tarixiga yangi izoh · 26-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-26 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "digital"
+   ],
+   "entity": "bank-a",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-26T15:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-27-0",
+   "slug": "archive-2026-11-27-0",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Hisob hujjatlarini bir joyda ko‘rish · 27-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-27 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "digital"
+   ],
+   "entity": "bank-a",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-27T06:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-27-1",
+   "slug": "archive-2026-11-27-1",
+   "cat": "To‘lovlar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "To‘lov natijasini tekshirish jarayoni · 27-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-27 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "payments"
+   ],
+   "entity": "payment-c",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-27T06:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "payments",
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-27-2",
+   "slug": "archive-2026-11-27-2",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Mahsulot shartlarini birga o‘qish · 27-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-27 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "islamic"
+   ],
+   "entity": "bank-b",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-27T15:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "islamic",
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  },
+  {
+   "id": "archive-2026-11-27-3",
+   "slug": "archive-2026-11-27-3",
+   "cat": "Banklar",
+   "genre": "Yangilik",
+   "kind": "Yangilik",
+   "title": "Operatsiyalar tarixiga yangi izoh · 27-noyabr",
+   "desc": "Dayjest arxividagi qisqa material.",
+   "time": "2 daqiqa",
+   "body": [
+    "2026-11-27 sanasidagi dayjest materiali.",
+    "Mavzu jarayon, shartlar va asl dalilni birga ko‘rish orqali tushuntiriladi. Ushbu ssenariyda haqiqiy bank yangiligi keltirilmagan."
+   ],
+   "topics": [
+    "digital"
+   ],
+   "entity": "bank-a",
+   "author": "editorial",
+   "premium": false,
+   "publishedAt": "2026-11-27T15:10:00+05:00",
+   "updatedAt": null,
+   "imageKey": "business",
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ],
+   "productIds": [],
+   "template": "product",
+   "claims": [],
+   "revisions": [],
+   "keypoints": [
+    "Arxiv materiallari sanasi va mazmuni alohida saqlanadi."
+   ]
+  }
+ ],
+ "topics": {
+  "digital": {
+   "name": "Raqamli banking",
+   "desc": "Bank mahsulotlari, mijoz yo‘li va raqamli xizmatlar.",
+   "dossier": {
+    "summary": "Hisob ochishdan operatsiya natijasini tekshirishgacha — raqamli bankingning bir butun mijoz yo‘li.",
+    "latest": "28-noyabrda tahlilga xizmat xarajatini hisoblash izohi qo‘shildi.",
+    "before": "Hisob, to‘lov va hujjat alohida oynalarda tasvirlangan.",
+    "now": "Ssenariyda operatsiya va hujjatlar bir lentada bog‘langan.",
+    "facts": [
+     "Operatsiyani yuborish va yakuniy natija alohida holatlar.",
+     "Qulaylik to‘liq xarajat va cheklovlar bilan birga ko‘riladi."
+    ],
+    "questions": [
+     "Yakuniy holat qaysi manbadan tasdiqlanadi?",
+     "Mijoz qaysi bosqichda yordamga muhtoj bo‘ladi?"
+    ],
+    "future": "2026-12-02",
+    "futureText": "Mijoz yo‘lini qayta ko‘rib chiqish",
+    "entities": [
+     "bank-a",
+     "bank-b"
+    ],
+    "datasets": [
+     "bank-assets",
+     "bank-index"
+    ],
+    "products": [
+     "business-account"
+    ],
+    "imageKey": "business",
+    "articleIds": [
+     "business",
+     "ai",
+     "business-feed",
+     "card-controls",
+     "support-tracking",
+     "product-history",
+     "digital-journey",
+     "card-limits"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T06:10:00+05:00",
+      "title": "Kichik biznes bankingi bitta ilovaga yig‘ilmoqda",
+      "articleId": "business",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T06:20:00+05:00",
+      "title": "Bankdagi AI yordamchisi uchun mas’uliyat chegarasi",
+      "articleId": "ai",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T10:10:00+05:00",
+      "title": "Biznes kabinetida hisoblar bitta lentaga jamlandi",
+      "articleId": "business-feed",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T10:35:00+05:00",
+      "title": "Karta xavfsizligi sozlamalari bir joyga yig‘ildi",
+      "articleId": "card-controls",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:25:00+05:00",
+      "title": "Mijoz murojaatining holati ilovada ko‘rinadi",
+      "articleId": "support-tracking",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:50:00+05:00",
+      "title": "Bank mahsulotlarida shartlar tarixi ko‘rinadi",
+      "articleId": "product-history",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T13:55:00+05:00",
+      "title": "Raqamli bankda mijoz yo‘lini o‘lchash",
+      "articleId": "digital-journey",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T15:10:00+05:00",
+      "title": "Karta limitining qo‘llanishini tekshirish",
+      "articleId": "card-limits",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-02T09:00:00+05:00",
+      "title": "Mijoz yo‘lini qayta ko‘rib chiqish",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "payments": {
+   "name": "To‘lovlar",
+   "desc": "QR, operatsiyalar, savdogar xizmatlari va to‘lov tajribasi.",
+   "dossier": {
+    "summary": "To‘lovni boshlash, chek olish va qaytarish holatining kuzatiladigan tarixi.",
+    "latest": "28-noyabrda chek va yakuniy operatsiya holatini ajratish qo‘shildi.",
+    "before": "Chek va qaytarish ma’lumoti alohida qaydlarda edi.",
+    "now": "Ular bitta operatsiya identifikatoriga bog‘langan.",
+    "facts": [
+     "Chek mavjudligi yakuniy holatning o‘rnini bosmaydi.",
+     "Qaytarish alohida voqea va sana bilan qayd qilinadi."
+    ],
+    "questions": [
+     "Takror so‘rovlar qanday ajratiladi?",
+     "Qaytarish natijasi qachon yakuniy bo‘ladi?"
+    ],
+    "future": "2026-12-01",
+    "futureText": "Qaytarish holatlari tekshiruvi",
+    "entities": [
+     "payment-c"
+    ],
+    "datasets": [
+     "payment-volume"
+    ],
+    "products": [
+     "merchant-pay"
+    ],
+    "imageKey": "payments",
+    "articleIds": [
+     "payment",
+     "qr-receipts",
+     "merchant-refunds",
+     "receipt-status"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T08:20:00+05:00",
+      "title": "To‘lovning oxirgi qadami ham mahsulotning bir qismi",
+      "articleId": "payment",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:00:00+05:00",
+      "title": "QR to‘lovlar uchun raqamli cheklar arxivi",
+      "articleId": "qr-receipts",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T12:40:00+05:00",
+      "title": "Savdogar kabinetida qaytarish holatini kuzatish",
+      "articleId": "merchant-refunds",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T15:35:00+05:00",
+      "title": "Raqamli chek va to‘lov holatini ajratish",
+      "articleId": "receipt-status",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-01T09:00:00+05:00",
+      "title": "Qaytarish holatlari tekshiruvi",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "islamic": {
+   "name": "Islomiy moliya",
+   "desc": "Tushunchalar, mahsulotlar va asl hujjatlar bo‘yicha kuzatuv.",
+   "dossier": {
+    "summary": "Islomiy moliya mexanizmlarini shartnoma, xarajat va tomonlar vazifalari orqali tushunish.",
+    "latest": "28-noyabrda nasiya tahlili va hujjatlar bitta dossyega bog‘landi.",
+    "before": "Mahsulot tavsifi va shartnoma izohi turli materiallarda edi.",
+    "now": "Hujjat, mexanizm va tegishli tahlil bitta mavzuda.",
+    "facts": [
+     "Mahsulot nomi uning barcha shartlarini tushuntirmaydi.",
+     "Bu dossyeda normativ yoki shariat muvofiqligi tasdiqlanmagan."
+    ],
+    "questions": [
+     "Shartnomada har bir tomonning vazifasi qanday yozilgan?",
+     "Xarajat, mulk va risk qaysi bosqichda o‘tadi?"
+    ],
+    "future": "2026-12-03",
+    "futureText": "Hujjatlarni qayta ko‘rib chiqish",
+    "entities": [
+     "bank-b"
+    ],
+    "datasets": [
+     "bank-assets"
+    ],
+    "products": [
+     "nasiya"
+    ],
+    "imageKey": "islamic",
+    "articleIds": [
+     "islamic-documents",
+     "bnpl-cashflow"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T12:15:00+05:00",
+      "title": "Islomiy moliyaga oid hujjatlar bitta mavzuda",
+      "articleId": "islamic-documents",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T13:30:00+05:00",
+      "title": "Nasiya mahsulotida pul oqimini yaxlit ko‘rish",
+      "articleId": "bnpl-cashflow",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-03T09:00:00+05:00",
+      "title": "Hujjatlarni qayta ko‘rib chiqish",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "bnpl": {
+   "name": "BNPL va nasiya",
+   "desc": "Mahsulot mexanizmi, biznes modeli va foydalanuvchi tajribasi.",
+   "dossier": {
+    "summary": "Mahsulot mexanizmi, biznes modeli va foydalanuvchi tajribasi.",
+    "latest": "Mavzuga tegishli materiallar jamlandi.",
+    "before": "Materiallar alohida ko‘rilgan.",
+    "now": "Maqola, tashkilot va manba bog‘lanishi mavjud.",
+    "facts": [
+     "Dossyeda mahsulot imkoniyatlari jamlangan."
+    ],
+    "questions": [
+     "Keyingi muhim o‘zgarish nimada bo‘ladi?"
+    ],
+    "future": "2026-12-04",
+    "futureText": "Tahririy kuzatuv · sana",
+    "entities": [
+     "bank-b"
+    ],
+    "datasets": [
+     "bank-index"
+    ],
+    "products": [],
+    "imageKey": "commerce",
+    "articleIds": [
+     "bnpl-cashflow"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T13:30:00+05:00",
+      "title": "Nasiya mahsulotida pul oqimini yaxlit ko‘rish",
+      "articleId": "bnpl-cashflow",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-04T09:00:00+05:00",
+      "title": "Tahririy kuzatuv · sana",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "ai": {
+   "name": "Moliyaviy AI",
+   "desc": "AI yordamchilari, jarayonlar va mahsulot tajribasi.",
+   "dossier": {
+    "summary": "AI yordamchilari, jarayonlar va mahsulot tajribasi.",
+    "latest": "Mavzuga tegishli materiallar jamlandi.",
+    "before": "Materiallar alohida ko‘rilgan.",
+    "now": "Maqola, tashkilot va manba bog‘lanishi mavjud.",
+    "facts": [
+     "Dossyeda mahsulot imkoniyatlari jamlangan."
+    ],
+    "questions": [
+     "Keyingi muhim o‘zgarish nimada bo‘ladi?"
+    ],
+    "future": "2026-12-04",
+    "futureText": "Tahririy kuzatuv · sana",
+    "entities": [
+     "bank-a",
+     "bank-a"
+    ],
+    "datasets": [
+     "bank-index"
+    ],
+    "products": [],
+    "imageKey": "ai",
+    "articleIds": [
+     "ai",
+     "notification-controls"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T06:20:00+05:00",
+      "title": "Bankdagi AI yordamchisi uchun mas’uliyat chegarasi",
+      "articleId": "ai",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T13:05:00+05:00",
+      "title": "Moliyaviy xabarnomalarni boshqarish qulaylashdi",
+      "articleId": "notification-controls",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-04T09:00:00+05:00",
+      "title": "Tahririy kuzatuv · sana",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "economics": {
+   "name": "Iqtisodiyot",
+   "desc": "Pul, xarajat, iqtisodiy kontekst va muhim o‘zgarishlar.",
+   "dossier": {
+    "summary": "Pul, xarajat, iqtisodiy kontekst va muhim o‘zgarishlar.",
+    "latest": "Mavzuga tegishli materiallar jamlandi.",
+    "before": "Materiallar alohida ko‘rilgan.",
+    "now": "Maqola, tashkilot va manba bog‘lanishi mavjud.",
+    "facts": [
+     "Dossyeda mahsulot imkoniyatlari jamlangan."
+    ],
+    "questions": [
+     "Keyingi muhim o‘zgarish nimada bo‘ladi?"
+    ],
+    "future": "2026-12-04",
+    "futureText": "Tahririy kuzatuv · sana",
+    "entities": [
+     "bank-b",
+     "bank-b"
+    ],
+    "datasets": [
+     "bank-index"
+    ],
+    "products": [],
+    "imageKey": "banking",
+    "articleIds": [
+     "cost",
+     "financial-comparison",
+     "tariff-reading"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T06:30:00+05:00",
+      "title": "Mahsulot narxini to‘liq ko‘rish",
+      "articleId": "cost",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T14:20:00+05:00",
+      "title": "Bank natijalarini teng davrlarda taqqoslash",
+      "articleId": "financial-comparison",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T14:45:00+05:00",
+      "title": "Komissiya va tariflarni birga o‘qish",
+      "articleId": "tariff-reading",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-04T09:00:00+05:00",
+      "title": "Tahririy kuzatuv · sana",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "data": {
+   "name": "Banklar raqamlarda",
+   "desc": "Davr, birlik va metodologiya bilan taqqoslash.",
+   "dossier": {
+    "summary": "Davr, birlik va metodologiya bilan taqqoslash.",
+    "latest": "Mavzuga tegishli materiallar jamlandi.",
+    "before": "Materiallar alohida ko‘rilgan.",
+    "now": "Maqola, tashkilot va manba bog‘lanishi mavjud.",
+    "facts": [
+     "Dossyeda mahsulot imkoniyatlari jamlangan."
+    ],
+    "questions": [
+     "Keyingi muhim o‘zgarish nimada bo‘ladi?"
+    ],
+    "future": "2026-12-04",
+    "futureText": "Tahririy kuzatuv · sana",
+    "entities": [
+     "bank-b"
+    ],
+    "datasets": [
+     "bank-index"
+    ],
+    "products": [],
+    "imageKey": "banking",
+    "articleIds": [
+     "financial-comparison"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T14:20:00+05:00",
+      "title": "Bank natijalarini teng davrlarda taqqoslash",
+      "articleId": "financial-comparison",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-04T09:00:00+05:00",
+      "title": "Tahririy kuzatuv · sana",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  },
+  "ux": {
+   "name": "Mahsulot tajribasi",
+   "desc": "Bank va fintex mahsulotlarini mijoz yo‘li orqali tushunish.",
+   "dossier": {
+    "summary": "Bank va fintex mahsulotlarini mijoz yo‘li orqali tushunish.",
+    "latest": "Mavzuga tegishli materiallar jamlandi.",
+    "before": "Materiallar alohida ko‘rilgan.",
+    "now": "Maqola, tashkilot va manba bog‘lanishi mavjud.",
+    "facts": [
+     "Dossyeda mahsulot imkoniyatlari jamlangan."
+    ],
+    "questions": [
+     "Keyingi muhim o‘zgarish nimada bo‘ladi?"
+    ],
+    "future": "2026-12-04",
+    "futureText": "Tahririy kuzatuv · sana",
+    "entities": [
+     "bank-a",
+     "payment-c"
+    ],
+    "datasets": [
+     "bank-index"
+    ],
+    "products": [],
+    "imageKey": "banking",
+    "articleIds": [
+     "business",
+     "payment",
+     "cost",
+     "business-feed",
+     "card-controls",
+     "qr-receipts",
+     "support-tracking",
+     "product-history",
+     "merchant-refunds",
+     "notification-controls",
+     "digital-journey",
+     "tariff-reading",
+     "card-limits",
+     "receipt-status"
+    ],
+    "events": [
+     {
+      "at": "2026-11-28T06:10:00+05:00",
+      "title": "Kichik biznes bankingi bitta ilovaga yig‘ilmoqda",
+      "articleId": "business",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T08:20:00+05:00",
+      "title": "To‘lovning oxirgi qadami ham mahsulotning bir qismi",
+      "articleId": "payment",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T06:30:00+05:00",
+      "title": "Mahsulot narxini to‘liq ko‘rish",
+      "articleId": "cost",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T10:10:00+05:00",
+      "title": "Biznes kabinetida hisoblar bitta lentaga jamlandi",
+      "articleId": "business-feed",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T10:35:00+05:00",
+      "title": "Karta xavfsizligi sozlamalari bir joyga yig‘ildi",
+      "articleId": "card-controls",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:00:00+05:00",
+      "title": "QR to‘lovlar uchun raqamli cheklar arxivi",
+      "articleId": "qr-receipts",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:25:00+05:00",
+      "title": "Mijoz murojaatining holati ilovada ko‘rinadi",
+      "articleId": "support-tracking",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T11:50:00+05:00",
+      "title": "Bank mahsulotlarida shartlar tarixi ko‘rinadi",
+      "articleId": "product-history",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T12:40:00+05:00",
+      "title": "Savdogar kabinetida qaytarish holatini kuzatish",
+      "articleId": "merchant-refunds",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T13:05:00+05:00",
+      "title": "Moliyaviy xabarnomalarni boshqarish qulaylashdi",
+      "articleId": "notification-controls",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T13:55:00+05:00",
+      "title": "Raqamli bankda mijoz yo‘lini o‘lchash",
+      "articleId": "digital-journey",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T14:45:00+05:00",
+      "title": "Komissiya va tariflarni birga o‘qish",
+      "articleId": "tariff-reading",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T15:10:00+05:00",
+      "title": "Karta limitining qo‘llanishini tekshirish",
+      "articleId": "card-limits",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-11-28T15:35:00+05:00",
+      "title": "Raqamli chek va to‘lov holatini ajratish",
+      "articleId": "receipt-status",
+      "kind": "Nashri"
+     },
+     {
+      "at": "2026-12-04T09:00:00+05:00",
+      "title": "Tahririy kuzatuv · sana",
+      "kind": "Kutilmoqda"
+     }
+    ]
+   }
+  }
+ },
+ "entities": {
+  "bank-a": {
+   "name": "Namuna Bank A",
+   "type": "Bank",
+   "description": "Raqamli banking va kichik biznes xizmatlari uchun namuna tashkilot profili.",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "aliases": [
+    "Namuna Bank A",
+    "bank-a",
+    "Bank A"
+   ],
+   "productIds": [
+    "business-account"
+   ],
+   "documentIds": [
+    "doc-bank-a"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ]
+  },
+  "bank-b": {
+   "name": "Namuna Bank B",
+   "type": "Bank",
+   "description": "Moliyalashtirish, mahsulotlar va moliyaviy ko‘rsatkichlar bo‘yicha namuna profil.",
+   "topics": [
+    "islamic",
+    "bnpl",
+    "data"
+   ],
+   "aliases": [
+    "Namuna Bank B",
+    "bank-b",
+    "Bank B"
+   ],
+   "productIds": [
+    "nasiya"
+   ],
+   "documentIds": [
+    "doc-bank-b"
+   ],
+   "datasetIds": [
+    "bank-assets"
+   ]
+  },
+  "payment-c": {
+   "name": "Namuna To‘lov C",
+   "type": "To‘lov servisi",
+   "description": "Savdogarlar, QR va to‘lov tajribasiga oid namuna tashkilot profili.",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "aliases": [
+    "Namuna To‘lov C",
+    "payment-c",
+    "Tolov C"
+   ],
+   "productIds": [
+    "merchant-pay"
+   ],
+   "documentIds": [
+    "doc-payment-c"
+   ],
+   "datasetIds": [
+    "payment-volume"
+   ]
+  },
+  "source-cbu": {
+   "name": "Markaziy bank",
+   "aliases": [
+    "Markaziy bank"
+   ],
+   "isReal": true,
+   "type": "Manba",
+   "url": "https://cbu.uz/",
+   "description": "O‘zbekiston Respublikasi Markaziy bankining rasmiy axborot manbasi.",
+   "topics": [],
+   "productIds": [],
+   "datasetIds": [],
+   "documentIds": []
+  },
+  "source-finextra": {
+   "name": "Finextra",
+   "aliases": [
+    "Finextra"
+   ],
+   "isReal": true,
+   "type": "Manba",
+   "url": "https://www.finextra.com/",
+   "description": "Bank, to‘lov va moliyaviy texnologiyalar haqidagi xalqaro ixtisoslashgan nashr.",
+   "topics": [],
+   "productIds": [],
+   "datasetIds": [],
+   "documentIds": []
+  }
+ },
+ "authors": {
+  "editorial": {
+   "name": "Puls tahririyati",
+   "initials": "P",
+   "role": "Tahririyat",
+   "bio": "Banklar, fintex va iqtisodiyotni fakt, kontekst va amaliy ta’sir bilan tushuntirish."
+  },
+  "founder": {
+   "name": "Abdulla Butaev",
+   "initials": "AB",
+   "role": "Puls asoschisi",
+   "bio": "Bank va fintex sohasidagi mahsulotlar, texnologiyalar va biznes modellariga ixtisoslashgan. Puls loyihasi asoschisi."
+  }
+ },
+ "home": {
+  "hero": "real-cybersecurity",
+  "briefs": [
+   "real-agentic-payments",
+   "real-ziina",
+   "real-apple-pay"
+  ],
+  "latest": [
+   "real-ziina",
+   "real-agentic-payments",
+   "real-cybersecurity",
+   "real-apple-pay"
+  ],
+  "editors": [
+   "payment",
+   "ai",
+   "cost"
+  ],
+  "analysis": [
+   "bnpl-cashflow",
+   "digital-journey",
+   "financial-comparison"
+  ],
+  "practical": [
+   "tariff-reading",
+   "card-limits",
+   "receipt-status"
+  ]
+ },
+ "data": {
+  "years": [
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "series": [
+   {
+    "id": "bank-a",
+    "name": "Bank A",
+    "values": [
+     100,
+     112,
+     126,
+     143
+    ],
+    "color": "#0274B6"
+   },
+   {
+    "id": "bank-b",
+    "name": "Bank B",
+    "values": [
+     100,
+     108,
+     119,
+     133
+    ],
+    "color": "#4E6D78"
+   },
+   {
+    "id": "payment-c",
+    "name": "To‘lov C",
+    "values": [
+     100,
+     117,
+     138,
+     163
+    ],
+    "color": "#111111"
+   }
+  ]
+ },
+ "community": "<section class=\"pn-community\" aria-labelledby=\"pn-community-title\">\n <div class=\"pn-community-copy\"><div class=\"pn-community-kicker\">puls. · Telegram</div><h2 id=\"pn-community-title\">puls Telegram<br>kanaliga qo‘shiling.</h2><p>Banklar, to‘lovlar va fintexdagi muhim o‘zgarishlarni biz bilan kuzating. Yangiliklar, tushunarli izohlar va tahlillar — bitta kanalda.</p><div class=\"pn-community-tags\"><span>Qisqa yangiliklar</span><span>Chuqur tahlillar</span><span>Kundalik dayjest</span></div><a class=\"pn-community-cta\" href=\"https://t.me/pulsnotes\" data-channel target=\"_blank\" rel=\"noopener noreferrer\"><i data-lucide=\"send\" aria-hidden=\"true\"></i><span>Telegram kanaliga qo‘shilish</span></a><div><a class=\"pn-community-handle\" href=\"https://t.me/pulsnotes\" data-channel target=\"_blank\" rel=\"noopener noreferrer\">@pulsnotes</a></div></div>\n <div class=\"pn-phones\" role=\"img\" aria-label=\"puls Telegram kanali va saytining ikki telefondagi ko‘rinishi\">\n <div class=\"pn-phone pn-phone-back\" aria-hidden=\"true\"><div class=\"pn-phone-status\"><span>10:31</span><span class=\"pn-phone-icons\">▰ ▰ <span class=\"pn-phone-battery\"></span></span></div><div class=\"pn-phone-site-logo\">puls.</div><div class=\"pn-phone-nav\">Banklar Fintex To‘lovlar</div><div class=\"pn-phone-sitebody\"><div class=\"pn-phone-caption\">MAHSULOT TAHLILI</div><div class=\"pn-phone-mini-cover\">Biznesning<br>raqamli kuni.</div><div class=\"pn-phone-webtitle\">Kichik biznes bankingi bitta ilovaga yig‘ilmoqda</div><div class=\"pn-phone-webdeck\">Hisob, to‘lov va hisobot. Mijozning ish jarayoniga yaxlit qarash.</div><div class=\"pn-phone-webrow\" style=\"margin-top:13px\">To‘lovning oxirgi qadami ham mahsulotning bir qismi</div><div class=\"pn-phone-webrow\">AI yordamchisi uchun mas’uliyat chegarasi</div><div class=\"pn-phone-webrow\">Tongi Puls · muhim mavzular bir joyda</div></div></div>\n <div class=\"pn-phone pn-phone-front\" aria-hidden=\"true\"><div class=\"pn-phone-status\"><span>10:31</span><span class=\"pn-phone-icons\">▰ ▰ <span class=\"pn-phone-battery\"></span></span></div><div class=\"pn-phone-header\"><span style=\"color:#0274b6;font-size:20px\">‹</span><div class=\"pn-phone-avatar\">p.</div><div class=\"pn-phone-channel\">puls.<small>@pulsnotes</small></div></div><div class=\"pn-phone-chat\"><div class=\"pn-phone-date\">Tongi Puls</div><div class=\"pn-phone-message\"><div class=\"pn-phone-caption\">puls.</div><div class=\"pn-phone-mini-cover\">Bank. Fintex.<br>Mazmun.</div><b>Kun markazidagi mavzular</b><p>Kichik biznes bankingi, to‘lov tajribasi va moliyadagi AI.</p><p>Fakt, kontekst va amaliy ta’sir — qisqa izohlar bilan.</p><small> · 07:00</small></div><div class=\"pn-phone-message\"><div class=\"pn-phone-caption\">puls.</div><b>Mahsulotni mijoz yo‘li orqali tushunish</b><p>Hisob ochishdan birinchi to‘lovgacha bo‘lgan jarayonga nazar.</p><small> · 10:31</small></div></div></div>\n </div>\n</section>",
+ "rightAd": "<section class=\"p7-channel-card\" aria-label=\"puls Telegram taklifi\" data-p7-cta=\"latest_banner\"><div class=\"v5-kicker\">puls. · Telegram</div><h2>Muhim xabarlar.<br>Kerakli kontekst.</h2><p>Banklar va fintexdagi o‘zgarishlarni saralangan yangiliklar va qisqa izohlar bilan kuzating.</p><img src=\"data:image/webp;base64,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\" alt=\"Telegram yangiliklari uchun telefon va moviy qog‘oz samolyot — AI illustratsiya\" width=\"800\" height=\"800\" loading=\"lazy\"><a class=\"v5-btn v5-btn-primary\" href=\"https://t.me/pulsnotes\" target=\"_blank\" rel=\"noopener noreferrer\" data-channel data-p7-placement=\"latest_banner\"><i data-lucide=\"send\" aria-hidden=\"true\"></i>Telegram kanaliga qo‘shilish</a></section>",
+ "products": {
+  "business-account": {
+   "name": "Biznes hisobi",
+   "entity": "bank-a",
+   "type": "Hisob va to‘lovlar",
+   "date": "2026-11-28",
+   "topics": [
+    "digital",
+    "ux"
+   ],
+   "desc": "Tadbirkorning hisob, operatsiya va hujjatlarini bir ish jarayonida ko‘rish.",
+   "conditions": [
+    [
+     "Obuna",
+     "5 000 so‘m / oy · shartli"
+    ],
+    [
+     "Operatsiya",
+     "1 500 so‘m · shartli"
+    ],
+    [
+     "Qamrov",
+     "Qo‘llanish doirasi"
+    ]
+   ],
+   "docId": "doc-bank-a",
+   "articleIds": [
+    "business",
+    "tariff-reading",
+    "business-feed"
+   ]
+  },
+  "nasiya": {
+   "name": "Nasiya mahsuloti",
+   "entity": "bank-b",
+   "type": "Moliyalashtirish mexanizmi",
+   "date": "2026-11-27",
+   "topics": [
+    "bnpl",
+    "islamic"
+   ],
+   "desc": "Mijoz, savdogar va moliyalashtiruvchi o‘rtasidagi jarayonning kartasi.",
+   "conditions": [
+    [
+     "Shartlar",
+     "Haqiqiy moliyalashtirish taklifi emas"
+    ],
+    [
+     "Tekshiruv",
+     "Shartnoma, xarajat va huquqlar birga o‘rganiladi"
+    ],
+    [
+     "Maqom",
+     "Shartli mahsulot"
+    ]
+   ],
+   "docId": "doc-bank-b",
+   "articleIds": [
+    "bnpl-cashflow",
+    "islamic-documents"
+   ]
+  },
+  "merchant-pay": {
+   "name": "Savdogar to‘lov kabineti",
+   "entity": "payment-c",
+   "type": "To‘lov va qaytarish",
+   "date": "2026-11-28",
+   "topics": [
+    "payments",
+    "ux"
+   ],
+   "desc": "To‘lov, chek va qaytarish holatini bir joyda kuzatish.",
+   "conditions": [
+    [
+     "Operatsiya",
+     "Tasdiq va yakuniy holat alohida"
+    ],
+    [
+     "Chek",
+     "Operatsiya identifikatoriga bog‘lanadi"
+    ],
+    [
+     "Qaytarish",
+     "Alohida holat tarixi"
+    ]
+   ],
+   "docId": "doc-payment-c",
+   "articleIds": [
+    "payment",
+    "merchant-refunds",
+    "receipt-status"
+   ]
+  }
+ },
+ "documents": {
+  "doc-bank-a": {
+   "id": "doc-bank-a",
+   "title": "Bank A — xizmat va ma’lumotlar hujjati",
+   "entity": "bank-a",
+   "date": "2026-11-27",
+   "type": "Ma’lumotlar hujjati",
+   "status": "Ichki hujjat",
+   "sections": [
+    {
+     "id": "scope",
+     "title": "Qamrov",
+     "text": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi."
+    },
+    {
+     "id": "conditions",
+     "title": "Shartlar va cheklovlar",
+     "text": "Misoldagi narx, muddat va tashkilotlar shartli. Ular real bank yoki to‘lov tashkilotining amaldagi taklifini ifodalamaydi."
+    },
+    {
+     "id": "method",
+     "title": "Metodologiya",
+     "text": "Dataset qatorlari sun’iy qiymatlardan tuzilgan. Davr, birlik va qamrov bir xil bo‘lganda taqqoslash ko‘rsatiladi. IFRS yoki NSBU hisoboti sifatida tasdiqlanmagan."
+    }
+   ]
+  },
+  "doc-bank-b": {
+   "id": "doc-bank-b",
+   "title": "Bank B — xizmat va ma’lumotlar hujjati",
+   "entity": "bank-b",
+   "date": "2026-11-27",
+   "type": "Ma’lumotlar hujjati",
+   "status": "Ichki hujjat",
+   "sections": [
+    {
+     "id": "scope",
+     "title": "Qamrov",
+     "text": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi."
+    },
+    {
+     "id": "conditions",
+     "title": "Shartlar va cheklovlar",
+     "text": "Misoldagi narx, muddat va tashkilotlar shartli. Ular real bank yoki to‘lov tashkilotining amaldagi taklifini ifodalamaydi."
+    },
+    {
+     "id": "method",
+     "title": "Metodologiya",
+     "text": "Dataset qatorlari sun’iy qiymatlardan tuzilgan. Davr, birlik va qamrov bir xil bo‘lganda taqqoslash ko‘rsatiladi. IFRS yoki NSBU hisoboti sifatida tasdiqlanmagan."
+    }
+   ]
+  },
+  "doc-payment-c": {
+   "id": "doc-payment-c",
+   "title": "To‘lov C — xizmat va ma’lumotlar hujjati",
+   "entity": "payment-c",
+   "date": "2026-11-27",
+   "type": "Ma’lumotlar hujjati",
+   "status": "Ichki hujjat",
+   "sections": [
+    {
+     "id": "scope",
+     "title": "Qamrov",
+     "text": "Jarayonda xizmat shartlari va operatsiya holati bir joyda ko‘rsatiladi."
+    },
+    {
+     "id": "conditions",
+     "title": "Shartlar va cheklovlar",
+     "text": "Misoldagi narx, muddat va tashkilotlar shartli. Ular real bank yoki to‘lov tashkilotining amaldagi taklifini ifodalamaydi."
+    },
+    {
+     "id": "method",
+     "title": "Metodologiya",
+     "text": "Dataset qatorlari sun’iy qiymatlardan tuzilgan. Davr, birlik va qamrov bir xil bo‘lganda taqqoslash ko‘rsatiladi. IFRS yoki NSBU hisoboti sifatida tasdiqlanmagan."
+    }
+   ]
+  }
+ },
+ "datasets": {
+  "bank-assets": {
+   "id": "bank-assets",
+   "name": "Banklar aktivlari",
+   "description": "Ikki shartli bankning bir xil davrdagi aktivlarini taqqoslash.",
+   "unit": "mlrd so‘m",
+   "currency": "UZS",
+   "periodType": "year",
+   "standard": "Hisoblash metodikasi",
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "updatedAt": "2026-11-28",
+   "docId": "doc-bank-a",
+   "series": [
+    {
+     "entity": "bank-a",
+     "values": [
+      4000,
+      4600,
+      5300,
+      6200
+     ],
+     "color": "#0274B6"
+    },
+    {
+     "entity": "bank-b",
+     "values": [
+      3000,
+      3450,
+      3900,
+      4500
+     ],
+     "color": "#4E6D78"
+    }
+   ],
+   "articleIds": [
+    "financial-comparison",
+    "business"
+   ],
+   "method": "Sun’iy yillik yakun qiymatlari. Bir xil davr va birlikda berilgan; haqiqiy hisobotga tayanmaydi."
+  },
+  "bank-index": {
+   "id": "bank-index",
+   "name": "Banklar o‘sish indeksi",
+   "description": "Shartli aktivlarni 2023 = 100 bazasida ko‘rish.",
+   "unit": "indeks · 2023 = 100",
+   "currency": null,
+   "periodType": "year",
+   "standard": "Indeks hisobi",
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "updatedAt": "2026-11-28",
+   "docId": "doc-bank-a",
+   "series": [
+    {
+     "entity": "bank-a",
+     "values": [
+      100,
+      115,
+      132.5,
+      155
+     ],
+     "color": "#0274B6"
+    },
+    {
+     "entity": "bank-b",
+     "values": [
+      100,
+      115,
+      130,
+      150
+     ],
+     "color": "#4E6D78"
+    }
+   ],
+   "articleIds": [
+    "financial-comparison",
+    "digital-journey"
+   ],
+   "method": "Har yil qiymati / 2023-yil qiymati × 100."
+  },
+  "payment-volume": {
+   "id": "payment-volume",
+   "name": "Savdogar to‘lovlari",
+   "description": "Savdogar operatsiyalarining shartli yillik soni.",
+   "unit": "ming operatsiya",
+   "currency": null,
+   "periodType": "year",
+   "standard": "Operatsiyalar sanog‘i",
+   "years": [
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "updatedAt": "2026-11-28",
+   "docId": "doc-payment-c",
+   "series": [
+    {
+     "entity": "payment-c",
+     "values": [
+      120,
+      158,
+      196,
+      242
+     ],
+     "color": "#0274B6"
+    }
+   ],
+   "articleIds": [
+    "payment",
+    "merchant-refunds",
+    "receipt-status"
+   ],
+   "method": "Yiliga yakunlangan operatsiyalar soni. Bank aktivlari bilan teng ko‘rsatkich emas."
+  }
+ },
+ "editions": [
+  {
+   "id": "2026-11-26-morning",
+   "date": "2026-11-26",
+   "kind": "morning",
+   "publishedAt": "2026-11-26T07:00:00+05:00",
+   "items": [
+    {
+     "articleId": "archive-2026-11-26-0",
+     "title": "Hisob hujjatlarini bir joyda ko‘rish · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-26-1",
+     "title": "To‘lov natijasini tekshirish jarayoni · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-26-evening",
+   "date": "2026-11-26",
+   "kind": "evening",
+   "publishedAt": "2026-11-26T18:00:00+05:00",
+   "items": [
+    {
+     "articleId": "archive-2026-11-26-0",
+     "title": "Hisob hujjatlarini bir joyda ko‘rish · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-26-1",
+     "title": "To‘lov natijasini tekshirish jarayoni · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-26-2",
+     "title": "Mahsulot shartlarini birga o‘qish · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-26-3",
+     "title": "Operatsiyalar tarixiga yangi izoh · 26-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-27-morning",
+   "date": "2026-11-27",
+   "kind": "morning",
+   "publishedAt": "2026-11-27T07:00:00+05:00",
+   "items": [
+    {
+     "articleId": "archive-2026-11-27-0",
+     "title": "Hisob hujjatlarini bir joyda ko‘rish · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-27-1",
+     "title": "To‘lov natijasini tekshirish jarayoni · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-27-evening",
+   "date": "2026-11-27",
+   "kind": "evening",
+   "publishedAt": "2026-11-27T18:00:00+05:00",
+   "items": [
+    {
+     "articleId": "archive-2026-11-27-0",
+     "title": "Hisob hujjatlarini bir joyda ko‘rish · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-27-1",
+     "title": "To‘lov natijasini tekshirish jarayoni · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-27-2",
+     "title": "Mahsulot shartlarini birga o‘qish · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    },
+    {
+     "articleId": "archive-2026-11-27-3",
+     "title": "Operatsiyalar tarixiga yangi izoh · 27-noyabr",
+     "summary": "Dayjest arxividagi qisqa material.",
+     "context": "Nashr: ushbu sanadagi materialning alohida qaydi."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28-morning",
+   "date": "2026-11-28",
+   "kind": "morning",
+   "publishedAt": "2026-11-28T07:00:00+05:00",
+   "items": [
+    {
+     "articleId": "business",
+     "title": "Kichik biznes bankingi bitta ilovaga yig‘ilmoqda",
+     "summary": "Hisob ochish, to‘lov va hisobot — tadbirkorning bir kunlik ishini yaxlit ko‘rish.",
+     "context": "Ertalabki saralash."
+    },
+    {
+     "articleId": "ai",
+     "title": "Bankdagi AI yordamchisi uchun mas’uliyat chegarasi",
+     "summary": "Tavsiyadan real operatsiyaga o‘tishda tasdiq va natijani tekshirish muhimlashadi.",
+     "context": "Ertalabki saralash."
+    },
+    {
+     "articleId": "cost",
+     "title": "Mahsulot narxini to‘liq ko‘rish",
+     "summary": "Asosiy narx, davriy to‘lovlar va foydalanish shartlarini birga o‘qish.",
+     "context": "Ertalabki saralash."
+    }
+   ]
+  },
+  {
+   "id": "2026-11-28-evening",
+   "date": "2026-11-28",
+   "kind": "evening",
+   "publishedAt": "2026-11-28T18:00:00+05:00",
+   "items": [
+    {
+     "articleId": "product-history",
+     "title": "Bank mahsulotlarida shartlar tarixi ko‘rinadi",
+     "summary": "Eski va yangi shartlarni bir joyda taqqoslash uchun mahsulot kartasi.",
+     "context": "Kun yakuni uchun kontekst va keyingi kuzatuv."
+    },
+    {
+     "articleId": "merchant-refunds",
+     "title": "Savdogar kabinetida qaytarish holatini kuzatish",
+     "summary": "To‘lov, qaytarish va yakuniy holat o‘zaro bog‘lanadi.",
+     "context": "Kun yakuni uchun kontekst va keyingi kuzatuv."
+    },
+    {
+     "articleId": "notification-controls",
+     "title": "Moliyaviy xabarnomalarni boshqarish qulaylashdi",
+     "summary": "Operatsiya, xavfsizlik va xizmat xabarlarini alohida sozlash.",
+     "context": "Kun yakuni uchun kontekst va keyingi kuzatuv."
+    },
+    {
+     "articleId": "financial-comparison",
+     "title": "Bank natijalarini teng davrlarda taqqoslash",
+     "summary": "Ko‘rsatkich, davr va o‘lchov birligi bir xil bo‘lishi kerak.",
+     "context": "Kun yakuni uchun kontekst va keyingi kuzatuv."
+    },
+    {
+     "articleId": "receipt-status",
+     "title": "Raqamli chek va to‘lov holatini ajratish",
+     "summary": "Chek, operatsiya tarixi va qaytarish ma’lumotini tushunish.",
+     "context": "Kun yakuni uchun kontekst va keyingi kuzatuv."
+    }
+   ]
+  }
+ ],
+ "glossary": {
+  "komissiya": "Muayyan xizmat yoki operatsiya uchun olinadigan haq. Miqdori va olinadigan holati shartlarda ko‘rsatiladi.",
+  "dataset": "Bir xil tuzilishda yuritiladigan ma’lumotlar to‘plami.",
+  "BNPL": "Xaridni hozir olib, to‘lovni keyin yoki bo‘lib to‘lash modeli. Shartlar va mexanizm mahsulotga qarab farq qiladi."
+ },
+ "companies": {
+  "cbu": {
+   "name": "Markaziy bank",
+   "desc": "Markaziy bankning banklar va to‘lovlar haqidagi e’lonlari.",
+   "articles": [
+    "real-cybersecurity",
+    "real-apple-pay"
+   ]
+  },
+  "ziina": {
+   "name": "Ziina",
+   "desc": "Ziina haqidagi investitsiya va fintex yangiliklari.",
+   "articles": [
+    "real-ziina"
+   ]
+  },
+  "truelayer": {
+   "name": "TrueLayer",
+   "desc": "TrueLayer va bank hisobidan to‘lov texnologiyalari haqidagi xabarlar.",
+   "articles": [
+    "real-agentic-payments"
+   ]
+  },
+  "lloyds": {
+   "name": "Lloyds Bank",
+   "desc": "Lloyds Bank ishtirokidagi to‘lov texnologiyalari haqidagi xabarlar.",
+   "articles": [
+    "real-agentic-payments"
+   ]
+  },
+  "papa": {
+   "name": "Papa John’s",
+   "desc": "Papa John’s ishtirokidagi to‘lov sinovi haqidagi materiallar.",
+   "articles": [
+    "real-agentic-payments"
+   ]
+  },
+  "xalq": {
+   "name": "Xalq banki",
+   "desc": "Xalq banki kartalari va to‘lov xizmatlari haqidagi xabarlar.",
+   "articles": [
+    "real-apple-pay"
+   ]
+  },
+  "octo": {
+   "name": "Octobank",
+   "desc": "Octobank kartalari va to‘lov xizmatlari haqidagi xabarlar.",
+   "articles": [
+    "real-apple-pay"
+   ]
+  },
+  "uzcard": {
+   "name": "UZCARD",
+   "desc": "UZCARD kartalari va ularning to‘lov xizmatlari bilan integratsiyasi.",
+   "articles": [
+    "real-apple-pay"
+   ]
+  },
+  "humo": {
+   "name": "HUMO",
+   "desc": "HUMO kartalari va ularning to‘lov xizmatlari bilan integratsiyasi.",
+   "articles": [
+    "real-apple-pay"
+   ]
+  },
+  "apple": {
+   "name": "Apple Pay",
+   "desc": "Apple Pay orqali to‘lov va kartalar qamrovi haqidagi materiallar.",
+   "articles": [
+    "real-apple-pay"
+   ]
+  }
+ },
+ "curated": {
+  "real-cybersecurity": [
+   [
+    "card-controls",
+    "Karta xavfsizligi sozlamalari"
+   ],
+   [
+    "real-apple-pay",
+    "Banklar va yangi to‘lov imkoniyatlari"
+   ],
+   [
+    "ai",
+    "Raqamli xizmatlarda mas’uliyat"
+   ]
+  ],
+  "real-apple-pay": [
+   [
+    "card-limits",
+    "Karta limitlarini tushunish"
+   ],
+   [
+    "payment",
+    "To‘lov tajribasining muhim bosqichlari"
+   ],
+   [
+    "real-agentic-payments",
+    "Bank hisobidan to‘lov texnologiyasi"
+   ]
+  ],
+  "real-agentic-payments": [
+   [
+    "ai",
+    "AI yordamchisining vakolat chegarasi"
+   ],
+   [
+    "payment",
+    "To‘lov natijasini tekshirish"
+   ],
+   [
+    "real-ziina",
+    "Fintex kompaniyasining rivojlanishi"
+   ]
+  ],
+  "real-ziina": [
+   [
+    "real-agentic-payments",
+    "To‘lov texnologiyalaridagi yangi tajriba"
+   ],
+   [
+    "business",
+    "Bizneslar uchun raqamli xizmatlar"
+   ],
+   [
+    "cost",
+    "Xizmat xarajatlarini tushunish"
+   ]
+  ],
+  "business": [
+   [
+    "business-feed",
+    "Biznes kabineti qanday tuziladi"
+   ],
+   [
+    "digital-journey",
+    "Mijoz yo‘lini baholash"
+   ],
+   [
+    "cost",
+    "Xizmat xarajatlarini tushunish"
+   ]
+  ],
+  "payment": [
+   [
+    "receipt-status",
+    "Chek va operatsiya holati"
+   ],
+   [
+    "qr-receipts",
+    "Raqamli cheklar arxivi"
+   ],
+   [
+    "merchant-refunds",
+    "Qaytarish holatini kuzatish"
+   ]
+  ],
+  "ai": [
+   [
+    "real-agentic-payments",
+    "AI agenti bilan to‘lov sinovi"
+   ],
+   [
+    "notification-controls",
+    "Xabarnomalarni boshqarish"
+   ],
+   [
+    "real-cybersecurity",
+    "Bank xizmatlarida xavfsizlik"
+   ]
+  ],
+  "cost": [
+   [
+    "tariff-reading",
+    "Tarif va komissiyalarni o‘qish"
+   ],
+   [
+    "financial-comparison",
+    "Raqamlarni to‘g‘ri taqqoslash"
+   ],
+   [
+    "business",
+    "Biznes bankingining umumiy qiymati"
+   ]
+  ]
+ }
+}

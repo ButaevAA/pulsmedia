@@ -33,6 +33,13 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
+    livePreview: {
+      breakpoints: [
+        { name: 'mobile', label: 'Mobil', width: 390, height: 844 },
+        { name: 'tablet', label: 'Planshet', width: 768, height: 1024 },
+        { name: 'desktop', label: 'Desktop', width: 1440, height: 900 },
+      ],
+    },
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },

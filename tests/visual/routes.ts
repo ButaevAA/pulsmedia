@@ -3,14 +3,20 @@
  * `site: null` — sahifa hali qurilmagan; vizual taqqoslash o‘tkazib yuboriladi.
  * Har bosqichda sahifa tayyor bo‘lganda `site` to‘ldiriladi.
  */
-export type VisualRoute = { name: string; v26: string; site: string | null }
+export type VisualRoute = {
+  name: string
+  v26: string
+  site: string | null
+  /** V26 kartalari ma’lumot tartibida; sayt eng yangisini birinchi ko‘rsatadi — etalon shunga saralanadi. */
+  sortCards?: boolean
+}
 
 export const visualRoutes: VisualRoute[] = [
-  { name: 'home', v26: '#/', site: null },
+  { name: 'home', v26: '#/', site: '/uz/' },
   { name: 'news', v26: '#/news', site: null },
-  { name: 'category-banklar', v26: '#/category/Banklar', site: null },
-  { name: 'ai', v26: '#/ai', site: null },
-  { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: null },
+  { name: 'category-banklar', v26: '#/category/Banklar', site: '/uz/banklar/', sortCards: true },
+  { name: 'ai', v26: '#/ai', site: '/uz/si/' },
+  { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: '/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/' },
   { name: 'topics', v26: '#/topics', site: null },
   { name: 'topic-islamic', v26: '#/topic/islamic', site: null },
   { name: 'bank-a', v26: '#/bank/bank-a', site: null },

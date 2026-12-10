@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { ContextAutoClose } from './ContextAutoClose'
+
 import type { CbuSnapshot } from '@/lib/cbu'
 import type { Dictionary } from '@/lib/dictionaries'
 import type { Locale } from '@/lib/i18n'
@@ -59,6 +61,7 @@ export function ContextBar({
           __html: "(function(){var d=document.getElementById('p7-context');if(d&&matchMedia('(max-width:920px)').matches)d.open=false})()",
         }}
       />
+      <ContextAutoClose />
     </>
   )
 }

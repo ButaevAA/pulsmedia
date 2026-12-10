@@ -41,6 +41,12 @@ export function parseCbuResponse(data: unknown): CbuRate[] | null {
 }
 
 export async function getCbuRates(): Promise<CbuSnapshot | null> {
+  // Faqat test/vizual taqqoslash: V26 dagi kurslar (tashqi tarmoqsiz). Ishlab chiqarishda o‘rnatilmaydi.
+  if (process.env.CBU_FIXTURE) {
+    const { readFile } = await import('node:fs/promises')
+    const rates = parseCbuResponse(JSON.parse(await readFile(process.env.CBU_FIXTURE, 'utf8')))
+    return rates ? { rates, fetchedAt: new Date(), source: 'fixture' } : null
+  }
   try {
     const res = await fetch(SOURCE, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(5000) })
     if (!res.ok) return null

@@ -180,6 +180,16 @@ export interface Article {
   } | null;
   cover?: (number | null) | Media;
   /**
+   * Maqola oxiridagi tavsiyalar (ixtiyoriy). Bo‘sh qolsa, umumiy mavzular bo‘yicha avtomatik tanlanadi.
+   */
+  related?:
+    | {
+        article: number | Article;
+        reason?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.
    */
   translationStatus?: ('missing' | 'draft' | 'review' | 'ready') | null;
@@ -267,6 +277,14 @@ export interface Article {
   isPremium?: boolean | null;
   workflow?: ('draft' | 'in_review' | 'approved') | null;
   publishedAt?: string | null;
+  /**
+   * Manba faqat sanani bergan bo‘lsa: vaqt ko‘rsatilmaydi.
+   */
+  dateOnly?: boolean | null;
+  /**
+   * Nashrga tayyorlik tekshiruvidan avtomatik.
+   */
+  liveLocales?: ('uz' | 'ru' | 'en')[] | null;
   firstPublishedAt?: string | null;
   /**
    * Faqat haqiqiy yangilanishda (dateModified, lastmod).
@@ -274,6 +292,10 @@ export interface Article {
   contentUpdatedAt?: string | null;
   correctionNote?: string | null;
   readingTime?: number | null;
+  /**
+   * Bo‘sh bo‘lsa, matn uzunligidan hisoblanadi.
+   */
+  readingTimeOverride?: number | null;
   createdBy?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
@@ -481,6 +503,10 @@ export interface Topic {
    */
   slug: string;
   description?: string | null;
+  /**
+   * Bosh sahifadagi dossye kartasida chiqadi; bo‘sh bo‘lsa — tavsif.
+   */
+  dossierSummary?: string | null;
   cover?: (number | null) | Media;
   followable?: boolean | null;
   inTopicsBar?: boolean | null;
@@ -747,6 +773,13 @@ export interface ArticlesSelect<T extends boolean = true> {
       };
   body?: T;
   cover?: T;
+  related?:
+    | T
+    | {
+        article?: T;
+        reason?: T;
+        id?: T;
+      };
   translationStatus?: T;
   publishException?:
     | T
@@ -800,10 +833,13 @@ export interface ArticlesSelect<T extends boolean = true> {
   isPremium?: T;
   workflow?: T;
   publishedAt?: T;
+  dateOnly?: T;
+  liveLocales?: T;
   firstPublishedAt?: T;
   contentUpdatedAt?: T;
   correctionNote?: T;
   readingTime?: T;
+  readingTimeOverride?: T;
   createdBy?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -864,6 +900,7 @@ export interface TopicsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  dossierSummary?: T;
   cover?: T;
   followable?: T;
   inTopicsBar?: T;
@@ -1109,12 +1146,17 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface Homepage {
   id: number;
   lead?: (number | null) | Article;
+  /**
+   * Bo‘sh bo‘lsa — eng yangi xabarlar avtomatik chiqadi.
+   */
+  latest?: (number | Article)[] | null;
   editorsPicks?: (number | Article)[] | null;
   dossiers?: (number | Topic)[] | null;
   analysis?: (number | Article)[] | null;
   explainers?: (number | Article)[] | null;
   followTopics?: (number | Topic)[] | null;
   timeline?: {
+    title?: string | null;
     topic?: (number | null) | Topic;
     items?: (number | Article)[] | null;
   };
@@ -1176,6 +1218,7 @@ export interface SiteSetting {
  */
 export interface HomepageSelect<T extends boolean = true> {
   lead?: T;
+  latest?: T;
   editorsPicks?: T;
   dossiers?: T;
   analysis?: T;
@@ -1184,6 +1227,7 @@ export interface HomepageSelect<T extends boolean = true> {
   timeline?:
     | T
     | {
+        title?: T;
         topic?: T;
         items?: T;
       };
