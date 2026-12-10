@@ -30,6 +30,7 @@ type V26Article = {
   premium?: boolean
   sourceName?: string
   sourceUrl?: string
+  sourceDateOnly?: boolean
   sources?: Array<{ name?: string; issuer?: string; title?: string; url?: string; href?: string }>
 }
 type V26Data = {
@@ -143,8 +144,7 @@ function bodyOf(a: V26Article) {
 }
 
 const ids: Record<string, number> = {}
-// archive-* — V26 dayjest arxivi uchun; maqola hovuzlariga kirmaydi (dayjest bosqichida qo‘shiladi).
-for (const a of data.articles.filter((x) => !x.id.startsWith('archive-'))) {
+for (const a of data.articles) {
   const slug = a.slug ?? a.id
   const source = sourceOf(a)
   const doc = {
@@ -164,6 +164,7 @@ for (const a of data.articles.filter((x) => !x.id.startsWith('archive-'))) {
     sources: source ? [{ name: source.name, url: source.url }] : [],
     isPremium: !!a.premium,
     publishedAt: a.publishedAt,
+    dateOnly: !!a.sourceDateOnly || a.publishedAt.length === 10,
     readingTimeOverride: Number.parseInt(a.time ?? '', 10) || undefined,
     translationStatus: 'ready',
     publishException: { enabled: true, reason: 'V26 namunaviy materiali: faqat o‘zbekcha (test bazasi).' },

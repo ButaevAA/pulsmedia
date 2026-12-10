@@ -277,6 +277,14 @@ export interface Article {
   isPremium?: boolean | null;
   workflow?: ('draft' | 'in_review' | 'approved') | null;
   publishedAt?: string | null;
+  /**
+   * Manba faqat sanani bergan bo‘lsa: vaqt ko‘rsatilmaydi.
+   */
+  dateOnly?: boolean | null;
+  /**
+   * Nashrga tayyorlik tekshiruvidan avtomatik.
+   */
+  liveLocales?: ('uz' | 'ru' | 'en')[] | null;
   firstPublishedAt?: string | null;
   /**
    * Faqat haqiqiy yangilanishda (dateModified, lastmod).
@@ -821,6 +829,8 @@ export interface ArticlesSelect<T extends boolean = true> {
   isPremium?: T;
   workflow?: T;
   publishedAt?: T;
+  dateOnly?: T;
+  liveLocales?: T;
   firstPublishedAt?: T;
   contentUpdatedAt?: T;
   correctionNote?: T;

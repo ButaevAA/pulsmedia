@@ -3,7 +3,7 @@ import { Fragment } from 'react'
 
 import { authorsOf, coverOf, getAuthorOthers, getLatestNews, getRecommendations, orgsOf, readingMinutesOf, sectionOf, topicsOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary } from '@/lib/dict-article'
-import { formatDate } from '@/lib/format'
+import { formatDate, publishedStamp } from '@/lib/format'
 import { toIsoWithOffset, type Locale } from '@/lib/i18n'
 import { promoSvg, promoText, CHANNEL_URL } from '@/lib/promo'
 import { articleHref, href } from '@/lib/routes'
@@ -37,7 +37,7 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
   const authorUrl = href(locale, 'authors', author?.slug ?? 'puls-tahririyati')
   const id = String(a.id)
   const url = SITE + articleHref(locale, section?.key, a.slug)
-  const published = a.publishedAt ? new Date(a.publishedAt) : null
+  const stamp = publishedStamp(a.publishedAt, locale, !!a.dateOnly)
   const cover = coverOf(a)
   const coverAlt = cover?.alt || a.title || ''
   const points = (a.keyPoints?.length ? a.keyPoints.map((k) => k.text) : [a.lead]).filter(Boolean) as string[]
@@ -90,7 +90,7 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
               {authorName}
             </Link>
             <div>
-              {published ? <time dateTime={toIsoWithOffset(published)}>{formatDate(published, locale)}</time> : null} ·{' '}
+              {stamp ? <time dateTime={stamp.dateTime}>{stamp.text}</time> : null} ·{' '}
               <span className="p12-read-time">{t.minutes(readingMinutesOf(a))}</span>
             </div>
           </div>

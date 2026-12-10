@@ -98,6 +98,7 @@ export const articleBeforeChange: CollectionBeforeChangeHook = async ({ data, re
   const fixture = !!req.context?.fixture
   // Test bazasi (V26 namunalari): to‘suvchi muammo bo‘lsa ham tayyor tillar ko‘rsatiladi.
   data.readiness = { ...readiness, ...(fixture ? { publishLocales: readiness.readyLocales } : {}), checkedAt: new Date().toISOString() }
+  data.liveLocales = fixture ? readiness.readyLocales : readiness.publishLocales
   const text = variants[locale]?.bodyText
   if (text) data.readingTime = readingMinutes(text)
 

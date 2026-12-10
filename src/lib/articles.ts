@@ -23,8 +23,7 @@ const idsOf = (list: unknown[] | null | undefined) => (list ?? []).map((x) => (x
 
 /** Material shu tilda nashr qilinganmi (3 til qoidasi yoki istisno; PLAN.md 7.6). */
 export function isLiveIn(a: Article, locale: Locale): boolean {
-  const r = a.readiness as { publishLocales?: string[] } | null | undefined
-  return Array.isArray(r?.publishLocales) ? r.publishLocales.includes(locale) : a.translationStatus === 'ready'
+  return (a.liveLocales ?? []).includes(locale)
 }
 
 export const readingMinutesOf = (a: Article) => a.readingTimeOverride || a.readingTime || 1
@@ -50,7 +49,7 @@ export const getArticle = cache(async (locale: Locale, section: SectionKey, slug
 /** Shu tildagi so‘nggi nashrlar (tavsiyalar va yon panel uchun hovuz). */
 const recentPool = cache(async (locale: Locale) => {
   const payload = await payloadClient()
-  const res = await payload.find({ collection: 'articles', locale, depth: 1, limit: 80, sort: '-publishedAt', where: liveWhere() })
+  const res = await payload.find({ collection: 'articles', locale, depth: 1, limit: 80, sort: ['-publishedAt', 'id'], where: liveWhere([{ liveLocales: { in: [locale] } }]) })
   return res.docs.filter((a) => isLiveIn(a, locale))
 })
 
@@ -114,4 +113,24 @@ export async function getLatestNews(locale: Locale, currentId: number, exclude: 
     .filter((x) => x.format === 'news' && x.id !== currentId)
     .slice(0, 4)
     .filter((x) => !exclude.has(x.id))
+}
+
+export const LISTING_PAGE_SIZE = 24
+
+/**
+ * Ro‘yxat sahifalari (bo‘lim, SI): shu tilda nashr qilingan materiallar, eng yangisi birinchi.
+ * Bir xil vaqtda chiqqanlar kiritilgan tartibda (V26 dagi barqaror saralash).
+ */
+export async function getListing(locale: Locale, filter: Where, page = 1) {
+  const payload = await payloadClient()
+  const res = await payload.find({
+    collection: 'articles',
+    locale,
+    depth: 1,
+    page,
+    limit: LISTING_PAGE_SIZE,
+    sort: ['-publishedAt', 'id'],
+    where: liveWhere([filter, { liveLocales: { in: [locale] } }]),
+  })
+  return res
 }

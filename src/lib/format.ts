@@ -35,3 +35,16 @@ export function formatSigned(value: number, locale: Locale): string {
   const abs = formatNumber(Math.abs(value), locale)
   return (value > 0 ? '+' : value < 0 ? '-' : '') + abs
 }
+
+/** "06:10" (Asia/Samarkand, 24 soat). */
+export function formatClock(date: Date): string {
+  return new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Samarkand' }).format(date)
+}
+
+/** V26 p24Metadata: sana yoki “sana, vaqt”; datetime atributi mos ravishda. */
+export function publishedStamp(value: string | null | undefined, locale: Locale, dateOnly: boolean): { text: string; dateTime: string } | null {
+  if (!value) return null
+  const date = new Date(value)
+  const iso = new Date(date.getTime() + 5 * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, '+05:00')
+  return dateOnly ? { text: formatDate(date, locale), dateTime: iso.slice(0, 10) } : { text: `${formatDate(date, locale)}, ${formatClock(date)}`, dateTime: iso }
+}
