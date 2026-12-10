@@ -96,10 +96,11 @@ for (const key of new Set(data.articles.map((a) => a.imageKey).filter(Boolean) a
 
 // Mavzular.
 const topics: Record<string, number> = {}
-for (const [key, t] of Object.entries(data.topics)) {
+for (const [index, [key, t]] of Object.entries(data.topics).entries()) {
   const slug = TOPIC_SLUG[key] ?? key
   const found = await one(payload.find({ collection: 'topics', locale: 'uz', where: { slug: { equals: slug } }, limit: 1, depth: 0 }))
-  const extra = { description: t.desc, dossierSummary: t.dossier?.summary, cover: t.dossier?.imageKey ? await mediaFor(t.dossier.imageKey) : undefined }
+  // order — V26 #/topics dagi tartib (Object.entries(T)).
+  const extra = { description: t.desc, dossierSummary: t.dossier?.summary, cover: t.dossier?.imageKey ? await mediaFor(t.dossier.imageKey) : undefined, order: index }
   topics[key] = found
     ? (await payload.update({ collection: 'topics', id: found.id, locale: 'uz', data: extra as never })).id
     : (await payload.create({ collection: 'topics', locale: 'uz', data: { slug, name: t.name, ...extra } as never })).id
@@ -189,6 +190,12 @@ for (const [id, list] of Object.entries(data.curated)) {
   if (!ids[id]) continue
   const related = list.filter(([target]) => ids[target]).map(([target, reason]) => ({ article: ids[target], reason }))
   await payload.update({ collection: 'articles', id: ids[id], locale: 'uz', data: { related, _status: 'published' } as never, context: { fixture: true } })
+}
+
+// Mavzu dossyesi (V26 p18Hub → p18Pool): arxiv qaydlari (archive-*) mavzu sahifasida ko‘rinmaydi.
+for (const [key, id] of Object.entries(topics)) {
+  const excludedArticles = data.articles.filter((a) => a.id.startsWith('archive-') && a.topics.includes(key) && ids[a.id]).map((a) => ids[a.id])
+  await payload.update({ collection: 'topics', id, locale: 'uz', data: { excludedArticles } as never })
 }
 
 // Bosh sahifa tanlovi (V26 D.home va yakuniy DOM’dagi bloklar).
