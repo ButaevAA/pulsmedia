@@ -41,6 +41,44 @@ async function sortCards(page) {
   }, publishedAt)
 }
 
+/**
+ * Tasdiqlangan farqlar: V26 namunaviy (soxta) ma’lumot ko‘rsatgan joyda sayt halol holatni ko‘rsatadi.
+ * Etalonda o‘sha blok saytning tests/visual/patches/<fayl>.html dagi belgilangan markup’i bilan almashtiriladi,
+ * qolgan butun sahifa V26 bilan taqqoslanadi.
+ */
+const PATCHES = {
+  // Tijorat banklari kurslari manbasi hali ulanmagan: V26 dagi 32 ta namunaviy bank qatori o‘rniga.
+  'currency-usd': [{ selector: 'main .p12-fx-section', index: 1, file: 'currency-bank-rates' }],
+}
+
+async function applyPatches(page, name) {
+  for (const patch of PATCHES[name] ?? []) {
+    const html = readFileSync(`tests/visual/patches/${patch.file}.html`, 'utf8')
+    const ok = await page.evaluate(({ selector, index, html }) => {
+      const el = document.querySelectorAll(selector)[index]
+      if (!el) return false
+      el.outerHTML = html
+      return true
+    }, { ...patch, html })
+    if (!ok) throw new Error(`V26 patch topilmadi: ${name} ${patch.selector}[${patch.index}]`)
+  }
+}
+
+// Qidiruv natijalari: V26 ma’lumot tartibida, sayt eng yangisini birinchi ko‘rsatadi (teng bo‘lsa — asl tartib).
+const publishedBySlug = Object.fromEntries(fixture.articles.map((a, i) => [a.slug, [Date.parse(a.publishedAt), i]]))
+async function sortSearchResults(page) {
+  await page.evaluate((map) => {
+    for (const group of document.querySelectorAll('main .v6-result-group')) {
+      const rows = [...group.querySelectorAll(':scope > article')]
+      const key = (row) => map[decodeURIComponent((row.querySelector('a[href^="#/article/"]')?.getAttribute('href') ?? '').slice(10))]
+      if (!rows.length || rows.some((r) => !key(r))) continue
+      const anchor = rows[0].previousSibling
+      rows.sort((a, b) => key(b)[0] - key(a)[0] || key(a)[1] - key(b)[1])
+      anchor ? anchor.after(...rows) : group.prepend(...rows)
+    }
+  }, publishedBySlug)
+}
+
 const file = pathToFileURL(path.resolve('docs/design/Puls_V26.html')).href
 const browser = await chromium.launch({
   executablePath: process.env.CHROME_PATH || undefined,
@@ -59,6 +97,8 @@ for (const width of widths) {
     await page.reload()
     await page.waitForTimeout(800)
     if (r.sortCards) await sortCards(page)
+    await applyPatches(page, r.name)
+    if (r.name.startsWith('search')) await sortSearchResults(page)
     await settle(page)
     await page.screenshot({ path: path.join(outDir, `${r.name}-${width}.png`), fullPage: true, animations: 'disabled', ...shotOptions(page) })
     await page.close()

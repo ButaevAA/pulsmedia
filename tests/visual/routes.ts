@@ -30,7 +30,9 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'digest-morning', v26: '#/digest/morning/2026-11-28', site: '/uz/dayjest/tongi/2026-11-28/' },
   { name: 'digest-morning-latest', v26: '#/digest/morning', site: '/uz/dayjest/tongi/' },
   { name: 'digest-archive', v26: '#/digest-archive', site: '/uz/dayjest/' },
-  { name: 'search', v26: '#/search', site: '/uz/qidiruv/' },
+  // Bo‘sh so‘rovda V26 butun namunaviy indeksini chiqaradi (ma’lumotga bog‘liq); taqqoslash aniq so‘rovlar bilan.
+  { name: 'search', v26: '#/search?q=limit', site: '/uz/qidiruv/?q=limit' },
+  { name: 'search-none', v26: '#/search?q=xyzzy', site: '/uz/qidiruv/?q=xyzzy' },
   { name: 'saved', v26: '#/saved', site: '/uz/saqlanganlar/' },
   { name: 'mypuls', v26: '#/mypuls', site: '/uz/mening-pulsim/', reload: true },
   { name: 'author-founder', v26: '#/author/founder', site: '/uz/authors/abdulla-butaev/' },
