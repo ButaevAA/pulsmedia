@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { isEditorOrAdmin } from '../access'
+import { revalidateSite } from '../hooks/revalidate'
 
 /** Bosh sahifa tanlovi (V26 bloklari tartibida). */
 export const Homepage: GlobalConfig = {
@@ -9,8 +10,18 @@ export const Homepage: GlobalConfig = {
   admin: { group: 'Kontent' },
   access: { read: () => true, update: isEditorOrAdmin },
   versions: { drafts: true, max: 50 },
+  hooks: { afterChange: [async ({ doc }) => (await revalidateSite(), doc)] },
   fields: [
     { name: 'lead', type: 'relationship', relationTo: 'articles', label: 'Kun markazida' },
+    {
+      name: 'latest',
+      type: 'relationship',
+      relationTo: 'articles',
+      hasMany: true,
+      maxRows: 4,
+      label: 'So‘nggi yangiliklar',
+      admin: { description: 'Bo‘sh bo‘lsa — eng yangi xabarlar avtomatik chiqadi.' },
+    },
     { name: 'editorsPicks', type: 'relationship', relationTo: 'articles', hasMany: true, maxRows: 6, label: 'Muharrir tanlovi' },
     { name: 'dossiers', type: 'relationship', relationTo: 'topics', hasMany: true, maxRows: 3, label: 'Mavzuning butun tarixi (dossyelar)' },
     { name: 'analysis', type: 'relationship', relationTo: 'articles', hasMany: true, maxRows: 3, label: 'Tahlil va katta mavzular' },
@@ -21,6 +32,7 @@ export const Homepage: GlobalConfig = {
       type: 'group',
       label: 'Davomiy kuzatuv',
       fields: [
+        { name: 'title', type: 'text', localized: true, label: 'Sarlavha' },
         { name: 'topic', type: 'relationship', relationTo: 'topics' },
         { name: 'items', type: 'relationship', relationTo: 'articles', hasMany: true, maxRows: 3 },
       ],

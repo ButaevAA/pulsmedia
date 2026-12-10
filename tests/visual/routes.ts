@@ -12,7 +12,7 @@ export type VisualRoute = {
 }
 
 export const visualRoutes: VisualRoute[] = [
-  { name: 'home', v26: '#/', site: null },
+  { name: 'home', v26: '#/', site: '/uz/' },
   { name: 'news', v26: '#/news', site: null },
   { name: 'category-banklar', v26: '#/category/Banklar', site: '/uz/banklar/', sortCards: true },
   { name: 'ai', v26: '#/ai', site: '/uz/si/' },

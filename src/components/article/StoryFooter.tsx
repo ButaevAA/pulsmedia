@@ -19,10 +19,11 @@ export function Plane({ size, color }: { size: number; color: string }) {
 const p18 = (kind: string, target: string, block: string) => ({ 'data-p18-action': kind, 'data-p18-target': target, 'data-p18-block': block })
 
 /** V25/V26 P25 end(): maqola oxiridagi Telegram bloki. */
-export function TelegramEnd({ locale, t }: { locale: Locale; t: ArticleDictionary }) {
+export function TelegramEnd({ locale, t, home = false }: { locale: Locale; t: ArticleDictionary; home?: boolean }) {
   const c = promoText(locale)
+  const placement = home ? 'home_community' : 'article_end'
   return (
-    <section className="p25-end" data-p7-cta="article_end" data-p18-measure="telegram" aria-label={t.telegramSection}>
+    <section className={home ? 'p25-end p25-end-home' : 'p25-end'} data-p7-cta={placement} data-p18-measure="telegram" aria-label={t.telegramSection}>
       <div className="p25-end-kicker">
         <Plane size={19} color="#0274b6" />
         <span>puls. · Telegram</span>
@@ -30,7 +31,7 @@ export function TelegramEnd({ locale, t }: { locale: Locale; t: ArticleDictionar
       <h2>{c.end}</h2>
       <p>{c.desc}</p>
       <img className="p25-end-phone" src={PHONE_ASSET} alt={t.phoneAlt} width={960} height={640} loading="lazy" />
-      <a className="p25-end-join" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" data-channel="" data-p25-placement="article_end">
+      <a className="p25-end-join" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" data-channel="" data-p25-placement={placement} {...(home ? { 'data-p7-placement': placement } : {})}>
         <Plane size={20} color="#fff" />
         <span>{c.join}</span>
       </a>

@@ -196,16 +196,19 @@ export function CardShare({
   url,
   title,
   labels,
+  end = true,
 }: {
   id: string;
   url: string;
   title: string;
   labels: Labels & CardLabels;
+  /** V26: kartalarda oyna o‘ngga tekislanadi (v5-card-share-end); bosh material va qisqa xabarlarda yo‘q. */
+  end?: boolean;
 }) {
   const s = useShare(url, title, labels);
   return (
     <>
-      <details className="v5-card-share v5-card-share-end">
+      <details className={end ? "v5-card-share v5-card-share-end" : "v5-card-share"}>
         <summary>
           <Icon name="share-2" />
           {labels.share}

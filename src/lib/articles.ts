@@ -47,7 +47,7 @@ export const getArticle = cache(async (locale: Locale, section: SectionKey, slug
 })
 
 /** Shu tildagi so‘nggi nashrlar (tavsiyalar va yon panel uchun hovuz). */
-const recentPool = cache(async (locale: Locale) => {
+export const recentPool = cache(async (locale: Locale) => {
   const payload = await payloadClient()
   const res = await payload.find({ collection: 'articles', locale, depth: 1, limit: 80, sort: ['-publishedAt', 'id'], where: liveWhere([{ liveLocales: { in: [locale] } }]) })
   return res.docs.filter((a) => isLiveIn(a, locale))

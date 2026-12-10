@@ -24,6 +24,7 @@ jobs:
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       # V26 dagi MB kurslari (tashqi tarmoqsiz, vizual taqqoslash uchun).
       CBU_FIXTURE: tests/fixtures/cbu-v26.json
+      PULS_TODAY: '2026-12-01'
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

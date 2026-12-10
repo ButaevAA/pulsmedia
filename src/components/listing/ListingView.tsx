@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { StoryCard } from '@/components/cards/StoryCard'
 import { getArticleDictionary } from '@/lib/dict-article'
 import type { Locale } from '@/lib/i18n'
-import { CHANNEL_URL, promoSvg, promoText } from '@/lib/promo'
+import { Banner } from '@/components/promo/Banner'
 import type { Article } from '@/payload-types'
 
 /** V26 listing(): sarlavha + kartalar, o‘ngda Telegram banneri (p25-list-layout). */
@@ -26,7 +26,6 @@ export function ListingView({
   basePath: string
 }) {
   const t = getArticleDictionary(locale)
-  const join = promoText(locale).join
   const pageHref = (n: number) => (n <= 1 ? basePath : `${basePath}?page=${n}`)
   return (
     <div className="p25-list-layout">
@@ -46,7 +45,7 @@ export function ListingView({
                 {/* V26: 7 va undan ko‘p karta bo‘lsa, 6-kartadan keyin mobil Telegram banneri. */}
                 {i === 5 && items.length >= 7 ? (
                   <div className="p25-mobile-slot" data-p25-slot="mobile">
-                    <Banner kind="mobile" placement="listing_feed" locale={locale} join={join} />
+                    <Banner kind="mobile" placement="listing_feed" locale={locale} />
                   </div>
                 ) : null}
               </Fragment>
@@ -76,27 +75,9 @@ export function ListingView({
       </div>
       <aside className="p25-list-aside" aria-label="puls. Telegram">
         <div className="p25-right-slot" data-p25-slot="right">
-          <Banner kind="rail" placement="listing_rail" locale={locale} join={join} />
+          <Banner kind="rail" placement="listing_rail" locale={locale} />
         </div>
       </aside>
     </div>
-  )
-}
-
-/** V26 P25_PROMO.link(): Telegram banneri havolasi. */
-function Banner({ kind, placement, locale, join }: { kind: 'rail' | 'mobile'; placement: string; locale: Locale; join: string }) {
-  return (
-    <a
-      className={`p25-banner p25-banner-${kind}`}
-      href={CHANNEL_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-channel=""
-      data-p7-cta={placement}
-      data-p25-placement={placement}
-      aria-label={`${join} · @pulsnotes`}
-      data-p7-placement={placement}
-      dangerouslySetInnerHTML={{ __html: promoSvg(kind, locale, kind === 'mobile' ? 'feed' : 'default') }}
-    />
   )
 }

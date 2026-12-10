@@ -35,7 +35,8 @@ type V26Article = {
 }
 type V26Data = {
   articles: V26Article[]
-  topics: Record<string, { name: string; desc?: string }>
+  topics: Record<string, { name: string; desc?: string; dossier?: { summary?: string; imageKey?: string } }>
+  home: { hero: string; latest: string[]; editors: string[]; analysis: string[]; practical: string[] }
   companies: Record<string, { name: string; desc?: string; articles: string[] }>
   curated: Record<string, Array<[string, string]>>
 }
@@ -73,24 +74,10 @@ const editorial = await one(payload.find({ collection: 'authors', where: { slug:
 const founder = await one(payload.find({ collection: 'authors', where: { slug: { equals: 'abdulla-butaev' } }, limit: 1, depth: 0 }))
 if (!editorial || !founder) throw new Error('Mualliflar topilmadi. Avval “pnpm seed” ni ishga tushiring.')
 
-// Mavzular.
-const topics: Record<string, number> = {}
-for (const [key, t] of Object.entries(data.topics)) {
-  const slug = TOPIC_SLUG[key] ?? key
-  const found = await one(payload.find({ collection: 'topics', locale: 'uz', where: { slug: { equals: slug } }, limit: 1, depth: 0 }))
-  topics[key] = found ? found.id : (await payload.create({ collection: 'topics', locale: 'uz', data: { slug, name: t.name, description: t.desc } as never })).id
-}
-
-// Tashkilotlar (V26 P18_COMPANIES).
-const organizations: Record<string, number> = {}
-for (const [key, c] of Object.entries(data.companies)) {
-  const found = await one(payload.find({ collection: 'organizations', where: { slug: { equals: key } }, limit: 1, depth: 0 }))
-  organizations[key] = found ? found.id : (await payload.create({ collection: 'organizations', locale: 'uz', data: { slug: key, name: c.name, type: ORG_TYPE[key] ?? 'international' } as never })).id
-}
-
-// Muqovalar: har bir V26 rasm kaliti uchun bitta Media.
+// Muqovalar: har bir V26 rasm kaliti uchun bitta Media (materiallar va dossyelar).
 const media: Record<string, number> = {}
-for (const key of new Set(data.articles.map((a) => a.imageKey).filter(Boolean) as string[])) {
+async function mediaFor(key: string) {
+  if (media[key]) return media[key]
   const filename = `cover-${key}.webp`
   const found = await one(payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1, depth: 0 }))
   media[key] = found
@@ -103,6 +90,26 @@ for (const key of new Set(data.articles.map((a) => a.imageKey).filter(Boolean) a
           filePath: path.resolve(dirname, '../public/assets/v26', filename),
         })
       ).id
+  return media[key]
+}
+for (const key of new Set(data.articles.map((a) => a.imageKey).filter(Boolean) as string[])) await mediaFor(key)
+
+// Mavzular.
+const topics: Record<string, number> = {}
+for (const [key, t] of Object.entries(data.topics)) {
+  const slug = TOPIC_SLUG[key] ?? key
+  const found = await one(payload.find({ collection: 'topics', locale: 'uz', where: { slug: { equals: slug } }, limit: 1, depth: 0 }))
+  const extra = { description: t.desc, dossierSummary: t.dossier?.summary, cover: t.dossier?.imageKey ? await mediaFor(t.dossier.imageKey) : undefined }
+  topics[key] = found
+    ? (await payload.update({ collection: 'topics', id: found.id, locale: 'uz', data: extra as never })).id
+    : (await payload.create({ collection: 'topics', locale: 'uz', data: { slug, name: t.name, ...extra } as never })).id
+}
+
+// Tashkilotlar (V26 P18_COMPANIES).
+const organizations: Record<string, number> = {}
+for (const [key, c] of Object.entries(data.companies)) {
+  const found = await one(payload.find({ collection: 'organizations', where: { slug: { equals: key } }, limit: 1, depth: 0 }))
+  organizations[key] = found ? found.id : (await payload.create({ collection: 'organizations', locale: 'uz', data: { slug: key, name: c.name, type: ORG_TYPE[key] ?? 'international' } as never })).id
 }
 
 // Matn: V26 p12body qoidasi — manba nomi birinchi uchragan joyda havola bo‘ladi.
@@ -183,6 +190,24 @@ for (const [id, list] of Object.entries(data.curated)) {
   const related = list.filter(([target]) => ids[target]).map(([target, reason]) => ({ article: ids[target], reason }))
   await payload.update({ collection: 'articles', id: ids[id], locale: 'uz', data: { related, _status: 'published' } as never, context: { fixture: true } })
 }
+
+// Bosh sahifa tanlovi (V26 D.home va yakuniy DOM’dagi bloklar).
+const pick = (list: string[]) => list.map((id) => ids[id]).filter(Boolean)
+await payload.updateGlobal({
+  slug: 'homepage',
+  locale: 'uz',
+  data: {
+    lead: ids[data.home.hero],
+    latest: pick(data.home.latest.filter((id) => id !== data.home.hero)),
+    editorsPicks: pick(data.home.editors),
+    dossiers: ['islamic', 'digital', 'payments'].map((k) => topics[k]),
+    analysis: pick(data.home.analysis),
+    explainers: pick(data.home.practical),
+    followTopics: ['islamic', 'bnpl', 'ai'].map((k) => topics[k]),
+    timeline: { title: 'Raqamli biznes bankingi', items: pick(['business-feed', 'business', 'digital-journey']) },
+    _status: 'published',
+  } as never,
+})
 
 console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova.`)
 process.exit(0)
