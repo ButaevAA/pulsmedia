@@ -59,6 +59,7 @@ type V26Data = {
       method: string
     }
   >
+  editions: Array<{ id: string; date: string; kind: 'morning' | 'evening'; publishedAt: string; items: Array<{ articleId: string; title: string; summary: string; context: string }> }>
 }
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -218,6 +219,26 @@ for (const [key, id] of Object.entries(topics)) {
   await payload.update({ collection: 'topics', id, locale: 'uz', data: { excludedArticles } as never })
 }
 
+// Dayjest nashrlari (V26 D.editions): Tongi va Kechki Puls, har biri sanaga bog‘langan.
+let editions = 0
+for (const e of data.editions) {
+  const doc = {
+    kind: e.kind,
+    date: e.date,
+    publishedAt: e.publishedAt,
+    items: e.items.filter((i) => ids[i.articleId]).map((i) => ({ article: ids[i.articleId], title: i.title, summary: i.summary, context: i.context })),
+    translationStatus: 'ready',
+    publishException: { enabled: true, reason: 'V26 namunaviy nashri: faqat o‘zbekcha (test bazasi).' },
+    _status: 'published',
+  }
+  const found = await one(payload.find({ collection: 'digests', where: { edition: { equals: e.id } }, limit: 1, depth: 0, draft: true }))
+  // Mavjud band ID’lari saqlanadi: aks holda Payload yangi bandlarning lokal matnlarini yozmaydi.
+  if (found) doc.items.forEach((item, i) => Object.assign(item, found.items?.[i]?.id ? { id: found.items[i]!.id } : {}))
+  if (found) await payload.update({ collection: 'digests', id: found.id, locale: 'uz', data: doc as never, context: { fixture: true } })
+  else await payload.create({ collection: 'digests', locale: 'uz', data: doc as never, context: { fixture: true } })
+  editions++
+}
+
 // Bosh sahifa tanlovi (V26 D.home va yakuniy DOM’dagi bloklar).
 const pick = (list: string[]) => list.map((id) => ids[id]).filter(Boolean)
 await payload.updateGlobal({
@@ -275,5 +296,5 @@ for (const [index, ds] of Object.values(data.datasets).entries()) {
   else await payload.create({ collection: 'datasets', locale: 'uz', data: fields as never })
 }
 
-console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
+console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
 process.exit(0)

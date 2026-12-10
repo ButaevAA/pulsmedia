@@ -61,3 +61,23 @@ export function articleHref(locale: Locale, section: string | undefined, slug: s
   if (!section || !slug || !(SECTION_KEYS as readonly string[]).includes(section)) return href(locale)
   return href(locale, section as SectionKey, slug)
 }
+
+/** Dayjest nashrlari: Tongi Puls (ertalab) va Kechki Puls (kechqurun). */
+export const DIGEST_KINDS = ['morning', 'evening'] as const
+export type DigestKind = (typeof DIGEST_KINDS)[number]
+
+/** Dayjest turi URL bo‘lagi: /uz/dayjest/tongi/, /ru/daydzhest/utrenniy/, /en/digest/morning/. */
+export const digestKindSegments = {
+  morning: { uz: 'tongi', ru: 'utrenniy', en: 'morning' },
+  evening: { uz: 'kechki', ru: 'vecherniy', en: 'evening' },
+} as const satisfies Record<DigestKind, Record<Locale, string>>
+
+export function digestKindForSegment(locale: Locale, segment: string): DigestKind | undefined {
+  return DIGEST_KINDS.find((k) => digestKindSegments[k][locale] === segment)
+}
+
+/** Dayjest manzili: arxiv (/uz/dayjest/), tur bo‘yicha so‘nggi nashr (/uz/dayjest/tongi/) yoki aniq nashr (/uz/dayjest/tongi/2026-11-28/). */
+export function digestHref(locale: Locale, kind?: DigestKind, date?: string): string {
+  if (!kind) return href(locale, 'digest')
+  return href(locale, 'digest', digestKindSegments[kind][locale], ...(date ? [date] : []))
+}

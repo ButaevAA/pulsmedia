@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     articles: Article;
+    digests: Digest;
     authors: Author;
     topics: Topic;
     organizations: Organization;
@@ -85,6 +86,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    digests: DigestsSelect<false> | DigestsSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
@@ -564,6 +566,65 @@ export interface Organization {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests".
+ */
+export interface Digest {
+  id: number;
+  kind: 'morning' | 'evening';
+  /**
+   * YYYY-MM-DD, Toshkent vaqti bo‘yicha. Manzil: /uz/dayjest/tongi/2026-11-28/
+   */
+  date: string;
+  /**
+   * Tartib — saytdagi tartib. Sarlavha va qisqa mazmun shu nashr uchun yoziladi (material sarlavhasidan farq qilishi mumkin).
+   */
+  items?:
+    | {
+        article: number | Article;
+        title?: string | null;
+        summary?: string | null;
+        /**
+         * Masalan: “Ertalabki saralash.”
+         */
+        context?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.
+   */
+  translationStatus?: ('missing' | 'draft' | 'review' | 'ready') | null;
+  publishException?: {
+    enabled?: boolean | null;
+    reason?: string | null;
+  };
+  /**
+   * Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.
+   */
+  readiness?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Sana va turdan avtomatik: 2026-11-28-morning.
+   */
+  edition?: string | null;
+  publishedAt?: string | null;
+  /**
+   * Nashrga tayyorlik tekshiruvidan avtomatik.
+   */
+  liveLocales?: ('uz' | 'ru' | 'en')[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "datasets".
  */
 export interface Dataset {
@@ -761,6 +822,10 @@ export interface PayloadLockedDocument {
         value: number | Article;
       } | null)
     | ({
+        relationTo: 'digests';
+        value: number | Digest;
+      } | null)
+    | ({
         relationTo: 'authors';
         value: number | Author;
       } | null)
@@ -917,6 +982,37 @@ export interface ArticlesSelect<T extends boolean = true> {
   readingTime?: T;
   readingTimeOverride?: T;
   createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests_select".
+ */
+export interface DigestsSelect<T extends boolean = true> {
+  kind?: T;
+  date?: T;
+  items?:
+    | T
+    | {
+        article?: T;
+        title?: T;
+        summary?: T;
+        context?: T;
+        id?: T;
+      };
+  translationStatus?: T;
+  publishException?:
+    | T
+    | {
+        enabled?: T;
+        reason?: T;
+      };
+  readiness?: T;
+  edition?: T;
+  publishedAt?: T;
+  liveLocales?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1422,10 +1518,15 @@ export interface TaskSchedulePublish {
   input: {
     type?: ('publish' | 'unpublish') | null;
     locale?: string | null;
-    doc?: {
-      relationTo: 'articles';
-      value: number | Article;
-    } | null;
+    doc?:
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null)
+      | ({
+          relationTo: 'digests';
+          value: number | Digest;
+        } | null);
     global?: string | null;
     user?: {
       relationTo: 'users';
