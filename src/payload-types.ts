@@ -71,6 +71,7 @@ export interface Config {
     authors: Author;
     topics: Topic;
     organizations: Organization;
+    datasets: Dataset;
     sections: Section;
     media: Media;
     redirects: Redirect;
@@ -87,6 +88,7 @@ export interface Config {
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    datasets: DatasetsSelect<false> | DatasetsSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -562,6 +564,72 @@ export interface Organization {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "datasets".
+ */
+export interface Dataset {
+  id: number;
+  name: string;
+  /**
+   * ASCII, barcha tillarda bir xil: /uz/data/<slug>/
+   */
+  slug: string;
+  description?: string | null;
+  /**
+   * Masalan: mlrd so‘m; indeks · 2023 = 100
+   */
+  unit: string;
+  /**
+   * Bo‘sh bo‘lsa “Qo‘llanmaydi”.
+   */
+  currency?: string | null;
+  periodType: 'year' | 'quarter' | 'month';
+  standard?: string | null;
+  /**
+   * Eskidan yangiga: 2023, 2024… Har qatordagi qiymatlar shu tartibda.
+   */
+  periods: {
+    label: string;
+    id?: string | null;
+  }[];
+  series: {
+    organization: number | Organization;
+    /**
+     * Davrlar soni va tartibida.
+     */
+    values: number[];
+    color: string;
+    id?: string | null;
+  }[];
+  method?: string | null;
+  /**
+   * Belgilansa, CSV va schema.org tavsifida haqiqiy ko‘rsatkich emasligi aytiladi.
+   */
+  isSample?: boolean | null;
+  sourceDocument?: {
+    title?: string | null;
+    date?: string | null;
+    /**
+     * Masalan: Ichki hujjat
+     */
+    status?: string | null;
+    /**
+     * Bo‘sh bo‘lsa sarlavha havolasiz chiqadi.
+     */
+    url?: string | null;
+  };
+  articles?: (number | Article)[] | null;
+  dataUpdatedAt: string;
+  /**
+   * Kichigi birinchi; birinchisi /data/ sahifasida standart.
+   */
+  order?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -703,6 +771,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'organizations';
         value: number | Organization;
+      } | null)
+    | ({
+        relationTo: 'datasets';
+        value: number | Dataset;
       } | null)
     | ({
         relationTo: 'sections';
@@ -932,6 +1004,50 @@ export interface OrganizationsSelect<T extends boolean = true> {
   profile?: T;
   logo?: T;
   website?: T;
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "datasets_select".
+ */
+export interface DatasetsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  unit?: T;
+  currency?: T;
+  periodType?: T;
+  standard?: T;
+  periods?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  series?:
+    | T
+    | {
+        organization?: T;
+        values?: T;
+        color?: T;
+        id?: T;
+      };
+  method?: T;
+  isSample?: T;
+  sourceDocument?:
+    | T
+    | {
+        title?: T;
+        date?: T;
+        status?: T;
+        url?: T;
+      };
+  articles?: T;
+  dataUpdatedAt?: T;
+  order?: T;
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;

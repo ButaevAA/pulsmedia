@@ -39,6 +39,26 @@ type V26Data = {
   home: { hero: string; latest: string[]; editors: string[]; analysis: string[]; practical: string[] }
   companies: Record<string, { name: string; desc?: string; articles: string[] }>
   curated: Record<string, Array<[string, string]>>
+  entities: Record<string, { name: string; type: string }>
+  documents: Record<string, { title: string; date: string; status: string }>
+  datasets: Record<
+    string,
+    {
+      id: string
+      name: string
+      description: string
+      unit: string
+      currency: string | null
+      periodType: string
+      standard: string
+      years: string[]
+      updatedAt: string
+      docId?: string
+      series: Array<{ entity: string; values: number[]; color: string }>
+      articleIds: string[]
+      method: string
+    }
+  >
 }
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -216,5 +236,44 @@ await payload.updateGlobal({
   } as never,
 })
 
-console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova.`)
+// Puls Data (V26 D.datasets). Qatorlardagi shartli tashkilotlar (V26 D.entities: bank-a, bank-b,
+// payment-c) — V26 yakuniy DOM’idagi nom bilan (p11 “Namuna” so‘zini olib tashlaydi). Qiymatlar sun’iy:
+// isSample belgisi CSV va schema.org tavsifida buni aytadi.
+const ENTITY_TYPE: Record<string, string> = { Bank: 'bank', 'To‘lov servisi': 'payments' }
+const entityOrg: Record<string, number> = {}
+for (const ds of Object.values(data.datasets)) {
+  for (const s of ds.series) {
+    if (entityOrg[s.entity]) continue
+    const e = data.entities[s.entity]
+    const found = await one(payload.find({ collection: 'organizations', where: { slug: { equals: s.entity } }, limit: 1, depth: 0 }))
+    entityOrg[s.entity] = found
+      ? found.id
+      : (await payload.create({ collection: 'organizations', locale: 'uz', data: { slug: s.entity, name: e.name.replace(/^Namuna\s+/, ''), type: ENTITY_TYPE[e.type] ?? 'bank' } as never })).id
+  }
+}
+for (const [index, ds] of Object.values(data.datasets).entries()) {
+  const doc = ds.docId ? data.documents[ds.docId] : undefined
+  const fields = {
+    name: ds.name,
+    slug: ds.id,
+    description: ds.description,
+    unit: ds.unit,
+    currency: ds.currency,
+    periodType: ds.periodType,
+    standard: ds.standard,
+    periods: ds.years.map((label) => ({ label })),
+    series: ds.series.map((s) => ({ organization: entityOrg[s.entity], values: s.values, color: s.color })),
+    method: ds.method,
+    isSample: true,
+    sourceDocument: doc ? { title: doc.title, date: doc.date, status: doc.status } : {},
+    articles: ds.articleIds.map((id) => ids[id]).filter(Boolean),
+    dataUpdatedAt: ds.updatedAt,
+    order: index,
+  }
+  const found = await one(payload.find({ collection: 'datasets', where: { slug: { equals: ds.id } }, limit: 1, depth: 0 }))
+  if (found) await payload.update({ collection: 'datasets', id: found.id, locale: 'uz', data: fields as never })
+  else await payload.create({ collection: 'datasets', locale: 'uz', data: fields as never })
+}
+
+console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
 process.exit(0)

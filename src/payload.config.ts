@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
 import { Authors } from './collections/Authors'
+import { Datasets } from './collections/Datasets'
 import { Media } from './collections/Media'
 import { Organizations } from './collections/Organizations'
 import { Redirects } from './collections/Redirects'
@@ -43,7 +44,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Authors, Topics, Organizations, Sections, Media, Redirects, Users],
+  collections: [Articles, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users],
   globals: [Homepage, SiteSettings],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.

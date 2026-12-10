@@ -94,7 +94,7 @@ export function HomeView({ locale, data, today }: { locale: Locale; data: HomeDa
           <h2 style={{ marginTop: 8 }}>{h.dataTitle}</h2>
           <p>{h.dataText}</p>
           <div className="v5-space">
-            <PulsDataChart />
+            <PulsDataChart locale={locale} />
           </div>
           <div className="v5-space">
             <Link className="v5-btn" href={href(locale, 'data')}>
