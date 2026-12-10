@@ -10,6 +10,7 @@ import { MainNav } from './MainNav'
 import { Masthead } from './Masthead'
 import { ShellRoot } from './ShellRoot'
 import { SiteFooter } from './SiteFooter'
+import { VisitStamp } from '../reader/VisitStamp'
 import '@/styles/v26/index.css'
 import '@/styles/site/lang.css'
 import '@/styles/site/article.css'
@@ -39,6 +40,7 @@ export async function SiteFrame({ locale, children }: { locale: Locale; children
           </main>
           <SiteFooter locale={locale} t={t} />
           <div id="v5-toast" className="v5-toast" role="status" aria-live="polite" hidden />
+          <VisitStamp />
         </ShellRoot>
       </body>
     </html>

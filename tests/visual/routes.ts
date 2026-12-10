@@ -9,6 +9,8 @@ export type VisualRoute = {
   site: string | null
   /** V26 kartalari ma’lumot tartibida; sayt eng yangisini birinchi ko‘rsatadi — etalon shunga saralanadi. */
   sortCards?: boolean
+  /** Sahifani bir marta qayta yuklab solishtirish (etalon ham shunday olinadi: V26 “avvalgi tashrif”ni ko‘rsatadi). */
+  reload?: boolean
 }
 
 export const visualRoutes: VisualRoute[] = [
@@ -27,9 +29,9 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'currency-usd', v26: '#/currency/usd', site: null },
   { name: 'digest-morning', v26: '#/digest/morning/2026-11-28', site: null },
   { name: 'digest-archive', v26: '#/digest-archive', site: null },
-  { name: 'search', v26: '#/search', site: null },
-  { name: 'saved', v26: '#/saved', site: null },
-  { name: 'mypuls', v26: '#/mypuls', site: null },
+  { name: 'search', v26: '#/search', site: '/uz/qidiruv/' },
+  { name: 'saved', v26: '#/saved', site: '/uz/saqlanganlar/' },
+  { name: 'mypuls', v26: '#/mypuls', site: '/uz/mening-pulsim/', reload: true },
   { name: 'author-founder', v26: '#/author/founder', site: '/uz/authors/abdulla-butaev/' },
   { name: 'premium', v26: '#/premium', site: null },
   { name: 'about', v26: '#/about', site: null },
