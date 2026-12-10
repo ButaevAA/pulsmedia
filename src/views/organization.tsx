@@ -1,14 +1,334 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { cache } from 'react'
 
-import type { Locale } from '@/lib/i18n'
+import { lexicalChildren, renderNodes } from '@/components/article/RichText'
+import { SaveButton } from '@/components/article/SaveButton'
+import { CardShare } from '@/components/article/ShareBar'
+import { CardMeta, SITE, StoryCard, cardShareLabels, saveLabels } from '@/components/cards/StoryCard'
+import { FollowButton } from '@/components/home/FollowButton'
+import { OrgTabs, type OrgTab } from '@/components/org/OrgTabs'
+import { isLiveIn, payloadClient, sectionOf } from '@/lib/articles'
+import { formatLabels, getArticleDictionary, type ArticleDictionary } from '@/lib/dict-article'
+import { getHomeDictionary } from '@/lib/dict-home'
+import { getOrgDictionary } from '@/lib/dict-org'
+import { formatDate, publishedStamp } from '@/lib/format'
+import { locales, type Locale } from '@/lib/i18n'
+import { articleHref, href } from '@/lib/routes'
+import type { Article, Organization, Topic } from '@/payload-types'
 
 import type { SlugViewProps } from './types'
 
-/** Tashkilot sahifasi (V26 #/bank/:id). Hali qurilmagan: null → 404. */
-export async function metadata(_locale: Locale, _slug: string): Promise<Metadata | null> {
-  return null
+/** Tashkilot sahifasidagi materiallar chegarasi (V26 da hammasi; xavfsiz yuqori chegara). */
+const MAX_ITEMS = 100
+
+const rel = <T,>(x: unknown) => (x && typeof x === 'object' ? (x as T) : null)
+
+/**
+ * Tashkilot shu tilda. Nom — atoqli ot: shu tilda kiritilmagan bo‘lsa o‘zbekchasi olinadi
+ * (tavsif va boshqa matnlar boshqa tildan to‘ldirilmaydi).
+ */
+const getOrganization = cache(async (locale: Locale, slug: string) => {
+  const payload = await payloadClient()
+  const res = await payload.find({ collection: 'organizations', locale, depth: 2, limit: 1, where: { slug: { equals: slug } } })
+  const org = res.docs[0]
+  if (!org) return null
+  if (!org.name && locale !== 'uz') {
+    const uz = await payload.findByID({ collection: 'organizations', id: org.id, locale: 'uz', depth: 0 })
+    if (!uz.name) return null
+    return { ...org, name: uz.name }
+  }
+  return org.name ? org : null
+})
+
+/** V26 A.filter(a => a.entity === id).sort(yangisi birinchi): shu tilda nashr qilingan, tashkilotga bog‘langan materiallar. */
+const getOrganizationArticles = cache(async (locale: Locale, orgId: number) => {
+  const payload = await payloadClient()
+  const res = await payload.find({
+    collection: 'articles',
+    locale,
+    depth: 1,
+    limit: MAX_ITEMS,
+    sort: ['-publishedAt', 'id'],
+    where: { and: [{ _status: { equals: 'published' } }, { liveLocales: { in: [locale] } }, { organizations: { in: [orgId] } }] },
+  })
+  return res.docs.filter((a) => isLiveIn(a, locale))
+})
+
+const pathOf = (a: Article, locale: Locale) => articleHref(locale, sectionOf(a)?.key, a.slug)
+const day = (value: string | null | undefined, locale: Locale) => (value ? formatDate(new Date(value), locale) : '')
+
+/** Barqaror JSON-LD @id (tilga bog‘liq emas), nashr va asoschi ID’lari uslubida. */
+const orgJsonLdId = (o: Organization) => `${SITE}/#organization-${o.slug}`
+
+const SCHEMA_TYPE: Record<string, string> = { bank: 'BankOrCreditUnion', regulator: 'GovernmentOrganization' }
+
+function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]) {
+  const url = SITE + href(locale, 'organization', o.slug)
+  const aliases = (o.aliases ?? []).map((x) => x.value).filter((v) => v && v !== o.name && v !== o.slug)
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: o.name,
+        inLanguage: locale,
+        isPartOf: { '@id': `${SITE}/#website` },
+        about: { '@id': orgJsonLdId(o) },
+        ...(articles.length
+          ? { mainEntity: { '@type': 'ItemList', itemListElement: articles.slice(0, 10).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pathOf(a, locale), name: a.title })) } }
+          : {}),
+      },
+      {
+        '@type': SCHEMA_TYPE[o.type] ?? 'Organization',
+        '@id': orgJsonLdId(o),
+        name: o.name,
+        ...(o.description ? { description: o.description } : {}),
+        ...(aliases.length ? { alternateName: aliases } : {}),
+        ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
+      },
+    ],
+  }
 }
 
-export async function View(_props: SlugViewProps) {
-  return null
+/** V26 rowLink(title, desc, url, tag). Havola bo‘lmasa sarlavha oddiy matn. */
+function RowLink({ title, desc, url, tag, external = false }: { title: string; desc?: string | null; url?: string | null; tag?: string | null; external?: boolean }) {
+  return (
+    <article className="v6-result">
+      {tag ? <span className="v5-genre">{tag}</span> : null}
+      <h3>
+        {url ? (
+          external ? (
+            <a href={url} target="_blank" rel="noopener noreferrer">
+              {title}
+            </a>
+          ) : (
+            <Link href={url}>{title}</Link>
+          )
+        ) : (
+          title
+        )}
+      </h3>
+      <p>{desc}</p>
+    </article>
+  )
+}
+
+/** V26 newsrow(a) + p24Metadata. */
+function NewsRow({ article: a, locale, t }: { article: Article; locale: Locale; t: ArticleDictionary }) {
+  const path = pathOf(a, locale)
+  const id = String(a.id)
+  return (
+    <article className="v5-newsrow" data-card-id={id}>
+      <div className="v5-genre">
+        {sectionOf(a)?.name} · {formatLabels[a.format ?? 'news']?.[locale] ?? ''}
+      </div>
+      <h3>
+        <Link href={path}>{a.title}</Link>
+      </h3>
+      <div className="v5-newsrow-meta">
+        <CardMeta article={a} locale={locale} t={t} />
+        <div className="v5-actions">
+          <SaveButton id={id} small labels={saveLabels(t)} />
+          <CardShare id={id} url={SITE + path} title={a.title ?? ''} labels={cardShareLabels(t)} />
+        </div>
+      </div>
+    </article>
+  )
+}
+
+export async function metadata(locale: Locale, slug: string): Promise<Metadata | null> {
+  const o = await getOrganization(locale, slug)
+  if (!o) return null
+  const d = getOrgDictionary(locale)
+  const path = href(locale, 'organization', o.slug)
+  // hreflang: faqat nomi shu tilda kiritilgan variantlar (nom boshqa tildan olingan sahifa tarjima hisoblanmaydi).
+  const payload = await payloadClient()
+  const all = await payload.findByID({ collection: 'organizations', id: o.id, locale: 'all', depth: 0 })
+  const names = (all.name ?? {}) as unknown as Partial<Record<Locale, string>>
+  const ready = locales.filter((l) => names[l])
+  return {
+    title: o.seoTitle || d.seoTitle(o.name),
+    description: o.seoDescription || o.description || undefined,
+    alternates: {
+      canonical: path,
+      languages: Object.fromEntries([...ready.map((l) => [l, href(l, 'organization', o.slug)]), ...(ready.includes('uz') ? [['x-default', href('uz', 'organization', o.slug)]] : [])]),
+    },
+    robots: names[locale] ? undefined : { index: false },
+    openGraph: { type: 'website', url: path, title: o.name },
+  }
+}
+
+/** Tashkilot sahifasi (V26 #/bank/:id, yakuniy bank() + p-yamoqlari). */
+export async function View({ locale, slug }: SlugViewProps) {
+  const o = await getOrganization(locale, slug)
+  if (!o) return null
+  const d = getOrgDictionary(locale)
+  const t = getArticleDictionary(locale)
+  const h = getHomeDictionary(locale)
+  const items = await getOrganizationArticles(locale, o.id)
+  const topics = (o.topics ?? []).map((x) => rel<Topic>(x)).filter((x): x is Topic => !!x?.name && !!x.slug)
+  const products = (o.products ?? []).filter((p) => p.name)
+  const datasets = (o.datasets ?? []).filter((x) => x.name)
+  const documents = (o.documents ?? []).filter((x) => x.title)
+  const profileNodes = lexicalChildren(o.profile)
+
+  const productRows = products.map((p) => {
+    const article = rel<Article>(p.article)
+    const url = article?.slug && isLiveIn(article, locale) ? pathOf(article, locale) : p.url || null
+    return <RowLink key={p.id} title={p.name} desc={p.description} url={url} tag={p.category} external={!article && !!p.url} />
+  })
+  const datasetRows = datasets.map((x) => (
+    <RowLink
+      key={x.id}
+      title={x.name}
+      desc={x.meta}
+      url={x.datasetKey ? `${href(locale, 'data')}?${new URLSearchParams({ dataset: x.datasetKey, entities: o.slug })}` : href(locale, 'data')}
+      tag={d.dataTag}
+    />
+  ))
+  const documentRows = documents.map((x) => (
+    <RowLink key={x.id} title={x.title} desc={[day(x.date, locale), x.status].filter(Boolean).join(' · ')} url={x.url} tag={d.documentTag} external />
+  ))
+
+  const overview = (
+    <>
+      <div className="v5-two">
+        <section className="v5-panel">
+          <h2>{d.profile}</h2>
+          {o.description ? <p>{o.description}</p> : null}
+          {profileNodes.length ? <div className="v5-read-body">{renderNodes(profileNodes)}</div> : null}
+          <dl className="v6-kv">
+            <div>
+              <dt>{d.orgType}</dt>
+              <dd>{d.types[o.type] ?? o.type}</dd>
+            </div>
+            <div>
+              <dt>{d.status}</dt>
+              <dd>{o.status || d.statusDefault}</dd>
+            </div>
+            {o.website ? (
+              <div>
+                <dt>{d.website}</dt>
+                <dd>
+                  <a href={o.website} target="_blank" rel="noopener noreferrer">
+                    {o.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
+            <div>
+              <dt>{d.updated}</dt>
+              <dd>{day(o.profileUpdatedAt || o.updatedAt, locale)}</dd>
+            </div>
+          </dl>
+          {topics.length ? (
+            <div className="v5-topicchips">
+              {topics.map((x) => (
+                <Link key={x.id} className="v5-topicchip" href={href(locale, 'topic', x.slug)}>
+                  {x.name}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+        </section>
+        {productRows.length || datasetRows.length ? (
+          <section>
+            {productRows.length ? (
+              <>
+                <h2>{d.products}</h2>
+                {productRows}
+              </>
+            ) : null}
+            {datasetRows.length ? (
+              <>
+                <h2 className={productRows.length ? 'v6-space' : undefined}>{d.figures}</h2>
+                {datasetRows}
+              </>
+            ) : null}
+          </section>
+        ) : null}
+      </div>
+      <section className="v5-block">
+        <h2>{d.latest}</h2>
+        {items.length ? items.slice(0, 3).map((a) => <NewsRow key={a.id} article={a} locale={locale} t={t} />) : <p className="v5-sub">{d.noArticles}</p>}
+      </section>
+    </>
+  )
+
+  // V26 timeline(items.slice(0, 6)): eski → yangi.
+  const changes = [...items.slice(0, 6)].reverse()
+  const candidates: (OrgTab | null)[] = [
+    { key: 'overview', label: d.tabs.overview, panel: overview },
+    items.length
+      ? {
+          key: 'news',
+          label: d.tabs.news,
+          panel: (
+            <div className="v5-cards">
+              {items.map((a) => (
+                <StoryCard key={a.id} article={a} locale={locale} t={t} />
+              ))}
+            </div>
+          ),
+        }
+      : null,
+    productRows.length ? { key: 'products', label: d.tabs.products, panel: productRows } : null,
+    datasetRows.length
+      ? {
+          key: 'data',
+          label: d.tabs.data,
+          panel: (
+            <>
+              {datasetRows}
+              <p className="v5-sub v6-space">{d.dataNote}</p>
+            </>
+          ),
+        }
+      : null,
+    documentRows.length ? { key: 'documents', label: d.tabs.documents, panel: documentRows } : null,
+    changes.length
+      ? {
+          key: 'changes',
+          label: d.tabs.changes,
+          panel: (
+            <div className="v5-timeline">
+              {changes.map((a, i) => {
+                const stamp = publishedStamp(a.publishedAt, locale, !!a.dateOnly)
+                return (
+                  <article key={a.id} className="v5-timeline-item">
+                    <time dateTime={stamp?.dateTime}>
+                      {i === 0 ? d.timelineFirst : d.timelineNext} · {stamp?.text}
+                    </time>
+                    <h3>
+                      <Link href={pathOf(a, locale)}>{a.title}</Link>
+                    </h3>
+                    <p>{a.lead}</p>
+                  </article>
+                )
+              })}
+            </div>
+          ),
+        }
+      : null,
+  ]
+  const tabs = candidates.filter((x): x is OrgTab => !!x)
+
+  const ld = JSON.stringify(organizationJsonLd(o, locale, items)).replace(/</g, '\\u003c')
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <div className="v5-pagehead">
+        <div>
+          <div className="v5-kicker">{d.kicker}</div>
+          <h1>{o.name}</h1>
+          <p>{o.description}</p>
+        </div>
+        <FollowButton type="organization" id={String(o.id)} labels={h} />
+      </div>
+      <OrgTabs label={d.tabsLabel} tabs={tabs} />
+    </>
+  )
 }

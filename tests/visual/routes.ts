@@ -24,7 +24,7 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'article', v26: '#/article/banklar-kiberxavfsizligi-talablari-loyihasi', site: '/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/' },
   { name: 'topics', v26: '#/topics', site: '/uz/mavzular/' },
   { name: 'topic-islamic', v26: '#/topic/islamic', site: '/uz/mavzu/islomiy-moliya/' },
-  { name: 'bank-a', v26: '#/bank/bank-a', site: null },
+  { name: 'bank-a', v26: '#/bank/bank-a', site: '/uz/tashkilot/bank-a/' },
   { name: 'data', v26: '#/data', site: '/uz/data/' },
   { name: 'currency-usd', v26: '#/currency/usd', site: '/uz/valyuta/usd/' },
   { name: 'digest-morning', v26: '#/digest/morning/2026-11-28', site: '/uz/dayjest/tongi/2026-11-28/' },
@@ -34,8 +34,8 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'saved', v26: '#/saved', site: '/uz/saqlanganlar/' },
   { name: 'mypuls', v26: '#/mypuls', site: '/uz/mening-pulsim/', reload: true },
   { name: 'author-founder', v26: '#/author/founder', site: '/uz/authors/abdulla-butaev/' },
-  { name: 'premium', v26: '#/premium', site: null },
-  { name: 'about', v26: '#/about', site: null },
+  { name: 'premium', v26: '#/premium', site: '/uz/premium/', sortCards: true },
+  { name: 'about', v26: '#/about', site: '/uz/haqida/' },
   { name: 'not-found', v26: '#/xyz', site: '/uz/xyz/' },
 ]
 

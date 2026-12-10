@@ -27,6 +27,7 @@ type V26Article = {
   time?: string
   publishedAt: string
   author?: string
+  entity?: string
   premium?: boolean
   sourceName?: string
   sourceUrl?: string
@@ -39,7 +40,8 @@ type V26Data = {
   home: { hero: string; latest: string[]; editors: string[]; analysis: string[]; practical: string[] }
   companies: Record<string, { name: string; desc?: string; articles: string[] }>
   curated: Record<string, Array<[string, string]>>
-  entities: Record<string, { name: string; type: string }>
+  entities: Record<string, { name: string; type: string; description: string; topics: string[]; aliases?: string[]; isReal?: boolean; productIds: string[]; documentIds: string[]; datasetIds: string[] }>
+  products: Record<string, { name: string; type: string; desc: string; articleIds?: string[] }>
   documents: Record<string, { title: string; date: string; status: string }>
   datasets: Record<
     string,
@@ -134,6 +136,27 @@ for (const [key, c] of Object.entries(data.companies)) {
   organizations[key] = found ? found.id : (await payload.create({ collection: 'organizations', locale: 'uz', data: { slug: key, name: c.name, type: ORG_TYPE[key] ?? 'international' } as never })).id
 }
 
+// Namuna tashkilot (V26 D.entities → #/bank/:id). Yakuniy DOM’da “Namuna” so‘zi olib tashlangan (V26 p-yamoqlari).
+// Faqat bank-a: V26 da mavzu va maqola teglari faqat P18_COMPANIES dan olinadi; boshqa namunalar ulansa,
+// ular V26 da yo‘q teglarni (masalan, Islomiy moliya dossyesida “Bank B”) keltirib chiqaradi.
+const SEEDED_ENTITIES = ['bank-a']
+const ENTITY_TYPE: Record<string, string> = { Bank: 'bank', 'To‘lov servisi': 'payments' }
+const unsample = (t: string) => t.replace(/^Namuna /, '').replace(/ namuna /g, ' ')
+const entityOrgs: Record<string, number> = {}
+for (const [key, e] of Object.entries(data.entities)) {
+  if (e.isReal || !SEEDED_ENTITIES.includes(key)) continue
+  const found = await one(payload.find({ collection: 'organizations', where: { slug: { equals: key } }, limit: 1, depth: 0 }))
+  const base = { name: unsample(e.name), description: unsample(e.description), type: ENTITY_TYPE[e.type] ?? 'bank', aliases: (e.aliases ?? []).map((value) => ({ value })) }
+  entityOrgs[key] = found
+    ? (await payload.update({ collection: 'organizations', id: found.id, locale: 'uz', data: base as never })).id
+    : (await payload.create({ collection: 'organizations', locale: 'uz', data: { slug: key, ...base } as never })).id
+}
+// P18 kompaniyalari uchun qisqa tavsif (bo‘sh bo‘lsa).
+for (const [key, c] of Object.entries(data.companies)) {
+  const org = await payload.findByID({ collection: 'organizations', id: organizations[key], locale: 'uz', depth: 0 })
+  if (!org.description && c.desc) await payload.update({ collection: 'organizations', id: org.id, locale: 'uz', data: { description: c.desc } as never })
+}
+
 // Matn: V26 p12body qoidasi — manba nomi birinchi uchragan joyda havola bo‘ladi.
 const text = (t: string) => ({ type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' })
 const link = (t: string, url: string) => ({
@@ -188,7 +211,8 @@ for (const a of data.articles) {
     topics: a.topics.map((t) => topics[t]).filter(Boolean),
     organizations: Object.entries(data.companies)
       .filter(([, c]) => c.articles.includes(a.id))
-      .map(([k]) => organizations[k]),
+      .map(([k]) => organizations[k])
+      .concat(a.entity && entityOrgs[a.entity] ? [entityOrgs[a.entity]] : []),
     authors: [a.author === 'founder' ? founder.id : editorial.id],
     sources: source ? [{ name: source.name, url: source.url }] : [],
     isPremium: !!a.premium,
@@ -211,6 +235,32 @@ for (const [id, list] of Object.entries(data.curated)) {
   if (!ids[id]) continue
   const related = list.filter(([target]) => ids[target]).map(([target, reason]) => ({ article: ids[target], reason }))
   await payload.update({ collection: 'articles', id: ids[id], locale: 'uz', data: { related, _status: 'published' } as never, context: { fixture: true } })
+}
+
+// Namuna tashkilot profili: mavzular, mahsulotlar, raqamlar, hujjatlar (V26 bank() → overview/products/data/documents).
+for (const [key, id] of Object.entries(entityOrgs)) {
+  const e = data.entities[key]
+  await payload.update({
+    collection: 'organizations',
+    id,
+    locale: 'uz',
+    data: {
+      profileUpdatedAt: '2026-11-28T12:00:00+05:00',
+      topics: e.topics.map((t) => topics[t]).filter(Boolean),
+      products: e.productIds
+        .map((pid) => data.products[pid])
+        .filter(Boolean)
+        .map((x) => ({ name: x.name, category: x.type, description: x.desc, article: x.articleIds?.map((aid) => ids[aid]).find(Boolean) })),
+      datasets: e.datasetIds
+        .map((did) => [did, data.datasets[did]] as const)
+        .filter(([, x]) => x)
+        .map(([did, x]) => ({ name: x.name, meta: `${x.unit} · ${x.years[0]}–${x.years.at(-1)}`, datasetKey: did })),
+      documents: e.documentIds
+        .map((did) => data.documents[did])
+        .filter(Boolean)
+        .map((x) => ({ title: x.title, date: `${x.date}T12:00:00+05:00`, status: x.status })),
+    } as never,
+  })
 }
 
 // Mavzu dossyesi (V26 p18Hub → p18Pool): arxiv qaydlari (archive-*) mavzu sahifasida ko‘rinmaydi.
@@ -260,7 +310,6 @@ await payload.updateGlobal({
 // Puls Data (V26 D.datasets). Qatorlardagi shartli tashkilotlar (V26 D.entities: bank-a, bank-b,
 // payment-c) — V26 yakuniy DOM’idagi nom bilan (p11 “Namuna” so‘zini olib tashlaydi). Qiymatlar sun’iy:
 // isSample belgisi CSV va schema.org tavsifida buni aytadi.
-const ENTITY_TYPE: Record<string, string> = { Bank: 'bank', 'To‘lov servisi': 'payments' }
 const entityOrg: Record<string, number> = {}
 for (const ds of Object.values(data.datasets)) {
   for (const s of ds.series) {
@@ -295,6 +344,164 @@ for (const [index, ds] of Object.values(data.datasets).entries()) {
   if (found) await payload.update({ collection: 'datasets', id: found.id, locale: 'uz', data: fields as never })
   else await payload.create({ collection: 'datasets', locale: 'uz', data: fields as never })
 }
+
+// “Puls haqida” va Premium sahifalari (V26 #/about, #/premium yakuniy DOM). Uch tilda: ru/en — tabiiy tarjima.
+// Massiv qatorlari tillar orasida umumiy: avval uz yoziladi, so‘ng ru/en o‘sha qator ID’lari bilan.
+type Tree = { [k: string]: unknown }
+function withIds(base: unknown, next: unknown): unknown {
+  if (Array.isArray(next)) return next.map((row, i) => withIds((base as unknown[] | undefined)?.[i], row))
+  if (next && typeof next === 'object') {
+    const out: Tree = {}
+    const b = (base ?? {}) as Tree
+    if (b.id) out.id = b.id
+    for (const [k, v] of Object.entries(next as Tree)) out[k] = withIds(b[k], v)
+    return out
+  }
+  return next
+}
+async function seedGlobal(slug: 'about-page' | 'premium-page', byLocale: Record<'uz' | 'ru' | 'en', Tree>) {
+  await payload.updateGlobal({ slug, locale: 'uz', data: byLocale.uz as never })
+  const base = await payload.findGlobal({ slug, locale: 'uz', depth: 0 })
+  for (const locale of ['ru', 'en'] as const) await payload.updateGlobal({ slug, locale, data: withIds(base, byLocale[locale]) as never })
+}
+
+const p = (texts: string[]) => texts.map((text) => ({ text }))
+await seedGlobal('about-page', {
+  uz: {
+    title: 'Puls haqida',
+    lead: 'Banklar, fintex va iqtisodiyot — fakt, kontekst va ta’sir bilan.',
+    showFounder: true,
+    paragraphs: p([
+      'Puls moliyaviy axborotni sodda tushuntirish, voqealarni asl manbaga bog‘lash va mavzularni davomiy kuzatish uchun yaratilmoqda.',
+      'pulsnotes.uz ochiq media, Puls App esa ichki tahririyat ish muhiti sifatida ajratilgan.',
+    ]),
+  },
+  ru: {
+    title: 'О Puls',
+    lead: 'Банки, финтех и экономика — факты, контекст и влияние.',
+    paragraphs: p([
+      'Puls создаётся, чтобы просто объяснять финансовую информацию, связывать события с первоисточником и последовательно следить за темами.',
+      'pulsnotes.uz — открытое медиа, а Puls App — отдельная внутренняя рабочая среда редакции.',
+    ]),
+  },
+  en: {
+    title: 'About Puls',
+    lead: 'Banks, fintech and the economy — with facts, context and impact.',
+    paragraphs: p([
+      'Puls is being built to explain financial information simply, link events to their original source and follow topics over time.',
+      'pulsnotes.uz is the open publication; Puls App is a separate internal newsroom workspace.',
+    ]),
+  },
+})
+
+const banking = await mediaFor('banking')
+const premiumLinks = (l: 'uz' | 'ru' | 'en') => {
+  const seg = { uz: ['dayjest', 'mavzu', 'tashkilot'], ru: ['daydzhest', 'tema', 'organizatsiya'], en: ['digest', 'topic', 'organization'] }[l]
+  return [`/${l}/${seg[0]}/`, `/${l}/${seg[1]}/islomiy-moliya/`, `/${l}/${seg[2]}/bank-a/`, `/${l}/data/?dataset=bank-assets`]
+}
+const premiumContent = (
+  l: 'uz' | 'ru' | 'en',
+  t: { title: string; lead: string; productsTitle: string; products: [string, string][]; plansTitle: string; plansLead: string; plans: [string, string, string[]][]; note: string; materialsTitle: string; compareTitle: string; compareFirstColumn: string; rows: [string, string[]][] },
+): Tree => ({
+  title: t.title,
+  lead: t.lead,
+  ...(l === 'uz' ? { image: banking } : {}),
+  productsTitle: t.productsTitle,
+  products: t.products.map(([title, text], i) => ({ title, text, link: premiumLinks(l)[i] })),
+  plansTitle: t.plansTitle,
+  plansLead: t.plansLead,
+  plans: t.plans.map(([name, text, features], i) => ({ name, text, features: p(features), note: t.note, ...(l === 'uz' ? { featured: i === 1 } : {}) })),
+  materialsTitle: t.materialsTitle,
+  compareTitle: t.compareTitle,
+  compareFirstColumn: t.compareFirstColumn,
+  compareRows: t.rows.map(([label, values]) => ({ label, values: p(values) })),
+})
+await seedGlobal('premium-page', {
+  uz: premiumContent('uz', {
+    title: 'Qarorlar uchun chuqurroq kontekst.',
+    lead: 'Hisobot, kuzatuv va ma’lumotlar — professional o‘quvchining ish jarayoni uchun.',
+    productsTitle: 'Mahsulot',
+    products: [
+      ['Haftalik bank bozori sharhi', 'Hafta ichidagi o‘zgarishlar, taqqoslash va manbalar.'],
+      ['Regulyator o‘zgarishlari kuzatuvi', 'Hujjat maqomi, vaqt chizig‘i va tegishli mavzular.'],
+      ['Chuqur kompaniya tahlili', 'Tashkilot, mahsulotlar, raqamlar va cheklovlar.'],
+      ['Manbali taqqoslash va eksport', 'Davr va birlik bilan jadval hamda CSV.'],
+    ],
+    plansTitle: 'Puls Premium',
+    plansLead: 'Professional tahlillar, sektor hisobotlari va kuzatuvlar.',
+    plans: [
+      ['Individual', 'Chuqur materiallarni muntazam o‘qish.', ['Premium tahlillar', 'Saqlash va mavzu kuzatuvi', 'Maxsus dayjestlar']],
+      ['Jamoa', 'Jamoa uchun umumiy axborot maydoni.', ['Jamoaviy foydalanish modeli', 'Sektor kuzatuvlari', 'Maxsus hisobotlar']],
+      ['Data', 'Moliyaviy ma’lumot bilan ishlash.', ['Tarixiy qatorlar', 'Taqqoslash va metodologiya', 'CSV eksport']],
+    ],
+    note: 'Narx va ishga tushish sanasi keyin e’lon qilinadi.',
+    materialsTitle: 'Premium materiallar',
+    compareTitle: 'Paketlar o‘rtasidagi farq',
+    compareFirstColumn: 'Imkoniyat',
+    rows: [
+      ['Chuqur tahlillar', ['Shaxsiy o‘qish', 'Jamoaviy foydalanish', 'Data bilan bog‘liq tahlil']],
+      ['Asosiy mahsulot', ['Sharh va kuzatuv', 'Umumiy hisobotlar', 'Dataset va eksport']],
+      ['Kirish', ['', 'Taklif ko‘rinishi', 'Ochiq datasetlar']],
+      ['Narx', ['Haqiqiy taklif tayyorlanganda belgilanadi']],
+    ],
+  }),
+  ru: premiumContent('ru', {
+    title: 'Больше контекста для решений.',
+    lead: 'Отчёты, мониторинг и данные — для рабочего процесса профессионального читателя.',
+    productsTitle: 'Продукт',
+    products: [
+      ['Еженедельный обзор банковского рынка', 'Изменения за неделю, сравнения и источники.'],
+      ['Мониторинг регуляторных изменений', 'Статус документа, хронология и связанные темы.'],
+      ['Глубокий анализ компании', 'Организация, продукты, цифры и ограничения.'],
+      ['Сравнение с источниками и экспорт', 'Таблица с периодом и единицами, а также CSV.'],
+    ],
+    plansTitle: 'Puls Premium',
+    plansLead: 'Профессиональная аналитика, отраслевые отчёты и мониторинг.',
+    plans: [
+      ['Индивидуальный', 'Регулярное чтение глубоких материалов.', ['Премиальная аналитика', 'Сохранение и отслеживание тем', 'Специальные дайджесты']],
+      ['Команда', 'Общее информационное пространство для команды.', ['Модель командного доступа', 'Отраслевой мониторинг', 'Специальные отчёты']],
+      ['Data', 'Работа с финансовыми данными.', ['Исторические ряды', 'Сравнение и методология', 'Экспорт в CSV']],
+    ],
+    note: 'Цена и дата запуска будут объявлены позже.',
+    materialsTitle: 'Премиальные материалы',
+    compareTitle: 'Чем отличаются пакеты',
+    compareFirstColumn: 'Возможность',
+    rows: [
+      ['Глубокая аналитика', ['Личное чтение', 'Командное использование', 'Аналитика на основе данных']],
+      ['Основной продукт', ['Обзоры и мониторинг', 'Общие отчёты', 'Датасеты и экспорт']],
+      ['Доступ', ['', 'Формат предложения', 'Открытые датасеты']],
+      ['Цена', ['Будет определена, когда предложение будет готово']],
+    ],
+  }),
+  en: premiumContent('en', {
+    title: 'Deeper context for decisions.',
+    lead: 'Reports, monitoring and data — built for a professional reader’s workflow.',
+    productsTitle: 'Product',
+    products: [
+      ['Weekly banking market review', 'The week’s changes, comparisons and sources.'],
+      ['Regulatory change tracker', 'Document status, timeline and related topics.'],
+      ['In-depth company analysis', 'Organisation, products, figures and limitations.'],
+      ['Sourced comparison and export', 'Tables with period and unit, plus CSV.'],
+    ],
+    plansTitle: 'Puls Premium',
+    plansLead: 'Professional analysis, sector reports and monitoring.',
+    plans: [
+      ['Individual', 'Regular reading of in-depth pieces.', ['Premium analysis', 'Saving and topic following', 'Special digests']],
+      ['Team', 'A shared information space for a team.', ['Team access model', 'Sector monitoring', 'Special reports']],
+      ['Data', 'Working with financial data.', ['Historical series', 'Comparison and methodology', 'CSV export']],
+    ],
+    note: 'Pricing and launch date will be announced later.',
+    materialsTitle: 'Premium stories',
+    compareTitle: 'How the plans differ',
+    compareFirstColumn: 'Feature',
+    rows: [
+      ['In-depth analysis', ['Personal reading', 'Team use', 'Data-driven analysis']],
+      ['Core product', ['Reviews and monitoring', 'Shared reports', 'Datasets and export']],
+      ['Access', ['', 'Offer format', 'Open datasets']],
+      ['Price', ['To be set when the offer is ready']],
+    ],
+  }),
+})
 
 console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
 process.exit(0)

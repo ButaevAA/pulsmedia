@@ -8,6 +8,7 @@ import * as migration_20261210_093700_home_fields from './20261210_093700_home_f
 import * as migration_20261210_102107_topic_dossier from './20261210_102107_topic_dossier';
 import * as migration_20261210_142909_data_datasets from './20261210_142909_data_datasets';
 import * as migration_20261210_142941_digest_digests from './20261210_142941_digest_digests';
+import * as migration_20261210_143014_org_pages_profile from './20261210_143014_org_pages_profile';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261210_142941_digest_digests.up,
     down: migration_20261210_142941_digest_digests.down,
-    name: '20261210_142941_digest_digests'
+    name: '20261210_142941_digest_digests',
+  },
+  {
+    up: migration_20261210_143014_org_pages_profile.up,
+    down: migration_20261210_143014_org_pages_profile.down,
+    name: '20261210_143014_org_pages_profile'
   },
 ];
