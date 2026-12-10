@@ -2,14 +2,28 @@ import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 
 import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
-import { notFound } from 'next/navigation'
+import { NotFoundPage } from '@/components/site/NotFoundPage'
 
 import { ArticleView } from '@/components/article/ArticleView'
 import { getArticle, sectionOf } from '@/lib/articles'
-import { isLocale, type Locale } from '@/lib/i18n'
-import { articleHref, sectionKeyForSegment } from '@/lib/routes'
+import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
+import { articleHref, keyForSegment, sectionKeyForSegment } from '@/lib/routes'
+import * as authorView from '@/views/author'
+import * as topicView from '@/views/topic'
 
 type Params = Promise<{ lang: string; section: string; slug: string }>
+type Search = Promise<Record<string, string | string[] | undefined>>
+
+/** Maqoladan boshqa ikki bo‘lakli sahifalar: /{til}/mavzu/{slug}/, /{til}/authors/{slug}/. */
+const VIEWS = { topic: topicView, authors: authorView } as const
+
+async function viewFor(params: Params) {
+  const { lang, section, slug } = await params
+  if (!isLocale(lang)) return null
+  const key = keyForSegment(lang, decodeURIComponent(section))
+  const view = key && key in VIEWS ? VIEWS[key as keyof typeof VIEWS] : null
+  return view ? { view, locale: lang as Locale, slug: decodeURIComponent(slug) } : null
+}
 
 export const revalidate = 1800
 export const dynamicParams = true
@@ -29,6 +43,8 @@ async function load(params: Params) {
 }
 
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
+  const v = await viewFor(props.params)
+  if (v) return (await v.view.metadata(v.locale, v.slug)) ?? {}
   const data = await load(props.params)
   if (!data) return {}
   const { article: a, locale } = data
@@ -41,9 +57,19 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
   }
 }
 
-export default async function ArticlePage(props: { params: Params }) {
+export default async function ArticlePage(props: { params: Params; searchParams: Search }) {
+  const v = await viewFor(props.params)
+  if (v) {
+    // Marshrut ISR (revalidate): searchParams o‘qilsa DYNAMIC_SERVER_USAGE xatosi chiqadi, shuning uchun bo‘sh.
+    const out = await v.view.View({ locale: v.locale, slug: v.slug, searchParams: {} })
+    if (!out) return <NotFoundPage locale={v.locale} />
+    return out
+  }
   const data = await load(props.params)
-  if (!data) notFound()
+  if (!data) {
+    const { lang } = await props.params
+    return <NotFoundPage locale={isLocale(lang) ? lang : defaultLocale} />
+  }
   const { isEnabled: draft } = await draftMode()
   return (
     <>
