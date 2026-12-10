@@ -26,7 +26,8 @@ export async function getHome(locale: Locale, draft = false): Promise<HomeData> 
   const payload = await payloadClient()
   const g = await payload.findGlobal({ slug: 'homepage', locale, depth: 2, draft })
   const pool = await recentPool(locale)
-  const live = (list: unknown) => asDocs<Article>(list).filter((a) => a._status !== 'draft' && isLiveIn(a, locale))
+  // Jonli ko‘rinishda (draft) qoralamalar ham ko‘rinadi.
+  const live = (list: unknown) => asDocs<Article>(list).filter((a) => (draft || a._status !== 'draft') && isLiveIn(a, locale))
   const used = new Set<number>()
   const take = (picked: Article[], fallback: (a: Article) => boolean, n: number) => {
     const out = (picked.length ? picked : pool.filter((a) => !used.has(a.id) && fallback(a))).slice(0, n)

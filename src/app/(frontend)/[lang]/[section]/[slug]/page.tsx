@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
+
+import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
 import { notFound } from 'next/navigation'
 
 import { ArticleView } from '@/components/article/ArticleView'
@@ -42,6 +44,12 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 export default async function ArticlePage(props: { params: Params }) {
   const data = await load(props.params)
   if (!data) notFound()
-  return <ArticleView article={data.article} locale={data.locale} />
+  const { isEnabled: draft } = await draftMode()
+  return (
+    <>
+      {draft ? <LivePreviewRefresh /> : null}
+      <ArticleView article={data.article} locale={data.locale} />
+    </>
+  )
 }
 

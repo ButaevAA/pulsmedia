@@ -1,7 +1,8 @@
 import { APIError, type CollectionConfig } from 'payload'
 
 import { editorFieldOnly, isLoggedIn, ownOrEditor, publishedOrLoggedIn } from '../access'
-import { articleAfterChange, articleBeforeChange, articleBeforeValidate } from '../hooks/articles'
+import { articleAfterChange, articleBeforeChange, articleBeforeValidate, articlePath } from '../hooks/articles'
+import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
 
 /**
@@ -17,6 +18,15 @@ export const Articles: CollectionConfig = {
     group: 'Kontent',
     defaultColumns: ['title', 'section', 'format', 'workflow', '_status', 'publishedAt'],
     listSearchableFields: ['title', 'lead'],
+    // Jonli ko‘rinish: tahrir paytida sayt sahifasi yonma-yon (autosave bilan yangilanadi).
+    livePreview: {
+      url: async ({ data, locale, req }) => {
+        const lang = previewLocale(locale)
+        const sectionId = data?.section && typeof data.section === 'object' ? data.section.id : data?.section
+        const section = sectionId ? await req.payload.findByID({ collection: 'sections', id: sectionId, depth: 0, req }).catch(() => null) : null
+        return previewURL(articlePath(lang, section?.key, data?.slug) ?? `/${lang}/`)
+      },
+    },
   },
   versions: {
     drafts: { autosave: { interval: 2000 }, schedulePublish: true },

@@ -3,6 +3,7 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 
 import { HomeView } from '@/components/home/HomeView'
+import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
 import { getHome, todayISO } from '@/lib/home'
 import { isLocale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
@@ -23,5 +24,10 @@ export default async function HomePage({ params }: { params: Params }) {
   if (!isLocale(lang)) notFound()
   const { isEnabled: draft } = await draftMode()
   const data = await getHome(lang, draft)
-  return <HomeView locale={lang} data={data} today={todayISO()} />
+  return (
+    <>
+      {draft ? <LivePreviewRefresh /> : null}
+      <HomeView locale={lang} data={data} today={todayISO()} />
+    </>
+  )
 }
