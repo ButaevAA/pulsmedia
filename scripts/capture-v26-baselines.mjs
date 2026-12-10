@@ -48,14 +48,19 @@ async function sortCards(page) {
  */
 const PATCHES = {
   // Tijorat banklari kurslari manbasi hali ulanmagan: V26 dagi 32 ta namunaviy bank qatori o‘rniga.
-  'currency-usd': [{ selector: 'main .p12-fx-section', index: 1, file: 'currency-bank-rates' }],
+  'currency-usd': [
+    { selector: 'main .p12-fx-section', index: 1, file: 'currency-bank-rates' },
+    // Manba: sayt rasmiy Markaziy bank kursini ko‘rsatadi (V26 dagi Spot havolasi va soxta yangilanish vaqti o‘rniga).
+    { selector: 'main p.p12-fx-note', contains: 'Yangilangan vaqt', file: 'currency-source-note' },
+  ],
 }
 
 async function applyPatches(page, name) {
   for (const patch of PATCHES[name] ?? []) {
     const html = readFileSync(`tests/visual/patches/${patch.file}.html`, 'utf8')
-    const ok = await page.evaluate(({ selector, index, html }) => {
-      const el = document.querySelectorAll(selector)[index]
+    const ok = await page.evaluate(({ selector, index, contains, html }) => {
+      const all = [...document.querySelectorAll(selector)]
+      const el = contains ? all.find((e) => e.textContent.includes(contains)) : all[index]
       if (!el) return false
       el.outerHTML = html
       return true
