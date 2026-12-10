@@ -24,6 +24,10 @@ for (const route of visualRoutes) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(route.site!)
       await page.waitForLoadState('networkidle')
+      if (route.reload) {
+        await page.reload()
+        await page.waitForLoadState('networkidle')
+      }
       await settle(page)
       const actual = PNG.sync.read(await page.screenshot({ fullPage: true, animations: 'disabled', ...shotOptions(page) }))
       const expected = PNG.sync.read(readFileSync(baseline))
