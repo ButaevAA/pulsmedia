@@ -68,9 +68,11 @@ export interface Config {
   blocks: {};
   collections: {
     articles: Article;
+    digests: Digest;
     authors: Author;
     topics: Topic;
     organizations: Organization;
+    datasets: Dataset;
     sections: Section;
     media: Media;
     redirects: Redirect;
@@ -84,9 +86,11 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     articles: ArticlesSelect<false> | ArticlesSelect<true>;
+    digests: DigestsSelect<false> | DigestsSelect<true>;
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    datasets: DatasetsSelect<false> | DatasetsSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -104,10 +108,14 @@ export interface Config {
   globals: {
     homepage: Homepage;
     'site-settings': SiteSetting;
+    'about-page': AboutPage;
+    'premium-page': PremiumPage;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'premium-page': PremiumPageSelect<false> | PremiumPageSelect<true>;
   };
   locale: 'uz' | 'ru' | 'en';
   widgets: {
@@ -553,8 +561,185 @@ export interface Organization {
   logo?: (number | null) | Media;
   website?: string | null;
   /**
+   * Sahifa sarlavhasi ostida va “Profil” blokida ko‘rinadi.
+   */
+  description?: string | null;
+  /**
+   * Masalan: “Davlat banki”. Bo‘sh bo‘lsa “Tashkilot”.
+   */
+  status?: string | null;
+  /**
+   * Bo‘sh bo‘lsa yozuvning oxirgi tahrir sanasi.
+   */
+  profileUpdatedAt?: string | null;
+  topics?: (number | Topic)[] | null;
+  products?:
+    | {
+        name: string;
+        /**
+         * Masalan: “Hisob va to‘lovlar”.
+         */
+        category?: string | null;
+        description?: string | null;
+        article?: (number | null) | Article;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  datasets?:
+    | {
+        name: string;
+        /**
+         * Masalan: “mlrd so‘m · 2023–2026”.
+         */
+        meta?: string | null;
+        /**
+         * Masalan: bank-assets.
+         */
+        datasetKey?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  documents?:
+    | {
+        title: string;
+        date?: string | null;
+        /**
+         * Masalan: “Ichki hujjat”, “Rasmiy hisobot”.
+         */
+        status?: string | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”
    */
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests".
+ */
+export interface Digest {
+  id: number;
+  kind: 'morning' | 'evening';
+  /**
+   * YYYY-MM-DD, Toshkent vaqti bo‘yicha. Manzil: /uz/dayjest/tongi/2026-11-28/
+   */
+  date: string;
+  /**
+   * Tartib — saytdagi tartib. Sarlavha va qisqa mazmun shu nashr uchun yoziladi (material sarlavhasidan farq qilishi mumkin).
+   */
+  items?:
+    | {
+        article: number | Article;
+        title?: string | null;
+        summary?: string | null;
+        /**
+         * Masalan: “Ertalabki saralash.”
+         */
+        context?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.
+   */
+  translationStatus?: ('missing' | 'draft' | 'review' | 'ready') | null;
+  publishException?: {
+    enabled?: boolean | null;
+    reason?: string | null;
+  };
+  /**
+   * Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.
+   */
+  readiness?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Sana va turdan avtomatik: 2026-11-28-morning.
+   */
+  edition?: string | null;
+  publishedAt?: string | null;
+  /**
+   * Nashrga tayyorlik tekshiruvidan avtomatik.
+   */
+  liveLocales?: ('uz' | 'ru' | 'en')[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "datasets".
+ */
+export interface Dataset {
+  id: number;
+  name: string;
+  /**
+   * ASCII, barcha tillarda bir xil: /uz/data/<slug>/
+   */
+  slug: string;
+  description?: string | null;
+  /**
+   * Masalan: mlrd so‘m; indeks · 2023 = 100
+   */
+  unit: string;
+  /**
+   * Bo‘sh bo‘lsa “Qo‘llanmaydi”.
+   */
+  currency?: string | null;
+  periodType: 'year' | 'quarter' | 'month';
+  standard?: string | null;
+  /**
+   * Eskidan yangiga: 2023, 2024… Har qatordagi qiymatlar shu tartibda.
+   */
+  periods: {
+    label: string;
+    id?: string | null;
+  }[];
+  series: {
+    organization: number | Organization;
+    /**
+     * Davrlar soni va tartibida.
+     */
+    values: number[];
+    color: string;
+    id?: string | null;
+  }[];
+  method?: string | null;
+  /**
+   * Belgilansa, CSV va schema.org tavsifida haqiqiy ko‘rsatkich emasligi aytiladi.
+   */
+  isSample?: boolean | null;
+  sourceDocument?: {
+    title?: string | null;
+    date?: string | null;
+    /**
+     * Masalan: Ichki hujjat
+     */
+    status?: string | null;
+    /**
+     * Bo‘sh bo‘lsa sarlavha havolasiz chiqadi.
+     */
+    url?: string | null;
+  };
+  articles?: (number | Article)[] | null;
+  dataUpdatedAt: string;
+  /**
+   * Kichigi birinchi; birinchisi /data/ sahifasida standart.
+   */
+  order?: number | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
   updatedAt: string;
@@ -693,6 +878,10 @@ export interface PayloadLockedDocument {
         value: number | Article;
       } | null)
     | ({
+        relationTo: 'digests';
+        value: number | Digest;
+      } | null)
+    | ({
         relationTo: 'authors';
         value: number | Author;
       } | null)
@@ -703,6 +892,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'organizations';
         value: number | Organization;
+      } | null)
+    | ({
+        relationTo: 'datasets';
+        value: number | Dataset;
       } | null)
     | ({
         relationTo: 'sections';
@@ -851,6 +1044,37 @@ export interface ArticlesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "digests_select".
+ */
+export interface DigestsSelect<T extends boolean = true> {
+  kind?: T;
+  date?: T;
+  items?:
+    | T
+    | {
+        article?: T;
+        title?: T;
+        summary?: T;
+        context?: T;
+        id?: T;
+      };
+  translationStatus?: T;
+  publishException?:
+    | T
+    | {
+        enabled?: T;
+        reason?: T;
+      };
+  readiness?: T;
+  edition?: T;
+  publishedAt?: T;
+  liveLocales?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "authors_select".
  */
 export interface AuthorsSelect<T extends boolean = true> {
@@ -932,6 +1156,81 @@ export interface OrganizationsSelect<T extends boolean = true> {
   profile?: T;
   logo?: T;
   website?: T;
+  description?: T;
+  status?: T;
+  profileUpdatedAt?: T;
+  topics?: T;
+  products?:
+    | T
+    | {
+        name?: T;
+        category?: T;
+        description?: T;
+        article?: T;
+        url?: T;
+        id?: T;
+      };
+  datasets?:
+    | T
+    | {
+        name?: T;
+        meta?: T;
+        datasetKey?: T;
+        id?: T;
+      };
+  documents?:
+    | T
+    | {
+        title?: T;
+        date?: T;
+        status?: T;
+        url?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "datasets_select".
+ */
+export interface DatasetsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  unit?: T;
+  currency?: T;
+  periodType?: T;
+  standard?: T;
+  periods?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  series?:
+    | T
+    | {
+        organization?: T;
+        values?: T;
+        color?: T;
+        id?: T;
+      };
+  method?: T;
+  isSample?: T;
+  sourceDocument?:
+    | T
+    | {
+        title?: T;
+        date?: T;
+        status?: T;
+        url?: T;
+      };
+  articles?: T;
+  dataUpdatedAt?: T;
+  order?: T;
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;
@@ -1219,6 +1518,90 @@ export interface SiteSetting {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  title: string;
+  /**
+   * Sarlavha ostida; oxiriga “Asoschi — …” havolasi qo‘shiladi.
+   */
+  lead?: string | null;
+  showFounder?: boolean | null;
+  paragraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "premium-page".
+ */
+export interface PremiumPage {
+  id: number;
+  title: string;
+  lead?: string | null;
+  image?: (number | null) | Media;
+  productsTitle?: string | null;
+  products?:
+    | {
+        title: string;
+        text?: string | null;
+        /**
+         * Sayt ichidagi manzil, masalan /uz/mavzu/islomiy-moliya/.
+         */
+        link?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  plansTitle?: string | null;
+  plansLead?: string | null;
+  plans?:
+    | {
+        name: string;
+        text?: string | null;
+        features?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        note?: string | null;
+        featured?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  materialsTitle?: string | null;
+  compareTitle?: string | null;
+  compareFirstColumn?: string | null;
+  /**
+   * Ustunlar paketlar tartibida. Bitta qiymat kiritilsa, u barcha paketlar ustuniga cho‘ziladi.
+   */
+  compareRows?:
+    | {
+        label?: string | null;
+        values?:
+          | {
+              text?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
@@ -1290,6 +1673,81 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  showFounder?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "premium-page_select".
+ */
+export interface PremiumPageSelect<T extends boolean = true> {
+  title?: T;
+  lead?: T;
+  image?: T;
+  productsTitle?: T;
+  products?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        link?: T;
+        id?: T;
+      };
+  plansTitle?: T;
+  plansLead?: T;
+  plans?:
+    | T
+    | {
+        name?: T;
+        text?: T;
+        features?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        note?: T;
+        featured?: T;
+        id?: T;
+      };
+  materialsTitle?: T;
+  compareTitle?: T;
+  compareFirstColumn?: T;
+  compareRows?:
+    | T
+    | {
+        label?: T;
+        values?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  seoTitle?: T;
+  seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -1306,10 +1764,15 @@ export interface TaskSchedulePublish {
   input: {
     type?: ('publish' | 'unpublish') | null;
     locale?: string | null;
-    doc?: {
-      relationTo: 'articles';
-      value: number | Article;
-    } | null;
+    doc?:
+      | ({
+          relationTo: 'articles';
+          value: number | Article;
+        } | null)
+      | ({
+          relationTo: 'digests';
+          value: number | Digest;
+        } | null);
     global?: string | null;
     user?: {
       relationTo: 'users';

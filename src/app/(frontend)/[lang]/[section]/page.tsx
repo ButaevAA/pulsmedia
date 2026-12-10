@@ -12,13 +12,27 @@ import { href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/r
 import type { Article } from '@/payload-types'
 import * as savedView from '@/views/saved'
 import * as searchView from '@/views/search'
+import * as aboutView from '@/views/about'
+import * as dataView from '@/views/data'
+import * as digestArchiveView from '@/views/digest-archive'
+import * as mypulsView from '@/views/mypuls'
+import * as premiumView from '@/views/premium'
 import * as topicsIndexView from '@/views/topics-index'
 
 type Params = Promise<{ lang: string; section: string }>
 type Search = Promise<{ page?: string } & Record<string, string | string[] | undefined>>
 
 /** Bo‘lim/ro‘yxatdan boshqa bir bo‘lakli sahifalar. */
-const VIEWS = { topics: topicsIndexView, saved: savedView, search: searchView } as const
+const VIEWS = {
+  topics: topicsIndexView,
+  saved: savedView,
+  search: searchView,
+  mypuls: mypulsView,
+  data: dataView,
+  premium: premiumView,
+  about: aboutView,
+  digest: digestArchiveView,
+} as const
 
 async function viewFor(params: Params) {
   const { lang, section } = await params

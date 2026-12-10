@@ -1,14 +1,30 @@
 import type { Metadata } from 'next'
 
+import { SavedList } from '@/components/reader/SavedList'
+import { getReaderDictionary } from '@/lib/dict-reader'
 import type { Locale } from '@/lib/i18n'
+import { href } from '@/lib/routes'
 
 import type { ViewProps } from './types'
 
-/** Saqlanganlar (V26 #/saved). Hali qurilmagan: null → 404. */
-export async function metadata(_locale: Locale): Promise<Metadata | null> {
-  return null
+/** Saqlanganlar (V26 #/saved). Ro‘yxat faqat shu brauzerda (localStorage), shuning uchun noindex. */
+export async function metadata(locale: Locale): Promise<Metadata | null> {
+  const t = getReaderDictionary(locale)
+  return { title: t.savedTitle, description: t.savedDesc, alternates: { canonical: href(locale, 'saved') }, robots: { index: false, follow: true } }
 }
 
-export async function View(_props: ViewProps) {
-  return null
+export async function View({ locale }: ViewProps) {
+  const t = getReaderDictionary(locale)
+  return (
+    <>
+      <div className="v5-pagehead">
+        <div>
+          <div className="v5-kicker">puls.</div>
+          <h1>{t.savedTitle}</h1>
+          <p>{t.savedDesc}</p>
+        </div>
+      </div>
+      <SavedList locale={locale} />
+    </>
+  )
 }

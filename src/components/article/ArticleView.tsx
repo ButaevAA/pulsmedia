@@ -7,6 +7,7 @@ import { formatDate, publishedStamp } from '@/lib/format'
 import { toIsoWithOffset, type Locale } from '@/lib/i18n'
 import { promoSvg, promoText, CHANNEL_URL } from '@/lib/promo'
 import { articleHref, href } from '@/lib/routes'
+import { ReadMark } from '@/components/reader/ReadMark'
 import type { Article, Media } from '@/payload-types'
 
 import { CoverImage } from './CoverImage'
@@ -70,6 +71,7 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
   return (
     <div className="v5-read-layout p12-reading-layout">
       <article className="v5-read-column p12-article" data-article-id={id} data-language={locale}>
+        <ReadMark id={id} rev={new Date(a.contentUpdatedAt || a.publishedAt || a.updatedAt).toISOString()} />
         <div className="v5-breadcrumb">
           <Link href={href(locale)}>{t.home}</Link>
           <span>/</span>

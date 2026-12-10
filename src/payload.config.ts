@@ -9,13 +9,17 @@ import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
 import { Authors } from './collections/Authors'
+import { Datasets } from './collections/Datasets'
+import { Digests } from './collections/Digests'
 import { Media } from './collections/Media'
 import { Organizations } from './collections/Organizations'
 import { Redirects } from './collections/Redirects'
 import { Sections } from './collections/Sections'
 import { Topics } from './collections/Topics'
 import { Users } from './collections/Users'
+import { AboutPage } from './globals/AboutPage'
 import { Homepage } from './globals/Homepage'
+import { PremiumPage } from './globals/PremiumPage'
 import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
@@ -43,8 +47,8 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Authors, Topics, Organizations, Sections, Media, Redirects, Users],
-  globals: [Homepage, SiteSettings],
+  collections: [Articles, Digests, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users],
+  globals: [Homepage, SiteSettings, AboutPage, PremiumPage],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
     autoRun: [{ cron: '* * * * *', queue: 'default' }],

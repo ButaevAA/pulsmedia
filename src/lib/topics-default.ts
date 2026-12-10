@@ -15,6 +15,6 @@ const topics: Array<{ slug: Record<Locale, string>; label: Record<Locale, string
 export function defaultTopicLinks(locale: Locale, currencyLabel: string) {
   return [
     ...topics.map((t) => ({ label: t.label[locale], href: href(locale, 'topic', t.slug[locale]) })),
-    { label: currencyLabel, href: href(locale, 'currency', 'usd') },
+    { label: currencyLabel, href: href(locale, 'currency', 'usd'), activePrefix: href(locale, 'currency') },
   ]
 }
