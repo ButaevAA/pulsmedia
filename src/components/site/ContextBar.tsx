@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { ContextAutoClose } from './ContextAutoClose'
+import { ContextTopicLink } from './ContextTopicLink'
 
 import type { CbuSnapshot } from '@/lib/cbu'
 import type { Dictionary } from '@/lib/dictionaries'
@@ -8,7 +9,7 @@ import type { Locale } from '@/lib/i18n'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
 import { href } from '@/lib/routes'
 
-export type TopicLink = { label: string; href: string }
+export type TopicLink = { label: string; href: string; activePrefix?: string }
 
 /**
  * V26: details.p7-context (bozor qatori + mavzular qatori).
@@ -50,9 +51,9 @@ export function ContextBar({
         <nav className="v5-topicsbar" aria-label={t.topicsLabel}>
           <span>{t.topicsTitle}</span>
           {topics.map((tp) => (
-            <Link key={tp.href} href={tp.href}>
+            <ContextTopicLink key={tp.href} href={tp.href} activePrefix={tp.activePrefix}>
               {tp.label}
-            </Link>
+            </ContextTopicLink>
           ))}
         </nav>
       </details>

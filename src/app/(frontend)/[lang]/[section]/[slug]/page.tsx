@@ -10,6 +10,7 @@ import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
 import { articleHref, keyForSegment, sectionKeyForSegment } from '@/lib/routes'
 import * as authorView from '@/views/author'
 import * as currencyView from '@/views/currency'
+import * as datasetView from '@/views/dataset'
 import * as organizationView from '@/views/organization'
 import * as topicView from '@/views/topic'
 
@@ -17,7 +18,7 @@ type Params = Promise<{ lang: string; section: string; slug: string }>
 type Search = Promise<Record<string, string | string[] | undefined>>
 
 /** Maqoladan boshqa ikki bo‘lakli sahifalar: /{til}/mavzu/{slug}/, /{til}/authors/{slug}/. */
-const VIEWS = { topic: topicView, authors: authorView, organization: organizationView, currency: currencyView } as const
+const VIEWS = { topic: topicView, authors: authorView, organization: organizationView, currency: currencyView, data: datasetView } as const
 
 async function viewFor(params: Params) {
   const { lang, section, slug } = await params
