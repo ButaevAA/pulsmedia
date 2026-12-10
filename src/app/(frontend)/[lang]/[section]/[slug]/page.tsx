@@ -60,7 +60,8 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
 export default async function ArticlePage(props: { params: Params; searchParams: Search }) {
   const v = await viewFor(props.params)
   if (v) {
-    const out = await v.view.View({ locale: v.locale, slug: v.slug, searchParams: await props.searchParams })
+    // Marshrut ISR (revalidate): searchParams o‘qilsa DYNAMIC_SERVER_USAGE xatosi chiqadi, statik sahifada u baribir bo‘sh.
+    const out = await v.view.View({ locale: v.locale, slug: v.slug, searchParams: {} })
     if (!out) notFound()
     return out
   }

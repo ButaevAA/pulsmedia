@@ -511,6 +511,10 @@ export interface Topic {
   followable?: boolean | null;
   inTopicsBar?: boolean | null;
   order?: number | null;
+  /**
+   * Mavzu sahifasi shu mavzudagi barcha materiallarni avtomatik ko‘rsatadi; bu yerda tanlanganlar (masalan, arxiv qaydlari) chiqarib tashlanadi.
+   */
+  excludedArticles?: (number | Article)[] | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
   updatedAt: string;
@@ -905,6 +909,7 @@ export interface TopicsSelect<T extends boolean = true> {
   followable?: T;
   inTopicsBar?: T;
   order?: T;
+  excludedArticles?: T;
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;
