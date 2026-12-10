@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import { draftMode } from 'next/headers'
 
 import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
-import { notFound } from 'next/navigation'
+import { NotFoundPage } from '@/components/site/NotFoundPage'
 
 import { ArticleView } from '@/components/article/ArticleView'
 import { getArticle, sectionOf } from '@/lib/articles'
-import { isLocale, type Locale } from '@/lib/i18n'
+import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
 import { articleHref, keyForSegment, sectionKeyForSegment } from '@/lib/routes'
 import * as authorView from '@/views/author'
 import * as topicView from '@/views/topic'
@@ -62,11 +62,14 @@ export default async function ArticlePage(props: { params: Params; searchParams:
   if (v) {
     // Marshrut ISR (revalidate): searchParams o‘qilsa DYNAMIC_SERVER_USAGE xatosi chiqadi, shuning uchun bo‘sh.
     const out = await v.view.View({ locale: v.locale, slug: v.slug, searchParams: {} })
-    if (!out) notFound()
+    if (!out) return <NotFoundPage locale={v.locale} />
     return out
   }
   const data = await load(props.params)
-  if (!data) notFound()
+  if (!data) {
+    const { lang } = await props.params
+    return <NotFoundPage locale={isLocale(lang) ? lang : defaultLocale} />
+  }
   const { isEnabled: draft } = await draftMode()
   return (
     <>
