@@ -27,7 +27,7 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'search', v26: '#/search', site: null },
   { name: 'saved', v26: '#/saved', site: null },
   { name: 'mypuls', v26: '#/mypuls', site: null },
-  { name: 'author-founder', v26: '#/author/founder', site: null },
+  { name: 'author-founder', v26: '#/author/founder', site: '/uz/authors/abdulla-butaev/' },
   { name: 'premium', v26: '#/premium', site: null },
   { name: 'about', v26: '#/about', site: null },
   { name: 'not-found', v26: '#/xyz', site: '/uz/xyz/' },
