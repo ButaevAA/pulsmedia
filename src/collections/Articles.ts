@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, publishedOrLoggedIn } from '../access'
 import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, publishExceptionGuard } from '../hooks/articles'
+import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
 import { EXCEPTION_REASON_MIN } from '../lib/workflow'
@@ -43,8 +44,10 @@ export const Articles: CollectionConfig = {
   // Kengaytirish oson bo‘lishi uchun har bosqich — alohida funksiyalar ro‘yxati (masalan, IndexNow afterChange’ga qo‘shiladi).
   hooks: {
     beforeValidate: [articleBeforeValidate],
-    beforeChange: [articleBeforeChange],
-    afterChange: [articleAfterChange, articleAuditAfterChange],
+    beforeChange: [articleBeforeChange, indexNowBeforeChange],
+    afterChange: [articleAfterChange, articleAuditAfterChange, indexNowAfterChange],
+    beforeDelete: [indexNowBeforeDelete],
+    afterDelete: [indexNowAfterDelete],
   },
   fields: [
     {

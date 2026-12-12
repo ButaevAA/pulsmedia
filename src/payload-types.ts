@@ -1526,6 +1526,10 @@ export interface SiteSetting {
   topicTitleTemplate?: string | null;
   organizationTitleTemplate?: string | null;
   authorTitleTemplate?: string | null;
+  /**
+   * O‘chiq bo‘lsa robots.txt hamma botlarga “Disallow: /” beradi va IndexNow xabar yubormaydi (test/staging sayt tasodifan indekslanmasligi uchun). Faqat asosiy domendagi ishchi saytda yoqing.
+   */
+  indexingEnabled?: boolean | null;
   crawlers?: {
     searchBots?: boolean | null;
     userFetchers?: boolean | null;
@@ -1678,6 +1682,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   topicTitleTemplate?: T;
   organizationTitleTemplate?: T;
   authorTitleTemplate?: T;
+  indexingEnabled?: T;
   crawlers?:
     | T
     | {
