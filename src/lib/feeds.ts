@@ -257,10 +257,9 @@ export const PRIVATE_PATHS = ['/admin', '/api/', '/preview']
 
 /**
  * Yopiq yo‘llar ichidagi ochiq istisnolar (`Allow:`; eng uzun mos qoida g‘olib).
- * PLAN.md 12.2.5 / 12.3 PR 11: Public Data API ishga tushganda shu yerga '/api/v1/' qo‘shiladi —
- * `/api/` (Payload REST) yopiq qoladi, `/api/v1/` ochiladi. Hozircha bo‘sh: API hali yo‘q.
+ * PLAN.md 12.2.5 / 12.3 PR 11: Public Data API — `/api/` (Payload REST) yopiq qoladi, `/api/v1/` ochiladi.
  */
-export const PUBLIC_EXCEPTIONS: string[] = []
+export const PUBLIC_EXCEPTIONS: string[] = ['/api/v1/']
 
 export type RobotsInput = { site: string; indexingEnabled: boolean; crawlers?: CrawlerToggles | null; publicExceptions?: string[] }
 

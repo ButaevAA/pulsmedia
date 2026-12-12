@@ -150,7 +150,7 @@ describe('robots.txt', () => {
 
   it('standart: hammasi ruxsat, yopiq yo‘llar va sitemap', () => {
     const txt = buildRobots({ site: SITE, indexingEnabled: true, crawlers: null })
-    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview\n')
+    expect(txt).toContain('User-agent: *\nAllow: /\nAllow: /api/v1/\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview\n')
     for (const ua of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'YandexBot', 'YandexAdditional']) {
       expect(txt).toContain(`User-agent: ${ua}\n`)
     }
@@ -169,9 +169,10 @@ describe('robots.txt', () => {
     expect(allowGroup).toContain('Disallow: /admin')
   })
 
-  it('/api/v1/ kelajakda ochiq istisno sifatida qo‘shiladi (PLAN 12.2.5)', () => {
-    const txt = buildRobots({ site: SITE, indexingEnabled: true, crawlers: null, publicExceptions: ['/api/v1/'] })
+  it('/api/v1/ (Public Data API) standart ochiq istisno; maxsus ro‘yxat bo‘sh bo‘lsa — yo‘q (PLAN 12.2.5)', () => {
+    const txt = buildRobots({ site: SITE, indexingEnabled: true, crawlers: null })
     expect(txt).toContain('User-agent: *\nAllow: /\nAllow: /api/v1/\nDisallow: /admin\nDisallow: /api/\n')
+    expect(buildRobots({ site: SITE, indexingEnabled: true, crawlers: null, publicExceptions: [] })).not.toContain('Allow: /api/v1/')
   })
 })
 

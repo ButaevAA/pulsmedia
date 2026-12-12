@@ -18,6 +18,7 @@ import * as policyView from '@/views/policy'
 import * as correctionsView from '@/views/corrections'
 import * as contactView from '@/views/contact'
 import * as glossaryView from '@/views/glossary'
+import * as developersView from '@/views/developers'
 
 type Params = Promise<{ lang: string; section: string }>
 type Search = Promise<{ page?: string } & Record<string, string | string[] | undefined>>
@@ -36,6 +37,7 @@ const VIEWS = {
   corrections: correctionsView,
   contact: contactView,
   glossary: glossaryView,
+  developers: developersView,
 } as const
 
 async function viewFor(params: Params) {

@@ -218,6 +218,7 @@ navbati) vazifalarni bajaradi. Alohida worker yoki tashqi cron kerak emas.
   talabini hisobga olib, mahalliy provayder).
 - **Zaxirani serverdan tashqariga** ko‘chirish manzili (boshqa server, mahalliy S3).
 - **Monitoring**: `/healthz/` tayyor; tashqi uptime tekshiruvi va ogohlantirish kanali tanlanmagan.
+- **Markdown versiya**: maqola URL’i `Accept: text/markdown` bo‘lsa Markdown qaytaradi. Next.js HTML javobida `Vary: Accept` ni o‘chirib yuboradi, shuning uchun uni reverse proxy qo‘shadi (Caddyfile’dagi `@article`). Boshqa proxy (masalan Traefik) ishlatilsa, `/{lang}/{bo‘lim}/{slug}/` javoblariga `Vary: Accept` qo‘shing; CDN qo‘shilsa ham shu shart.
 - **CDN**: yo‘q (Cloudflare ishlatilmaydi). Caddy statik fayllarni uzoq kesh bilan beradi.
 - **Server o‘lchami** va swap, avtomatik xavfsizlik yangilanishlari (`unattended-upgrades`).
 - **Telegram** — keyingi bosqich. **IndexNow** tayyor: `INDEXNOW_KEY` qo‘yilsa va CMSdagi “Indekslash yoqilgan” belgilansa ishlaydi.
