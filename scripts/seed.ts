@@ -86,8 +86,9 @@ await payload.updateGlobal({
   locale: 'uz',
   data: { siteName: 'puls.', tagline: 'Banklar, to‘lovlar va fintex.', founder: founder.id, organizationSameAs: [{ url: 'https://t.me/pulsnotes' }] },
 })
-await payload.updateGlobal({ slug: 'site-settings', locale: 'ru', data: { tagline: 'Банки, платежи и финтех.' } })
-await payload.updateGlobal({ slug: 'site-settings', locale: 'en', data: { tagline: 'Banks, payments and fintech.' } })
+// Sarlavha shablonlari V26 formatida ('… | puls.'); tashkilot shabloni har til o‘z matni bilan.
+await payload.updateGlobal({ slug: 'site-settings', locale: 'ru', data: { tagline: 'Банки, платежи и финтех.', organizationTitleTemplate: '{name}: новости | puls.' } })
+await payload.updateGlobal({ slug: 'site-settings', locale: 'en', data: { tagline: 'Banks, payments and fintech.', organizationTitleTemplate: '{name} news | puls.' } })
 
 console.log(`Seed tayyor: ${sections.length} bo‘lim, 2 muallif, ${topics.length} mavzu. (${Object.keys(pathSegments).length} URL bo‘lagi)`)
 process.exit(0)

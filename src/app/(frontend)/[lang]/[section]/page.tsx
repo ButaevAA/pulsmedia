@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { isLocale, type Locale } from '@/lib/i18n'
+import { getDictionary } from '@/lib/dictionaries'
+import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
 import { keyForSegment } from '@/lib/routes'
+import { notFoundMetadata } from '@/lib/seo'
 import { ListingPage, listingMetadata, resolveListing } from '@/views/listing'
 import * as savedView from '@/views/saved'
 import * as searchView from '@/views/search'
@@ -36,12 +38,14 @@ async function viewFor(params: Params) {
   return view ? { view, locale: lang as Locale } : null
 }
 
+const notFoundTitle = (lang: string) => getDictionary(isLocale(lang) ? lang : defaultLocale).notFound
+
 export async function generateMetadata(props: { params: Params; searchParams: Search }): Promise<Metadata> {
   const v = await viewFor(props.params)
-  if (v) return (await v.view.metadata(v.locale)) ?? {}
+  if (v) return (await v.view.metadata(v.locale)) ?? notFoundMetadata(notFoundTitle(v.locale))
   const { lang, section } = await props.params
   const r = await resolveListing(lang, section)
-  if (!r) return {}
+  if (!r) return notFoundMetadata(notFoundTitle(lang))
   return listingMetadata(r, Number((await props.searchParams).page) || 1)
 }
 

@@ -3,12 +3,15 @@ import Link from 'next/link'
 import { cache } from 'react'
 
 import { Icon } from '@/components/Icon'
-import { SITE, StoryCard } from '@/components/cards/StoryCard'
+import { StoryCard } from '@/components/cards/StoryCard'
+import { JsonLd } from '@/components/site/JsonLd'
 import { isLiveIn, payloadClient } from '@/lib/articles'
 import { getArticleDictionary } from '@/lib/dict-article'
 import { getAuthorDictionary } from '@/lib/dict-author'
-import { locales, type Locale } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n'
+import { profileGraph } from '@/lib/jsonld'
 import { href, TELEGRAM_URL } from '@/lib/routes'
+import { getFounder, getSiteSettings, hreflangs, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Author, Media } from '@/payload-types'
 
 import type { SlugViewProps } from './types'
@@ -56,51 +59,23 @@ const initialsOf = (name: string) =>
 
 const linkedinOf = (a: Author) => a.links?.find((l) => /linkedin\.com/i.test(l.url))
 
-/** Barqaror JSON-LD @id: CMS dagi jsonLdId, bo‘lmasa sahifa manzili + #person. */
-const jsonLdIdOf = (a: Author, locale: Locale) => a.jsonLdId || `${SITE}${href(locale, 'authors', a.slug)}#${isEditorial(a) ? 'organization' : 'person'}`
-
-function profileJsonLd(a: Author, locale: Locale) {
-  const url = SITE + href(locale, 'authors', a.slug)
-  const { role, bio } = profileText(a, locale)
-  const photo = a.photo && typeof a.photo === 'object' ? (a.photo as Media) : null
-  const sameAs = (a.links ?? []).map((l) => l.url)
-  const knowsAbout = (a.expertise ?? []).map((e) => e.label).filter(Boolean)
-  const entity = {
-    '@type': isEditorial(a) ? 'Organization' : 'Person',
-    '@id': jsonLdIdOf(a, locale),
-    name: a.name,
-    url,
-    ...(bio ? { description: bio } : {}),
-    ...(!isEditorial(a) && (a.role || role) ? { jobTitle: a.role || role } : {}),
-    ...(photo?.url ? { image: new URL(photo.url, SITE).href } : {}),
-    ...(sameAs.length ? { sameAs } : {}),
-    ...(knowsAbout.length ? { knowsAbout } : {}),
-    ...(!isEditorial(a) ? { worksFor: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'puls.' } } : {}),
-  }
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    '@id': `${url}#profilepage`,
-    url,
-    inLanguage: locale,
-    mainEntity: entity,
-  }
-}
-
 /** Muallif sahifasi (V26 #/author/:id). */
 export async function metadata(locale: Locale, slug: string): Promise<Metadata | null> {
   const a = await getAuthor(locale, slug)
   if (!a) return null
-  const path = href(locale, 'authors', a.slug)
-  return {
-    title: a.seoTitle || a.name,
-    description: a.seoDescription || profileText(a, locale).bio || undefined,
-    alternates: {
-      canonical: path,
-      languages: Object.fromEntries([...locales.map((l) => [l, href(l, 'authors', a.slug)]), ['x-default', href('uz', 'authors', a.slug)]]),
-    },
-    openGraph: { type: 'profile', url: path, title: a.name },
-  }
+  const s = await getSiteSettings(locale)
+  const photo = a.photo && typeof a.photo === 'object' ? (a.photo as Media) : null
+  return pageMetadata({
+    locale,
+    path: href(locale, 'authors', a.slug),
+    // V26: “Abdulla Butaev | puls.”; CMSdagi seoTitle yoki muallif sahifasi shabloni ustun.
+    title: a.seoTitle || templateTitle(s?.authorTitleTemplate, a.name),
+    description: a.seoDescription || profileText(a, locale).bio,
+    languages: hreflangs((l) => href(l, 'authors', a.slug)),
+    image: photo,
+    imageAlt: a.name,
+    type: 'profile',
+  })
 }
 
 export async function View({ locale, slug }: SlugViewProps) {
@@ -112,10 +87,11 @@ export async function View({ locale, slug }: SlugViewProps) {
   const editorial = isEditorial(a)
   const { role, bio } = profileText(a, locale)
   const linkedin = editorial ? undefined : linkedinOf(a)
-  const ld = JSON.stringify(profileJsonLd(a, locale)).replace(/</g, '\\u003c')
+  const [settings, founder] = await Promise.all([getSiteSettings(locale), getFounder(locale)])
+  const ld = profileGraph({ author: a, locale, role, bio, settings, founder })
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <JsonLd data={ld} />
       <section className="p18-author-profile">
         <span className="p18-author-avatar">{editorial ? 'p.' : initialsOf(a.name)}</span>
         <div>

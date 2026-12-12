@@ -2,12 +2,15 @@ import type { Metadata } from 'next'
 import type { Where } from 'payload'
 
 import { ListingView } from '@/components/listing/ListingView'
-import { getListing, payloadClient } from '@/lib/articles'
+import { JsonLd } from '@/components/site/JsonLd'
+import { getListing, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary } from '@/lib/dict-article'
 import { getListingDictionary } from '@/lib/dict-listing'
 import { isLocale, type Locale } from '@/lib/i18n'
 import { getEditorsPicks } from '@/lib/listings'
-import { href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/routes'
+import { collectionGraph } from '@/lib/jsonld'
+import { articleHref, href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/routes'
+import { getSiteSettings, hreflangs, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Article } from '@/payload-types'
 
 /**
@@ -37,6 +40,8 @@ export type ResolvedListing = {
   /** Sahifalanadigan ro‘yxat filtri yoki tayyor (sahifalanmaydigan) ro‘yxat. */
   filter?: Where
   items?: () => Promise<Article[]>
+  /** Bo‘lim sahifasi: CMSdagi SEO maydonlari va sarlavha shabloni qo‘llanadi. */
+  section?: { seoTitle?: string | null; seoDescription?: string | null }
 }
 
 function resolveListingKey(locale: Locale, key: ListingKey): ResolvedListing {
@@ -77,27 +82,56 @@ export async function resolveListing(lang: string, section: string): Promise<Res
     title: key === 'ai' ? t.aiTitle : s.name,
     description: key === 'ai' ? t.aiDesc : t.listingDesc,
     filter,
+    section: { seoTitle: s.seoTitle, seoDescription: s.seoDescription },
   }
 }
 
-export function listingMetadata(r: ResolvedListing, page: number): Metadata {
-  const p = r.items ? 1 : page
-  return {
-    title: r.title,
+export async function listingMetadata(r: ResolvedListing, page: number): Promise<Metadata> {
+  const p = r.items ? 1 : Math.max(1, page)
+  const suffix = p > 1 ? `?page=${p}` : ''
+  const settings = r.section ? await getSiteSettings(r.locale) : null
+  return pageMetadata({
+    locale: r.locale,
+    path: href(r.locale, r.key) + suffix,
+    // V26: sahifa sarlavhasi (h1) + “ | puls.”; bo‘limlarda CMS seoTitle yoki bo‘lim shabloni.
+    title: r.section ? r.section.seoTitle || templateTitle(settings?.sectionTitleTemplate, r.title) : r.title,
+    description: r.section?.seoDescription || r.description,
+    languages: hreflangs((l) => href(l, r.key) + suffix),
+  })
+}
+
+function listingLd(r: ResolvedListing, items: Article[], page: number) {
+  const path = href(r.locale, r.key) + (page > 1 ? `?page=${page}` : '')
+  return collectionGraph({
+    locale: r.locale,
+    path,
+    name: r.title,
     description: r.description,
-    alternates: { canonical: href(r.locale, r.key) + (p > 1 ? `?page=${p}` : '') },
-  }
+    crumbs: [
+      { name: getArticleDictionary(r.locale).home, path: href(r.locale) },
+      { name: r.title, path: href(r.locale, r.key) },
+    ],
+    items: items.map((a) => ({ url: articleHref(r.locale, sectionOf(a)?.key, a.slug), name: a.title })),
+  })
 }
 
 /** Ro‘yxat sahifasi; sahifa raqami chegaradan tashqarida bo‘lsa null (404). */
 export async function ListingPage({ r, page }: { r: ResolvedListing; page: number }) {
   if (r.items) {
-    return <ListingView locale={r.locale} title={r.title} description={r.description} items={await r.items()} page={1} totalPages={1} basePath={href(r.locale, r.key)} />
+    const items = await r.items()
+    return (
+      <>
+        <JsonLd data={listingLd(r, items, 1)} />
+        <ListingView locale={r.locale} title={r.title} description={r.description} items={items} page={1} totalPages={1} basePath={href(r.locale, r.key)} />
+      </>
+    )
   }
   const list = await getListing(r.locale, r.filter ?? {}, page)
   if (page > 1 && !list.docs.length) return null
   return (
-    <ListingView
+    <>
+      <JsonLd data={listingLd(r, list.docs, page)} />
+      <ListingView
       locale={r.locale}
       title={r.title}
       description={r.description}
@@ -105,6 +139,7 @@ export async function ListingPage({ r, page }: { r: ResolvedListing; page: numbe
       page={page}
       totalPages={list.totalPages}
       basePath={href(r.locale, r.key)}
-    />
+      />
+    </>
   )
 }

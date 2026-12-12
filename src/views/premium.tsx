@@ -8,9 +8,10 @@ import { InterestButton, PremiumSoonButton } from '@/components/org/PremiumActio
 import { isLiveIn, payloadClient } from '@/lib/articles'
 import { getArticleDictionary } from '@/lib/dict-article'
 import { getOrgDictionary } from '@/lib/dict-org'
-import { locales, type Locale } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 import type { Media } from '@/payload-types'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
@@ -38,14 +39,15 @@ export async function metadata(locale: Locale): Promise<Metadata | null> {
   const page = await getPremium(locale)
   if (!page.title) return null
   const d = getOrgDictionary(locale)
-  return {
-    title: page.seoTitle || d.premiumKicker,
-    description: page.seoDescription || page.lead || undefined,
-    alternates: {
-      canonical: href(locale, 'premium'),
-      languages: Object.fromEntries([...locales.map((l) => [l, href(l, 'premium')]), ['x-default', href('uz', 'premium')]]),
-    },
-  }
+  // V26: sarlavha — sahifa h1 matni (“Qarorlar uchun chuqurroq kontekst. | puls.”).
+  return pageMetadata({
+    locale,
+    path: href(locale, 'premium'),
+    title: page.seoTitle || page.title || d.premiumKicker,
+    description: page.seoDescription || page.lead,
+    languages: hreflangs((l) => href(l, 'premium')),
+    image: page.image && typeof page.image === 'object' ? (page.image as Media) : null,
+  })
 }
 
 export async function View({ locale }: ViewProps) {

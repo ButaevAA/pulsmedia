@@ -1,0 +1,357 @@
+/**
+ * Yagona JSON-LD generator (PLAN.md 7.2, Puls_SEO_GEO_Founder_Addon 7–8).
+ *
+ * Qoidalar:
+ * - Entity @id lar barqaror va muhitdan mustaqil (`https://pulsnotes.uz/#...`); sahifa URL’lari esa SITE’dan.
+ *   Entity ID (fragmentli) hech qachon sahifa canonical URL’i sifatida ishlatilmaydi va aksincha.
+ * - Shaxs uch tilda bitta @id; har tildagi sahifa o‘z URL’iga ega.
+ * - Barcha sanalar +05:00 (Asia/Samarkand) bilan (T8).
+ * - Faqat ko‘rinadigan mazmun yoki CMSdagi tasdiqlangan ma’lumotdan; soxta maydon yo‘q.
+ *
+ * Bu modul sof (payload/next importisiz): vitest uni to‘g‘ridan-to‘g‘ri sinaydi.
+ */
+import type { Article, Author, Media, Section, SiteSetting } from '@/payload-types'
+
+import { contentFormats } from './content'
+import { toIsoWithOffset, type Locale } from './i18n'
+import { articleHref, FOUNDER_SLUG, href, TELEGRAM_URL } from './routes'
+
+/** Sahifa URL’lari uchun asosiy manzil (prod: https://pulsnotes.uz). */
+export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://pulsnotes.uz').replace(/\/$/, '')
+
+/** Barqaror entity ID’lar uchun kanonik host (muhitga bog‘liq emas). */
+export const ENTITY_ORIGIN = 'https://pulsnotes.uz'
+export const ORG_ID = `${ENTITY_ORIGIN}/#organization`
+export const WEBSITE_ID = `${ENTITY_ORIGIN}/#website`
+export const FOUNDER_ID = `${ENTITY_ORIGIN}/#person-${FOUNDER_SLUG}`
+
+/** Logotip CMSda yuklanmagan bo‘lsa: public/assets/puls-logo.jpg (1254×1254, asl logotip fayli). */
+export const FALLBACK_LOGO = { path: '/assets/puls-logo.jpg', width: 1254, height: 1254 }
+
+type Node = Record<string, unknown>
+export type Graph = { '@context': 'https://schema.org'; '@graph': Node[] }
+
+const ref = (id: string) => ({ '@id': id })
+const abs = (path: string) => (/^https?:\/\//.test(path) ? path : SITE + path)
+/** Fayl URL’i: Payload trailingSlash bilan `…/file.webp/` beradi (308 → `…/file.webp`); to‘g‘ridan-to‘g‘ri fayl manzili. */
+export const fileUrl = (url: string) => url.replace(/(\.[a-z0-9]{2,5})\/(\?.*)?$/i, '$1$2')
+const absFile = (url: string) => abs(fileUrl(url))
+const rel = <T,>(v: unknown): T | null => (v && typeof v === 'object' ? (v as T) : null)
+const uniq = (xs: (string | null | undefined)[]) => xs.filter((v, i, a): v is string => !!v && a.indexOf(v) === i)
+
+/** ISO 8601, +05:00 ofset bilan (Asia/Samarkand). Bo‘sh yoki noto‘g‘ri qiymatda undefined. */
+export function isoDate(value: string | Date | null | undefined): string | undefined {
+  if (!value) return undefined
+  const d = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(d.getTime()) ? undefined : toIsoWithOffset(d)
+}
+
+/** JSON-LD ni <script> ichiga xavfsiz joylash: `<` → <. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
+const graph = (...nodes: (Node | null | undefined | false)[]): Graph => ({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) as Node[] })
+
+// ——— Shaxs va tashkilot ———
+
+export const isEditorialAuthor = (a: Pick<Author, 'kind'>) => a.kind === 'organization'
+
+/**
+ * Muallifning barqaror @id’si (uch tilda bir xil):
+ * tahririyat → tashkilot; CMSdagi jsonLdId; asoschi → #person-abdulla-butaev;
+ * boshqa shaxslar → o‘z profil URL’i (asosiy til) + #person.
+ */
+export function authorId(a: Pick<Author, 'kind' | 'jsonLdId' | 'slug' | 'isFounder'>): string {
+  if (isEditorialAuthor(a)) return ORG_ID
+  if (a.jsonLdId) return a.jsonLdId
+  if (a.isFounder || a.slug === FOUNDER_SLUG) return FOUNDER_ID
+  return `${ENTITY_ORIGIN}${href('uz', 'authors', a.slug)}#person`
+}
+
+/** Person tugunini to‘liq ta’riflaydi (profil, asoschi, maqola mualliflari). */
+export function personNode(a: Author, locale: Locale, extra: { description?: string; jobTitle?: string } = {}): Node {
+  const photo = rel<Media>(a.photo)
+  const sameAs = uniq((a.links ?? []).map((l) => l.url))
+  const knowsAbout = uniq((a.expertise ?? []).map((e) => e.label))
+  const jobTitle = a.role || extra.jobTitle
+  return {
+    '@type': 'Person',
+    '@id': authorId(a),
+    name: a.name,
+    url: abs(href(locale, 'authors', a.slug)),
+    ...(extra.description ? { description: extra.description } : {}),
+    ...(jobTitle ? { jobTitle } : {}),
+    ...(photo?.url ? { image: absFile(photo.url) } : {}),
+    ...(sameAs.length ? { sameAs } : {}),
+    ...(knowsAbout.length ? { knowsAbout } : {}),
+    worksFor: ref(ORG_ID),
+  }
+}
+
+export type OrgInput = {
+  settings: Partial<SiteSetting> | null | undefined
+  founder?: Author | null
+  locale: Locale
+}
+
+/** puls. — NewsMediaOrganization. sameAs: SiteSettings.organizationSameAs + telegramUrl; alternateName faqat SiteSettings’dan (T13). */
+export function organizationNode({ settings, founder, locale }: OrgInput): Node {
+  const s = settings ?? {}
+  const sameAs = uniq([s.telegramUrl || TELEGRAM_URL, ...(s.organizationSameAs ?? []).map((x) => x.url)])
+  const alternateName = uniq((s.alternateNames ?? []).map((x) => x.value))
+  const logo = rel<Media>(s.logo)
+  const description = s.description || s.tagline
+  return {
+    '@type': 'NewsMediaOrganization',
+    '@id': ORG_ID,
+    name: s.siteName || 'puls.',
+    url: `${SITE}/`,
+    ...(alternateName.length ? { alternateName } : {}),
+    ...(description ? { description } : {}),
+    logo:
+      logo?.url
+        ? { '@type': 'ImageObject', url: absFile(logo.url), ...(logo.width ? { width: logo.width } : {}), ...(logo.height ? { height: logo.height } : {}) }
+        : { '@type': 'ImageObject', url: abs(FALLBACK_LOGO.path), width: FALLBACK_LOGO.width, height: FALLBACK_LOGO.height },
+    sameAs,
+    ...(founder ? { founder: ref(authorId(founder)) } : {}),
+    publishingPrinciples: abs(href(locale, 'policy')),
+    correctionsPolicy: abs(href(locale, 'corrections')),
+  }
+}
+
+export function websiteNode(settings: Partial<SiteSetting> | null | undefined): Node {
+  return {
+    '@type': 'WebSite',
+    '@id': WEBSITE_ID,
+    url: `${SITE}/`,
+    name: settings?.siteName || 'puls.',
+    publisher: ref(ORG_ID),
+    inLanguage: ['uz', 'ru', 'en'],
+  }
+}
+
+/** Tashkilot + sayt + (havola qilingan) asoschi tugunlari. */
+function identityNodes(input: OrgInput): Node[] {
+  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
+  return [organizationNode({ ...input, founder }), websiteNode(input.settings), founder ? personNode(founder, input.locale) : null].filter(Boolean) as Node[]
+}
+
+// ——— Sahifalar ———
+
+export type Crumb = { name: string; path: string }
+
+export function breadcrumbNode(pageUrl: string, crumbs: Crumb[]): Node {
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
+  }
+}
+
+/** Bosh sahifa: WebPage + tashkilot + sayt + asoschi. */
+export function homeGraph(input: OrgInput & { name?: string; description?: string }): Graph {
+  const url = abs(href(input.locale))
+  return graph(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name || input.settings?.siteName || 'puls.',
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORG_ID),
+    },
+    ...identityNodes(input),
+  )
+}
+
+/** “Puls haqida”: AboutPage + tashkilot + sayt + asoschi. */
+export function aboutGraph(input: OrgInput & { name: string; description?: string; homeName: string }): Graph {
+  const url = abs(href(input.locale, 'about'))
+  return graph(
+    {
+      '@type': 'AboutPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORG_ID),
+      breadcrumb: ref(`${url}#breadcrumb`),
+    },
+    breadcrumbNode(url, [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.name, path: href(input.locale, 'about') },
+    ]),
+    ...identityNodes(input),
+  )
+}
+
+/** Bo‘lim, mavzu, tashkilot va boshqa ro‘yxatlar: CollectionPage + BreadcrumbList (+ qo‘shimcha tugunlar). */
+export function collectionGraph(input: {
+  locale: Locale
+  path: string
+  name: string
+  description?: string
+  crumbs: Crumb[]
+  about?: string
+  items?: { url: string; name?: string | null }[]
+  extra?: Node[]
+}): Graph {
+  const url = abs(input.path)
+  return graph(
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      ...(input.about ? { about: ref(input.about) } : {}),
+      breadcrumb: ref(`${url}#breadcrumb`),
+      ...(input.items?.length
+        ? { mainEntity: { '@type': 'ItemList', itemListElement: input.items.slice(0, 10).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(x.url), ...(x.name ? { name: x.name } : {}) })) } }
+        : {}),
+    },
+    breadcrumbNode(url, input.crumbs),
+    ...(input.extra ?? []),
+  )
+}
+
+/** Muallif profili: ProfilePage, mainEntity — Person (yoki tahririyat uchun tashkilot) + tashkilot/sayt tugunlari. */
+export function profileGraph(input: { author: Author; locale: Locale; role?: string; bio?: string; settings?: Partial<SiteSetting> | null; founder?: Author | null }): Graph {
+  const { author: a, locale } = input
+  const url = abs(href(locale, 'authors', a.slug))
+  const editorial = isEditorialAuthor(a)
+  const person = editorial ? null : personNode(a, locale, { description: input.bio, jobTitle: input.role })
+  const identity = identityNodes({ settings: input.settings, founder: input.founder, locale }).filter((n) => editorial || n['@id'] !== authorId(a))
+  return graph(
+    {
+      '@type': 'ProfilePage',
+      '@id': `${url}#profilepage`,
+      url,
+      name: a.name,
+      ...(input.bio ? { description: input.bio } : {}),
+      inLanguage: locale,
+      isPartOf: ref(WEBSITE_ID),
+      ...(a.updatedAt ? { dateModified: isoDate(a.updatedAt) } : {}),
+      mainEntity: ref(editorial ? ORG_ID : authorId(a)),
+    },
+    person,
+    ...identity,
+  )
+}
+
+// ——— Maqola ———
+
+/**
+ * Janr → schema.org turi: yangilik formatlari (news, digest, update) → NewsArticle, qolganlari → Article.
+ * Manba: src/lib/content.ts (contentFormats[].schemaType) — CMS formatlari bilan bitta joyda.
+ */
+export const articleType = (format: Article['format']): string => contentFormats.find((f) => f.value === format)?.schemaType ?? 'Article'
+
+type ImageObject = { '@type': 'ImageObject'; url: string; width?: number; height?: number }
+
+/** Muqova: 16:9, 4:3, 1:1 variantlar (T4) va asl fayl. */
+export function imageObjects(media: Media | null | undefined): ImageObject[] {
+  if (!media) return []
+  const out: ImageObject[] = []
+  const push = (url: string | null | undefined, width?: number | null, height?: number | null) => {
+    if (!url) return
+    const u = absFile(url)
+    if (out.some((x) => x.url === u)) return
+    out.push({ '@type': 'ImageObject', url: u, ...(width ? { width } : {}), ...(height ? { height } : {}) })
+  }
+  const s = media.sizes
+  push(s?.ratio16x9?.url, s?.ratio16x9?.width, s?.ratio16x9?.height)
+  push(s?.ratio4x3?.url, s?.ratio4x3?.width, s?.ratio4x3?.height)
+  push(s?.ratio1x1?.url, s?.ratio1x1?.width, s?.ratio1x1?.height)
+  push(media.url, media.width, media.height)
+  return out
+}
+
+export type ArticleJsonLdInput = {
+  article: Article
+  locale: Locale
+  /** Bylinedagi mualliflar (ko‘rinadigan bilan bir xil). Bo‘sh — tahririyat (tashkilot). */
+  authors: Author[]
+  section?: Pick<Section, 'key' | 'name'> | null
+  settings: Partial<SiteSetting> | null | undefined
+  founder?: Author | null
+  homeName: string
+  /** Muqova bo‘lmasa (masalan SiteSettings.defaultOgImage). */
+  fallbackImage?: Media | null
+  /**
+   * Premium material sahifada haqiqatan yopilgan bo‘lsa — yopilgan qismning CSS selektori (T5).
+   * Berilmasa paywall markup qo‘shilmaydi (matn hammaga ochiq ko‘rsatilganda isAccessibleForFree=false yolg‘on bo‘ladi).
+   */
+  premiumSelector?: string | null
+}
+
+/** Maqola sahifasi: NewsArticle/Article + BreadcrumbList + tashkilot/sayt/mualliflar. */
+export function articleGraph(input: ArticleJsonLdInput): Graph {
+  const { article: a, locale, section } = input
+  const path = articleHref(locale, section?.key, a.slug)
+  const url = abs(path)
+  const cover = rel<Media>(a.cover)
+  const images = imageObjects(cover)
+  const fallback = images.length ? [] : imageObjects(input.fallbackImage)
+  const people = input.authors.filter((x) => !isEditorialAuthor(x))
+  const author = input.authors.length
+    ? input.authors.map((x) => (isEditorialAuthor(x) ? ref(ORG_ID) : { '@type': 'Person', '@id': authorId(x), name: x.name, url: abs(href(locale, 'authors', x.slug)) }))
+    : [ref(ORG_ID)]
+  // Sahifadagi ko‘rinadigan sana (byline <time>) publishedAt’dan; JSON-LD u bilan bir xil bo‘lishi kerak.
+  const published = isoDate(a.publishedAt || a.firstPublishedAt)
+  const modified = isoDate(a.contentUpdatedAt) || published
+  const description = a.seoDescription || a.lead || undefined
+  const gated = !!(a.isPremium && input.premiumSelector)
+
+  const article: Node = {
+    '@type': articleType(a.format),
+    '@id': `${url}#article`,
+    headline: a.title ?? '',
+    ...(description ? { description } : {}),
+    inLanguage: locale,
+    url,
+    mainEntityOfPage: url,
+    ...(images.length || fallback.length ? { image: images.length ? images : fallback } : {}),
+    ...(published ? { datePublished: published } : {}),
+    ...(modified ? { dateModified: modified } : {}),
+    author,
+    publisher: ref(ORG_ID),
+    isPartOf: ref(WEBSITE_ID),
+    ...(section?.name ? { articleSection: section.name } : {}),
+    ...(gated
+      ? { isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: input.premiumSelector } }
+      : {}),
+  }
+
+  const crumbs: Crumb[] = [{ name: input.homeName, path: href(locale) }]
+  if (section) crumbs.push({ name: section.name, path: href(locale, section.key) })
+
+  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
+  const persons = people.filter((p) => !founder || authorId(p) !== authorId(founder)).map((p) => personNode(p, locale))
+  return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, founder, locale }), ...persons)
+}
+
+// ——— hreflang ———
+
+/**
+ * hreflang xaritasi. `live` berilsa (maqolalar) faqat shu tillar; x-default → uz faqat uz mavjud bo‘lsa.
+ * `live` berilmasa (umumiy sahifalar) uch til + x-default → uz.
+ */
+export function hreflangs(pathFor: (l: Locale) => string | null | undefined, live?: readonly Locale[] | null): Record<string, string> {
+  const all: Locale[] = ['uz', 'ru', 'en']
+  const langs = live ? all.filter((l) => live.includes(l)) : all
+  const out: Record<string, string> = {}
+  for (const l of langs) {
+    const p = pathFor(l)
+    if (p) out[l] = p
+  }
+  if (out.uz) out['x-default'] = out.uz
+  return out
+}
