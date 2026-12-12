@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 import { defaultLocale, isLocale } from '@/lib/i18n'
 import { indexNowKeyFile } from '@/lib/indexnow'
+import { prefersMarkdown } from '@/lib/markdown'
 import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
 
 /**
@@ -19,6 +20,10 @@ import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
  *    - ichki manzillarga to‘g‘ridan-to‘g‘ri kirish: /{til}/_/..., /{til}/{bo‘lim}/_p/N/.
  * 3. Ro‘yxat sahifalari: /{til}/{bo‘lim}/?page=N (N ≥ 2) → ISR’li [section]/%5Fp/[page] marshruti,
  *    chegaradan tashqari sahifa (?page=999) ham sayt qobig‘i bilan haqiqiy 404 oladi.
+ * 4. Maqola uchun Accept muzokarasi (bir xil URL, PLAN.md 12.3 PR 11): /{til}/{bo‘lim}/{slug}/ ga
+ *    text/markdown’ni text/html’dan aniq ustun qo‘ygan so‘rov ichki /_md/{til}/{bo‘lim}/{slug}/
+ *    marshrutiga rewrite qilinadi; HTML javobga `Vary: Accept`. User-Agent hech qachon hisobga olinmaydi.
+ *    /_md/... ga tashqaridan to‘g‘ridan-to‘g‘ri kirish → 404 (2a: `_md` til emas).
  */
 
 /**
@@ -74,6 +79,7 @@ export function proxy(request: NextRequest) {
   if (!lang) return NextResponse.next()
 
   // 2a. Noma’lum til (/xx/...). Fayllar (nuqtali) va zaxiralangan bo‘laklarga tegilmaydi.
+  // /_md/... (Markdown ichki marshruti) ham shu yerda 404 oladi: unga faqat 4-banddagi rewrite olib boradi.
   if (!isLocale(lang)) {
     if (RESERVED_ROOTS.has(lang) || parts[parts.length - 1]!.includes('.')) return NextResponse.next()
     return rewriteTo(request, notFoundPath(defaultLocale))
@@ -82,6 +88,13 @@ export function proxy(request: NextRequest) {
 
   // 2c. Ichki manzillarga tashqaridan kirish.
   if (segment === '_' || more[0] === '_p') return rewriteTo(request, notFoundPath(lang))
+
+  // 4. Maqola: HTML yoki Markdown (Accept bo‘yicha).
+  if (more.length === 1 && !more[0]!.includes('.') && sectionKeyForSegment(lang, decode(segment))) {
+    const res = prefersMarkdown(request.headers.get('accept')) ? rewriteTo(request, `/_md/${lang}/${segment}/${more[0]}/`) : NextResponse.next()
+    res.headers.set('Vary', 'Accept')
+    return res
+  }
   if (more.length) return NextResponse.next()
 
   const decoded = decode(segment)
