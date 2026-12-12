@@ -24,7 +24,20 @@ export type DataSet = {
   updatedAt: string
   seoTitle: string | null
   seoDescription: string | null
+  /** v2 (addendum 6): joriy tasdiqlangan versiya raqami; versiyasiz (eski qatorlar) — null. */
+  version?: number | null
+  license?: DatasetLicense
+  limitations?: string
+  coverage?: string
+  /** O‘qish paytida hisoblangan ko‘rsatkichlar (CMS “Hisoblanadigan ko‘rsatkichlar”). */
+  derived?: DerivedSeries[]
 }
+
+export type DatasetLicense = 'cc-by-4.0' | 'restricted' | 'internal'
+export type DerivedSeries = { label: string; kind: 'yoy' | 'share' | 'pp-change'; unit: string; organization: string; values: (number | null)[] }
+
+/** Public (sayt, CSV, JSON) — faqat ochiq litsenziyali to‘plamlar; litsenziya ko‘rsatilmagan eski hujjatlar ham ochiq. */
+export const isPublicLicense = (license: string | null | undefined) => !license || license === 'cc-by-4.0'
 
 export type DataQuery = { entities?: string[] | null; from?: string | null; to?: string | null; compare?: string | null }
 export type DataError = 'noEntities' | 'badRange' | 'badCompare'
@@ -46,6 +59,8 @@ export function selectData(ds: DataSet, all: DataSet[], q: DataQuery = {}): Data
   return { series, from, to, years: error ? [] : years, compare: other ? compare : '', error }
 }
 
+/** Noma’lum qiymat (NaN/null) CSV’da bo‘sh katak — hech qachon 0 yoki “NaN” emas. */
+const csvValue = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v : '')
 const cell = (v: unknown) => '"' + String(v).replace(/"/g, '""') + '"'
 
 export type CsvLabels = {
@@ -78,7 +93,7 @@ export function datasetCsv(ds: DataSet, sel: DataSelection, l: CsvLabels, pageUr
     [l.url, pageUrl],
     ...(ds.isSample ? [[l.sampleNote]] : []),
     [l.organization, ...sel.years],
-    ...sel.series.map((s) => [s.name, ...sel.years.map((y) => s.values[ds.years.indexOf(y)])]),
+    ...sel.series.map((s) => [s.name, ...sel.years.map((y) => csvValue(s.values[ds.years.indexOf(y)]))]),
   ]
   return '\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n'
 }
@@ -93,5 +108,38 @@ export function csvHref(locale: Locale, ds: DataSet, sel?: DataSelection): strin
   return `${base}?${q}`
 }
 
+/** JSON eksport manzili: /{til}/data/{slug}/{slug}.json (har doim to‘liq to‘plam). */
+export const jsonHref = (locale: Locale, ds: DataSet) => `/${locale}/data/${encodeURIComponent(ds.slug)}/${encodeURIComponent(ds.slug)}.json`
+
 export const csvFilename = (ds: DataSet, sel: DataSelection) => `Puls_Data_${ds.slug}_${sel.from}_${sel.to}.csv`
 
+
+/**
+ * v2 o‘qish yo‘li: joriy versiya kuzatuvlaridan qatorlar — to‘plam davrlari tartibida.
+ * Tashkilotlar tartibi va rangi eski “Qatorlar”dan; versiyada yangi tashkilot bo‘lsa — oxirida, standart rang bilan.
+ * Yo‘q yoki noma’lum qiymat — NaN (grafik va jadval uzilish sifatida ko‘rsatadi, CSV’da bo‘sh katak), hech qachon 0 emas.
+ */
+export function seriesFromObservations(
+  periods: string[],
+  legacy: { organization: number; color: string }[],
+  observations: { organization: number; period: string; value: number | null | undefined }[],
+  defaultColor = '#0274B6',
+): { organization: number; color: string; values: number[] }[] {
+  const byOrg = new Map<number, Map<string, number | null | undefined>>()
+  for (const o of observations) {
+    if (!byOrg.has(o.organization)) byOrg.set(o.organization, new Map())
+    byOrg.get(o.organization)!.set(o.period, o.value)
+  }
+  const order = [...legacy.map((s) => s.organization).filter((id) => byOrg.has(id)), ...[...byOrg.keys()].filter((id) => !legacy.some((s) => s.organization === id))]
+  return [...new Set(order)].map((id) => {
+    const vals = byOrg.get(id)!
+    return {
+      organization: id,
+      color: legacy.find((s) => s.organization === id)?.color ?? defaultColor,
+      values: periods.map((p) => {
+        const v = vals.get(p)
+        return typeof v === 'number' && Number.isFinite(v) ? v : NaN
+      }),
+    }
+  })
+}
