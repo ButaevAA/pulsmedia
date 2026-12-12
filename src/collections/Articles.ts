@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, loggedInField, publishedOrLoggedIn } from '../access'
 import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, editorialReviewGuard, publishExceptionGuard } from '../hooks/articles'
+import { articleEntitySuggestBeforeChange } from '../hooks/entities'
 import { articleSourceRefsBeforeChange } from '../hooks/sources'
 import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
@@ -46,7 +47,7 @@ export const Articles: CollectionConfig = {
   // Kengaytirish oson bo‘lishi uchun har bosqich — alohida funksiyalar ro‘yxati (masalan, IndexNow afterChange’ga qo‘shiladi).
   hooks: {
     beforeValidate: [articleBeforeValidate],
-    beforeChange: [articleSourceRefsBeforeChange, articleBeforeChange, indexNowBeforeChange],
+    beforeChange: [articleSourceRefsBeforeChange, articleBeforeChange, indexNowBeforeChange, articleEntitySuggestBeforeChange],
     afterChange: [articleAfterChange, articleAuditAfterChange, indexNowAfterChange],
     beforeDelete: [indexNowBeforeDelete],
     afterDelete: [indexNowAfterDelete],
@@ -149,6 +150,23 @@ export const Articles: CollectionConfig = {
                   hasMany: true,
                   label: 'Bog‘liq entity’lar',
                   admin: { description: 'Matnda tilga olingan, lekin asosiy bo‘lmagan tashkilotlar.' },
+                },
+                {
+                  // Bilimlar bazasi (PR 9): saqlashda matndan topilgan, bog‘lanmagan tashkilotlar. Faqat taklif — avtomatik bog‘lanmaydi.
+                  name: 'entitySuggestions',
+                  type: 'array',
+                  localized: true,
+                  label: 'Bog‘lash taklifi (avtomatik)',
+                  labels: { singular: 'Taklif', plural: 'Takliflar' },
+                  access: { read: loggedInField, create: hookOnlyField, update: hookOnlyField },
+                  admin: {
+                    readOnly: true,
+                    description: 'Saqlashda matnda nomi yoki aliasi uchragan, lekin bog‘lanmagan tashkilotlar. Mos bo‘lsa, “Tashkilotlar” yoki yuqoridagi maydonlarga o‘zingiz qo‘shing.',
+                  },
+                  fields: [
+                    { name: 'organization', type: 'relationship', relationTo: 'organizations', label: 'Tashkilot' },
+                    { name: 'matched', type: 'text', label: 'Topilgan yozuv (normallashtirilgan)' },
+                  ],
                 },
                 {
                   name: 'geoCoverage',

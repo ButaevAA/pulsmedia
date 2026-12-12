@@ -1,13 +1,16 @@
 import type { CollectionConfig } from 'payload'
 
 import { isEditorOrAdmin } from '../access'
+import { organizationResolveEndpoint } from '../hooks/entities'
 import { revalidateSite } from '../hooks/revalidate'
+import { knowledgeBaseFields } from './organization-kb'
 
 /** Banklar, to‘lov tizimlari, fintex, regulyatorlar. Materialga bog‘langanda tashkilot sahifasi o‘zi to‘ladi. */
 export const Organizations: CollectionConfig = {
   slug: 'organizations',
   labels: { singular: 'Tashkilot', plural: 'Tashkilotlar' },
   admin: { useAsTitle: 'name', group: 'Tuzilma', defaultColumns: ['name', 'type', 'slug'] },
+  endpoints: [organizationResolveEndpoint],
   access: { read: () => true, create: isEditorOrAdmin, update: isEditorOrAdmin, delete: isEditorOrAdmin },
   hooks: { afterChange: [async ({ doc }) => (await revalidateSite(), doc)], afterDelete: [async ({ doc }) => (await revalidateSite(), doc)] },
   fields: [
@@ -23,6 +26,8 @@ export const Organizations: CollectionConfig = {
         { label: 'Fintex', value: 'fintech' },
         { label: 'Regulyator', value: 'regulator' },
         { label: 'Xalqaro kompaniya', value: 'international' },
+        { label: 'Davlat organi', value: 'government' },
+        { label: 'Boshqa', value: 'other' },
       ],
     },
     { name: 'aliases', type: 'array', label: 'Matnda uchraydigan nomlar (bog‘lash taklifi uchun)', fields: [{ name: 'value', type: 'text', required: true }] },
@@ -69,6 +74,7 @@ export const Organizations: CollectionConfig = {
         { name: 'url', type: 'text', label: 'Havola (asl hujjat)' },
       ],
     },
+    ...knowledgeBaseFields,
     { name: 'seoTitle', type: 'text', localized: true, admin: { description: 'Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”' } },
     { name: 'seoDescription', type: 'textarea', localized: true },
   ],

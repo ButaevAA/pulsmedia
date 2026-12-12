@@ -10,7 +10,7 @@
  *
  * Bu modul sof (payload/next importisiz): vitest uni to‘g‘ridan-to‘g‘ri sinaydi.
  */
-import type { Article, Author, Media, Section, SiteSetting } from '@/payload-types'
+import type { Article, Author, Media, Organization, Section, SiteSetting } from '@/payload-types'
 
 import { contentFormats } from './content'
 import { toIsoWithOffset, type Locale } from './i18n'
@@ -336,6 +336,60 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
   const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
   const persons = people.filter((p) => !founder || authorId(p) !== authorId(founder)).map((p) => personNode(p, locale))
   return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, founder, locale }), ...persons)
+}
+
+// ——— Bilimlar bazasi: tashkilot entity’si (PLAN.md 12.3 PR 9) ———
+
+/** Tashkilotning barqaror @id’si (tilga bog‘liq emas). */
+export const entityOrgId = (slug: string) => `${ENTITY_ORIGIN}/#organization-${slug}`
+
+/** Tashkilot turi → schema.org turi. */
+export function entitySchemaType(type: Organization['type'] | null | undefined): string {
+  switch (type) {
+    case 'bank':
+      return 'BankOrCreditUnion'
+    case 'regulator':
+    case 'government':
+      return 'GovernmentOrganization'
+    case 'fintech':
+    case 'payments':
+      return 'FinancialService'
+    default:
+      return 'Organization'
+  }
+}
+
+/**
+ * Tashkilot entity tuguni: faqat CMSdagi tasdiqlangan / public qiymatlar (bo‘sh maydon — xususiyat yo‘q).
+ * legalName, identifikatorlar (taxID, leiCode, SWIFT / MB kodi — PropertyValue), parentOrganization / subOrganization (aloqalardan),
+ * sameAs — rasmiy sayt. Egalik sxemaga chiqarilmaydi (schema.org’da mos xususiyat yo‘q).
+ */
+export function entityOrganizationNode(o: Organization): Node {
+  const aliases = uniq([o.brandName, ...(o.aliases ?? []).map((x) => x.value)]).filter((v) => v !== o.name && v !== o.slug)
+  const ids = o.identifiers ?? {}
+  const identifier = [
+    ids.swift ? { '@type': 'PropertyValue', propertyID: 'SWIFT', value: ids.swift } : null,
+    ids.cbuCode ? { '@type': 'PropertyValue', propertyID: 'CBU', value: ids.cbuCode } : null,
+  ].filter(Boolean)
+  const related = (kind: string) =>
+    uniq((o.relationships ?? []).filter((r) => r.type === kind).map((r) => rel<Organization>(r.target)?.slug)).map((slug) => ref(entityOrgId(slug)))
+  const parents = related('parent')
+  const subs = related('subsidiary')
+  return {
+    '@type': entitySchemaType(o.type),
+    '@id': entityOrgId(o.slug),
+    name: o.name,
+    ...(o.legalName ? { legalName: o.legalName } : {}),
+    ...(o.description ? { description: o.description } : {}),
+    ...(aliases.length ? { alternateName: aliases } : {}),
+    ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
+    ...(ids.inn ? { taxID: ids.inn } : {}),
+    ...(ids.lei ? { leiCode: ids.lei } : {}),
+    ...(identifier.length ? { identifier } : {}),
+    ...(o.country ? { address: { '@type': 'PostalAddress', addressCountry: o.country } } : {}),
+    ...(parents.length ? { parentOrganization: parents.length === 1 ? parents[0] : parents } : {}),
+    ...(subs.length ? { subOrganization: subs } : {}),
+  }
 }
 
 // ——— hreflang ———

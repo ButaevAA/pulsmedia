@@ -8,6 +8,7 @@ import { CardShare } from '@/components/article/ShareBar'
 import { CardMeta, SITE, StoryCard, cardShareLabels, saveLabels } from '@/components/cards/StoryCard'
 import { FollowButton } from '@/components/home/FollowButton'
 import { JsonLd } from '@/components/site/JsonLd'
+import { EntityFacts, entityFactRows, relatedOrgIds, type OrgNames } from '@/components/org/EntityFacts'
 import { OrgTabs, type OrgTab } from '@/components/org/OrgTabs'
 import { isLiveIn, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary, type ArticleDictionary } from '@/lib/dict-article'
@@ -15,7 +16,7 @@ import { getHomeDictionary } from '@/lib/dict-home'
 import { getOrgDictionary } from '@/lib/dict-org'
 import { formatDate, publishedStamp } from '@/lib/format'
 import { locales, type Locale } from '@/lib/i18n'
-import { collectionGraph, ENTITY_ORIGIN } from '@/lib/jsonld'
+import { collectionGraph, entityOrganizationNode, entityOrgId } from '@/lib/jsonld'
 import { articleHref, href } from '@/lib/routes'
 import { getSiteSettings, hreflangs, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Article, Organization, Topic } from '@/payload-types'
@@ -44,6 +45,15 @@ const getOrganization = cache(async (locale: Locale, slug: string) => {
   return org.name ? org : null
 })
 
+/** Bog‘langan tashkilotlar nomi shu tilda bo‘lmasa — o‘zbekchasi (nom atoqli ot; sahifa nomi bilan bir xil qoida). */
+const getOrgNames = cache(async (ids: string): Promise<OrgNames> => {
+  const list = ids ? ids.split(',').map(Number) : []
+  if (!list.length) return new Map()
+  const payload = await payloadClient()
+  const res = await payload.find({ collection: 'organizations', locale: 'uz', depth: 0, limit: list.length, where: { id: { in: list } }, select: { name: true, slug: true } })
+  return new Map(res.docs.map((x) => [x.id, { id: x.id, slug: x.slug, name: x.name }]))
+})
+
 /** V26 A.filter(a => a.entity === id).sort(yangisi birinchi): shu tilda nashr qilingan, tashkilotga bog‘langan materiallar. */
 const getOrganizationArticles = cache(async (locale: Locale, orgId: number) => {
   const payload = await payloadClient()
@@ -61,13 +71,7 @@ const getOrganizationArticles = cache(async (locale: Locale, orgId: number) => {
 const pathOf = (a: Article, locale: Locale) => articleHref(locale, sectionOf(a)?.key, a.slug)
 const day = (value: string | null | undefined, locale: Locale) => (value ? formatDate(new Date(value), locale) : '')
 
-/** Barqaror JSON-LD @id (tilga bog‘liq emas), nashr va asoschi ID’lari uslubida. */
-const orgJsonLdId = (o: Organization) => `${ENTITY_ORIGIN}/#organization-${o.slug}`
-
-const SCHEMA_TYPE: Record<string, string> = { bank: 'BankOrCreditUnion', regulator: 'GovernmentOrganization' }
-
 function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]) {
-  const aliases = (o.aliases ?? []).map((x) => x.value).filter((v) => v && v !== o.name && v !== o.slug)
   return collectionGraph({
     locale,
     path: href(locale, 'organization', o.slug),
@@ -77,18 +81,10 @@ function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]
       { name: getArticleDictionary(locale).home, path: href(locale) },
       { name: o.name, path: href(locale, 'organization', o.slug) },
     ],
-    about: orgJsonLdId(o),
+    about: entityOrgId(o.slug),
     items: articles.map((a) => ({ url: pathOf(a, locale), name: a.title })),
-    extra: [
-      {
-        '@type': SCHEMA_TYPE[o.type] ?? 'Organization',
-        '@id': orgJsonLdId(o),
-        name: o.name,
-        ...(o.description ? { description: o.description } : {}),
-        ...(aliases.length ? { alternateName: aliases } : {}),
-        ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
-      },
-    ],
+    // Bilimlar bazasi: tur, yuridik nom, identifikatorlar, bosh/sho‘ba tashkilotlar (src/lib/jsonld.ts).
+    extra: [entityOrganizationNode(o)],
   })
 }
 
@@ -174,6 +170,7 @@ export async function View({ locale, slug }: SlugViewProps) {
   const datasets = (o.datasets ?? []).filter((x) => x.name)
   const documents = (o.documents ?? []).filter((x) => x.title)
   const profileNodes = lexicalChildren(o.profile)
+  const factRows = entityFactRows(o, locale, await getOrgNames(relatedOrgIds(o).join(',')))
 
   const productRows = products.map((p) => {
     const article = rel<Article>(p.article)
@@ -209,6 +206,7 @@ export async function View({ locale, slug }: SlugViewProps) {
               <dt>{d.status}</dt>
               <dd>{o.status || d.statusDefault}</dd>
             </div>
+            <EntityFacts rows={factRows} />
             {o.website ? (
               <div>
                 <dt>{d.website}</dt>

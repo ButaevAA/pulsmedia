@@ -194,6 +194,16 @@ export interface Article {
    * Matnda tilga olingan, lekin asosiy bo‘lmagan tashkilotlar.
    */
   relatedEntities?: (number | Organization)[] | null;
+  /**
+   * Saqlashda matnda nomi yoki aliasi uchragan, lekin bog‘lanmagan tashkilotlar. Mos bo‘lsa, “Tashkilotlar” yoki yuqoridagi maydonlarga o‘zingiz qo‘shing.
+   */
+  entitySuggestions?:
+    | {
+        organization?: (number | null) | Organization;
+        matched?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   geoCoverage?: ('uzbekistan' | 'central-asia' | 'cis' | 'global') | null;
   robots?: {
     noindex?: boolean | null;
@@ -436,7 +446,7 @@ export interface Organization {
   id: number;
   name: string;
   slug: string;
-  type: 'bank' | 'payments' | 'fintech' | 'regulator' | 'international';
+  type: 'bank' | 'payments' | 'fintech' | 'regulator' | 'international' | 'government' | 'other';
   aliases?:
     | {
         value: string;
@@ -513,6 +523,126 @@ export interface Organization {
       }[]
     | null;
   /**
+   * Masalan: “Xalq banki” ATB.
+   */
+  legalName?: string | null;
+  /**
+   * Bozordagi qisqa nom (nomdan farq qilsa).
+   */
+  brandName?: string | null;
+  /**
+   * Ikki harfli kod: UZ, KZ, GB, AE…
+   */
+  country?: string | null;
+  identifiers?: {
+    inn?: string | null;
+    swift?: string | null;
+    cbuCode?: string | null;
+    lei?: string | null;
+  };
+  /**
+   * Markaziy bank reyestri yoki boshqa rasmiy manba bo‘yicha.
+   */
+  license?: {
+    number?: string | null;
+    issuedAt?: string | null;
+    status?: ('active' | 'revoked' | 'suspended' | 'unknown') | null;
+    /**
+     * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+     */
+    sourceRef?: (number | null) | Source;
+  };
+  /**
+   * Nazorat qiluvchi organ (turi “Regulyator” yoki “Davlat organi” bo‘lgan tashkilot).
+   */
+  regulator?: (number | null) | Organization;
+  /**
+   * Sahifada va API’da faqat “Tasdiqlangan” qatorlar ko‘rinadi.
+   */
+  ownership?:
+    | {
+        /**
+         * Tashkilot bazada bo‘lmasa.
+         */
+        ownerName?: string | null;
+        ownerOrganization?: (number | null) | Organization;
+        /**
+         * Bilinmasa bo‘sh.
+         */
+        share?: number | null;
+        asOf?: string | null;
+        verified?: boolean | null;
+        /**
+         * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+         */
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Boshqa tashkilotlar bilan bog‘liqlik (bosh / sho‘ba / hamkor / operator / regulyator).
+   */
+  relationships?:
+    | {
+        type: 'parent' | 'subsidiary' | 'partner' | 'operator' | 'regulated-by' | 'other';
+        target: number | Organization;
+        since?: string | null;
+        /**
+         * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+         */
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Profil tayanadigan umumiy manbalar (reyestr, rasmiy sayt, hisobot).
+   */
+  sources?: (number | Source)[] | null;
+  /**
+   * Fintex va to‘lov kompaniyalari uchun: asosiy xizmatlar, qisqa.
+   */
+  services?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Faqat “To‘lov tizimi” turidagi tashkilotlar uchun.
+   */
+  paymentSystem?: {
+    operator?: (number | null) | Organization;
+    /**
+     * Masalan: karta, QR, hisobdan hisobga.
+     */
+    rails?: string | null;
+    useCases?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    fees?:
+      | {
+          description: string;
+          /**
+           * Foiz yoki summa (tavsifda aniqlang).
+           */
+          amount?: number | null;
+          /**
+           * UZS, USD yoki %.
+           */
+          currency?: string | null;
+          effectiveFrom?: string | null;
+          /**
+           * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+           */
+          sourceRef?: (number | null) | Source;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”
    */
   seoTitle?: string | null;
@@ -546,6 +676,49 @@ export interface Topic {
   excludedArticles?: (number | Article)[] | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Birlamchi va ikkilamchi manbalar. Materialda nom + URL yozilsa, saqlashda shu ro‘yxatga avtomatik bog‘lanadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sources".
+ */
+export interface Source {
+  id: number;
+  /**
+   * Masalan: Markaziy bank, Finextra.
+   */
+  name: string;
+  /**
+   * Press-reliz, qaror, hisobot yoki maqola sarlavhasi.
+   */
+  title?: string | null;
+  /**
+   * Asl hujjat manzili. Saqlashda bo‘shliqlar va oxirgi “/” olib tashlanadi; bir URL — bitta manba.
+   */
+  url: string;
+  /**
+   * Birlamchi: regulyator, davlat organi, kompaniyaning o‘z sayti, statistika.
+   */
+  kind?: ('primary' | 'secondary') | null;
+  sourceType?: ('regulator' | 'government' | 'bank' | 'company' | 'statistics' | 'media' | 'research' | 'other') | null;
+  /**
+   * Manba egasi (ixtiyoriy): bank, regulyator, kompaniya.
+   */
+  organization?: (number | null) | Organization;
+  documentDate?: string | null;
+  language?: ('uz' | 'ru' | 'en' | 'other') | null;
+  /**
+   * Havola ochilib, mazmuni tekshirilgan sana.
+   */
+  lastCheckedAt?: string | null;
+  notes?: string | null;
+  /**
+   * Avtomatik: nashr — hujjat nomi (yoki URL).
+   */
+  displayName?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -650,49 +823,6 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
-}
-/**
- * Birlamchi va ikkilamchi manbalar. Materialda nom + URL yozilsa, saqlashda shu ro‘yxatga avtomatik bog‘lanadi.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sources".
- */
-export interface Source {
-  id: number;
-  /**
-   * Masalan: Markaziy bank, Finextra.
-   */
-  name: string;
-  /**
-   * Press-reliz, qaror, hisobot yoki maqola sarlavhasi.
-   */
-  title?: string | null;
-  /**
-   * Asl hujjat manzili. Saqlashda bo‘shliqlar va oxirgi “/” olib tashlanadi; bir URL — bitta manba.
-   */
-  url: string;
-  /**
-   * Birlamchi: regulyator, davlat organi, kompaniyaning o‘z sayti, statistika.
-   */
-  kind?: ('primary' | 'secondary') | null;
-  sourceType?: ('regulator' | 'government' | 'bank' | 'company' | 'statistics' | 'media' | 'research' | 'other') | null;
-  /**
-   * Manba egasi (ixtiyoriy): bank, regulyator, kompaniya.
-   */
-  organization?: (number | null) | Organization;
-  documentDate?: string | null;
-  language?: ('uz' | 'ru' | 'en' | 'other') | null;
-  /**
-   * Havola ochilib, mazmuni tekshirilgan sana.
-   */
-  lastCheckedAt?: string | null;
-  notes?: string | null;
-  /**
-   * Avtomatik: nashr — hujjat nomi (yoki URL).
-   */
-  displayName?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1164,6 +1294,13 @@ export interface ArticlesSelect<T extends boolean = true> {
   intent?: T;
   targetEntities?: T;
   relatedEntities?: T;
+  entitySuggestions?:
+    | T
+    | {
+        organization?: T;
+        matched?: T;
+        id?: T;
+      };
   geoCoverage?: T;
   robots?:
     | T
@@ -1402,6 +1539,75 @@ export interface OrganizationsSelect<T extends boolean = true> {
         status?: T;
         url?: T;
         id?: T;
+      };
+  legalName?: T;
+  brandName?: T;
+  country?: T;
+  identifiers?:
+    | T
+    | {
+        inn?: T;
+        swift?: T;
+        cbuCode?: T;
+        lei?: T;
+      };
+  license?:
+    | T
+    | {
+        number?: T;
+        issuedAt?: T;
+        status?: T;
+        sourceRef?: T;
+      };
+  regulator?: T;
+  ownership?:
+    | T
+    | {
+        ownerName?: T;
+        ownerOrganization?: T;
+        share?: T;
+        asOf?: T;
+        verified?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  relationships?:
+    | T
+    | {
+        type?: T;
+        target?: T;
+        since?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  sources?: T;
+  services?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  paymentSystem?:
+    | T
+    | {
+        operator?: T;
+        rails?: T;
+        useCases?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        fees?:
+          | T
+          | {
+              description?: T;
+              amount?: T;
+              currency?: T;
+              effectiveFrom?: T;
+              sourceRef?: T;
+              id?: T;
+            };
       };
   seoTitle?: T;
   seoDescription?: T;
