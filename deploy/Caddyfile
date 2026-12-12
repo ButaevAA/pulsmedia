@@ -34,8 +34,10 @@ www.{$SITE_DOMAIN} {
 
 	reverse_proxy app:3000
 
+	# Tuzilgan (JSON) access log: crawler tahlili uchun admin’ga import qilinadi (docs/DEPLOY.md, 7-bo‘lim).
+	# Log faqat serverda (Docker json-file, 5 × 20 MB); import faqat agregat sonlarni saqlaydi.
 	log {
 		output stdout
-		format console
+		format json
 	}
 }

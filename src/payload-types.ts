@@ -38,6 +38,11 @@ export interface Config {
     'seo-geo-audits': SeoGeoAudit;
     'financial-products': FinancialProduct;
     'glossary-terms': GlossaryTerm;
+    'analytics-daily': AnalyticsDaily;
+    'crawl-imports': CrawlImport;
+    'benchmark-prompts': BenchmarkPrompt;
+    'benchmark-runs': BenchmarkRun;
+    'benchmark-responses': BenchmarkResponse;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -64,6 +69,11 @@ export interface Config {
     'seo-geo-audits': SeoGeoAuditsSelect<false> | SeoGeoAuditsSelect<true>;
     'financial-products': FinancialProductsSelect<false> | FinancialProductsSelect<true>;
     'glossary-terms': GlossaryTermsSelect<false> | GlossaryTermsSelect<true>;
+    'analytics-daily': AnalyticsDailySelect<false> | AnalyticsDailySelect<true>;
+    'crawl-imports': CrawlImportsSelect<false> | CrawlImportsSelect<true>;
+    'benchmark-prompts': BenchmarkPromptsSelect<false> | BenchmarkPromptsSelect<true>;
+    'benchmark-runs': BenchmarkRunsSelect<false> | BenchmarkRunsSelect<true>;
+    'benchmark-responses': BenchmarkResponsesSelect<false> | BenchmarkResponsesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -1376,6 +1386,178 @@ export interface GlossaryTerm {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Birinchi tomon agregat sonlari (kun bo‘yicha). Shaxsiy ma’lumot saqlanmaydi. Referrer’siz kelgan AI trafigi “direct” bo‘lib qolishi mumkin; faqat User-Agent bo‘yicha aniqlangan bot “verified” hisoblanmaydi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "analytics-daily".
+ */
+export interface AnalyticsDaily {
+  id: number;
+  day: string;
+  metric: 'pageview' | 'landing' | 'cta_view' | 'cta_click' | 'rec_click' | 'markdown_fetch' | 'api_request' | 'crawl';
+  dim1: string;
+  dim2: string;
+  dim3: string;
+  count: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Caddy JSON access log importlari. Yangi import: POST /api/analytics-daily/import-crawl/ (multipart “file”).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crawl-imports".
+ */
+export interface CrawlImport {
+  id: number;
+  sha256: string;
+  filename?: string | null;
+  lines?: number | null;
+  botHits?: number | null;
+  verifiedHits?: number | null;
+  skipped?: number | null;
+  periodFrom?: string | null;
+  periodTo?: string | null;
+  verificationNotes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Maqsad: har tilda 100 ta tasdiqlangan prompt (jami 300). Qolganlari — qoralama navbati. CSV import: POST /api/benchmark-prompts/import/.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-prompts".
+ */
+export interface BenchmarkPrompt {
+  id: number;
+  /**
+   * Masalan: UZ-BANK-001 (barqaror, o‘zgartirilmaydi).
+   */
+  promptId: string;
+  locale: 'uz' | 'ru' | 'en';
+  text: string;
+  category: 'banks' | 'fintech' | 'payments' | 'islamic-finance' | 'regulation' | 'statistics' | 'products' | 'other';
+  intent?: string | null;
+  entities?: (number | Organization)[] | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Javobda havola berilishi kutilgan Puls URL’lari.
+   */
+  targetUrls?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  testGroup: 'control' | 'treatment';
+  status: 'draft' | 'approved' | 'retired';
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Platforma API’lari ulanmagan (ChatGPT, Gemini, Claude, Perplexity, Copilot). Javoblar CSV importi — tahrir sahifasining yon panelida.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-runs".
+ */
+export interface BenchmarkRun {
+  id: number;
+  /**
+   * Masalan: 2026-12 ChatGPT web search, UZ.
+   */
+  label: string;
+  platform: 'chatgpt' | 'gemini' | 'claude' | 'perplexity' | 'copilot' | 'other';
+  /**
+   * Masalan: gpt-5, gemini-2.5-pro (UI’da ko‘ringanidek).
+   */
+  model?: string | null;
+  /**
+   * Masalan: web search on / off.
+   */
+  searchMode?: string | null;
+  locale?: ('uz' | 'ru' | 'en') | null;
+  /**
+   * Iste’molchi UI natijasi API natijasi bilan bir xil emas.
+   */
+  source: 'manual-ui' | 'api' | 'import';
+  startedAt: string;
+  finishedAt?: string | null;
+  notes?: string | null;
+  /**
+   * Avtomatik runner hali qurilmagan. API kalitlari faqat server muhitida (env) saqlanadi — bu yerda emas.
+   */
+  quota?: {
+    maxPrompts?: number | null;
+    maxRequestsPerMinute?: number | null;
+    budgetUsd?: number | null;
+  };
+  /**
+   * Avtomatik hisoblanadi.
+   */
+  responsesCount?: number | null;
+  /**
+   * Avtomatik hisoblanadi.
+   */
+  validCount?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Javob matnining qisqa parchasi (ixtiyoriy) va havolalar. Puls havolalarini tekshirish — “GEO Analytics” sahifasidagi navbatdan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-responses".
+ */
+export interface BenchmarkResponse {
+  id: number;
+  /**
+   * Promptdan avtomatik.
+   */
+  promptKey?: string | null;
+  run: number | BenchmarkRun;
+  prompt: number | BenchmarkPrompt;
+  status: 'valid' | 'error' | 'refused' | 'no-answer';
+  answeredAt?: string | null;
+  /**
+   * Ko‘pi bilan 4000 belgi.
+   */
+  responseExcerpt?: string | null;
+  /**
+   * Parchada “Puls” yoki “pulsnotes” bo‘lsa avtomatik belgilanadi; qo‘lda o‘zgartirish mumkin.
+   */
+  brandMentioned?: boolean | null;
+  citations?:
+    | {
+        url: string;
+        position?: number | null;
+        /**
+         * Host bo‘yicha avtomatik.
+         */
+        isPuls?: boolean | null;
+        /**
+         * To‘g‘ri — URL to‘g‘ri va dalil mos keladi.
+         */
+        review: 'unchecked' | 'correct' | 'incorrect';
+        reviewNote?: string | null;
+        reviewedBy?: (number | null) | User;
+        reviewedAt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1562,6 +1744,26 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'glossary-terms';
         value: number | GlossaryTerm;
+      } | null)
+    | ({
+        relationTo: 'analytics-daily';
+        value: number | AnalyticsDaily;
+      } | null)
+    | ({
+        relationTo: 'crawl-imports';
+        value: number | CrawlImport;
+      } | null)
+    | ({
+        relationTo: 'benchmark-prompts';
+        value: number | BenchmarkPrompt;
+      } | null)
+    | ({
+        relationTo: 'benchmark-runs';
+        value: number | BenchmarkRun;
+      } | null)
+    | ({
+        relationTo: 'benchmark-responses';
+        value: number | BenchmarkResponse;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2334,6 +2536,115 @@ export interface GlossaryTermsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "analytics-daily_select".
+ */
+export interface AnalyticsDailySelect<T extends boolean = true> {
+  day?: T;
+  metric?: T;
+  dim1?: T;
+  dim2?: T;
+  dim3?: T;
+  count?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crawl-imports_select".
+ */
+export interface CrawlImportsSelect<T extends boolean = true> {
+  sha256?: T;
+  filename?: T;
+  lines?: T;
+  botHits?: T;
+  verifiedHits?: T;
+  skipped?: T;
+  periodFrom?: T;
+  periodTo?: T;
+  verificationNotes?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-prompts_select".
+ */
+export interface BenchmarkPromptsSelect<T extends boolean = true> {
+  promptId?: T;
+  locale?: T;
+  text?: T;
+  category?: T;
+  intent?: T;
+  entities?: T;
+  topics?: T;
+  targetUrls?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  testGroup?: T;
+  status?: T;
+  notes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-runs_select".
+ */
+export interface BenchmarkRunsSelect<T extends boolean = true> {
+  label?: T;
+  platform?: T;
+  model?: T;
+  searchMode?: T;
+  locale?: T;
+  source?: T;
+  startedAt?: T;
+  finishedAt?: T;
+  notes?: T;
+  quota?:
+    | T
+    | {
+        maxPrompts?: T;
+        maxRequestsPerMinute?: T;
+        budgetUsd?: T;
+      };
+  responsesCount?: T;
+  validCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "benchmark-responses_select".
+ */
+export interface BenchmarkResponsesSelect<T extends boolean = true> {
+  promptKey?: T;
+  run?: T;
+  prompt?: T;
+  status?: T;
+  answeredAt?: T;
+  responseExcerpt?: T;
+  brandMentioned?: T;
+  citations?:
+    | T
+    | {
+        url?: T;
+        position?: T;
+        isPuls?: T;
+        review?: T;
+        reviewNote?: T;
+        reviewedBy?: T;
+        reviewedAt?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
