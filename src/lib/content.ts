@@ -10,6 +10,8 @@ export const contentFormats = [
   { value: 'case', label: 'Startap / moliyaviy AI misoli', schemaType: 'Article' },
   { value: 'interview', label: 'Intervyu', schemaType: 'Article' },
   { value: 'update', label: 'Voqea natijasi / yangilanish', schemaType: 'NewsArticle' },
+  // Tadqiqot (addendum 5 “Research”): metodika, davr, cheklovlar va datasetlar — admin’da faqat shu formatda.
+  { value: 'research', label: 'Tadqiqot', schemaType: 'Article' },
 ] as const
 
 export type ContentFormat = (typeof contentFormats)[number]['value']

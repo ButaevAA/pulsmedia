@@ -183,4 +183,5 @@ export const formatLabels: Record<string, Record<Locale, string>> = {
   case: { uz: 'Misol', ru: 'Кейс', en: 'Case study' },
   interview: { uz: 'Intervyu', ru: 'Интервью', en: 'Interview' },
   update: { uz: 'Yangilanish', ru: 'Обновление', en: 'Update' },
+  research: { uz: 'Tadqiqot', ru: 'Исследование', en: 'Research' },
 }

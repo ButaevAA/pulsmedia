@@ -14,6 +14,10 @@ import * as digestArchiveView from '@/views/digest-archive'
 import * as mypulsView from '@/views/mypuls'
 import * as premiumView from '@/views/premium'
 import * as topicsIndexView from '@/views/topics-index'
+import * as policyView from '@/views/policy'
+import * as correctionsView from '@/views/corrections'
+import * as contactView from '@/views/contact'
+import * as glossaryView from '@/views/glossary'
 
 type Params = Promise<{ lang: string; section: string }>
 type Search = Promise<{ page?: string } & Record<string, string | string[] | undefined>>
@@ -28,6 +32,10 @@ const VIEWS = {
   premium: premiumView,
   about: aboutView,
   digest: digestArchiveView,
+  policy: policyView,
+  corrections: correctionsView,
+  contact: contactView,
+  glossary: glossaryView,
 } as const
 
 async function viewFor(params: Params) {

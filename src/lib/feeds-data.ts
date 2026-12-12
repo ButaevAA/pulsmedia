@@ -10,6 +10,8 @@ import { authorsOf, isLiveIn, payloadClient, sectionOf, topicsOf } from './artic
 import { getDatasets } from './datasets'
 import { listEditions } from './digests'
 import { getDictionary } from './dictionaries'
+import { getTermRows } from './glossary-data'
+import { infoLanguages } from './info-pages'
 import {
   articleLastmod,
   buildAlternates,
@@ -198,6 +200,20 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
     const all = await payload.findGlobal({ slug, locale: 'all', depth: 0 })
     const titles = loc<string>((all as { title?: unknown }).title)
     add(Object.fromEntries(locales.map((l) => [l, titles[l] ? href(l, key) : undefined])) as L<string>)
+  }
+
+  // Tahririy siyosat, Tuzatishlar, Aloqa (sarlavhasi shu tilda kiritilgan bo‘lsa).
+  for (const key of ['policy', 'corrections', 'contact'] as const) {
+    const langs = await infoLanguages(key)
+    add(Object.fromEntries(locales.map((l) => [l, langs.includes(l) ? href(l, key) : undefined])) as L<string>)
+  }
+
+  // Lug‘at: indeks (kamida bitta atama bo‘lgan tillarda) va atamalar (slug + matn bor tillarda).
+  const terms = await getTermRows()
+  const glossaryLangs = locales.filter((l) => terms.some((t) => t.langs.includes(l)))
+  add(Object.fromEntries(locales.map((l) => [l, glossaryLangs.includes(l) ? href(l, 'glossary') : undefined])) as L<string>, latestDate(terms.filter((t) => t.langs.includes(locale)).map((t) => t.updatedAt)))
+  for (const t of terms) {
+    add(Object.fromEntries(locales.map((l) => [l, t.langs.includes(l) ? href(l, 'glossary', t.slug[l]!) : undefined])) as L<string>, t.updatedAt)
   }
   return urls
 }

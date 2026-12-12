@@ -355,3 +355,112 @@ export function hreflangs(pathFor: (l: Locale) => string | null | undefined, liv
   if (out.uz) out['x-default'] = out.uz
   return out
 }
+
+// ——— Axborot sahifalari va lug‘at (phase 9) ———
+
+/** Tahririy siyosat, Tuzatishlar, Aloqa: WebPage (yoki ContactPage) + BreadcrumbList + tashkilot. */
+export function infoPageGraph(input: {
+  locale: Locale
+  path: string
+  type?: 'WebPage' | 'ContactPage'
+  name: string
+  description?: string | null
+  homeName: string
+  settings?: Partial<SiteSetting> | null
+  founder?: Author | null
+}): Graph {
+  const url = abs(input.path)
+  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
+  return graph(
+    {
+      '@type': input.type ?? 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORG_ID),
+      publisher: ref(ORG_ID),
+      breadcrumb: ref(`${url}#breadcrumb`),
+    },
+    breadcrumbNode(url, [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.name, path: input.path },
+    ]),
+    organizationNode({ settings: input.settings, founder, locale: input.locale }),
+  )
+}
+
+/** Lug‘at to‘plami: barcha tillarda bitta entity (sahifa URL’i alohida). */
+export const GLOSSARY_SET_ID = `${ENTITY_ORIGIN}/#glossary`
+/** Atama entity ID: barqaror ASCII kalit (asosiy tildagi slug), muhitdan mustaqil. */
+export const glossaryTermId = (key: string) => `${ENTITY_ORIGIN}/#term-${key}`
+
+export type GlossaryTermLd = { key: string; name: string; description?: string | null; path: string; aliases?: string[] }
+
+function definedTermNode(t: GlossaryTermLd, locale: Locale): Node {
+  return {
+    '@type': 'DefinedTerm',
+    '@id': glossaryTermId(t.key),
+    name: t.name,
+    ...(t.description ? { description: t.description } : {}),
+    ...(t.aliases?.length ? { alternateName: t.aliases } : {}),
+    url: abs(t.path),
+    inLanguage: locale,
+    inDefinedTermSet: ref(GLOSSARY_SET_ID),
+  }
+}
+
+/** Lug‘at indeksi: CollectionPage + DefinedTermSet (hasDefinedTerm). */
+export function glossaryIndexGraph(input: { locale: Locale; path: string; name: string; description?: string; homeName: string; terms: GlossaryTermLd[] }): Graph {
+  const set: Node = {
+    '@type': 'DefinedTermSet',
+    '@id': GLOSSARY_SET_ID,
+    name: input.name,
+    url: abs(input.path),
+    inLanguage: input.locale,
+    publisher: ref(ORG_ID),
+    ...(input.terms.length ? { hasDefinedTerm: input.terms.map((t) => ref(glossaryTermId(t.key))) } : {}),
+  }
+  return collectionGraph({
+    locale: input.locale,
+    path: input.path,
+    name: input.name,
+    description: input.description,
+    about: GLOSSARY_SET_ID,
+    crumbs: [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.name, path: input.path },
+    ],
+    items: input.terms.map((t) => ({ url: t.path, name: t.name })),
+    extra: [set, ...input.terms.map((t) => definedTermNode(t, input.locale))],
+  })
+}
+
+/** Atama sahifasi: WebPage (mainEntity → DefinedTerm) + DefinedTermSet + BreadcrumbList. */
+export function glossaryTermGraph(input: { locale: Locale; term: GlossaryTermLd; setName: string; setPath: string; homeName: string; dateModified?: string | null }): Graph {
+  const url = abs(input.term.path)
+  const modified = isoDate(input.dateModified)
+  return graph(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.term.name,
+      ...(input.term.description ? { description: input.term.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      mainEntity: ref(glossaryTermId(input.term.key)),
+      breadcrumb: ref(`${url}#breadcrumb`),
+      ...(modified ? { dateModified: modified } : {}),
+    },
+    definedTermNode(input.term, input.locale),
+    { '@type': 'DefinedTermSet', '@id': GLOSSARY_SET_ID, name: input.setName, url: abs(input.setPath), inLanguage: input.locale, publisher: ref(ORG_ID) },
+    breadcrumbNode(url, [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.setName, path: input.setPath },
+      { name: input.term.name, path: input.term.path },
+    ]),
+  )
+}

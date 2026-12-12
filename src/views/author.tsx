@@ -26,7 +26,7 @@ const getAuthor = cache(async (locale: Locale, slug: string) => {
 })
 
 /** V26 p18Pool().filter(author).sort(yangisi birinchi): shu tilda nashr qilingan materiallar. */
-const getAuthorArticles = cache(async (locale: Locale, authorId: number) => {
+const getAuthorArticles = cache(async (locale: Locale, authorId: number, excluded: number[] = []) => {
   const payload = await payloadClient()
   const res = await payload.find({
     collection: 'articles',
@@ -34,7 +34,7 @@ const getAuthorArticles = cache(async (locale: Locale, authorId: number) => {
     depth: 1,
     limit: MAX_ITEMS,
     sort: ['-publishedAt', 'id'],
-    where: { and: [{ _status: { equals: 'published' } }, { liveLocales: { in: [locale] } }, { authors: { in: [authorId] } }] },
+    where: { and: [{ _status: { equals: 'published' } }, { liveLocales: { in: [locale] } }, { authors: { in: [authorId] } }, ...(excluded.length ? [{ id: { not_in: excluded } }] : [])] },
   })
   return res.docs.filter((a) => isLiveIn(a, locale))
 })
@@ -83,7 +83,7 @@ export async function View({ locale, slug }: SlugViewProps) {
   if (!a) return null
   const d = getAuthorDictionary(locale)
   const t = getArticleDictionary(locale)
-  const items = await getAuthorArticles(locale, a.id)
+  const items = await getAuthorArticles(locale, a.id, (a.excludedArticles ?? []).map((x) => (typeof x === 'object' && x ? x.id : x)))
   const editorial = isEditorial(a)
   const { role, bio } = profileText(a, locale)
   const linkedin = editorial ? undefined : linkedinOf(a)

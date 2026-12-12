@@ -112,7 +112,7 @@ export const GEO_RUBRIC = [
 export type FormatClass = 'short' | 'voice' | 'long'
 export function formatClass(format: string | null | undefined): FormatClass {
   if (format === 'opinion' || format === 'interview') return 'voice'
-  if (format === 'analysis' || format === 'explainer' || format === 'numbers' || format === 'review' || format === 'case') return 'long'
+  if (format === 'analysis' || format === 'explainer' || format === 'numbers' || format === 'review' || format === 'case' || format === 'research') return 'long'
   return 'short'
 }
 /** Matnning eng kam hajmi (so‘z). Qisqa yangilikka uzun tahlil majburlanmaydi. */

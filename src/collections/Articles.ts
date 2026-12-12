@@ -70,6 +70,18 @@ export const Articles: CollectionConfig = {
             { name: 'body', type: 'richText', label: 'Matn', localized: true, admin: { description: 'Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.' } },
             { name: 'cover', type: 'upload', relationTo: 'media', label: 'Muqova' },
             {
+              // Tadqiqot formati (PLAN.md 12.3 PR 9, addendum 5 “Research”): faqat format = Tadqiqot bo‘lganda ko‘rinadi.
+              type: 'collapsible',
+              label: 'Tadqiqot ma’lumotlari',
+              admin: { condition: (data) => data?.format === 'research' },
+              fields: [
+                { name: 'methodology', type: 'textarea', localized: true, label: 'Metodika', admin: { condition: (data) => data?.format === 'research' } },
+                { name: 'period', type: 'text', label: 'Davr', admin: { condition: (data) => data?.format === 'research', description: 'Masalan: 2024-yil I–IV chorak.' } },
+                { name: 'limitations', type: 'textarea', localized: true, label: 'Cheklovlar', admin: { condition: (data) => data?.format === 'research' } },
+                { name: 'datasets', type: 'relationship', relationTo: 'datasets', hasMany: true, label: 'Datasetlar', admin: { condition: (data) => data?.format === 'research' } },
+              ],
+            },
+            {
               name: 'related',
               type: 'array',
               label: 'O‘qishni davom ettiring',
