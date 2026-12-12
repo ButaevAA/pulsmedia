@@ -12,54 +12,7 @@
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "supportedTimezones".
  */
-export type SupportedTimezones =
-  | 'Pacific/Midway'
-  | 'Pacific/Niue'
-  | 'Pacific/Honolulu'
-  | 'Pacific/Rarotonga'
-  | 'America/Anchorage'
-  | 'Pacific/Gambier'
-  | 'America/Los_Angeles'
-  | 'America/Tijuana'
-  | 'America/Denver'
-  | 'America/Phoenix'
-  | 'America/Chicago'
-  | 'America/Guatemala'
-  | 'America/New_York'
-  | 'America/Bogota'
-  | 'America/Caracas'
-  | 'America/Santiago'
-  | 'America/Buenos_Aires'
-  | 'America/Sao_Paulo'
-  | 'Atlantic/South_Georgia'
-  | 'Atlantic/Azores'
-  | 'Atlantic/Cape_Verde'
-  | 'Europe/London'
-  | 'Europe/Berlin'
-  | 'Africa/Lagos'
-  | 'Europe/Athens'
-  | 'Africa/Cairo'
-  | 'Europe/Moscow'
-  | 'Asia/Riyadh'
-  | 'Asia/Dubai'
-  | 'Asia/Baku'
-  | 'Asia/Karachi'
-  | 'Asia/Tashkent'
-  | 'Asia/Calcutta'
-  | 'Asia/Dhaka'
-  | 'Asia/Almaty'
-  | 'Asia/Jakarta'
-  | 'Asia/Bangkok'
-  | 'Asia/Shanghai'
-  | 'Asia/Singapore'
-  | 'Asia/Tokyo'
-  | 'Asia/Seoul'
-  | 'Australia/Brisbane'
-  | 'Australia/Sydney'
-  | 'Pacific/Guam'
-  | 'Pacific/Noumea'
-  | 'Pacific/Auckland'
-  | 'Pacific/Fiji';
+export type SupportedTimezones = 'Asia/Samarkand';
 
 export interface Config {
   auth: {
@@ -77,6 +30,7 @@ export interface Config {
     media: Media;
     redirects: Redirect;
     users: User;
+    'audit-log': AuditLog;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -95,6 +49,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -201,6 +156,9 @@ export interface Article {
    * Har til uchun alohida. Faqat “Tayyor” tillar nashr qilinadi.
    */
   translationStatus?: ('missing' | 'draft' | 'review' | 'ready') | null;
+  /**
+   * Faqat muharrir yoki admin. Nashr va sabab audit jurnaliga yoziladi.
+   */
   publishException?: {
     enabled?: boolean | null;
     reason?: string | null;
@@ -229,7 +187,11 @@ export interface Article {
    */
   authors?: (number | Author)[] | null;
   editor?: (number | null) | Author;
+  /**
+   * Avtomatik: materialni “Tasdiqlangan” holatiga o‘tkazgan muharrir.
+   */
   approvedBy?: (number | null) | User;
+  approvedAt?: string | null;
   sources?:
     | {
         name: string;
@@ -283,8 +245,12 @@ export interface Article {
   topics?: (number | Topic)[] | null;
   organizations?: (number | Organization)[] | null;
   isPremium?: boolean | null;
+  /**
+   * Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.
+   */
   workflow?: ('draft' | 'in_review' | 'approved') | null;
   publishedAt?: string | null;
+  publishedAt_tz?: SupportedTimezones;
   /**
    * Manba faqat sanani bergan bo‘lsa: vaqt ko‘rsatilmaydi.
    */
@@ -298,6 +264,7 @@ export interface Article {
    * Faqat haqiqiy yangilanishda (dateModified, lastmod).
    */
   contentUpdatedAt?: string | null;
+  contentUpdatedAt_tz?: SupportedTimezones;
   correctionNote?: string | null;
   readingTime?: number | null;
   /**
@@ -758,6 +725,36 @@ export interface Redirect {
   createdAt: string;
 }
 /**
+ * Tasdiq, nashr, istisno, nashrdan olish, manzil o‘zgarishi va rollar tarixi. Yozuvlar avtomatik qo‘shiladi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log".
+ */
+export interface AuditLog {
+  id: number;
+  action: 'approve' | 'publish' | 'publish_exception' | 'unpublish' | 'slug_change' | 'schedule_failed' | 'role_change';
+  summary?: string | null;
+  user?: (number | null) | User;
+  article?: (number | null) | Article;
+  targetUser?: (number | null) | User;
+  reason?: string | null;
+  localesPublished?: ('uz' | 'ru' | 'en')[] | null;
+  localesMissing?: ('uz' | 'ru' | 'en')[] | null;
+  fromUrl?: string | null;
+  toUrl?: string | null;
+  details?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -912,6 +909,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'audit-log';
+        value: number | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -999,6 +1000,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   authors?: T;
   editor?: T;
   approvedBy?: T;
+  approvedAt?: T;
   sources?:
     | T
     | {
@@ -1030,10 +1032,12 @@ export interface ArticlesSelect<T extends boolean = true> {
   isPremium?: T;
   workflow?: T;
   publishedAt?: T;
+  publishedAt_tz?: T;
   dateOnly?: T;
   liveLocales?: T;
   firstPublishedAt?: T;
   contentUpdatedAt?: T;
+  contentUpdatedAt_tz?: T;
   correctionNote?: T;
   readingTime?: T;
   readingTimeOverride?: T;
@@ -1371,6 +1375,25 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log_select".
+ */
+export interface AuditLogSelect<T extends boolean = true> {
+  action?: T;
+  summary?: T;
+  user?: T;
+  article?: T;
+  targetUser?: T;
+  reason?: T;
+  localesPublished?: T;
+  localesMissing?: T;
+  fromUrl?: T;
+  toUrl?: T;
+  details?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

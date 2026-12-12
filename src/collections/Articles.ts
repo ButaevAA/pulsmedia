@@ -1,9 +1,10 @@
-import { APIError, type CollectionConfig } from 'payload'
+import type { CollectionConfig } from 'payload'
 
-import { editorFieldOnly, isLoggedIn, ownOrEditor, publishedOrLoggedIn } from '../access'
-import { articleAfterChange, articleBeforeChange, articleBeforeValidate, articlePath } from '../hooks/articles'
+import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, publishedOrLoggedIn } from '../access'
+import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, publishExceptionGuard } from '../hooks/articles'
 import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
+import { EXCEPTION_REASON_MIN } from '../lib/workflow'
 
 /**
  * Material (PLAN.md 5, 7.4): umumiy qatlam + har til varianti (localized).
@@ -34,14 +35,16 @@ export const Articles: CollectionConfig = {
   },
   access: {
     read: publishedOrLoggedIn,
-    create: isLoggedIn,
-    update: ownOrEditor,
+    // Rollar (PLAN.md 6): muallif — o‘z draftlari; muharrir va admin — tasdiq, nashr, rejalashtirish.
+    create: articleCreate,
+    update: articleUpdate,
     delete: ({ req }) => (req.user as { role?: string } | null)?.role === 'admin',
   },
+  // Kengaytirish oson bo‘lishi uchun har bosqich — alohida funksiyalar ro‘yxati (masalan, IndexNow afterChange’ga qo‘shiladi).
   hooks: {
     beforeValidate: [articleBeforeValidate],
     beforeChange: [articleBeforeChange],
-    afterChange: [articleAfterChange],
+    afterChange: [articleAfterChange, articleAuditAfterChange],
   },
   fields: [
     {
@@ -95,10 +98,12 @@ export const Articles: CollectionConfig = {
               name: 'publishException',
               type: 'group',
               label: 'Istisno: barcha tillarsiz nashr',
-              access: { update: editorFieldOnly },
+              access: { create: editorFieldOnly, update: editorFieldOnly },
+              hooks: { beforeValidate: [publishExceptionGuard] },
+              admin: { description: 'Faqat muharrir yoki admin. Nashr va sabab audit jurnaliga yoziladi.' },
               fields: [
                 { name: 'enabled', type: 'checkbox', label: 'Istisno qilish' },
-                { name: 'reason', type: 'textarea', label: 'Sabab (majburiy)' },
+                { name: 'reason', type: 'textarea', label: `Sabab (majburiy, kamida ${EXCEPTION_REASON_MIN} belgi)` },
               ],
             },
           ],
@@ -116,7 +121,7 @@ export const Articles: CollectionConfig = {
               name: 'robots',
               type: 'group',
               label: 'Indekslash',
-              access: { update: editorFieldOnly },
+              access: { create: editorFieldOnly, update: editorFieldOnly },
               fields: [
                 { name: 'noindex', type: 'checkbox', label: 'noindex (nashrni to‘xtatadi)' },
                 { name: 'nosnippet', type: 'checkbox', label: 'nosnippet (nashrni to‘xtatadi)' },
@@ -129,7 +134,16 @@ export const Articles: CollectionConfig = {
           fields: [
             { name: 'authors', type: 'relationship', relationTo: 'authors', hasMany: true, label: 'Muallif(lar)', admin: { description: 'Bylinedagi haqiqiy muallif yoki Puls tahririyati.' } },
             { name: 'editor', type: 'relationship', relationTo: 'authors', label: 'Muharrir' },
-            { name: 'approvedBy', type: 'relationship', relationTo: 'users', label: 'Nashrga tasdiqlagan', admin: { readOnly: true } },
+            {
+              name: 'approvedBy',
+              type: 'relationship',
+              relationTo: 'users',
+              label: 'Nashrga tasdiqlagan',
+              // Faqat server yozadi: “Tasdiqlangan”ga o‘tkazgan foydalanuvchi; tasdiqdan chiqsa tozalanadi.
+              access: { create: hookOnlyField, update: hookOnlyField },
+              admin: { readOnly: true, description: 'Avtomatik: materialni “Tasdiqlangan” holatiga o‘tkazgan muharrir.' },
+            },
+            { name: 'approvedAt', type: 'date', label: 'Tasdiqlangan vaqt', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
             {
               name: 'sources',
               type: 'array',
@@ -197,20 +211,10 @@ export const Articles: CollectionConfig = {
         { label: 'Tahrirda', value: 'in_review' },
         { label: 'Tasdiqlangan', value: 'approved' },
       ],
-      admin: { position: 'sidebar' },
-      hooks: {
-        beforeChange: [
-          ({ value, previousValue, req }) => {
-            const role = (req.user as { role?: string } | null)?.role
-            if (value === 'approved' && previousValue !== 'approved' && role === 'author') {
-              throw new APIError('Muallif materialni tasdiqlay olmaydi.', 403)
-            }
-            return value
-          },
-        ],
-      },
+      // O‘tish qoidalari serverda (src/lib/workflow.ts, articleBeforeChange): muallif — Draft → Tahrirda; tasdiq — muharrir/admin.
+      admin: { position: 'sidebar', description: 'Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.' },
     },
-    { name: 'publishedAt', type: 'date', label: 'Nashr vaqti', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
+    { name: 'publishedAt', type: 'date', label: 'Nashr vaqti', timezone: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
     {
       name: 'dateOnly',
       type: 'checkbox',
@@ -232,7 +236,7 @@ export const Articles: CollectionConfig = {
       admin: { position: 'sidebar', readOnly: true, description: 'Nashrga tayyorlik tekshiruvidan avtomatik.' },
     },
     { name: 'firstPublishedAt', type: 'date', label: 'Birinchi nashr', admin: { position: 'sidebar', readOnly: true } },
-    { name: 'contentUpdatedAt', type: 'date', label: 'Mazmunli yangilanish', admin: { position: 'sidebar', description: 'Faqat haqiqiy yangilanishda (dateModified, lastmod).', date: { pickerAppearance: 'dayAndTime' } } },
+    { name: 'contentUpdatedAt', type: 'date', label: 'Mazmunli yangilanish', admin: { position: 'sidebar', description: 'Faqat haqiqiy yangilanishda (dateModified, lastmod).', date: { pickerAppearance: 'dayAndTime' } }, timezone: true },
     { name: 'correctionNote', type: 'textarea', label: 'Tuzatish izohi', localized: true, admin: { position: 'sidebar' } },
     { name: 'readingTime', type: 'number', label: 'O‘qish (daq., avtomatik)', localized: true, admin: { position: 'sidebar', readOnly: true } },
     {
