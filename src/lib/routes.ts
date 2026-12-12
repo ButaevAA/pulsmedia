@@ -29,6 +29,9 @@ export const pathSegments = {
   policy: { uz: 'tahririy-siyosat', ru: 'redaktsionnaya-politika', en: 'editorial-policy' },
   corrections: { uz: 'tuzatishlar', ru: 'ispravleniya', en: 'corrections' },
   contact: { uz: 'aloqa', ru: 'kontakty', en: 'contact' },
+  product: { uz: 'mahsulot', ru: 'produkt', en: 'product' },
+  document: { uz: 'hujjat', ru: 'dokument', en: 'document' },
+  glossary: { uz: 'lugat', ru: 'slovar', en: 'glossary' },
 } as const satisfies Record<string, Record<Locale, string>>
 
 export type PathKey = keyof typeof pathSegments

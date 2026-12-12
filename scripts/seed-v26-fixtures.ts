@@ -10,11 +10,13 @@ import { fileURLToPath } from 'node:url'
 
 import { getPayload } from 'payload'
 
+import { slugify } from '../src/lib/slugify'
 import { findOrCreateSource } from '../src/lib/source-refs'
 import config from '../src/payload.config'
 
 type V26Article = {
   id: string
+  documentIds?: string[]
   slug?: string
   cat: string
   genre: string
@@ -34,6 +36,7 @@ type V26Article = {
   sourceUrl?: string
   sourceDateOnly?: boolean
   sources?: Array<{ name?: string; issuer?: string; title?: string; url?: string; href?: string }>
+  revisions?: Array<{ at: string; kind: string; text: string }>
 }
 type V26Data = {
   articles: V26Article[]
@@ -42,8 +45,8 @@ type V26Data = {
   companies: Record<string, { name: string; desc?: string; articles: string[] }>
   curated: Record<string, Array<[string, string]>>
   entities: Record<string, { name: string; type: string; description: string; topics: string[]; aliases?: string[]; isReal?: boolean; productIds: string[]; documentIds: string[]; datasetIds: string[] }>
-  products: Record<string, { name: string; type: string; desc: string; articleIds?: string[] }>
-  documents: Record<string, { title: string; date: string; status: string }>
+  products: Record<string, { name: string; entity: string; type: string; desc: string; date: string; topics: string[]; conditions: [string, string][]; docId?: string; articleIds?: string[] }>
+  documents: Record<string, { title: string; date: string; status: string; type?: string; entity?: string; sections?: Array<{ id: string; title: string; text: string }> }>
   datasets: Record<
     string,
     {
@@ -63,6 +66,7 @@ type V26Data = {
     }
   >
   editions: Array<{ id: string; date: string; kind: 'morning' | 'evening'; publishedAt: string; items: Array<{ articleId: string; title: string; summary: string; context: string }> }>
+  glossary: Record<string, string>
 }
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -158,6 +162,24 @@ for (const [key, c] of Object.entries(data.companies)) {
   if (!org.description && c.desc) await payload.update({ collection: 'organizations', id: org.id, locale: 'uz', data: { description: c.desc } as never })
 }
 
+// Bilimlar bazasi (PR 9): faqat V26 fixture’dagi haqiqiy ma’lumot — D.entities['source-cbu'] (isReal, url, “O‘zbekiston Respublikasi
+// Markaziy banki”) → cbu tashkiloti: rasmiy sayt, davlat va shu saytdagi manbalar. Litsenziya, egalik, identifikatorlar — noma’lum (bo‘sh).
+// Faqat bo‘sh maydonlar to‘ldiriladi (muharrir kiritgani ustidan yozilmaydi).
+{
+  const real = (data.entities as Record<string, { isReal?: boolean; url?: string }>)['source-cbu']
+  const cbuId = organizations.cbu
+  if (real?.isReal && real.url && cbuId) {
+    const org = (await payload.findByID({ collection: 'organizations', id: cbuId, locale: 'uz', depth: 0 })) as unknown as { website?: string; country?: string; sources?: unknown[] }
+    const host = new URL(real.url).host
+    const own = await payload.find({ collection: 'sources', where: { url: { like: `https://${host}/` } }, depth: 0, limit: 100, pagination: false })
+    const patch: Record<string, unknown> = {}
+    if (!org.website) patch.website = real.url
+    if (!org.country) patch.country = 'UZ'
+    if (!org.sources?.length && own.docs.length) patch.sources = own.docs.map((s) => s.id)
+    if (Object.keys(patch).length) await payload.update({ collection: 'organizations', id: cbuId, locale: 'uz', data: patch as never })
+  }
+}
+
 // Matn: V26 p12body qoidasi — manba nomi birinchi uchragan joyda havola bo‘ladi.
 const text = (t: string) => ({ type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' })
 const link = (t: string, url: string) => ({
@@ -196,6 +218,12 @@ function bodyOf(a: V26Article) {
   return { root: { type: 'root', version: 1, direction: 'ltr', format: '', indent: 0, children } }
 }
 
+/** V26 revisions: birinchi yozuv — nashr, keyingilari — aniqlashtirish (V26 corrections ro‘yxati shundan). */
+function correctionOf(a: V26Article) {
+  const last = a.revisions && a.revisions.length > 1 ? a.revisions.at(-1) : undefined
+  return last ? { correctionNote: last.text, contentUpdatedAt: last.at } : null
+}
+
 const ids: Record<string, number> = {}
 for (const a of data.articles) {
   const slug = a.slug ?? a.id
@@ -223,6 +251,8 @@ for (const a of data.articles) {
     dateOnly: !!a.sourceDateOnly || a.publishedAt.length === 10,
     readingTimeOverride: Number.parseInt(a.time ?? '', 10) || undefined,
     translationStatus: 'ready',
+    // Tuzatishlar sahifasi (V26 #/corrections): oxirgi “Aniqlashtirish” yozuvi → tuzatish izohi va mazmunli yangilanish sanasi.
+    ...(correctionOf(a) ?? {}),
     publishException: { enabled: true, reason: 'V26 namunaviy materiali: faqat o‘zbekcha (test bazasi).' },
     _status: 'published',
   }
@@ -266,10 +296,75 @@ for (const [key, id] of Object.entries(entityOrgs)) {
   })
 }
 
+// Moliyaviy mahsulotlar (V26 D.products → #/product/:id): slug — V26 ID, shartlar V26 conditions matni bilan
+// (raqam taxmin qilinmaydi: value bo‘sh, matn valueText’da), amal qilish sanasi — V26 p.date.
+// Migratsiya (kb_products) eski massivdan avval ko‘chirgan yozuv bo‘lsa (shu provayder, shu nom), o‘sha yangilanadi.
+const PRODUCT_TYPE: Record<string, string> = { 'business-account': 'account', nasiya: 'bnpl', 'merchant-pay': 'payment' }
+let productCount = 0
+for (const [key, x] of Object.entries(data.products)) {
+  const provider = entityOrgs[x.entity]
+  if (!provider) continue
+  const doc = {
+    slug: key,
+    name: x.name,
+    provider,
+    productType: PRODUCT_TYPE[key] ?? 'other',
+    categoryLabel: x.type,
+    description: x.desc,
+    article: x.articleIds?.map((aid) => ids[aid]).find(Boolean) ?? null,
+    relatedArticles: (x.articleIds ?? []).map((aid) => ids[aid]).filter(Boolean),
+    topics: x.topics.map((t) => topics[t]).filter(Boolean),
+    terms: x.conditions.map(([label, valueText]) => ({ label, value: null, valueText, effectiveFrom: `${x.date}T12:00:00+05:00` })),
+    _status: 'published',
+  }
+  const found =
+    (await one(payload.find({ collection: 'financial-products', where: { slug: { equals: key } }, limit: 1, depth: 0, draft: true }))) ??
+    (await one(payload.find({ collection: 'financial-products', locale: 'uz', where: { and: [{ provider: { equals: provider } }, { name: { equals: x.name } }] }, limit: 1, depth: 0, draft: true })))
+  // Mavjud shart qatorlari ID’lari saqlanadi (lokal matnlar yo‘qolmasin).
+  if (found) doc.terms.forEach((row, i) => Object.assign(row, found.terms?.[i]?.id ? { id: found.terms[i]!.id } : {}))
+  if (found) await payload.update({ collection: 'financial-products', id: found.id, locale: 'uz', data: doc as never })
+  else await payload.create({ collection: 'financial-products', locale: 'uz', data: doc as never })
+  productCount++
+}
+
+// Hujjatlar va regulyatsiya (V26 D.documents → #/document/:id). Slug nomdan — eski tashkilot qatoridan ko‘chirilgan
+// (kb_regs migratsiyasi) yozuv bilan bir xil, shuning uchun mavjudi yangilanadi. Namuna: ichki hujjat, holati noma’lum.
+let regulations = 0
+for (const [did, x] of Object.entries(data.documents)) {
+  const orgId = x.entity ? entityOrgs[x.entity] : undefined
+  if (!orgId) continue
+  const slug = slugify(x.title)
+  const doc = {
+    title: x.title,
+    slug,
+    docType: 'internal',
+    typeText: x.type ?? null,
+    status: 'unknown',
+    statusText: x.status,
+    issuer: orgId,
+    publishedAt: `${x.date}T12:00:00+05:00`,
+    sections: (x.sections ?? []).map((sec) => ({ anchor: sec.id, title: sec.title, text: sec.text })),
+    relatedArticles: data.articles.filter((a) => a.documentIds?.includes(did) && ids[a.id]).map((a) => ids[a.id]),
+    _status: 'published',
+  }
+  const found = await one(payload.find({ collection: 'regulations', where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true }))
+  // Mavjud bo‘lim ID’lari saqlanadi (lokal matnlar yozilishi uchun, dayjest bandlaridagi kabi).
+  if (found) doc.sections.forEach((sec, i) => Object.assign(sec, found.sections?.[i]?.id ? { id: found.sections[i]!.id } : {}))
+  if (found) await payload.update({ collection: 'regulations', id: found.id, locale: 'uz', data: doc as never })
+  else await payload.create({ collection: 'regulations', locale: 'uz', data: doc as never })
+  regulations++
+}
+
 // Mavzu dossyesi (V26 p18Hub → p18Pool): arxiv qaydlari (archive-*) mavzu sahifasida ko‘rinmaydi.
 for (const [key, id] of Object.entries(topics)) {
   const excludedArticles = data.articles.filter((a) => a.id.startsWith('archive-') && a.topics.includes(key) && ids[a.id]).map((a) => ids[a.id])
   await payload.update({ collection: 'topics', id, locale: 'uz', data: { excludedArticles } as never })
+}
+
+// Muallif profili (V26 author → p18Pool): arxiv qaydlari (archive-*) profilda ham ko‘rinmaydi.
+for (const [key, author] of [['editorial', editorial], ['founder', founder]] as const) {
+  const excludedArticles = data.articles.filter((a) => a.id.startsWith('archive-') && (a.author === 'founder' ? 'founder' : 'editorial') === key && ids[a.id]).map((a) => ids[a.id])
+  await payload.update({ collection: 'authors', id: author.id, locale: 'uz', data: { excludedArticles } as never })
 }
 
 // Dayjest nashrlari (V26 D.editions): Tongi va Kechki Puls, har biri sanaga bog‘langan.
@@ -362,7 +457,7 @@ function withIds(base: unknown, next: unknown): unknown {
   }
   return next
 }
-async function seedGlobal(slug: 'about-page' | 'premium-page', byLocale: Record<'uz' | 'ru' | 'en', Tree>) {
+async function seedGlobal(slug: 'about-page' | 'premium-page' | 'info-pages', byLocale: Record<'uz' | 'ru' | 'en', Tree>) {
   await payload.updateGlobal({ slug, locale: 'uz', data: byLocale.uz as never })
   const base = await payload.findGlobal({ slug, locale: 'uz', depth: 0 })
   for (const locale of ['ru', 'en'] as const) await payload.updateGlobal({ slug, locale, data: withIds(base, byLocale[locale]) as never })
@@ -506,5 +601,101 @@ await seedGlobal('premium-page', {
   }),
 })
 
-console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
+// Tahririy siyosat, Tuzatishlar, Aloqa (V26 #/policy, #/corrections, #/contact yakuniy DOM). uz — V26 dan aynan; ru/en — tabiiy tarjima.
+await seedGlobal('info-pages', {
+  uz: {
+    policy: {
+      title: 'Tahririy siyosat',
+      lead: 'Fakt, tomon bayonoti, tahririy hisob va muallif fikri ajratiladi.',
+      paragraphs: p([
+        'Muhim da’volar asl hujjat, sana va tegishli dalil joyi bilan tekshiriladi. Maqola yangilansa, uning sanasi va tuzatish mazmuni ochiq qayd etiladi.',
+        'Hamkorlik materiallari alohida belgilanadi.',
+      ]),
+    },
+    corrections: {
+      title: 'Tuzatishlar va aniqlashtirishlar',
+      lead: 'Nima o‘zgargani va qaysi materialga tegishli ekani ochiq qayd etiladi.',
+      itemLabel: 'aniqlashtirish',
+      emptyText: 'Haqiqiy nashr tuzatilganda asl maqola havolasi, tuzatish sanasi va nima o‘zgargani shu sahifada qayd etiladi.',
+    },
+    contact: {
+      title: 'Aloqa',
+      lead: 'Puls loyihasini Telegram orqali kuzating.',
+      paragraphs: p(['Kanal havolasi orqali @pulsnotes’ga o‘ting. Reklama va hamkorlik uchun biz bilan bog‘laning.']),
+    },
+  },
+  ru: {
+    policy: {
+      title: 'Редакционная политика',
+      lead: 'Факты, заявления сторон, редакционные расчёты и мнение автора разделяются.',
+      paragraphs: p([
+        'Важные утверждения проверяются по первоисточнику, дате и конкретному месту в документе. Если материал обновляется, его дата и суть исправления открыто фиксируются.',
+        'Партнёрские материалы маркируются отдельно.',
+      ]),
+    },
+    corrections: {
+      title: 'Исправления и уточнения',
+      lead: 'Мы открыто фиксируем, что изменилось и к какому материалу это относится.',
+      itemLabel: 'уточнение',
+      emptyText: 'Когда опубликованный материал исправляется, здесь указываются ссылка на него, дата исправления и что именно изменилось.',
+    },
+    contact: {
+      title: 'Контакты',
+      lead: 'Следите за проектом Puls в Telegram.',
+      paragraphs: p(['Перейдите в @pulsnotes по ссылке на канал. По вопросам рекламы и сотрудничества свяжитесь с нами.']),
+    },
+  },
+  en: {
+    policy: {
+      title: 'Editorial policy',
+      lead: 'Facts, statements by the parties, editorial calculations and the author’s opinion are kept separate.',
+      paragraphs: p([
+        'Key claims are checked against the original document, its date and the exact location of the evidence. When a story is updated, its date and the substance of the correction are recorded openly.',
+        'Partner content is labelled separately.',
+      ]),
+    },
+    corrections: {
+      title: 'Corrections and clarifications',
+      lead: 'We record openly what changed and which story it applies to.',
+      itemLabel: 'clarification',
+      emptyText: 'When a published story is corrected, this page lists a link to it, the date of the correction and what changed.',
+    },
+    contact: {
+      title: 'Contact',
+      lead: 'Follow the Puls project on Telegram.',
+      paragraphs: p(['Open @pulsnotes via the channel link. For advertising and partnerships, get in touch with us.']),
+    },
+  },
+})
+
+// Lug‘at (PLAN.md 11): faqat V26 o‘zi izohlagan atamalar (D.glossary — maqoladagi “Atamalar” bloki), faqat o‘zbekcha.
+// ru/en ta’riflari tasdiqlangan manbadan kiritilmaguncha bo‘sh qoladi (u tillarda sahifa ham, hreflang ham yo‘q).
+const GLOSSARY_TOPICS: Record<string, string> = { BNPL: 'bnpl' }
+let glossaryCount = 0
+for (const [key, definition] of Object.entries(data.glossary ?? {})) {
+  const slug = slugify(key)
+  const topicKey = GLOSSARY_TOPICS[key]
+  // Bog‘liq materiallar: V26 da shu mavzu bilan belgilangan materiallar (eng yangi 5 tasi).
+  const related = topicKey
+    ? data.articles
+        .filter((a) => a.topics.includes(topicKey) && ids[a.id])
+        .sort((x, y) => Date.parse(y.publishedAt) - Date.parse(x.publishedAt))
+        .slice(0, 5)
+        .map((a) => ids[a.id])
+    : []
+  const fields = {
+    term: key === key.toLowerCase() ? key.charAt(0).toUpperCase() + key.slice(1) : key,
+    slug,
+    shortDefinition: definition,
+    topics: topicKey && topics[topicKey] ? [topics[topicKey]] : [],
+    relatedArticles: related,
+    _status: 'published',
+  }
+  const found = await one(payload.find({ collection: 'glossary-terms', locale: 'uz', where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true }))
+  if (found) await payload.update({ collection: 'glossary-terms', id: found.id, locale: 'uz', data: fields as never })
+  else await payload.create({ collection: 'glossary-terms', locale: 'uz', data: fields as never })
+  glossaryCount++
+}
+
+console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset, ${productCount} mahsulot, ${regulations} hujjat, ${glossaryCount} atama.`)
 process.exit(0)

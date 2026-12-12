@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, loggedInField, publishedOrLoggedIn } from '../access'
 import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, editorialReviewGuard, publishExceptionGuard } from '../hooks/articles'
+import { articleEntitySuggestBeforeChange } from '../hooks/entities'
 import { articleSourceRefsBeforeChange } from '../hooks/sources'
 import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
@@ -46,7 +47,7 @@ export const Articles: CollectionConfig = {
   // Kengaytirish oson bo‘lishi uchun har bosqich — alohida funksiyalar ro‘yxati (masalan, IndexNow afterChange’ga qo‘shiladi).
   hooks: {
     beforeValidate: [articleBeforeValidate],
-    beforeChange: [articleSourceRefsBeforeChange, articleBeforeChange, indexNowBeforeChange],
+    beforeChange: [articleSourceRefsBeforeChange, articleBeforeChange, indexNowBeforeChange, articleEntitySuggestBeforeChange],
     afterChange: [articleAfterChange, articleAuditAfterChange, indexNowAfterChange],
     beforeDelete: [indexNowBeforeDelete],
     afterDelete: [indexNowAfterDelete],
@@ -69,6 +70,18 @@ export const Articles: CollectionConfig = {
             },
             { name: 'body', type: 'richText', label: 'Matn', localized: true, admin: { description: 'Manbalar matn ichida tabiiy havola bilan: “… deb yozmoqda Finextra”.' } },
             { name: 'cover', type: 'upload', relationTo: 'media', label: 'Muqova' },
+            {
+              // Tadqiqot formati (PLAN.md 12.3 PR 9, addendum 5 “Research”): faqat format = Tadqiqot bo‘lganda ko‘rinadi.
+              type: 'collapsible',
+              label: 'Tadqiqot ma’lumotlari',
+              admin: { condition: (data) => data?.format === 'research' },
+              fields: [
+                { name: 'methodology', type: 'textarea', localized: true, label: 'Metodika', admin: { condition: (data) => data?.format === 'research' } },
+                { name: 'period', type: 'text', label: 'Davr', admin: { condition: (data) => data?.format === 'research', description: 'Masalan: 2024-yil I–IV chorak.' } },
+                { name: 'limitations', type: 'textarea', localized: true, label: 'Cheklovlar', admin: { condition: (data) => data?.format === 'research' } },
+                { name: 'datasets', type: 'relationship', relationTo: 'datasets', hasMany: true, label: 'Datasetlar', admin: { condition: (data) => data?.format === 'research' } },
+              ],
+            },
             {
               name: 'related',
               type: 'array',
@@ -149,6 +162,23 @@ export const Articles: CollectionConfig = {
                   hasMany: true,
                   label: 'Bog‘liq entity’lar',
                   admin: { description: 'Matnda tilga olingan, lekin asosiy bo‘lmagan tashkilotlar.' },
+                },
+                {
+                  // Bilimlar bazasi (PR 9): saqlashda matndan topilgan, bog‘lanmagan tashkilotlar. Faqat taklif — avtomatik bog‘lanmaydi.
+                  name: 'entitySuggestions',
+                  type: 'array',
+                  localized: true,
+                  label: 'Bog‘lash taklifi (avtomatik)',
+                  labels: { singular: 'Taklif', plural: 'Takliflar' },
+                  access: { read: loggedInField, create: hookOnlyField, update: hookOnlyField },
+                  admin: {
+                    readOnly: true,
+                    description: 'Saqlashda matnda nomi yoki aliasi uchragan, lekin bog‘lanmagan tashkilotlar. Mos bo‘lsa, “Tashkilotlar” yoki yuqoridagi maydonlarga o‘zingiz qo‘shing.',
+                  },
+                  fields: [
+                    { name: 'organization', type: 'relationship', relationTo: 'organizations', label: 'Tashkilot' },
+                    { name: 'matched', type: 'text', label: 'Topilgan yozuv (normallashtirilgan)' },
+                  ],
                 },
                 {
                   name: 'geoCoverage',
@@ -316,6 +346,7 @@ export const Articles: CollectionConfig = {
     { name: 'rubric', type: 'select', label: 'Rubrika', options: [{ label: 'Raqamda', value: 'raqamda' }], admin: { position: 'sidebar' } },
     { name: 'topics', type: 'relationship', relationTo: 'topics', hasMany: true, label: 'Mavzular', admin: { position: 'sidebar' } },
     { name: 'organizations', type: 'relationship', relationTo: 'organizations', hasMany: true, label: 'Tashkilotlar', admin: { position: 'sidebar' } },
+    { name: 'regulations', type: 'relationship', relationTo: 'regulations', hasMany: true, label: 'Hujjatlar / regulyatsiya', admin: { position: 'sidebar', description: 'Material tayangan qonun, qaror yoki hujjat.' } },
     { name: 'isPremium', type: 'checkbox', label: 'Premium', admin: { position: 'sidebar' } },
     {
       name: 'workflow',

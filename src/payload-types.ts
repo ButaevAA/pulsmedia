@@ -26,6 +26,7 @@ export interface Config {
     authors: Author;
     topics: Topic;
     organizations: Organization;
+    regulations: Regulation;
     datasets: Dataset;
     sections: Section;
     media: Media;
@@ -33,6 +34,8 @@ export interface Config {
     users: User;
     'audit-log': AuditLog;
     'seo-geo-audits': SeoGeoAudit;
+    'financial-products': FinancialProduct;
+    'glossary-terms': GlossaryTerm;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -47,6 +50,7 @@ export interface Config {
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    regulations: RegulationsSelect<false> | RegulationsSelect<true>;
     datasets: DatasetsSelect<false> | DatasetsSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -54,6 +58,8 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'seo-geo-audits': SeoGeoAuditsSelect<false> | SeoGeoAuditsSelect<true>;
+    'financial-products': FinancialProductsSelect<false> | FinancialProductsSelect<true>;
+    'glossary-terms': GlossaryTermsSelect<false> | GlossaryTermsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -69,12 +75,14 @@ export interface Config {
     'site-settings': SiteSetting;
     'about-page': AboutPage;
     'premium-page': PremiumPage;
+    'info-pages': InfoPage;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'premium-page': PremiumPageSelect<false> | PremiumPageSelect<true>;
+    'info-pages': InfoPagesSelect<false> | InfoPagesSelect<true>;
   };
   locale: 'uz' | 'ru' | 'en';
   widgets: {
@@ -146,6 +154,13 @@ export interface Article {
     [k: string]: unknown;
   } | null;
   cover?: (number | null) | Media;
+  methodology?: string | null;
+  /**
+   * Masalan: 2024-yil I–IV chorak.
+   */
+  period?: string | null;
+  limitations?: string | null;
+  datasets?: (number | Dataset)[] | null;
   /**
    * Maqola oxiridagi tavsiyalar (ixtiyoriy). Bo‘sh qolsa, umumiy mavzular bo‘yicha avtomatik tanlanadi.
    */
@@ -194,6 +209,16 @@ export interface Article {
    * Matnda tilga olingan, lekin asosiy bo‘lmagan tashkilotlar.
    */
   relatedEntities?: (number | Organization)[] | null;
+  /**
+   * Saqlashda matnda nomi yoki aliasi uchragan, lekin bog‘lanmagan tashkilotlar. Mos bo‘lsa, “Tashkilotlar” yoki yuqoridagi maydonlarga o‘zingiz qo‘shing.
+   */
+  entitySuggestions?:
+    | {
+        organization?: (number | null) | Organization;
+        matched?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   geoCoverage?: ('uzbekistan' | 'central-asia' | 'cis' | 'global') | null;
   robots?: {
     noindex?: boolean | null;
@@ -318,11 +343,16 @@ export interface Article {
         | 'case'
         | 'interview'
         | 'update'
+        | 'research'
       )
     | null;
   rubric?: 'raqamda' | null;
   topics?: (number | Topic)[] | null;
   organizations?: (number | Organization)[] | null;
+  /**
+   * Material tayangan qonun, qaror yoki hujjat.
+   */
+  regulations?: (number | Regulation)[] | null;
   isPremium?: boolean | null;
   /**
    * Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.
@@ -430,13 +460,79 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "datasets".
+ */
+export interface Dataset {
+  id: number;
+  name: string;
+  /**
+   * ASCII, barcha tillarda bir xil: /uz/data/<slug>/
+   */
+  slug: string;
+  description?: string | null;
+  /**
+   * Masalan: mlrd so‘m; indeks · 2023 = 100
+   */
+  unit: string;
+  /**
+   * Bo‘sh bo‘lsa “Qo‘llanmaydi”.
+   */
+  currency?: string | null;
+  periodType: 'year' | 'quarter' | 'month';
+  standard?: string | null;
+  /**
+   * Eskidan yangiga: 2023, 2024… Har qatordagi qiymatlar shu tartibda.
+   */
+  periods: {
+    label: string;
+    id?: string | null;
+  }[];
+  series: {
+    organization: number | Organization;
+    /**
+     * Davrlar soni va tartibida.
+     */
+    values: number[];
+    color: string;
+    id?: string | null;
+  }[];
+  method?: string | null;
+  /**
+   * Belgilansa, CSV va schema.org tavsifida haqiqiy ko‘rsatkich emasligi aytiladi.
+   */
+  isSample?: boolean | null;
+  sourceDocument?: {
+    title?: string | null;
+    date?: string | null;
+    /**
+     * Masalan: Ichki hujjat
+     */
+    status?: string | null;
+    /**
+     * Bo‘sh bo‘lsa sarlavha havolasiz chiqadi.
+     */
+    url?: string | null;
+  };
+  articles?: (number | Article)[] | null;
+  dataUpdatedAt: string;
+  /**
+   * Kichigi birinchi; birinchisi /data/ sahifasida standart.
+   */
+  order?: number | null;
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "organizations".
  */
 export interface Organization {
   id: number;
   name: string;
   slug: string;
-  type: 'bank' | 'payments' | 'fintech' | 'regulator' | 'international';
+  type: 'bank' | 'payments' | 'fintech' | 'regulator' | 'international' | 'government' | 'other';
   aliases?:
     | {
         value: string;
@@ -473,6 +569,9 @@ export interface Organization {
    */
   profileUpdatedAt?: string | null;
   topics?: (number | Topic)[] | null;
+  /**
+   * eski — Moliyaviy mahsulotlar kolleksiyasiga ko‘chirildi. Yangi mahsulotni “Bilimlar bazasi → Moliyaviy mahsulotlar”da kiriting; bu ro‘yxat faqat tashkilotning kolleksiyada nashr qilingan mahsuloti bo‘lmasa ko‘rinadi.
+   */
   products?:
     | {
         name: string;
@@ -500,6 +599,9 @@ export interface Organization {
         id?: string | null;
       }[]
     | null;
+  /**
+   * eski — ko‘chirildi: hujjatlar endi “Bilimlar bazasi → Hujjatlar va regulyatsiya”da. Bu ro‘yxat faqat zaxira (kolleksiyada hujjat bo‘lmasa sahifada ko‘rinadi).
+   */
   documents?:
     | {
         title: string;
@@ -512,6 +614,126 @@ export interface Organization {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Masalan: “Xalq banki” ATB.
+   */
+  legalName?: string | null;
+  /**
+   * Bozordagi qisqa nom (nomdan farq qilsa).
+   */
+  brandName?: string | null;
+  /**
+   * Ikki harfli kod: UZ, KZ, GB, AE…
+   */
+  country?: string | null;
+  identifiers?: {
+    inn?: string | null;
+    swift?: string | null;
+    cbuCode?: string | null;
+    lei?: string | null;
+  };
+  /**
+   * Markaziy bank reyestri yoki boshqa rasmiy manba bo‘yicha.
+   */
+  license?: {
+    number?: string | null;
+    issuedAt?: string | null;
+    status?: ('active' | 'revoked' | 'suspended' | 'unknown') | null;
+    /**
+     * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+     */
+    sourceRef?: (number | null) | Source;
+  };
+  /**
+   * Nazorat qiluvchi organ (turi “Regulyator” yoki “Davlat organi” bo‘lgan tashkilot).
+   */
+  regulator?: (number | null) | Organization;
+  /**
+   * Sahifada va API’da faqat “Tasdiqlangan” qatorlar ko‘rinadi.
+   */
+  ownership?:
+    | {
+        /**
+         * Tashkilot bazada bo‘lmasa.
+         */
+        ownerName?: string | null;
+        ownerOrganization?: (number | null) | Organization;
+        /**
+         * Bilinmasa bo‘sh.
+         */
+        share?: number | null;
+        asOf?: string | null;
+        verified?: boolean | null;
+        /**
+         * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+         */
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Boshqa tashkilotlar bilan bog‘liqlik (bosh / sho‘ba / hamkor / operator / regulyator).
+   */
+  relationships?:
+    | {
+        type: 'parent' | 'subsidiary' | 'partner' | 'operator' | 'regulated-by' | 'other';
+        target: number | Organization;
+        since?: string | null;
+        /**
+         * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+         */
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Profil tayanadigan umumiy manbalar (reyestr, rasmiy sayt, hisobot).
+   */
+  sources?: (number | Source)[] | null;
+  /**
+   * Fintex va to‘lov kompaniyalari uchun: asosiy xizmatlar, qisqa.
+   */
+  services?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Faqat “To‘lov tizimi” turidagi tashkilotlar uchun.
+   */
+  paymentSystem?: {
+    operator?: (number | null) | Organization;
+    /**
+     * Masalan: karta, QR, hisobdan hisobga.
+     */
+    rails?: string | null;
+    useCases?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    fees?:
+      | {
+          description: string;
+          /**
+           * Foiz yoki summa (tavsifda aniqlang).
+           */
+          amount?: number | null;
+          /**
+           * UZS, USD yoki %.
+           */
+          currency?: string | null;
+          effectiveFrom?: string | null;
+          /**
+           * Shu fakt tayanadigan manba (Manbalar ro‘yxatidan).
+           */
+          sourceRef?: (number | null) | Source;
+          id?: string | null;
+        }[]
+      | null;
+  };
   /**
    * Bo‘sh bo‘lsa shablondan: “<nom> yangiliklari — puls.”
    */
@@ -546,6 +768,49 @@ export interface Topic {
   excludedArticles?: (number | Article)[] | null;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Birlamchi va ikkilamchi manbalar. Materialda nom + URL yozilsa, saqlashda shu ro‘yxatga avtomatik bog‘lanadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sources".
+ */
+export interface Source {
+  id: number;
+  /**
+   * Masalan: Markaziy bank, Finextra.
+   */
+  name: string;
+  /**
+   * Press-reliz, qaror, hisobot yoki maqola sarlavhasi.
+   */
+  title?: string | null;
+  /**
+   * Asl hujjat manzili. Saqlashda bo‘shliqlar va oxirgi “/” olib tashlanadi; bir URL — bitta manba.
+   */
+  url: string;
+  /**
+   * Birlamchi: regulyator, davlat organi, kompaniyaning o‘z sayti, statistika.
+   */
+  kind?: ('primary' | 'secondary') | null;
+  sourceType?: ('regulator' | 'government' | 'bank' | 'company' | 'statistics' | 'media' | 'research' | 'other') | null;
+  /**
+   * Manba egasi (ixtiyoriy): bank, regulyator, kompaniya.
+   */
+  organization?: (number | null) | Organization;
+  documentDate?: string | null;
+  language?: ('uz' | 'ru' | 'en' | 'other') | null;
+  /**
+   * Havola ochilib, mazmuni tekshirilgan sana.
+   */
+  lastCheckedAt?: string | null;
+  notes?: string | null;
+  /**
+   * Avtomatik: nashr — hujjat nomi (yoki URL).
+   */
+  displayName?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -587,6 +852,10 @@ export interface Author {
     [k: string]: unknown;
   } | null;
   photo?: (number | null) | Media;
+  /**
+   * Profil sahifasi muallifning barcha materiallarini avtomatik ko‘rsatadi; bu yerda tanlanganlar (masalan, arxiv qaydlari) chiqarib tashlanadi.
+   */
+  excludedArticles?: (number | Article)[] | null;
   expertise?:
     | {
         label?: string | null;
@@ -652,49 +921,6 @@ export interface User {
   collection: 'users';
 }
 /**
- * Birlamchi va ikkilamchi manbalar. Materialda nom + URL yozilsa, saqlashda shu ro‘yxatga avtomatik bog‘lanadi.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "sources".
- */
-export interface Source {
-  id: number;
-  /**
-   * Masalan: Markaziy bank, Finextra.
-   */
-  name: string;
-  /**
-   * Press-reliz, qaror, hisobot yoki maqola sarlavhasi.
-   */
-  title?: string | null;
-  /**
-   * Asl hujjat manzili. Saqlashda bo‘shliqlar va oxirgi “/” olib tashlanadi; bir URL — bitta manba.
-   */
-  url: string;
-  /**
-   * Birlamchi: regulyator, davlat organi, kompaniyaning o‘z sayti, statistika.
-   */
-  kind?: ('primary' | 'secondary') | null;
-  sourceType?: ('regulator' | 'government' | 'bank' | 'company' | 'statistics' | 'media' | 'research' | 'other') | null;
-  /**
-   * Manba egasi (ixtiyoriy): bank, regulyator, kompaniya.
-   */
-  organization?: (number | null) | Organization;
-  documentDate?: string | null;
-  language?: ('uz' | 'ru' | 'en' | 'other') | null;
-  /**
-   * Havola ochilib, mazmuni tekshirilgan sana.
-   */
-  lastCheckedAt?: string | null;
-  notes?: string | null;
-  /**
-   * Avtomatik: nashr — hujjat nomi (yoki URL).
-   */
-  displayName?: string | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sections".
  */
@@ -708,6 +934,89 @@ export interface Section {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Qonunlar, qarorlar, nizomlar, hisobotlar va ichki hujjatlar. Tashkilot sahifasining “Hisobotlar” tabi va /hujjat/ sahifasi shu yerdan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations".
+ */
+export interface Regulation {
+  id: number;
+  title: string;
+  /**
+   * Bo‘sh qoldirilsa nomdan yaratiladi. URL: /uz/hujjat/<slug>/.
+   */
+  slug: string;
+  docType: 'law' | 'decree' | 'resolution' | 'regulation' | 'instruction' | 'letter' | 'report' | 'internal' | 'other';
+  /**
+   * Ixtiyoriy, masalan “Ma’lumotlar hujjati”. Bo‘sh bo‘lsa hujjat turi nomi.
+   */
+  typeText?: string | null;
+  /**
+   * JSON-LD legislationLegalForce shundan (noma’lum bo‘lsa ko‘rsatilmaydi).
+   */
+  status: 'draft-project' | 'adopted' | 'in-force' | 'amended' | 'repealed' | 'unknown';
+  /**
+   * Ixtiyoriy, masalan “Ichki hujjat”, “Muhokamadagi loyiha”. Bo‘sh bo‘lsa holat nomi.
+   */
+  statusText?: string | null;
+  /**
+   * Ro‘yxatdan o‘tkazish raqami yoki hujjat raqami (masalan Lex.uz dagi).
+   */
+  officialId?: string | null;
+  issuer?: (number | null) | Organization;
+  adoptedAt?: string | null;
+  publishedAt?: string | null;
+  effectiveAt?: string | null;
+  expiresAt?: string | null;
+  /**
+   * Masalan lex.uz yoki regulyator saytidagi sahifa.
+   */
+  originalUrl?: string | null;
+  /**
+   * Hujjat haqidagi ma’lumot olingan manba (Manbalar ro‘yxatidan).
+   */
+  sourceRef?: (number | null) | Source;
+  /**
+   * Oddiy tilda qisqa tushuntirish. Xatboshilar bo‘sh qator bilan ajratiladi.
+   */
+  summary?: string | null;
+  /**
+   * Materiallardagi dalil havolalari uchun (#doc-section-<kalit>).
+   */
+  sections?:
+    | {
+        /**
+         * Masalan: scope, conditions, method.
+         */
+        anchor: string;
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hujjat ta’sir qiladigan banklar, to‘lov tizimlari va boshqalar.
+   */
+  affectedEntities?: (number | Organization)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Bu hujjat o‘zgartirgan hujjatlar.
+   */
+  amends?: (number | Regulation)[] | null;
+  /**
+   * Bu hujjatni o‘zgartirgan hujjatlar.
+   */
+  amendedBy?: (number | Regulation)[] | null;
+  /**
+   * Tashkilotning eski “Hisobotlar va hujjatlar” qatoridan ko‘chirilgan bo‘lsa.
+   */
+  legacyKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -767,72 +1076,6 @@ export interface Digest {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "datasets".
- */
-export interface Dataset {
-  id: number;
-  name: string;
-  /**
-   * ASCII, barcha tillarda bir xil: /uz/data/<slug>/
-   */
-  slug: string;
-  description?: string | null;
-  /**
-   * Masalan: mlrd so‘m; indeks · 2023 = 100
-   */
-  unit: string;
-  /**
-   * Bo‘sh bo‘lsa “Qo‘llanmaydi”.
-   */
-  currency?: string | null;
-  periodType: 'year' | 'quarter' | 'month';
-  standard?: string | null;
-  /**
-   * Eskidan yangiga: 2023, 2024… Har qatordagi qiymatlar shu tartibda.
-   */
-  periods: {
-    label: string;
-    id?: string | null;
-  }[];
-  series: {
-    organization: number | Organization;
-    /**
-     * Davrlar soni va tartibida.
-     */
-    values: number[];
-    color: string;
-    id?: string | null;
-  }[];
-  method?: string | null;
-  /**
-   * Belgilansa, CSV va schema.org tavsifida haqiqiy ko‘rsatkich emasligi aytiladi.
-   */
-  isSample?: boolean | null;
-  sourceDocument?: {
-    title?: string | null;
-    date?: string | null;
-    /**
-     * Masalan: Ichki hujjat
-     */
-    status?: string | null;
-    /**
-     * Bo‘sh bo‘lsa sarlavha havolasiz chiqadi.
-     */
-    url?: string | null;
-  };
-  articles?: (number | Article)[] | null;
-  dataUpdatedAt: string;
-  /**
-   * Kichigi birinchi; birinchisi /data/ sahifasida standart.
-   */
-  order?: number | null;
-  seoTitle?: string | null;
-  seoDescription?: string | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -915,6 +1158,123 @@ export interface SeoGeoAudit {
   user?: (number | null) | User;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Bank va fintex mahsulotlari: shartlar tarixi, amal qilish sanasi va manbasi bilan. Noma’lum qiymat bo‘sh qoldiriladi (0 yozilmaydi).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "financial-products".
+ */
+export interface FinancialProduct {
+  id: number;
+  name: string;
+  /**
+   * ASCII, barcha tillarda bir xil: /uz/mahsulot/<slug>/
+   */
+  slug: string;
+  provider: number | Organization;
+  productType:
+    'deposit' | 'loan' | 'mortgage' | 'card' | 'account' | 'transfer' | 'payment' | 'bnpl' | 'islamic' | 'other';
+  /**
+   * Sahifada “Turi” qatorida va tashkilot sahifasida yorliq sifatida. Masalan: “Hisob va to‘lovlar”. Bo‘sh bo‘lsa mahsulot turi nomi.
+   */
+  categoryLabel?: string | null;
+  description?: string | null;
+  currency?: ('UZS' | 'USD' | 'EUR' | 'RUB' | 'GBP' | 'CNY' | 'KZT')[] | null;
+  eligibility?: string | null;
+  officialUrl?: string | null;
+  article?: (number | null) | Article;
+  /**
+   * Sahifadagi “Mahsulot tahlillari” bloki (faqat shu tilda nashr qilinganlari).
+   */
+  relatedArticles?: (number | Article)[] | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Shart o‘zgarsa eski qator o‘chirilmaydi: unga “Amal qilish tugashi” sanasi qo‘yiladi va yangi qator qo‘shiladi. Joriy — boshlanish sanasi bugungacha, tugash sanasi yo‘q yoki hali kelmagan (tugash kuni ham kiradi).
+   */
+  terms?:
+    | {
+        /**
+         * Masalan: “Yillik stavka”.
+         */
+        label: string;
+        /**
+         * Noma’lum bo‘lsa bo‘sh.
+         */
+        value?: number | null;
+        /**
+         * Masalan: %, so‘m / oy, oy.
+         */
+        unit?: string | null;
+        currency?: ('UZS' | 'USD' | 'EUR' | 'RUB' | 'GBP' | 'CNY' | 'KZT') | null;
+        /**
+         * Raqam bo‘lmagan shart yoki izoh.
+         */
+        valueText?: string | null;
+        effectiveFrom: string;
+        effectiveTo?: string | null;
+        verifiedAt?: string | null;
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tashkilot “Mahsulotlar” ro‘yxatidagi asl qator (org ID:qator ID). Takroriy ko‘chirishdan himoya.
+   */
+  legacyRef?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Atama sahifalari: /uz/lugat/…, /ru/slovar/…, /en/glossary/…. Til sahifasi faqat atama, slug va qisqa ta’rif shu tilda kiritilganda chiqadi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary-terms".
+ */
+export interface GlossaryTerm {
+  id: number;
+  term: string;
+  /**
+   * ASCII, har tilda alohida (masalan: bnpl). Bo‘sh qolsa atamadan avtomatik.
+   */
+  slug?: string | null;
+  /**
+   * Bir-ikki gap: sarlavha ostida va ro‘yxatda ko‘rinadi.
+   */
+  shortDefinition?: string | null;
+  explanation?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  example?: string | null;
+  /**
+   * Transliteratsiya, qisqartma, kirill yozuvi (masalan: “nasiya”, “Buy now, pay later”).
+   */
+  aliases?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  topics?: (number | Topic)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  relatedTerms?: (number | GlossaryTerm)[] | null;
+  sources?: (number | Source)[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1057,6 +1417,10 @@ export interface PayloadLockedDocument {
         value: number | Organization;
       } | null)
     | ({
+        relationTo: 'regulations';
+        value: number | Regulation;
+      } | null)
+    | ({
         relationTo: 'datasets';
         value: number | Dataset;
       } | null)
@@ -1083,6 +1447,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'seo-geo-audits';
         value: number | SeoGeoAudit;
+      } | null)
+    | ({
+        relationTo: 'financial-products';
+        value: number | FinancialProduct;
+      } | null)
+    | ({
+        relationTo: 'glossary-terms';
+        value: number | GlossaryTerm;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1141,6 +1513,10 @@ export interface ArticlesSelect<T extends boolean = true> {
       };
   body?: T;
   cover?: T;
+  methodology?: T;
+  period?: T;
+  limitations?: T;
+  datasets?: T;
   related?:
     | T
     | {
@@ -1164,6 +1540,13 @@ export interface ArticlesSelect<T extends boolean = true> {
   intent?: T;
   targetEntities?: T;
   relatedEntities?: T;
+  entitySuggestions?:
+    | T
+    | {
+        organization?: T;
+        matched?: T;
+        id?: T;
+      };
   geoCoverage?: T;
   robots?:
     | T
@@ -1222,6 +1605,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   rubric?: T;
   topics?: T;
   organizations?: T;
+  regulations?: T;
   isPremium?: T;
   workflow?: T;
   publishedAt?: T;
@@ -1303,6 +1687,7 @@ export interface AuthorsSelect<T extends boolean = true> {
   shortBio?: T;
   bio?: T;
   photo?: T;
+  excludedArticles?: T;
   expertise?:
     | T
     | {
@@ -1403,10 +1788,117 @@ export interface OrganizationsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  legalName?: T;
+  brandName?: T;
+  country?: T;
+  identifiers?:
+    | T
+    | {
+        inn?: T;
+        swift?: T;
+        cbuCode?: T;
+        lei?: T;
+      };
+  license?:
+    | T
+    | {
+        number?: T;
+        issuedAt?: T;
+        status?: T;
+        sourceRef?: T;
+      };
+  regulator?: T;
+  ownership?:
+    | T
+    | {
+        ownerName?: T;
+        ownerOrganization?: T;
+        share?: T;
+        asOf?: T;
+        verified?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  relationships?:
+    | T
+    | {
+        type?: T;
+        target?: T;
+        since?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  sources?: T;
+  services?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  paymentSystem?:
+    | T
+    | {
+        operator?: T;
+        rails?: T;
+        useCases?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        fees?:
+          | T
+          | {
+              description?: T;
+              amount?: T;
+              currency?: T;
+              effectiveFrom?: T;
+              sourceRef?: T;
+              id?: T;
+            };
+      };
   seoTitle?: T;
   seoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations_select".
+ */
+export interface RegulationsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  docType?: T;
+  typeText?: T;
+  status?: T;
+  statusText?: T;
+  officialId?: T;
+  issuer?: T;
+  adoptedAt?: T;
+  publishedAt?: T;
+  effectiveAt?: T;
+  expiresAt?: T;
+  originalUrl?: T;
+  sourceRef?: T;
+  summary?: T;
+  sections?:
+    | T
+    | {
+        anchor?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  affectedEntities?: T;
+  relatedArticles?: T;
+  topics?: T;
+  amends?: T;
+  amendedBy?: T;
+  legacyKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1627,6 +2119,66 @@ export interface SeoGeoAuditsSelect<T extends boolean = true> {
   user?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "financial-products_select".
+ */
+export interface FinancialProductsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  provider?: T;
+  productType?: T;
+  categoryLabel?: T;
+  description?: T;
+  currency?: T;
+  eligibility?: T;
+  officialUrl?: T;
+  article?: T;
+  relatedArticles?: T;
+  topics?: T;
+  terms?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        unit?: T;
+        currency?: T;
+        valueText?: T;
+        effectiveFrom?: T;
+        effectiveTo?: T;
+        verifiedAt?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  legacyRef?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "glossary-terms_select".
+ */
+export interface GlossaryTermsSelect<T extends boolean = true> {
+  term?: T;
+  slug?: T;
+  shortDefinition?: T;
+  explanation?: T;
+  example?: T;
+  aliases?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  topics?: T;
+  relatedArticles?: T;
+  relatedTerms?: T;
+  sources?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1861,6 +2413,61 @@ export interface PremiumPage {
   createdAt?: string | null;
 }
 /**
+ * Tahririy siyosat, Tuzatishlar va Aloqa sahifalari matni.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "info-pages".
+ */
+export interface InfoPage {
+  id: number;
+  policy?: {
+    title?: string | null;
+    /**
+     * Sarlavha ostida.
+     */
+    lead?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+  };
+  corrections?: {
+    title?: string | null;
+    /**
+     * Sarlavha ostida.
+     */
+    lead?: string | null;
+    /**
+     * Har tuzatish qatori ustida sana oldidan, masalan “aniqlashtirish”.
+     */
+    itemLabel?: string | null;
+    emptyText?: string | null;
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+  };
+  contact?: {
+    title?: string | null;
+    /**
+     * Sarlavha ostida.
+     */
+    lead?: string | null;
+    paragraphs?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    seoTitle?: string | null;
+    seoDescription?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage_select".
  */
@@ -2003,6 +2610,53 @@ export interface PremiumPageSelect<T extends boolean = true> {
       };
   seoTitle?: T;
   seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "info-pages_select".
+ */
+export interface InfoPagesSelect<T extends boolean = true> {
+  policy?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        seoTitle?: T;
+        seoDescription?: T;
+      };
+  corrections?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+        itemLabel?: T;
+        emptyText?: T;
+        seoTitle?: T;
+        seoDescription?: T;
+      };
+  contact?:
+    | T
+    | {
+        title?: T;
+        lead?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        seoTitle?: T;
+        seoDescription?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

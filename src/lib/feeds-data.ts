@@ -9,7 +9,10 @@ import { CURRENCY_CODES } from '@/views/currency'
 import { authorsOf, isLiveIn, payloadClient, sectionOf, topicsOf } from './articles'
 import { getDatasets } from './datasets'
 import { listEditions } from './digests'
+import { getRegulationRows } from './regulations-data'
 import { getDictionary } from './dictionaries'
+import { getTermRows } from './glossary-data'
+import { infoLanguages } from './info-pages'
 import {
   articleLastmod,
   buildAlternates,
@@ -172,6 +175,20 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
     add(Object.fromEntries(locales.map((l) => [l, names[l] ? href(l, 'organization', o.slug) : undefined])) as L<string>, o.profileUpdatedAt)
   }
 
+  // Moliyaviy mahsulotlar: faqat nashr qilinganlari, nomi kiritilgan tillarda (product.tsx bilan bir xil qoida).
+  const products = (
+    await payload.find({ collection: 'financial-products', locale: 'all', depth: 0, pagination: false, sort: 'id', where: { _status: { equals: 'published' } }, select: { slug: true, name: true, updatedAt: true } })
+  ).docs
+  for (const x of products) {
+    const names = loc<string>(x.name)
+    add(Object.fromEntries(locales.map((l) => [l, names[l] ? href(l, 'product', x.slug) : undefined])) as L<string>, x.updatedAt)
+  }
+
+  // Hujjatlar va regulyatsiya: slug barcha tillarda bitta, sahifa faqat nomi kiritilgan tillarda (views/document.tsx).
+  for (const r of await getRegulationRows()) {
+    add(Object.fromEntries(locales.map((l) => [l, r.title[l] ? href(l, 'document', r.slug) : undefined])) as L<string>, r.updatedAt)
+  }
+
   // Puls Data va to‘plamlar.
   // To‘plam faqat nomi va birligi kiritilgan tillarda mavjud (getDatasets), hreflang ham faqat o‘sha tillarga.
   const dsByLocale = Object.fromEntries(await Promise.all(locales.map(async (l) => [l, await getDatasets(l)] as const))) as Record<Locale, Awaited<ReturnType<typeof getDatasets>>>
@@ -198,6 +215,20 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
     const all = await payload.findGlobal({ slug, locale: 'all', depth: 0 })
     const titles = loc<string>((all as { title?: unknown }).title)
     add(Object.fromEntries(locales.map((l) => [l, titles[l] ? href(l, key) : undefined])) as L<string>)
+  }
+
+  // Tahririy siyosat, Tuzatishlar, Aloqa (sarlavhasi shu tilda kiritilgan bo‘lsa).
+  for (const key of ['policy', 'corrections', 'contact'] as const) {
+    const langs = await infoLanguages(key)
+    add(Object.fromEntries(locales.map((l) => [l, langs.includes(l) ? href(l, key) : undefined])) as L<string>)
+  }
+
+  // Lug‘at: indeks (kamida bitta atama bo‘lgan tillarda) va atamalar (slug + matn bor tillarda).
+  const terms = await getTermRows()
+  const glossaryLangs = locales.filter((l) => terms.some((t) => t.langs.includes(l)))
+  add(Object.fromEntries(locales.map((l) => [l, glossaryLangs.includes(l) ? href(l, 'glossary') : undefined])) as L<string>, latestDate(terms.filter((t) => t.langs.includes(locale)).map((t) => t.updatedAt)))
+  for (const t of terms) {
+    add(Object.fromEntries(locales.map((l) => [l, t.langs.includes(l) ? href(l, 'glossary', t.slug[l]!) : undefined])) as L<string>, t.updatedAt)
   }
   return urls
 }

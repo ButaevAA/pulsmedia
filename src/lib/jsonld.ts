@@ -10,10 +10,11 @@
  *
  * Bu modul sof (payload/next importisiz): vitest uni to‘g‘ridan-to‘g‘ri sinaydi.
  */
-import type { Article, Author, Media, Section, SiteSetting } from '@/payload-types'
+import type { Article, Author, Media, Organization, Section, SiteSetting } from '@/payload-types'
 
 import { contentFormats } from './content'
 import { toIsoWithOffset, type Locale } from './i18n'
+import { docTypeLabels, isLegalAct, legalForceOf } from './regulations'
 import { articleHref, FOUNDER_SLUG, href, TELEGRAM_URL } from './routes'
 
 /** Sahifa URL’lari uchun asosiy manzil (prod: https://pulsnotes.uz). */
@@ -338,6 +339,146 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
   return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, founder, locale }), ...persons)
 }
 
+// ——— Bilimlar bazasi: tashkilot entity’si (PLAN.md 12.3 PR 9) ———
+
+/** Tashkilotning barqaror @id’si (tilga bog‘liq emas). */
+export const entityOrgId = (slug: string) => `${ENTITY_ORIGIN}/#organization-${slug}`
+
+/** Tashkilot turi → schema.org turi. */
+export function entitySchemaType(type: Organization['type'] | null | undefined): string {
+  switch (type) {
+    case 'bank':
+      return 'BankOrCreditUnion'
+    case 'regulator':
+    case 'government':
+      return 'GovernmentOrganization'
+    case 'fintech':
+    case 'payments':
+      return 'FinancialService'
+    default:
+      return 'Organization'
+  }
+}
+
+/**
+ * Tashkilot entity tuguni: faqat CMSdagi tasdiqlangan / public qiymatlar (bo‘sh maydon — xususiyat yo‘q).
+ * legalName, identifikatorlar (taxID, leiCode, SWIFT / MB kodi — PropertyValue), parentOrganization / subOrganization (aloqalardan),
+ * sameAs — rasmiy sayt. Egalik sxemaga chiqarilmaydi (schema.org’da mos xususiyat yo‘q).
+ */
+export function entityOrganizationNode(o: Organization): Node {
+  const aliases = uniq([o.brandName, ...(o.aliases ?? []).map((x) => x.value)]).filter((v) => v !== o.name && v !== o.slug)
+  const ids = o.identifiers ?? {}
+  const identifier = [
+    ids.swift ? { '@type': 'PropertyValue', propertyID: 'SWIFT', value: ids.swift } : null,
+    ids.cbuCode ? { '@type': 'PropertyValue', propertyID: 'CBU', value: ids.cbuCode } : null,
+  ].filter(Boolean)
+  const related = (kind: string) =>
+    uniq((o.relationships ?? []).filter((r) => r.type === kind).map((r) => rel<Organization>(r.target)?.slug)).map((slug) => ref(entityOrgId(slug)))
+  const parents = related('parent')
+  const subs = related('subsidiary')
+  return {
+    '@type': entitySchemaType(o.type),
+    '@id': entityOrgId(o.slug),
+    name: o.name,
+    ...(o.legalName ? { legalName: o.legalName } : {}),
+    ...(o.description ? { description: o.description } : {}),
+    ...(aliases.length ? { alternateName: aliases } : {}),
+    ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
+    ...(ids.inn ? { taxID: ids.inn } : {}),
+    ...(ids.lei ? { leiCode: ids.lei } : {}),
+    ...(identifier.length ? { identifier } : {}),
+    ...(o.country ? { address: { '@type': 'PostalAddress', addressCountry: o.country } } : {}),
+    ...(parents.length ? { parentOrganization: parents.length === 1 ? parents[0] : parents } : {}),
+    ...(subs.length ? { subOrganization: subs } : {}),
+  }
+}
+
+// ——— Moliyaviy mahsulot (PLAN.md 12.3 PR 9) ———
+
+/** Tashkilotning barqaror @id’si (organization.tsx dagi orgJsonLdId bilan bir xil format). */
+export const organizationEntityId = (slug: string) => `${ENTITY_ORIGIN}/#organization-${slug}`
+export const productEntityId = (slug: string) => `${ENTITY_ORIGIN}/#product-${slug}`
+
+/** Mahsulot turi → schema.org turi. */
+export function productSchemaType(productType: string | null | undefined): 'BankAccount' | 'LoanOrCredit' | 'FinancialProduct' {
+  if (productType === 'deposit' || productType === 'account') return 'BankAccount'
+  if (productType === 'loan' || productType === 'mortgage' || productType === 'bnpl') return 'LoanOrCredit'
+  return 'FinancialProduct'
+}
+
+export type ProductTermLd = { label: string; value: number | null; unit?: string | null; currency?: string | null; effectiveFrom?: string | null; effectiveTo?: string | null }
+
+export type ProductJsonLdInput = {
+  locale: Locale
+  path: string
+  slug: string
+  name: string
+  description?: string | null
+  productType?: string | null
+  category?: string | null
+  officialUrl?: string | null
+  currency?: string[] | null
+  provider: { slug: string; name: string; type?: string | null; website?: string | null }
+  /** Faqat joriy shartlar. Raqamli qiymati bo‘lmaganlari offers’ga kirmaydi (soxta qiymat yo‘q). */
+  terms: ProductTermLd[]
+  crumbs: Crumb[]
+}
+
+/**
+ * Mahsulot sahifasi: ItemPage + BreadcrumbList + FinancialProduct/BankAccount/LoanOrCredit (+ havola qilingan tashkilot).
+ * offers: faqat raqamli qiymati kiritilgan joriy shartlar (UnitPriceSpecification, amal qilish sanalari bilan).
+ */
+export function productGraph(input: ProductJsonLdInput): Graph {
+  const url = abs(input.path)
+  const id = productEntityId(input.slug)
+  const providerId = organizationEntityId(input.provider.slug)
+  const specs = input.terms
+    .filter((t) => typeof t.value === 'number' && Number.isFinite(t.value))
+    .map((t) => ({
+      '@type': 'UnitPriceSpecification',
+      name: t.label,
+      price: t.value,
+      ...(t.currency ? { priceCurrency: t.currency } : {}),
+      ...(t.unit ? { unitText: t.unit } : {}),
+      ...(isoDate(t.effectiveFrom) ? { validFrom: isoDate(t.effectiveFrom) } : {}),
+      ...(isoDate(t.effectiveTo) ? { validThrough: isoDate(t.effectiveTo) } : {}),
+    }))
+  const type = productSchemaType(input.productType)
+  const currency = uniq(input.currency ?? [])
+  return graph(
+    {
+      '@type': 'ItemPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(id),
+      breadcrumb: ref(`${url}#breadcrumb`),
+    },
+    breadcrumbNode(url, input.crumbs),
+    {
+      '@type': type,
+      '@id': id,
+      name: input.name,
+      url,
+      ...(input.description ? { description: input.description } : {}),
+      ...(input.category ? { category: input.category } : {}),
+      ...(input.officialUrl ? { sameAs: [input.officialUrl] } : {}),
+      ...(type === 'LoanOrCredit' && currency.length === 1 ? { currency: currency[0] } : {}),
+      provider: ref(providerId),
+      ...(specs.length ? { offers: { '@type': 'Offer', url, offeredBy: ref(providerId), priceSpecification: specs } } : {}),
+    },
+    {
+      '@type': input.provider.type === 'bank' ? 'BankOrCreditUnion' : input.provider.type === 'regulator' ? 'GovernmentOrganization' : 'Organization',
+      '@id': providerId,
+      name: input.provider.name,
+      ...(input.provider.website ? { url: input.provider.website } : {}),
+    },
+  )
+}
+
 // ——— hreflang ———
 
 /**
@@ -354,4 +495,208 @@ export function hreflangs(pathFor: (l: Locale) => string | null | undefined, liv
   }
   if (out.uz) out['x-default'] = out.uz
   return out
+}
+
+// ——— Hujjatlar va regulyatsiya ———
+
+
+export type RegulationJsonLdInput = {
+  locale: Locale
+  path: string
+  title: string
+  docType?: string | null
+  status?: string | null
+  officialId?: string | null
+  adoptedAt?: string | null
+  publishedAt?: string | null
+  effectiveAt?: string | null
+  expiresAt?: string | null
+  originalUrl?: string | null
+  summary?: string | null
+  issuer?: { slug: string; name: string; path: string } | null
+  affected?: { slug: string; name: string }[]
+  /** O‘zgartirgan / o‘zgartirilgan hujjatlar sahifalari. */
+  amends?: string[]
+  amendedBy?: string[]
+  crumbs: Crumb[]
+  dateModified?: string | null
+  now?: Date
+}
+
+const day10 = (v: string | null | undefined) => {
+  const iso = isoDate(v)
+  return iso ? iso.slice(0, 10) : undefined
+}
+
+/**
+ * Hujjat sahifasi: huquqiy hujjat (qonun, farmon, qaror, nizom, yo‘riqnoma) → Legislation
+ * (legislationIdentifier, legislationDate, legislationLegalForce holatdan, legislationPassedBy → chiqargan tashkilot @id, url → rasmiy matn);
+ * hisobot → Report; qolganlari → DigitalDocument. + WebPage + BreadcrumbList.
+ */
+export function regulationGraph(input: RegulationJsonLdInput): Graph {
+  const url = abs(input.path)
+  const id = `${url}#document`
+  const legal = isLegalAct(input.docType)
+  const force = legal ? legalForceOf(input, input.now) : undefined
+  const issuerRef = input.issuer ? ref(organizationEntityId(input.issuer.slug)) : null
+  const common: Node = {
+    '@id': id,
+    name: input.title,
+    inLanguage: input.locale,
+    mainEntityOfPage: url,
+    ...(input.summary ? { abstract: input.summary } : {}),
+    ...(input.originalUrl ? { url: input.originalUrl } : { url }),
+    ...(input.affected?.length ? { about: input.affected.map((o) => ref(organizationEntityId(o.slug))) } : {}),
+  }
+  const doc: Node = legal
+    ? {
+        '@type': 'Legislation',
+        ...common,
+        ...(input.officialId ? { legislationIdentifier: input.officialId } : {}),
+        ...(day10(input.adoptedAt) ? { legislationDate: day10(input.adoptedAt) } : {}),
+        ...(day10(input.publishedAt) ? { datePublished: day10(input.publishedAt) } : {}),
+        ...(day10(input.effectiveAt) ? { legislationDateOfApplicability: day10(input.effectiveAt) } : {}),
+        ...(day10(input.expiresAt) ? { expires: day10(input.expiresAt) } : {}),
+        ...(force ? { legislationLegalForce: `https://schema.org/${force}` } : {}),
+        ...(issuerRef ? { legislationPassedBy: issuerRef } : {}),
+        ...(input.docType ? { legislationType: docTypeLabels[input.docType as keyof typeof docTypeLabels]?.en } : {}),
+        ...(input.amends?.length ? { legislationChanges: input.amends.map((p) => ref(`${abs(p)}#document`)) } : {}),
+      }
+    : {
+        '@type': input.docType === 'report' ? 'Report' : 'DigitalDocument',
+        ...common,
+        ...(day10(input.publishedAt || input.adoptedAt) ? { datePublished: day10(input.publishedAt || input.adoptedAt) } : {}),
+        ...(day10(input.expiresAt) ? { expires: day10(input.expiresAt) } : {}),
+        ...(issuerRef ? { publisher: issuerRef, author: issuerRef } : {}),
+        ...(input.officialId ? { identifier: input.officialId } : {}),
+      }
+  const orgNodes: Node[] = [input.issuer, ...(input.affected ?? [])]
+    .filter((o): o is { slug: string; name: string; path?: string } => !!o)
+    .filter((o, i, list) => list.findIndex((x) => x.slug === o.slug) === i)
+    .map((o) => ({ '@type': 'Organization', '@id': organizationEntityId(o.slug), name: o.name }))
+  return graph(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.title,
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      breadcrumb: ref(`${url}#breadcrumb`),
+      mainEntity: ref(id),
+      ...(isoDate(input.dateModified) ? { dateModified: isoDate(input.dateModified) } : {}),
+    },
+    doc,
+    breadcrumbNode(url, input.crumbs),
+    ...orgNodes,
+  )
+}
+
+// ——— Axborot sahifalari va lug‘at (phase 9) ———
+
+/** Tahririy siyosat, Tuzatishlar, Aloqa: WebPage (yoki ContactPage) + BreadcrumbList + tashkilot. */
+export function infoPageGraph(input: {
+  locale: Locale
+  path: string
+  type?: 'WebPage' | 'ContactPage'
+  name: string
+  description?: string | null
+  homeName: string
+  settings?: Partial<SiteSetting> | null
+  founder?: Author | null
+}): Graph {
+  const url = abs(input.path)
+  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
+  return graph(
+    {
+      '@type': input.type ?? 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(ORG_ID),
+      publisher: ref(ORG_ID),
+      breadcrumb: ref(`${url}#breadcrumb`),
+    },
+    breadcrumbNode(url, [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.name, path: input.path },
+    ]),
+    organizationNode({ settings: input.settings, founder, locale: input.locale }),
+  )
+}
+
+/** Lug‘at to‘plami: barcha tillarda bitta entity (sahifa URL’i alohida). */
+export const GLOSSARY_SET_ID = `${ENTITY_ORIGIN}/#glossary`
+/** Atama entity ID: barqaror ASCII kalit (asosiy tildagi slug), muhitdan mustaqil. */
+export const glossaryTermId = (key: string) => `${ENTITY_ORIGIN}/#term-${key}`
+
+export type GlossaryTermLd = { key: string; name: string; description?: string | null; path: string; aliases?: string[] }
+
+function definedTermNode(t: GlossaryTermLd, locale: Locale): Node {
+  return {
+    '@type': 'DefinedTerm',
+    '@id': glossaryTermId(t.key),
+    name: t.name,
+    ...(t.description ? { description: t.description } : {}),
+    ...(t.aliases?.length ? { alternateName: t.aliases } : {}),
+    url: abs(t.path),
+    inLanguage: locale,
+    inDefinedTermSet: ref(GLOSSARY_SET_ID),
+  }
+}
+
+/** Lug‘at indeksi: CollectionPage + DefinedTermSet (hasDefinedTerm). */
+export function glossaryIndexGraph(input: { locale: Locale; path: string; name: string; description?: string; homeName: string; terms: GlossaryTermLd[] }): Graph {
+  const set: Node = {
+    '@type': 'DefinedTermSet',
+    '@id': GLOSSARY_SET_ID,
+    name: input.name,
+    url: abs(input.path),
+    inLanguage: input.locale,
+    publisher: ref(ORG_ID),
+    ...(input.terms.length ? { hasDefinedTerm: input.terms.map((t) => ref(glossaryTermId(t.key))) } : {}),
+  }
+  return collectionGraph({
+    locale: input.locale,
+    path: input.path,
+    name: input.name,
+    description: input.description,
+    about: GLOSSARY_SET_ID,
+    crumbs: [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.name, path: input.path },
+    ],
+    items: input.terms.map((t) => ({ url: t.path, name: t.name })),
+    extra: [set, ...input.terms.map((t) => definedTermNode(t, input.locale))],
+  })
+}
+
+/** Atama sahifasi: WebPage (mainEntity → DefinedTerm) + DefinedTermSet + BreadcrumbList. */
+export function glossaryTermGraph(input: { locale: Locale; term: GlossaryTermLd; setName: string; setPath: string; homeName: string; dateModified?: string | null }): Graph {
+  const url = abs(input.term.path)
+  const modified = isoDate(input.dateModified)
+  return graph(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.term.name,
+      ...(input.term.description ? { description: input.term.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      mainEntity: ref(glossaryTermId(input.term.key)),
+      breadcrumb: ref(`${url}#breadcrumb`),
+      ...(modified ? { dateModified: modified } : {}),
+    },
+    definedTermNode(input.term, input.locale),
+    { '@type': 'DefinedTermSet', '@id': GLOSSARY_SET_ID, name: input.setName, url: abs(input.setPath), inLanguage: input.locale, publisher: ref(ORG_ID) },
+    breadcrumbNode(url, [
+      { name: input.homeName, path: href(input.locale) },
+      { name: input.setName, path: input.setPath },
+      { name: input.term.name, path: input.term.path },
+    ]),
+  )
 }
