@@ -1,0 +1,228 @@
+# puls. — production’ga chiqarish (deploy)
+
+Bu hujjat saytni (Next.js 16 + Payload 3 CMS + PostgreSQL) bitta Ubuntu VPS’da Docker orqali
+ishga tushirish, yangilash, zaxiralash va orqaga qaytarish tartibini tushuntiradi.
+
+Qisqacha arxitektura (`docker-compose.prod.yml`):
+
+| Xizmat  | Image                | Vazifasi |
+|---------|----------------------|----------|
+| `caddy` | `caddy:2-alpine`     | 80/443 portlar, avtomatik HTTPS (Let’s Encrypt), `www` → apex 301, gzip/zstd siqish, xavfsizlik sarlavhalari, `/_next/static` uchun `immutable` kesh |
+| `app`   | shu repo `Dockerfile` | Sayt + `/admin` CMS. Ishga tushganda avval migratsiyalar (`migrate.mjs`), keyin server. root emas (uid 1001). `HEALTHCHECK` → `/healthz/` |
+| `db`    | `postgres:16-alpine` | Baza. Port tashqariga ochilmaydi |
+
+Ma’lumotlar Docker named volume’larda: `pgdata` (baza), `media` (yuklangan rasmlar),
+`caddy_data` (HTTPS sertifikatlari). Konteynerni o‘chirish ma’lumotni o‘chirmaydi;
+`docker compose down -v` esa **o‘chiradi** — hech qachon `-v` bilan ishlatmang.
+
+## 1. Talablar
+
+- Ubuntu 22.04/24.04 VPS, kamida 2 GB RAM (image build’i uchun; 1 GB bo‘lsa swap qo‘shing), 20 GB disk.
+- Docker Engine 24+ va Compose plugin (`docker compose version`):
+  ```sh
+  curl -fsSL https://get.docker.com | sh
+  ```
+- Ochiq portlar: 22 (SSH), 80 va 443 (TCP), 443/UDP (HTTP/3, ixtiyoriy):
+  ```sh
+  ufw allow OpenSSH && ufw allow 80/tcp && ufw allow 443/tcp && ufw allow 443/udp && ufw enable
+  ```
+- Serverdan tashqariga HTTPS: Let’s Encrypt (sertifikat), `cbu.uz` (MB valyuta kurslari), Docker Hub va npm (build).
+- DNS tayyor bo‘lishi kerak (6-bo‘lim) — aks holda Caddy sertifikat ololmaydi.
+
+## 2. Birinchi deploy
+
+```sh
+# 1) Kod
+sudo mkdir -p /opt/puls && sudo chown "$USER" /opt/puls
+git clone https://github.com/ButaevAA/pulsmedia.git /opt/puls   # repo yopiq bo‘lsa: deploy key yoki token
+cd /opt/puls
+
+# 2) Sozlamalar
+cp .env.example .env
+nano .env
+```
+
+`.env` da albatta to‘ldiring:
+
+| O‘zgaruvchi | Qiymat |
+|---|---|
+| `PAYLOAD_SECRET` | `openssl rand -hex 32` natijasi |
+| `NEXT_PUBLIC_SITE_URL` | `https://pulsnotes.uz` (oxirida slash yo‘q) |
+| `POSTGRES_PASSWORD` | `openssl rand -hex 24` (faqat harf/raqam — URL ichiga tushadi) |
+| `SITE_DOMAIN` | `pulsnotes.uz` |
+| `ACME_EMAIL` | Let’s Encrypt ogohlantirishlari uchun email |
+
+`DATABASE_URL` ni compose o‘zi `POSTGRES_*` dan yig‘adi. `CBU_FIXTURE`, `PULS_TODAY` va boshqa
+test o‘zgaruvchilarini production’da **bo‘sh qoldiring**. `.env` ruxsatlari: `chmod 600 .env`.
+
+```sh
+# 3) Build va ishga tushirish (birinchi build 5–10 daqiqa)
+export GIT_SHA=$(git rev-parse --short HEAD)
+docker compose -f docker-compose.prod.yml up -d --build
+
+# 4) Holat
+docker compose -f docker-compose.prod.yml ps          # app: healthy bo‘lishi kerak
+curl -s https://pulsnotes.uz/healthz/                  # {"ok":true,"db":"up","version":"<sha>"}
+
+# 5) Boshlang‘ich ma’lumotlar: bo‘limlar, mualliflar, mavzular, sayt sozlamalari (idempotent)
+docker compose -f docker-compose.prod.yml exec app node seed.mjs
+```
+
+Seed’siz bo‘lim sahifalari (`/uz/banklar/` va h.k.) ochilmaydi — bo‘limlar bazada bo‘lishi shart.
+`seed.mjs` demo materiallar yoki foydalanuvchi yaratmaydi; V26 namunaviy materiallari
+(`pnpm seed:v26`) faqat test uchun, production’da ishlatilmaydi.
+
+Eslatma: `NEXT_PUBLIC_SITE_URL` image build’ida kodga yoziladi (canonical, sitemap, JSON-LD).
+Domen o‘zgarsa — `.env` ni tuzating va `--build` bilan qayta yig‘ing.
+
+## 3. Birinchi administrator
+
+Bazada foydalanuvchi bo‘lmasa, `https://pulsnotes.uz/admin/` birinchi ochilganda
+“birinchi foydalanuvchini yaratish” formasi chiqadi. Darhol o‘zingiz uchun kuchli parol bilan
+admin yarating (bu sahifa ochiq turgan har kim uchun ishlaydi — deploy’dan keyin kechiktirmang).
+Keyingi muharrirlarni `/admin` → Users bo‘limidan qo‘shing.
+
+Email adapter hali ulanmagan: “parolni unutdim” xati yuborilmaydi (server logiga yoziladi).
+Parolni admin boshqa foydalanuvchi uchun `/admin` orqali almashtiradi.
+
+## 4. Yangilash
+
+```sh
+cd /opt/puls
+./scripts/backup.sh                     # yangilashdan oldin zaxira (5-bo‘lim)
+git fetch && git checkout <yangi-tag-yoki-main> && git pull --ff-only
+export GIT_SHA=$(git rev-parse --short HEAD)
+docker compose -f docker-compose.prod.yml up -d --build app
+docker compose -f docker-compose.prod.yml logs -f app   # "Migrated: ..." va "Ready" ni kuting
+curl -s https://pulsnotes.uz/healthz/                   # version yangi SHA bo‘lishi kerak
+```
+
+Migratsiyalar konteyner ishga tushganda avtomatik bajariladi (`scripts/docker-entrypoint.sh`).
+Migratsiya xato bersa konteyner ishga tushmaydi (eski versiya allaqachon to‘xtagan bo‘ladi) —
+7-bo‘limga qarang. Favqulodda holatda migratsiyasiz ishga tushirish: `.env` ga
+`PULS_SKIP_MIGRATIONS=1` (keyin albatta olib tashlang).
+
+Yangilashda ~10–30 soniya uzilish bo‘ladi (bitta konteyner). Har bir image `puls-app:<GIT_SHA>`
+tegi bilan saqlanadi — bu orqaga qaytish uchun kerak. Eski image’larni vaqti-vaqti bilan tozalang:
+`docker image ls puls-app` va `docker image rm puls-app:<eski-sha>` (oxirgi 3 tasini qoldiring).
+
+## 5. Zaxira va tiklash
+
+### Zaxira
+
+`scripts/backup.sh` bazani (`pg_dump`, custom format) va media volume’ni (`tar.gz`)
+`./backups/` ga yozadi, `RETENTION_DAYS` (standart 14) kundan eskilarini o‘chiradi.
+
+```sh
+chmod +x scripts/backup.sh
+./scripts/backup.sh                     # qo‘lda
+crontab -e                              # har kecha 03:15 (server vaqti)
+15 3 * * * cd /opt/puls && ./scripts/backup.sh >> /var/log/puls-backup.log 2>&1
+```
+
+Sozlamalar: `BACKUP_DIR`, `RETENTION_DAYS`, `BACKUP_MEDIA=0` (faqat baza). Zaxira fayllari
+`600` ruxsat bilan yaratiladi. **Zaxiralarni serverdan tashqariga ham ko‘chiring** (masalan,
+`rsync`/`rclone` bilan boshqa joyga) — server yo‘qolsa, undagi zaxira ham yo‘qoladi.
+
+### Tiklash
+
+```sh
+cd /opt/puls
+C="docker compose -f docker-compose.prod.yml"
+
+# Baza: app’ni to‘xtating, dump’ni yuklang (mavjud jadvallar almashtiriladi), app’ni yoqing.
+$C stop app
+$C exec -T db sh -c 'pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" --clean --if-exists --no-owner' < backups/db-YYYYMMDD-HHMMSS.dump
+$C start app
+
+# Media: arxivni volume’ga ochish (app ishlab turgan bo‘lishi kerak).
+$C exec -T app sh -c 'tar -xzf - -C /app' < backups/media-YYYYMMDD-HHMMSS.tar.gz
+```
+
+Tiklashni vaqti-vaqti bilan sinab ko‘ring (masalan, test serverda). Bu buyruqlar
+2026-12-12 da lokal compose stack’da tekshirilgan.
+
+## 6. DNS (ahost.uz)
+
+Domen DNS’i ahost.uz panelida. Kerakli yozuvlar (server: `77.83.192.142`):
+
+| Turi | Nomi | Qiymati |
+|------|------|---------|
+| A | `@` (pulsnotes.uz) | `77.83.192.142` |
+| A | `www` | `77.83.192.142` |
+
+- AAAA (IPv6) yozuvini faqat serverda IPv6 haqiqatan sozlangan bo‘lsa qo‘shing — noto‘g‘ri
+  AAAA Let’s Encrypt tekshiruvini buzadi.
+- Ixtiyoriy CAA: `pulsnotes.uz. CAA 0 issue "letsencrypt.org"`.
+- Tekshirish: `dig +short pulsnotes.uz` va `dig +short www.pulsnotes.uz` → server IP.
+- `www.pulsnotes.uz` → `https://pulsnotes.uz` (301) Caddy’da; ilova (`src/proxy.ts`) ham zaxira
+  sifatida shuni qiladi. HSTS (`max-age=1 yil`, subdomenlarsiz) faqat HTTPS production’da yuboriladi.
+
+## 7. Loglar va orqaga qaytarish
+
+### Loglar
+
+```sh
+C="docker compose -f docker-compose.prod.yml"
+$C logs -f app            # ilova (migratsiyalar, xatolar)
+$C logs -f caddy          # HTTPS, so‘rovlar
+$C logs --since 1h db
+$C ps                     # holat va healthcheck
+```
+
+Loglar Docker json-file’da, har xizmat uchun 5 × 20 MB bilan cheklangan.
+
+### Orqaga qaytarish (rollback)
+
+```sh
+cd /opt/puls
+git log --oneline -5                              # oldingi ishlagan SHA’ni toping
+git checkout <eski-sha>
+export GIT_SHA=<eski-sha>
+docker compose -f docker-compose.prod.yml up -d --no-build app   # image allaqachon bor
+```
+
+Migratsiyalar faqat oldinga yuradi. Yangi versiya bazaga migratsiya qo‘shgan bo‘lsa va eski
+versiya u bilan ishlamasa — yangilashdan oldingi zaxiradan bazani tiklang (5-bo‘lim), keyin eski
+image’ni ishga tushiring. Shuning uchun har yangilashdan oldin `./scripts/backup.sh`.
+
+## 8. Rejalashtirilgan nashr (jobs)
+
+> Bu bo‘lim keyinroq to‘ldiriladi (CMS tahririyat ish jarayoni tayyor bo‘lganda).
+
+Hozirgi holat: Payload Jobs `app` konteyneri ichida har daqiqada ishlaydi
+(`src/payload.config.ts`, `jobs.autoRun`), alohida worker yoki cron kerak emas. Shuning uchun
+`app` bitta nusxada ishlashi kerak (bir nechta replika bir xil vazifani ikki marta bajarishi mumkin).
+`PAYLOAD_DISABLE_JOBS=1` production’da qo‘yilmasin.
+
+To‘ldirilishi kerak: qaysi vazifalar bor, vaqt mintaqasi (Asia/Samarkand), muvaffaqiyatsiz
+vazifalarni qanday ko‘rish va qayta ishga tushirish.
+
+## 9. Hal qilinmagan masalalar
+
+- **Email**: email adapter yo‘q (parolni tiklash, bildirishnomalar ishlamaydi). Qaysi xizmat
+  (mahalliy SMTP?) — egasi qaror qiladi.
+- **Media saqlash**: hozir mahalliy disk (`media` volume). S3-mos saqlash (`@payloadcms/storage-s3`)
+  ulanmagan: plagin `media` jadvaliga yangi ustun qo‘shadi, ya’ni alohida sxema migratsiyasi va
+  mavjud fayllarni ko‘chirish kerak. Agar kerak bo‘lsa — alohida vazifa (O‘zbekistondagi saqlash
+  talabini hisobga olib, mahalliy provayder).
+- **Zaxirani serverdan tashqariga** ko‘chirish manzili (boshqa server, mahalliy S3).
+- **Monitoring**: `/healthz/` tayyor; tashqi uptime tekshiruvi va ogohlantirish kanali tanlanmagan.
+- **CDN**: yo‘q (Cloudflare ishlatilmaydi). Caddy statik fayllarni uzoq kesh bilan beradi.
+- **Server o‘lchami** va swap, avtomatik xavfsizlik yangilanishlari (`unattended-upgrades`).
+- **Telegram, IndexNow** — keyingi bosqichlar (`.env.example` dagi bo‘sh o‘zgaruvchilar).
+- **CI’dan avtomatik deploy** yo‘q: deploy qo‘lda (4-bo‘lim). CI faqat image’ni yig‘ib, sinab ko‘radi.
+
+## Ilova: lokal tekshiruv
+
+```sh
+docker build --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 -t puls:local .
+# Korporativ proxy orqasida bo‘lsangiz: --secret id=ca,src=/yo‘l/ca.crt
+docker run --rm -p 3000:3000 \
+  -e DATABASE_URL=postgres://puls:puls@host.docker.internal:5432/puls \
+  -e PAYLOAD_SECRET=local-only puls:local
+curl -s localhost:3000/healthz/
+```
+
+`/healthz/` javobi: `200 {"ok":true,"db":"up","version":"<GIT_SHA>"}` yoki baza ishlamasa
+`503 {"ok":false,"db":"down",...}`. Hech qanday maxfiy ma’lumot qaytarilmaydi.

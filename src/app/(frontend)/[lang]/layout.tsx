@@ -7,6 +7,8 @@ import { getDictionary } from '@/lib/dictionaries'
 import { isLocale, locales } from '@/lib/i18n'
 
 export function generateStaticParams() {
+  // Docker image build’ida baza yo‘q: bosh sahifalar build’da emas, birinchi so‘rovda (ISR) yig‘iladi.
+  if (process.env.PULS_BUILD_WITHOUT_DB === '1') return []
   return locales.map((lang) => ({ lang }))
 }
 

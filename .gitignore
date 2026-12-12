@@ -13,3 +13,4 @@ playwright-report/
 tests/visual/baselines/
 tests/visual/output/
 .DS_Store
+backups/

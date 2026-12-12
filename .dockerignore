@@ -1,7 +1,18 @@
-node_modules
-.next
-.env
+# Docker build konteksti: faqat build uchun kerakli fayllar.
 .git
-tests/visual/baselines
-tests/visual/output
+.github
+.next
+node_modules
+dist
 media
+backups
+docs
+tests
+test-results
+playwright-report
+.env
+.env.*
+!.env.example
+*.log
+docker-compose*.yml
+Caddyfile
