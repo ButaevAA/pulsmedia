@@ -9,6 +9,7 @@ import { CURRENCY_CODES } from '@/views/currency'
 import { authorsOf, isLiveIn, payloadClient, sectionOf, topicsOf } from './articles'
 import { getDatasets } from './datasets'
 import { listEditions } from './digests'
+import { getRegulationRows } from './regulations-data'
 import { getDictionary } from './dictionaries'
 import {
   articleLastmod,
@@ -179,6 +180,11 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
   for (const x of products) {
     const names = loc<string>(x.name)
     add(Object.fromEntries(locales.map((l) => [l, names[l] ? href(l, 'product', x.slug) : undefined])) as L<string>, x.updatedAt)
+  }
+
+  // Hujjatlar va regulyatsiya: slug barcha tillarda bitta, sahifa faqat nomi kiritilgan tillarda (views/document.tsx).
+  for (const r of await getRegulationRows()) {
+    add(Object.fromEntries(locales.map((l) => [l, r.title[l] ? href(l, 'document', r.slug) : undefined])) as L<string>, r.updatedAt)
   }
 
   // Puls Data va to‘plamlar.
