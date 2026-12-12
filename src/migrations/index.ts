@@ -12,6 +12,9 @@ import * as migration_20261210_143014_org_pages_profile from './20261210_143014_
 import * as migration_20261210_192516_feeds_site_settings from './20261210_192516_feeds_site_settings';
 import * as migration_20261210_193031_cms_workflow from './20261210_193031_cms_workflow';
 import * as migration_20261210_193122_seo_title_templates from './20261210_193122_seo_title_templates';
+import * as migration_20261212_095742_sources_facts from './20261212_095742_sources_facts';
+import * as migration_20261212_100403_seo_geo_gate from './20261212_100403_seo_geo_gate';
+import * as migration_20261212_122823_merge_snapshot from './20261212_122823_merge_snapshot';
 
 export const migrations = [
   {
@@ -82,6 +85,21 @@ export const migrations = [
   {
     up: migration_20261210_193122_seo_title_templates.up,
     down: migration_20261210_193122_seo_title_templates.down,
-    name: '20261210_193122_seo_title_templates'
+    name: '20261210_193122_seo_title_templates',
+  },
+  {
+    up: migration_20261212_095742_sources_facts.up,
+    down: migration_20261212_095742_sources_facts.down,
+    name: '20261212_095742_sources_facts',
+  },
+  {
+    up: migration_20261212_100403_seo_geo_gate.up,
+    down: migration_20261212_100403_seo_geo_gate.down,
+    name: '20261212_100403_seo_geo_gate',
+  },
+  {
+    up: migration_20261212_122823_merge_snapshot.up,
+    down: migration_20261212_122823_merge_snapshot.down,
+    name: '20261212_122823_merge_snapshot'
   },
 ];

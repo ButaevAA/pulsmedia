@@ -1,10 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, publishedOrLoggedIn } from '../access'
-import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, publishExceptionGuard } from '../hooks/articles'
+import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, loggedInField, publishedOrLoggedIn } from '../access'
+import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, editorialReviewGuard, publishExceptionGuard } from '../hooks/articles'
+import { articleSourceRefsBeforeChange } from '../hooks/sources'
 import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
+import { REVIEW_NOTE_MIN, reviewScoreValid, SCORE_MIN } from '../lib/quality-gate'
 import { EXCEPTION_REASON_MIN } from '../lib/workflow'
 
 /**
@@ -44,7 +46,7 @@ export const Articles: CollectionConfig = {
   // Kengaytirish oson bo‘lishi uchun har bosqich — alohida funksiyalar ro‘yxati (masalan, IndexNow afterChange’ga qo‘shiladi).
   hooks: {
     beforeValidate: [articleBeforeValidate],
-    beforeChange: [articleBeforeChange, indexNowBeforeChange],
+    beforeChange: [articleSourceRefsBeforeChange, articleBeforeChange, indexNowBeforeChange],
     afterChange: [articleAfterChange, articleAuditAfterChange, indexNowAfterChange],
     beforeDelete: [indexNowBeforeDelete],
     afterDelete: [indexNowAfterDelete],
@@ -121,6 +123,47 @@ export const Articles: CollectionConfig = {
             { name: 'ogDescription', type: 'textarea', label: 'OG description', localized: true },
             { name: 'ogImage', type: 'upload', relationTo: 'media', label: 'Ulashish rasmi', localized: true },
             {
+              type: 'collapsible',
+              label: 'GEO: savol va entity’lar',
+              admin: { initCollapsed: false, description: 'Material qaysi savolga javob beradi va kim haqida (addendum 4.3). Faqat ichki: sahifada ko‘rinmaydi.' },
+              fields: [
+                {
+                  name: 'intent',
+                  type: 'textarea',
+                  label: 'Asosiy savol / intent',
+                  localized: true,
+                  admin: { description: 'O‘quvchi yoki qidiruv beradigan savol, tabiiy tilda. Masalan: “Markaziy bank asosiy stavkani o‘zgartirdimi?”' },
+                },
+                {
+                  name: 'targetEntities',
+                  type: 'relationship',
+                  relationTo: 'organizations',
+                  hasMany: true,
+                  label: 'Asosiy entity’lar',
+                  admin: { description: 'Material asosan kim haqida (bank, regulyator, kompaniya).' },
+                },
+                {
+                  name: 'relatedEntities',
+                  type: 'relationship',
+                  relationTo: 'organizations',
+                  hasMany: true,
+                  label: 'Bog‘liq entity’lar',
+                  admin: { description: 'Matnda tilga olingan, lekin asosiy bo‘lmagan tashkilotlar.' },
+                },
+                {
+                  name: 'geoCoverage',
+                  type: 'select',
+                  label: 'Geografik qamrov',
+                  options: [
+                    { label: 'O‘zbekiston', value: 'uzbekistan' },
+                    { label: 'Markaziy Osiyo', value: 'central-asia' },
+                    { label: 'MDH', value: 'cis' },
+                    { label: 'Global', value: 'global' },
+                  ],
+                },
+              ],
+            },
+            {
               name: 'robots',
               type: 'group',
               label: 'Indekslash',
@@ -156,6 +199,23 @@ export const Articles: CollectionConfig = {
                 { name: 'url', type: 'text', label: 'URL', required: true },
                 { name: 'publishedAt', type: 'date', label: 'Manba sanasi' },
                 { name: 'checkedAt', type: 'date', label: 'Tekshirilgan' },
+                {
+                  name: 'ref',
+                  type: 'relationship',
+                  relationTo: 'sources',
+                  label: 'Manbalar ro‘yxatidagi yozuv',
+                  admin: { description: 'Bo‘sh qolsa, saqlashda URL bo‘yicha topiladi yoki yaratiladi.' },
+                },
+                {
+                  name: 'kind',
+                  type: 'select',
+                  label: 'Manba darajasi',
+                  options: [
+                    { label: 'Birlamchi', value: 'primary' },
+                    { label: 'Ikkilamchi', value: 'secondary' },
+                  ],
+                  admin: { description: 'Bo‘sh qolsa, bog‘langan manbadan olinadi. Birlamchi: rasmiy yoki asl hujjat.' },
+                },
               ],
             },
             {
@@ -163,18 +223,39 @@ export const Articles: CollectionConfig = {
               type: 'array',
               label: 'Muhim faktlar va raqamlar',
               fields: [
-                { name: 'claim', type: 'text', label: 'Fakt / raqam', localized: true },
-                { name: 'claimType', type: 'select', defaultValue: 'fact', options: [
-                  { label: 'Fakt', value: 'fact' },
-                  { label: 'Fikr', value: 'opinion' },
-                  { label: 'Taxmin', value: 'estimate' },
-                  { label: 'Kompaniya bayonoti', value: 'statement' },
-                ] },
-                { name: 'period', type: 'text', label: 'Davr' },
-                { name: 'unit', type: 'text', label: 'Birlik' },
+                // Faqat fakt matni tarjima qilinadi; raqam, sana, manba barcha tillarda bir xil (addendum 4.3).
+                { name: 'claim', type: 'text', label: 'Fakt / raqam', localized: true, admin: { description: 'Fakt matni (har tilda). Qolgan maydonlar barcha tillar uchun umumiy.' } },
+                {
+                  name: 'claimType',
+                  type: 'select',
+                  label: 'Turi',
+                  defaultValue: 'fact',
+                  options: [
+                    { label: 'Fakt', value: 'fact' },
+                    { label: 'Hisob-kitob (tahririyat hisobi)', value: 'calculation' },
+                    { label: 'Baho (ekspert / taxmin)', value: 'estimate' },
+                    { label: 'Prognoz', value: 'forecast' },
+                  ],
+                  admin: { description: 'Fakt — manbada aytilgan; hisob-kitob — manbadagi raqamlardan Puls hisoblagan; baho — ekspert fikri yoki taxmin; prognoz — kelajak haqida.' },
+                },
+                { name: 'value', type: 'number', label: 'Qiymat', admin: { description: 'Raqamning o‘zi (masalan, 13.5). Birlik va valyuta alohida.' } },
+                { name: 'unit', type: 'text', label: 'Birlik', admin: { description: 'Masalan: %, mlrd, ta.' } },
+                { name: 'currency', type: 'text', label: 'Valyuta', admin: { description: 'ISO kod: UZS, USD, EUR (pul bo‘lmasa bo‘sh).' } },
+                { name: 'period', type: 'text', label: 'Davr', admin: { description: 'Masalan: 2026 yil 9 oyi, 2026-Q3.' } },
                 { name: 'baseline', type: 'text', label: 'Taqqoslash bazasi' },
                 { name: 'sourceUrl', type: 'text', label: 'Manba URL' },
-                { name: 'checkedAt', type: 'date', label: 'Tekshirilgan' },
+                {
+                  name: 'sourceRef',
+                  type: 'relationship',
+                  relationTo: 'sources',
+                  label: 'Manba (ro‘yxatdan)',
+                  admin: { description: 'Bo‘sh qolsa, saqlashda “Manba URL” bo‘yicha topiladi yoki yaratiladi.' },
+                },
+                { name: 'locator', type: 'text', label: 'Dalil joyi', admin: { description: 'Hujjat ichida: sahifa, jadval, band (masalan: “3-bet, 2-jadval”).' } },
+                { name: 'eventDate', type: 'date', label: 'Voqea sanasi', admin: { description: 'Voqea sodir bo‘lgan sana.', date: { pickerAppearance: 'dayOnly' } } },
+                { name: 'announcedAt', type: 'date', label: 'E’lon sanasi', admin: { description: 'Rasmiy e’lon qilingan sana.', date: { pickerAppearance: 'dayOnly' } } },
+                { name: 'effectiveAt', type: 'date', label: 'Kuchga kirish sanasi', admin: { description: 'Qaror, tarif yoki qoida amal qila boshlaydigan sana.', date: { pickerAppearance: 'dayOnly' } } },
+                { name: 'checkedAt', type: 'date', label: 'Oxirgi tekshiruv', admin: { description: 'Fakt manbaga qarab oxirgi marta tekshirilgan sana.' } },
                 { name: 'verified', type: 'checkbox', label: 'Tahririyat tasdiqladi' },
               ],
             },
@@ -187,11 +268,43 @@ export const Articles: CollectionConfig = {
               name: 'readiness',
               type: 'json',
               label: 'Oxirgi tekshiruv natijasi',
+              // Ichki QA (ballar, sabablar): faqat admin panel; public API’da ko‘rinmaydi.
+              access: { read: loggedInField },
               admin: {
                 readOnly: true,
-                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.',
+                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak, har til uchun SEO va GEO bali.',
                 components: { Field: '/components/admin/ReadinessField#ReadinessField' },
               },
+            },
+            {
+              name: 'editorialReview',
+              type: 'group',
+              label: 'Tahrirchi bahosi (SEO/GEO)',
+              localized: true,
+              // Avtomatik ball readiness ichida, tahrirchi bahosi shu yerda — alohida saqlanadi (addendum 4.4).
+              access: { read: loggedInField, create: editorFieldOnly, update: editorFieldOnly },
+              hooks: { beforeValidate: [editorialReviewGuard] },
+              admin: {
+                description: `Faqat muharrir yoki admin; har til uchun alohida (tepadagi til almashtirgich). Avtomatik ball ${SCORE_MIN} dan past bo‘lsa, ${SCORE_MIN}+ baho va izoh (kamida ${REVIEW_NOTE_MIN} belgi) nashrga ruxsat beradi — “override” sifatida jurnalga yoziladi. Critical blocker’larni bekor qilmaydi.`,
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'seoScore', type: 'number', label: 'SEO bahosi (0–10)', min: 0, max: 10, validate: reviewScoreValid, admin: { step: 0.5, width: '50%' } },
+                    { name: 'geoScore', type: 'number', label: 'GEO bahosi (0–10)', min: 0, max: 10, validate: reviewScoreValid, admin: { step: 0.5, width: '50%' } },
+                  ],
+                },
+                { name: 'notes', type: 'textarea', label: 'Izoh (nima tekshirildi, nega shu baho)' },
+                { name: 'majorIssue', type: 'checkbox', label: 'Jiddiy faktik xato aniqlangan (nashrni to‘xtatadi)' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'reviewedBy', type: 'relationship', relationTo: 'users', label: 'Baholagan', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, width: '50%' } },
+                    { name: 'reviewedAt', type: 'date', label: 'Baholangan vaqt', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, width: '50%', date: { pickerAppearance: 'dayAndTime' } } },
+                  ],
+                },
+              ],
             },
           ],
         },

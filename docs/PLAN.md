@@ -350,6 +350,7 @@ Manba: [`docs/Puls_Claude_GEO_AI_Knowledge_Layer_Addendum_V1.md`](Puls_Claude_GE
 ### 12.2 Qarorlar (addendum va mavjud reja o‘rtasida)
 
 1. **Ball va holat birga.** 7.5 dagi “Tayyor / Tuzatish / Tekshirish” saqlanadi; ustiga har til uchun SEO va GEO bali (0–10) qo‘shiladi. Ikkalasi ≥ 9 bo‘lmasa yoki critical blocker bo‘lsa nashr to‘xtaydi. Ball faqat admin preview’da, public sahifada badge yo‘q. Avtomatik ball va tahrirchi bahosi alohida saqlanadi. Qisqa yangilikka FAQ yoki uzun tahlil majburlanmaydi.
+   **Gate qoidasi (PR 8):** har nashr tilida avtomatik SEO va GEO ≥ 9, yoki muharrir/admin ≥ 9 baho + izoh (override, `seo-geo-audits` jurnalida); nashrga tayyorlik to‘suvchilari (critical blocker) balldan qat’i nazar to‘xtatadi.
 2. **Yagona entity modeli.** Yangi parallel `entities` kolleksiyasi o‘rniga `Organizations` kengaytiriladi (bank, fintex, to‘lov tizimi, regulyator); `Regulation`, `FinancialProduct`, `GlossaryTerm`, `Source` alohida kolleksiya, barchasi barqaror ID va aliaslar bilan. Tarjimalar Payload localization orqali, faktlar nusxalanmaydi.
 3. **Datasetlar.** Mavjud `Datasets` saqlanadi; `observations` (entity, davr, qiymat, birlik, valyuta, manba, versiya) alohida jadvalga o‘tadi, eski `series.values` migratsiya bilan ko‘chiriladi (destruktiv emas, rollback yoziladi).
 4. **Markdown** application darajasida deterministik renderer (Lexical → Markdown) bilan; Cloudflare hozir ishlatilmayapti (DNS ahost.uz da). Cloudflare ulansa ham editorial body bitta qoladi.

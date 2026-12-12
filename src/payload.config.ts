@@ -9,6 +9,7 @@ import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
 import { AuditLog } from './collections/AuditLog'
+import { SeoGeoAudits } from './collections/SeoGeoAudits'
 import { Authors } from './collections/Authors'
 import { Datasets } from './collections/Datasets'
 import { Digests } from './collections/Digests'
@@ -16,6 +17,7 @@ import { Media } from './collections/Media'
 import { Organizations } from './collections/Organizations'
 import { Redirects } from './collections/Redirects'
 import { Sections } from './collections/Sections'
+import { Sources } from './collections/Sources'
 import { Topics } from './collections/Topics'
 import { Users } from './collections/Users'
 import { AboutPage } from './globals/AboutPage'
@@ -39,6 +41,10 @@ export default buildConfig({
     meta: { titleSuffix: ' — puls. CMS' },
     components: {
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
+      // SEO/GEO QA ish ro‘yxati (PLAN.md 7.6, 12): faqat muharrir/admin, rol serverda tekshiriladi.
+      views: { seoGeoQa: { Component: '/components/admin/qa/QaView#QaView', path: '/seo-geo-qa', meta: { title: 'SEO/GEO QA' } } },
+      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink'],
+      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard'],
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
@@ -57,7 +63,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users, AuditLog],
+  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
