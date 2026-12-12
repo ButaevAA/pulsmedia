@@ -6,6 +6,8 @@ import type { ReactNode } from 'react'
 import type { Locale } from '@/lib/i18n'
 import { sectionKeyForSegment } from '@/lib/routes'
 
+import { Analytics } from './Analytics'
+
 /**
  * V26 ildiz elementi: #pulsnotes-public-v1. Sahifa turiga qarab V26 dagi klass beriladi
  * (bosh sahifa: p7-home p14-home, maqola: p7-article) va maqolada kontekst paneli bo‘lmaydi.
@@ -20,6 +22,7 @@ export function ShellRoot({ locale, before, context, children }: { locale: Local
       {before}
       {isArticle ? null : context}
       {children}
+      <Analytics locale={locale} />
     </div>
   )
 }

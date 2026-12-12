@@ -7,8 +7,10 @@ import { buildConfig } from 'payload'
 import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
+import { AnalyticsDaily } from './collections/AnalyticsDaily'
 import { Articles } from './collections/Articles'
 import { AuditLog } from './collections/AuditLog'
+import { CrawlImports } from './collections/CrawlImports'
 import { SeoGeoAudits } from './collections/SeoGeoAudits'
 import { Authors } from './collections/Authors'
 import { Datasets } from './collections/Datasets'
@@ -69,7 +71,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms],
+  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms, AnalyticsDaily, CrawlImports],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage, InfoPages],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.

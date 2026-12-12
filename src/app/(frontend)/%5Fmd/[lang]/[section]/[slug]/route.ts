@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 
+import { recordCount } from '@/lib/analytics/record'
 import { getArticle, sectionOf } from '@/lib/articles'
 import { isLocale } from '@/lib/i18n'
 import { articleToMarkdown } from '@/lib/markdown'
@@ -36,11 +37,13 @@ function etagMatches(header: string | null, etag: string): boolean {
 
 export async function GET(request: Request, { params }: { params: Promise<{ lang: string; section: string; slug: string }> }) {
   const { lang, section, slug } = await params
-  if (!isLocale(lang)) return notFound()
+  // GEO tahlil: markdown_fetch (holat sinfi / til / maqola ID) — fire-and-forget, javobni kutmaydi.
+  const miss = () => (recordCount('markdown_fetch', ['404', isLocale(lang) ? lang : '', '']), notFound())
+  if (!isLocale(lang)) return miss()
   const key = sectionKeyForSegment(lang, decode(section))
-  if (!key) return notFound()
+  if (!key) return miss()
   const article = await getArticle(lang, key, decode(slug))
-  if (!article) return notFound()
+  if (!article) return miss()
 
   const canonical = SITE + articleHref(lang, sectionOf(article)?.key, article.slug)
   // ArticleView premium matnni ham to‘liq ko‘rsatadi (PREMIUM_GATED_SELECTOR = null) — Markdown ham shunday.
@@ -53,6 +56,10 @@ export async function GET(request: Request, { params }: { params: Promise<{ lang
     Link: `<${canonical}>; rel="canonical"`,
     'Content-Location': canonical,
   }
-  if (etagMatches(request.headers.get('if-none-match'), etag)) return new Response(null, { status: 304, headers })
+  if (etagMatches(request.headers.get('if-none-match'), etag)) {
+    recordCount('markdown_fetch', ['304', lang, String(article.id)])
+    return new Response(null, { status: 304, headers })
+  }
+  recordCount('markdown_fetch', ['200', lang, String(article.id)])
   return new Response(body, { status: 200, headers: { ...headers, 'Content-Type': 'text/markdown; charset=utf-8' } })
 }

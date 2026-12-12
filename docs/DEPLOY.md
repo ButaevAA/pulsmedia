@@ -172,6 +172,36 @@ $C ps                     # holat va healthcheck
 
 Loglar Docker json-file’da, har xizmat uchun 5 × 20 MB bilan cheklangan.
 
+### Crawler log importi (GEO tahlil)
+
+Caddy access log’i JSON formatda (`deploy/Caddyfile` → `log { format json }`). Bot so‘rovlarini
+(Googlebot, Bingbot, YandexBot, GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot,
+Applebot, boshqalar) kunlik agregat sonlarga aylantirish uchun log’ni eksport qilib, admin’ga yuklang:
+
+```sh
+# Masalan, haftada bir marta (Docker json-file faqat oxirgi ~100 MB ni saqlaydi):
+$C logs caddy --no-log-prefix --since 168h > access-$(date +%F).json
+
+# Yuklash (muharrir yoki admin; brauzerdagi payload-token cookie yoki API kalit bilan):
+curl -X POST https://pulsnotes.uz/api/analytics-daily/import-crawl/ \
+  -H "Authorization: JWT <token>" -F "file=@access-$(date +%F).json"
+```
+
+- Natija: admin → Tahlil → “Kunlik hisoblagichlar” (`metric = crawl`; dim1 = bot, dim2 =
+  `verified`/`unverified`, dim3 = `sahifa turi:holat`) va “Crawl log importlari” (fayl xeshi, davr).
+- **Bir fayl ikki marta sanalmaydi:** sha256 bir xil bo‘lsa — 409. Qayta eksportda `--since`
+  oraliqlari ustma-ust tushmasin (aks holda bir xil so‘rovlar ikki marta sanaladi).
+- **Maxfiylik:** IP va User-Agent faqat import paytida xotirada ishlatiladi; bazaga faqat sonlar
+  yoziladi. Yuklangandan keyin eksport faylini o‘chiring.
+- **Verified:** Google/Bing/Yandex/Apple — forward-confirmed reverse DNS; OpenAI (gptbot.json,
+  searchbot.json, chatgpt-user.json), Perplexity (perplexitybot.json), Anthropic
+  (claude.com/crawling/bots.json) — rasmiy IP ro‘yxatlari. Server DNS’ga yoki bu manzillarga chiqa
+  olmasa, so‘rovlar `unverified` bo‘ladi (hech qachon taxminan “verified” emas). Faqat User-Agent
+  bo‘yicha aniqlangan bot “verified” emas.
+- Birinchi tomon hodisalari (`/api/collect/`, cookie’siz, GPC/DNT hurmat qilinadi) va server
+  hisoblagichlari (Markdown, Data API) har 10 soniyada bazaga yoziladi; `PULS_ANALYTICS_DISABLED=1`
+  hammasini o‘chiradi, `PULS_ANALYTICS_FLUSH_MS` — yozish oralig‘i.
+
 ### Orqaga qaytarish (rollback)
 
 ```sh

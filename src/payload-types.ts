@@ -38,6 +38,8 @@ export interface Config {
     'seo-geo-audits': SeoGeoAudit;
     'financial-products': FinancialProduct;
     'glossary-terms': GlossaryTerm;
+    'analytics-daily': AnalyticsDaily;
+    'crawl-imports': CrawlImport;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -64,6 +66,8 @@ export interface Config {
     'seo-geo-audits': SeoGeoAuditsSelect<false> | SeoGeoAuditsSelect<true>;
     'financial-products': FinancialProductsSelect<false> | FinancialProductsSelect<true>;
     'glossary-terms': GlossaryTermsSelect<false> | GlossaryTermsSelect<true>;
+    'analytics-daily': AnalyticsDailySelect<false> | AnalyticsDailySelect<true>;
+    'crawl-imports': CrawlImportsSelect<false> | CrawlImportsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -1376,6 +1380,52 @@ export interface GlossaryTerm {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Birinchi tomon agregat sonlari (kun bo‘yicha). Shaxsiy ma’lumot saqlanmaydi. Referrer’siz kelgan AI trafigi “direct” bo‘lib qolishi mumkin; faqat User-Agent bo‘yicha aniqlangan bot “verified” hisoblanmaydi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "analytics-daily".
+ */
+export interface AnalyticsDaily {
+  id: number;
+  day: string;
+  metric: 'pageview' | 'landing' | 'cta_view' | 'cta_click' | 'rec_click' | 'markdown_fetch' | 'api_request' | 'crawl';
+  dim1: string;
+  dim2: string;
+  dim3: string;
+  count: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Caddy JSON access log importlari. Yangi import: POST /api/analytics-daily/import-crawl/ (multipart “file”).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crawl-imports".
+ */
+export interface CrawlImport {
+  id: number;
+  sha256: string;
+  filename?: string | null;
+  lines?: number | null;
+  botHits?: number | null;
+  verifiedHits?: number | null;
+  skipped?: number | null;
+  periodFrom?: string | null;
+  periodTo?: string | null;
+  verificationNotes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  createdBy?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1562,6 +1612,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'glossary-terms';
         value: number | GlossaryTerm;
+      } | null)
+    | ({
+        relationTo: 'analytics-daily';
+        value: number | AnalyticsDaily;
+      } | null)
+    | ({
+        relationTo: 'crawl-imports';
+        value: number | CrawlImport;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -2334,6 +2392,38 @@ export interface GlossaryTermsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "analytics-daily_select".
+ */
+export interface AnalyticsDailySelect<T extends boolean = true> {
+  day?: T;
+  metric?: T;
+  dim1?: T;
+  dim2?: T;
+  dim3?: T;
+  count?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crawl-imports_select".
+ */
+export interface CrawlImportsSelect<T extends boolean = true> {
+  sha256?: T;
+  filename?: T;
+  lines?: T;
+  botHits?: T;
+  verifiedHits?: T;
+  skipped?: T;
+  periodFrom?: T;
+  periodTo?: T;
+  verificationNotes?: T;
+  createdBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
