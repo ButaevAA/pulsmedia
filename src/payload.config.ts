@@ -41,6 +41,10 @@ export default buildConfig({
     meta: { titleSuffix: ' — puls. CMS' },
     components: {
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
+      // SEO/GEO QA ish ro‘yxati (PLAN.md 7.6, 12): faqat muharrir/admin, rol serverda tekshiriladi.
+      views: { seoGeoQa: { Component: '/components/admin/qa/QaView#QaView', path: '/seo-geo-qa', meta: { title: 'SEO/GEO QA' } } },
+      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink'],
+      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard'],
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
