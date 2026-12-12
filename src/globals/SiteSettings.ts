@@ -32,10 +32,10 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'homeTitle', type: 'text', localized: true },
             { name: 'homeDescription', type: 'textarea', localized: true },
-            { name: 'sectionTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
-            { name: 'topicTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
-            { name: 'organizationTitleTemplate', type: 'text', localized: true, defaultValue: '{name} yangiliklari — puls.' },
-            { name: 'authorTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
+            { name: 'sectionTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
+            { name: 'topicTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
+            { name: 'organizationTitleTemplate', type: 'text', localized: true, defaultValue: '{name} yangiliklari | puls.' },
+            { name: 'authorTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
           ],
         },
         {

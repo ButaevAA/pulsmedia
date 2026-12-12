@@ -7,6 +7,7 @@ import { listEditions } from '@/lib/digests'
 import { formatClock, formatDate } from '@/lib/format'
 import type { Locale } from '@/lib/i18n'
 import { DIGEST_KINDS, digestHref, type DigestKind } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
@@ -17,11 +18,13 @@ const dayOf = (date: string) => new Date(`${date}T12:00:00+05:00`)
 export async function metadata(locale: Locale): Promise<Metadata | null> {
   const t = getDigestDictionary(locale)
   const all = await listEditions(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: digestHref(locale),
     title: t.archiveTitle,
     description: t.archiveDesc(new Set(all.map((e) => e.date)).size, all.length),
-    alternates: { canonical: digestHref(locale) },
-  }
+    languages: hreflangs((l) => digestHref(l)),
+  })
 }
 
 export async function View({ locale, searchParams }: ViewProps) {

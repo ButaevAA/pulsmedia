@@ -3,12 +3,16 @@ import { notFound } from 'next/navigation'
 import type { Where } from 'payload'
 
 import { ListingView } from '@/components/listing/ListingView'
-import { getListing, payloadClient } from '@/lib/articles'
+import { JsonLd } from '@/components/site/JsonLd'
+import { getListing, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary } from '@/lib/dict-article'
 import { getListingDictionary } from '@/lib/dict-listing'
-import { isLocale, type Locale } from '@/lib/i18n'
+import { getDictionary } from '@/lib/dictionaries'
+import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
+import { collectionGraph } from '@/lib/jsonld'
 import { getEditorsPicks } from '@/lib/listings'
-import { href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/routes'
+import { articleHref, href, keyForSegment, sectionKeyForSegment, type PathKey } from '@/lib/routes'
+import { getSiteSettings, hreflangs, notFoundMetadata, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Article } from '@/payload-types'
 import * as savedView from '@/views/saved'
 import * as searchView from '@/views/search'
@@ -57,6 +61,8 @@ type Resolved = {
   /** Sahifalanadigan ro‘yxat filtri yoki tayyor (sahifalanmaydigan) ro‘yxat. */
   filter?: Where
   items?: () => Promise<Article[]>
+  /** Bo‘lim sahifasi: CMSdagi SEO maydonlari va sarlavha shabloni qo‘llanadi. */
+  section?: { seoTitle?: string | null; seoDescription?: string | null }
 }
 
 function resolveListing(locale: Locale, key: ListingKey): Resolved {
@@ -98,20 +104,43 @@ async function resolve(params: Params): Promise<Resolved | null> {
     title: key === 'ai' ? t.aiTitle : s.name,
     description: key === 'ai' ? t.aiDesc : t.listingDesc,
     filter,
+    section: { seoTitle: s.seoTitle, seoDescription: s.seoDescription },
   }
 }
 
+const notFoundTitle = (lang: string) => getDictionary(isLocale(lang) ? lang : defaultLocale).notFound
+
 export async function generateMetadata(props: { params: Params; searchParams: Search }): Promise<Metadata> {
   const v = await viewFor(props.params)
-  if (v) return (await v.view.metadata(v.locale)) ?? {}
+  if (v) return (await v.view.metadata(v.locale)) ?? notFoundMetadata(notFoundTitle(v.locale))
   const r = await resolve(props.params)
-  if (!r) return {}
-  const page = r.items ? 1 : Number((await props.searchParams).page) || 1
-  return {
-    title: r.title,
+  if (!r) return notFoundMetadata(notFoundTitle((await props.params).lang))
+  const page = r.items ? 1 : Math.max(1, Number((await props.searchParams).page) || 1)
+  const suffix = page > 1 ? `?page=${page}` : ''
+  const settings = r.section ? await getSiteSettings(r.locale) : null
+  return pageMetadata({
+    locale: r.locale,
+    path: href(r.locale, r.key) + suffix,
+    // V26: sahifa sarlavhasi (h1) + “ | puls.”; bo‘limlarda CMS seoTitle yoki bo‘lim shabloni.
+    title: r.section ? r.section.seoTitle || templateTitle(settings?.sectionTitleTemplate, r.title) : r.title,
+    description: r.section?.seoDescription || r.description,
+    languages: hreflangs((l) => href(l, r.key) + suffix),
+  })
+}
+
+function listingLd(r: Resolved, items: Article[], page: number) {
+  const path = href(r.locale, r.key) + (page > 1 ? `?page=${page}` : '')
+  return collectionGraph({
+    locale: r.locale,
+    path,
+    name: r.title,
     description: r.description,
-    alternates: { canonical: href(r.locale, r.key) + (page > 1 ? `?page=${page}` : '') },
-  }
+    crumbs: [
+      { name: getArticleDictionary(r.locale).home, path: href(r.locale) },
+      { name: r.title, path: href(r.locale, r.key) },
+    ],
+    items: items.map((a) => ({ url: articleHref(r.locale, sectionOf(a)?.key, a.slug), name: a.title })),
+  })
 }
 
 export default async function SectionPage(props: { params: Params; searchParams: Search }) {
@@ -124,20 +153,29 @@ export default async function SectionPage(props: { params: Params; searchParams:
   const r = await resolve(props.params)
   if (!r) notFound()
   if (r.items) {
-    return <ListingView locale={r.locale} title={r.title} description={r.description} items={await r.items()} page={1} totalPages={1} basePath={href(r.locale, r.key)} />
+    const items = await r.items()
+    return (
+      <>
+        <JsonLd data={listingLd(r, items, 1)} />
+        <ListingView locale={r.locale} title={r.title} description={r.description} items={items} page={1} totalPages={1} basePath={href(r.locale, r.key)} />
+      </>
+    )
   }
   const page = Math.max(1, Number((await props.searchParams).page) || 1)
   const list = await getListing(r.locale, r.filter ?? {}, page)
   if (page > 1 && !list.docs.length) notFound()
   return (
-    <ListingView
-      locale={r.locale}
-      title={r.title}
-      description={r.description}
-      items={list.docs}
-      page={page}
-      totalPages={list.totalPages}
-      basePath={href(r.locale, r.key)}
-    />
+    <>
+      <JsonLd data={listingLd(r, list.docs, page)} />
+      <ListingView
+        locale={r.locale}
+        title={r.title}
+        description={r.description}
+        items={list.docs}
+        page={page}
+        totalPages={list.totalPages}
+        basePath={href(r.locale, r.key)}
+      />
+    </>
   )
 }

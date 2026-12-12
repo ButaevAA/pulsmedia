@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 
 import { NotFoundPage } from '@/components/site/NotFoundPage'
+import { getDictionary } from '@/lib/dictionaries'
 import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
 import { keyForSegment } from '@/lib/routes'
+import { notFoundMetadata } from '@/lib/seo'
 import * as digestView from '@/views/digest'
 
 type Params = Promise<{ lang: string; section: string; slug: string; date: string }>
@@ -25,8 +27,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
   const r = await resolve(props.params)
-  if (!r) return {}
-  return (await digestView.editionMetadata(r.locale, r.slug, r.date)) ?? {}
+  const meta = r ? await digestView.editionMetadata(r.locale, r.slug, r.date) : null
+  if (meta) return meta
+  const { lang } = await props.params
+  return notFoundMetadata(getDictionary(isLocale(lang) ? lang : defaultLocale).notFound)
 }
 
 export default async function DatePage(props: { params: Params }) {

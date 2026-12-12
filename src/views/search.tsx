@@ -7,13 +7,14 @@ import { formatDate } from '@/lib/format'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 import { getFilterOptions, readQuery, RESULT_TYPES, runSearch } from '@/lib/search'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
 /** Qidiruv (V26 #/search). Ichki qidiruv natijalari indekslanmaydi (noindex, follow). */
 export async function metadata(locale: Locale): Promise<Metadata | null> {
   const t = getReaderDictionary(locale)
-  return { title: t.searchTitle, description: t.searchDesc, alternates: { canonical: href(locale, 'search') }, robots: { index: false, follow: true } }
+  return pageMetadata({ locale, path: href(locale, 'search'), title: t.searchTitle, description: t.searchDesc, languages: hreflangs((l) => href(l, 'search')), noindex: true })
 }
 
 const fullDate = (day: string, locale: Locale) => (day ? formatDate(new Date(`${day}T12:00:00+05:00`), locale) : '')
