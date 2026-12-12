@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest'
 import {
   articleLastmod,
   buildAlternates,
-  buildLlmsTxt,
   buildNewsSitemap,
   buildRobots,
   buildRss,
@@ -151,7 +150,7 @@ describe('robots.txt', () => {
 
   it('standart: hammasi ruxsat, yopiq yo‘llar va sitemap', () => {
     const txt = buildRobots({ site: SITE, indexingEnabled: true, crawlers: null })
-    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api\nDisallow: /preview\n')
+    expect(txt).toContain('User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /preview\n')
     for (const ua of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'ChatGPT-User', 'Claude-User', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'YandexBot', 'YandexAdditional']) {
       expect(txt).toContain(`User-agent: ${ua}\n`)
     }
@@ -169,21 +168,10 @@ describe('robots.txt', () => {
     expect(allowGroup).not.toContain('GPTBot')
     expect(allowGroup).toContain('Disallow: /admin')
   })
-})
 
-describe('llms.txt', () => {
-  it('Markdown tuzilishi', () => {
-    const md = buildLlmsTxt({
-      name: 'puls.',
-      summary: 'Trilingual\n publication.',
-      sections: [
-        { heading: 'English (en)', links: [{ title: 'Banks', url: `${SITE}/en/banks/`, note: 'Bank news' }] },
-        { heading: 'Empty', links: [] },
-      ],
-    })
-    expect(md.startsWith('# puls.\n\n> Trilingual publication.\n')).toBe(true)
-    expect(md).toContain('## English (en)\n\n- [Banks](https://pulsnotes.uz/en/banks/): Bank news\n')
-    expect(md).not.toContain('## Empty')
+  it('/api/v1/ kelajakda ochiq istisno sifatida qo‘shiladi (PLAN 12.2.5)', () => {
+    const txt = buildRobots({ site: SITE, indexingEnabled: true, crawlers: null, publicExceptions: ['/api/v1/'] })
+    expect(txt).toContain('User-agent: *\nAllow: /\nAllow: /api/v1/\nDisallow: /admin\nDisallow: /api/\n')
   })
 })
 
@@ -230,8 +218,19 @@ describe('IndexNow', () => {
       if (String(url).includes('yandex')) throw new Error('timeout')
       return new Response('', { status: 202 })
     }) as unknown as typeof fetch
-    await expect(submitIndexNow(SITE, [`${SITE}/uz/`], { key: 'abcdef0123456789', fetchImpl, logger: { error: (m) => errors.push(m) } })).resolves.toBeUndefined()
+    await expect(submitIndexNow(SITE, [`${SITE}/uz/`], { key: 'abcdef0123456789', fetchImpl, retryDelayMs: 0, logger: { error: (m) => errors.push(m) } })).resolves.toBeUndefined()
+    // api.indexnow.org: 1 marta (202); yandex: 1 + 1 qayta urinish.
+    expect(fetchImpl).toHaveBeenCalledTimes(3)
+    expect(errors).toEqual(['[indexnow] https://yandex.com/indexnow: timeout, qayta urinish', '[indexnow] https://yandex.com/indexnow: timeout'])
+  })
+
+  it('qayta urinish: faqat 429/5xx, 4xx da emas', async () => {
+    const statuses = [503, 200]
+    const fetchImpl = vi.fn(async () => new Response('', { status: statuses.shift() ?? 200 })) as unknown as typeof fetch
+    await submitIndexNow(SITE, [`${SITE}/uz/`], { key: 'abcdef0123456789', fetchImpl, retryDelayMs: 0, endpoints: ['https://api.indexnow.org/indexnow'], logger: { error: () => undefined } })
     expect(fetchImpl).toHaveBeenCalledTimes(2)
-    expect(errors).toEqual(['[indexnow] https://yandex.com/indexnow: timeout'])
+    const bad = vi.fn(async () => new Response('', { status: 403 })) as unknown as typeof fetch
+    await submitIndexNow(SITE, [`${SITE}/uz/`], { key: 'abcdef0123456789', fetchImpl: bad, retryDelayMs: 0, endpoints: ['https://api.indexnow.org/indexnow'], logger: { error: () => undefined } })
+    expect(bad).toHaveBeenCalledTimes(1)
   })
 })

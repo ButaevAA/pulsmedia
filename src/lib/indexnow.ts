@@ -55,29 +55,41 @@ export function indexNowBody(site: string, key: string, urls: string[]) {
 
 type Logger = { info?: (msg: string) => void; error: (msg: string) => void }
 
-/** Barcha endpoint’larga yuboradi; hech qachon xato tashlamaydi. */
+/** Qayta urinish arziydigan javob: 429 yoki 5xx (4xx — kalit/URL xatosi, qayta urinish foydasiz). */
+const retryable = (status: number) => status === 429 || status >= 500
+
+/** Barcha endpoint’larga yuboradi (tarmoq xatosi, 429, 5xx bo‘lsa bir marta qayta urinadi); hech qachon xato tashlamaydi. */
 export async function submitIndexNow(
   site: string,
   urls: string[],
-  opts: { key: string; fetchImpl?: typeof fetch; timeoutMs?: number; logger?: Logger; endpoints?: string[] },
+  opts: { key: string; fetchImpl?: typeof fetch; timeoutMs?: number; logger?: Logger; endpoints?: string[]; retries?: number; retryDelayMs?: number },
 ): Promise<void> {
   if (!urls.length) return
   const logger = opts.logger ?? console
   const doFetch = opts.fetchImpl ?? fetch
+  const retries = opts.retries ?? 1
   const body = JSON.stringify(indexNowBody(site, opts.key, urls))
   await Promise.all(
     (opts.endpoints ?? INDEXNOW_ENDPOINTS).map(async (endpoint) => {
-      try {
-        const res = await doFetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json; charset=utf-8' },
-          body,
-          signal: AbortSignal.timeout(opts.timeoutMs ?? INDEXNOW_TIMEOUT_MS),
-        })
-        if (res.ok) logger.info?.(`[indexnow] ${endpoint}: ${res.status}, ${urls.length} URL`)
-        else logger.error(`[indexnow] ${endpoint}: HTTP ${res.status}`)
-      } catch (err) {
-        logger.error(`[indexnow] ${endpoint}: ${err instanceof Error ? err.message : String(err)}`)
+      for (let attempt = 0; attempt <= retries; attempt++) {
+        if (attempt) await new Promise((r) => setTimeout(r, opts.retryDelayMs ?? 30_000))
+        const last = attempt === retries
+        try {
+          const res = await doFetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+            body,
+            signal: AbortSignal.timeout(opts.timeoutMs ?? INDEXNOW_TIMEOUT_MS),
+          })
+          if (res.ok) {
+            logger.info?.(`[indexnow] ${endpoint}: ${res.status}, ${urls.length} URL`)
+            return
+          }
+          logger.error(`[indexnow] ${endpoint}: HTTP ${res.status}${!last && retryable(res.status) ? ', qayta urinish' : ''}`)
+          if (!retryable(res.status)) return
+        } catch (err) {
+          logger.error(`[indexnow] ${endpoint}: ${err instanceof Error ? err.message : String(err)}${last ? '' : ', qayta urinish'}`)
+        }
       }
     }),
   )

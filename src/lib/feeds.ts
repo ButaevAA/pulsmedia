@@ -1,7 +1,8 @@
 import { locales, toIsoWithOffset, type Locale } from './i18n'
 
 /**
- * Topilish fayllari (PLAN.md 7.1, 7.8, 7.9 T2/T7/T8): sitemap, Google News sitemap, RSS 2.0, robots.txt, llms.txt.
+ * Topilish fayllari (PLAN.md 7.1, 7.8, 7.9 T2/T7/T8): sitemap, Google News sitemap, RSS 2.0, robots.txt.
+ * llms.txt ataylab yo‘q (GEO addendum: bu bosqich doirasidan tashqari).
  * Bu yerda faqat sof funksiyalar (CMS so‘rovlari feeds-data.ts da), testlar shu modulni tekshiradi.
  * Barcha sanalar +05:00 (Asia/Samarkand).
  */
@@ -252,11 +253,18 @@ export const CRAWLER_GROUPS: Record<keyof CrawlerToggles, string[]> = {
 export const ALWAYS_ALLOWED = ['Googlebot', 'Bingbot']
 
 /** Hamma botlar uchun yopiq yo‘llar (va autentifikatsiya bilan). */
-export const PRIVATE_PATHS = ['/admin', '/api', '/preview']
+export const PRIVATE_PATHS = ['/admin', '/api/', '/preview']
 
-export type RobotsInput = { site: string; indexingEnabled: boolean; crawlers?: CrawlerToggles | null }
+/**
+ * Yopiq yo‘llar ichidagi ochiq istisnolar (`Allow:`; eng uzun mos qoida g‘olib).
+ * PLAN.md 12.2.5 / 12.3 PR 11: Public Data API ishga tushganda shu yerga '/api/v1/' qo‘shiladi —
+ * `/api/` (Payload REST) yopiq qoladi, `/api/v1/` ochiladi. Hozircha bo‘sh: API hali yo‘q.
+ */
+export const PUBLIC_EXCEPTIONS: string[] = []
 
-export function buildRobots({ site, indexingEnabled, crawlers }: RobotsInput): string {
+export type RobotsInput = { site: string; indexingEnabled: boolean; crawlers?: CrawlerToggles | null; publicExceptions?: string[] }
+
+export function buildRobots({ site, indexingEnabled, crawlers, publicExceptions = PUBLIC_EXCEPTIONS }: RobotsInput): string {
   if (!indexingEnabled) {
     return [
       '# puls. — indekslash o‘chirilgan (CMS: Sayt sozlamalari → Botlar va indekslar).',
@@ -272,36 +280,11 @@ export function buildRobots({ site, indexingEnabled, crawlers }: RobotsInput): s
     const on = crawlers?.[key] !== false
     ;(on ? allowed : blocked).push(...CRAWLER_GROUPS[key])
   }
-  const privateRules = PRIVATE_PATHS.map((p) => `Disallow: ${p}`)
+  const privateRules = [...publicExceptions.map((p) => `Allow: ${p}`), ...PRIVATE_PATHS.map((p) => `Disallow: ${p}`)]
   const lines = ['User-agent: *', 'Allow: /', ...privateRules, '']
   lines.push(...allowed.map((ua) => `User-agent: ${ua}`), 'Allow: /', ...privateRules, '')
   if (blocked.length) lines.push(...blocked.map((ua) => `User-agent: ${ua}`), 'Disallow: /', '')
   lines.push(`Sitemap: ${site}/sitemap.xml`, `Sitemap: ${site}/news-sitemap.xml`, '')
-  return lines.join('\n')
-}
-
-// ---------------------------------------------------------------------------
-// llms.txt
-
-export type LlmsLink = { title: string; url: string; note?: string | null }
-export type LlmsInput = {
-  name: string
-  summary: string
-  details?: string[]
-  sections: Array<{ heading: string; links: LlmsLink[] }>
-}
-
-const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim()
-
-export function buildLlmsTxt(input: LlmsInput): string {
-  const lines = [`# ${oneLine(input.name)}`, '', `> ${oneLine(input.summary)}`, '']
-  for (const d of input.details ?? []) lines.push(oneLine(d), '')
-  for (const s of input.sections) {
-    if (!s.links.length) continue
-    lines.push(`## ${oneLine(s.heading)}`, '')
-    for (const l of s.links) lines.push(`- [${oneLine(l.title)}](${l.url})${l.note ? `: ${oneLine(l.note)}` : ''}`)
-    lines.push('')
-  }
   return lines.join('\n')
 }
 

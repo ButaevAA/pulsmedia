@@ -21,7 +21,6 @@ import {
   SITEMAP_KINDS,
   sitemapPath,
   type CrawlerToggles,
-  type LlmsInput,
   type NewsEntry,
   type RssChannel,
   type SitemapKind,
@@ -29,7 +28,7 @@ import {
   type SitemapUrl,
 } from './feeds'
 import { locales, type Locale } from './i18n'
-import { articleHref, digestHref, href, FOUNDER_SLUG, SECTION_KEYS, type PathKey, type SectionKey } from './routes'
+import { articleHref, digestHref, href, SECTION_KEYS, type PathKey, type SectionKey } from './routes'
 
 type L<T> = Partial<Record<Locale, T>>
 const loc = <T,>(v: unknown): L<T> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as L<T>) : {})
@@ -174,9 +173,13 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
   }
 
   // Puls Data va to‘plamlar.
-  const datasets = await getDatasets(locale)
+  // To‘plam faqat nomi va birligi kiritilgan tillarda mavjud (getDatasets), hreflang ham faqat o‘sha tillarga.
+  const dsByLocale = Object.fromEntries(await Promise.all(locales.map(async (l) => [l, await getDatasets(l)] as const))) as Record<Locale, Awaited<ReturnType<typeof getDatasets>>>
+  const datasets = dsByLocale[locale]
   page('data', latestDate(datasets.map((d) => d.updatedAt)))
-  for (const d of datasets) add(ALL((l) => href(l, 'data', d.slug)), d.updatedAt)
+  for (const d of datasets) {
+    add(Object.fromEntries(locales.map((l) => [l, dsByLocale[l].some((x) => x.slug === d.slug) ? href(l, 'data', d.slug) : undefined])) as L<string>, d.updatedAt)
+  }
 
   // Valyuta sahifalari.
   for (const code of CURRENCY_CODES) add(ALL((l) => href(l, 'currency', code)))
@@ -295,62 +298,4 @@ export async function topicFeed(locale: Locale, slug: string): Promise<RssChanne
   const filter: Where = { and: [{ topics: { in: [t.id] } }, ...(excluded.length ? [{ id: { not_in: excluded } }] : [])] }
   const path = href(locale, 'topic', t.slug)
   return channel(locale, t.name, path, rssPathFor(path), await latestArticles(locale, filter), t.seoDescription || t.description)
-}
-
-// ---------------------------------------------------------------------------
-// llms.txt
-
-const SUMMARY_EN =
-  'puls. is a trilingual (Uzbek, Russian, English) news publication about banks, payments, fintech and the economy of Uzbekistan, with original data (Puls Data), explainers and analysis.'
-
-export async function llmsInput(): Promise<LlmsInput> {
-  const s = await getFeedSettings()
-  const payload = await payloadClient()
-  const sections = (await getSectionKeys()).filter((x) => (SECTION_KEYS as readonly string[]).includes(x.key)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
-  const about = loc<string>((await payload.findGlobal({ slug: 'about-page', locale: 'all', depth: 0 }) as { title?: unknown }).title)
-  const founder = (await payload.find({ collection: 'authors', locale: 'en', depth: 0, limit: 1, where: { slug: { equals: FOUNDER_SLUG } } })).docs[0]
-  const datasets = await getDatasets('en')
-  const LANG = { uz: 'O‘zbekcha (uz)', ru: 'Русский (ru)', en: 'English (en)' } as const
-
-  const out: LlmsInput = {
-    name: s.siteName,
-    summary: s.description.en || SUMMARY_EN,
-    details: [
-      'Each language has its own URLs and canonical pages; translations are linked with hreflang. Articles are server-rendered and readable without JavaScript, login or cookies.',
-    ],
-    sections: [],
-  }
-  for (const l of locales) {
-    const t = getDictionary(l)
-    out.sections.push({
-      heading: LANG[l],
-      links: [
-        { title: s.siteName, url: s.site + href(l), note: s.description[l] || t.tagline },
-        ...sections.map((x) => ({ title: x.name[l] || x.key, url: s.site + href(l, x.key as SectionKey), note: null })),
-        { title: 'RSS', url: s.site + rssPathFor(href(l)), note: null },
-        ...(about[l] ? [{ title: about[l]!, url: s.site + href(l, 'about'), note: null }] : []),
-      ],
-    })
-  }
-  out.sections.push({
-    heading: 'Puls Data',
-    links: [
-      { title: 'Puls Data', url: s.site + href('en', 'data'), note: 'Original datasets with source, period and unit for every figure. CSV downloads are licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); please credit “puls.” with a link.' },
-      ...datasets.map((d) => ({ title: d.name, url: s.site + href('en', 'data', d.slug), note: d.unit })),
-    ],
-  })
-  if (founder) {
-    out.sections.push({
-      heading: 'Author',
-      links: [{ title: founder.name || 'Abdulla Butaev', url: s.site + href('en', 'authors', founder.slug), note: founder.role || null }],
-    })
-  }
-  out.sections.push({
-    heading: 'Discovery',
-    links: [
-      { title: 'Sitemap', url: `${s.site}/sitemap.xml`, note: null },
-      { title: 'Google News sitemap', url: `${s.site}/news-sitemap.xml`, note: null },
-    ],
-  })
-  return out
 }
