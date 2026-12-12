@@ -62,15 +62,17 @@ function articleText(data: Record<string, unknown>): string {
  * Bog‘lash taklifi (PLAN.md 11 “Tashkilot sahifalari avtomatik to‘ldiriladi”): saqlashda matnda nomi/aliasi uchragan,
  * lekin “Tashkilotlar” / entity maydonlarida yo‘q tashkilotlar `entitySuggestions` ga (shu til) yoziladi. Hech narsa avtomatik bog‘lanmaydi.
  */
-export const articleEntitySuggestBeforeChange: CollectionBeforeChangeHook = async ({ data, req }) => {
+export const articleEntitySuggestBeforeChange: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
   try {
-    const text = articleText(data)
+    // Qisman yangilashda (masalan, faqat holat) yetishmagan maydonlar saqlangan hujjatdan olinadi.
+    const doc = { ...((originalDoc as Record<string, unknown> | undefined) ?? {}), ...data }
+    const text = articleText(doc)
     if (!text) {
       data.entitySuggestions = []
       return data
     }
     const linked = new Set(
-      [data.organizations, data.targetEntities, data.relatedEntities].flatMap((v) => (Array.isArray(v) ? v : [])).map((v) => String(idOf(v))),
+      [doc.organizations, doc.targetEntities, doc.relatedEntities].flatMap((v) => (Array.isArray(v) ? v : [])).map((v) => String(idOf(v))),
     )
     const orgs = await resolvableOrganizations(req)
     data.entitySuggestions = findEntityMentions(text, orgs)
