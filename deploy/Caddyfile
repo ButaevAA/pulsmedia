@@ -26,6 +26,12 @@ www.{$SITE_DOMAIN} {
 	@static path /_next/static/*
 	header @static >Cache-Control "public, max-age=31536000, immutable"
 
+	# Maqola URL’i Accept bo‘yicha HTML yoki Markdown qaytaradi. Next.js 16.5 HTML javobidagi Vary
+	# sarlavhasini o‘zi qayta yozadi (Accept tushib qoladi), shuning uchun keshlar adashmasin deb
+	# bu yerda qo‘shiladi ("+" — mavjud Vary qatoriga qo‘shimcha qator).
+	@article path_regexp article ^/(uz|ru|en)/[^/]+/[^/.]+/$
+	header @article +Vary "Accept"
+
 	reverse_proxy app:3000
 
 	log {
