@@ -23,11 +23,16 @@ import { BoldFeatureClient as BoldFeatureClient_e70f5e05f09f93e00b997edb1ef0c864
 import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ReadinessField as ReadinessField_89ae2ce8fdfaf9a94a028cfa6863ea4c } from '../../../components/admin/ReadinessField'
 import { DatasetImport as DatasetImport_ab718ac73ac184872f43ad47e7a246b1 } from '../../../components/admin/DatasetImport'
+import { PromptImport as PromptImport_513035543894690edf714a230832df77 } from '../../../components/admin/geo/BenchmarkImport'
+import { RunResponsesImport as RunResponsesImport_513035543894690edf714a230832df77 } from '../../../components/admin/geo/BenchmarkImport'
 import { Icon as Icon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { QaNavLink as QaNavLink_d16bb821ed21c23789f7c0f19b683b63 } from '../../../components/admin/qa/QaNavLink'
+import { GeoNavLink as GeoNavLink_ac6cb68d69c77c97f486b6255fb578f5 } from '../../../components/admin/geo/GeoNavLink'
 import { QaDashboardCard as QaDashboardCard_7abd67e78c82830efcf14b4c84320595 } from '../../../components/admin/qa/QaDashboardCard'
+import { GeoDashboardCard as GeoDashboardCard_c8d81741a0e85a3da826a47bebe271d4 } from '../../../components/admin/geo/GeoDashboardCard'
 import { QaView as QaView_8251078981fdba0e22ba49a0370fa580 } from '../../../components/admin/qa/QaView'
+import { GeoView as GeoView_dde0e0a96ccfe774d2d5379d441437bb } from '../../../components/admin/geo/GeoView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -57,10 +62,15 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#ItalicFeatureClient": ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/components/admin/ReadinessField#ReadinessField": ReadinessField_89ae2ce8fdfaf9a94a028cfa6863ea4c,
   "/components/admin/DatasetImport#DatasetImport": DatasetImport_ab718ac73ac184872f43ad47e7a246b1,
+  "/components/admin/geo/BenchmarkImport#PromptImport": PromptImport_513035543894690edf714a230832df77,
+  "/components/admin/geo/BenchmarkImport#RunResponsesImport": RunResponsesImport_513035543894690edf714a230832df77,
   "/components/admin/Brand#Icon": Icon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#Logo": Logo_81fda60f3e3709e861f40982a767707d,
   "/components/admin/qa/QaNavLink#QaNavLink": QaNavLink_d16bb821ed21c23789f7c0f19b683b63,
+  "/components/admin/geo/GeoNavLink#GeoNavLink": GeoNavLink_ac6cb68d69c77c97f486b6255fb578f5,
   "/components/admin/qa/QaDashboardCard#QaDashboardCard": QaDashboardCard_7abd67e78c82830efcf14b4c84320595,
+  "/components/admin/geo/GeoDashboardCard#GeoDashboardCard": GeoDashboardCard_c8d81741a0e85a3da826a47bebe271d4,
   "/components/admin/qa/QaView#QaView": QaView_8251078981fdba0e22ba49a0370fa580,
+  "/components/admin/geo/GeoView#GeoView": GeoView_dde0e0a96ccfe774d2d5379d441437bb,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

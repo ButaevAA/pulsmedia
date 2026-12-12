@@ -13,6 +13,9 @@ import { AuditLog } from './collections/AuditLog'
 import { CrawlImports } from './collections/CrawlImports'
 import { SeoGeoAudits } from './collections/SeoGeoAudits'
 import { Authors } from './collections/Authors'
+import { BenchmarkPrompts } from './collections/BenchmarkPrompts'
+import { BenchmarkResponses } from './collections/BenchmarkResponses'
+import { BenchmarkRuns } from './collections/BenchmarkRuns'
 import { Datasets } from './collections/Datasets'
 import { DatasetVersions } from './collections/DatasetVersions'
 import { Observations } from './collections/Observations'
@@ -50,9 +53,13 @@ export default buildConfig({
     components: {
       graphics: { Logo: '/components/admin/Brand#Logo', Icon: '/components/admin/Brand#Icon' },
       // SEO/GEO QA ish ro‘yxati (PLAN.md 7.6, 12): faqat muharrir/admin, rol serverda tekshiriladi.
-      views: { seoGeoQa: { Component: '/components/admin/qa/QaView#QaView', path: '/seo-geo-qa', meta: { title: 'SEO/GEO QA' } } },
-      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink'],
-      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard'],
+      // GEO Analytics (PLAN.md 12.3 PR 12, GEO-05; addendum 8): KPI, benchmark registri, manbalar holati — faqat muharrir/admin.
+      views: {
+        seoGeoQa: { Component: '/components/admin/qa/QaView#QaView', path: '/seo-geo-qa', meta: { title: 'SEO/GEO QA' } },
+        geoAnalytics: { Component: '/components/admin/geo/GeoView#GeoView', path: '/geo-analytics', meta: { title: 'GEO Analytics' } },
+      },
+      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink', '/components/admin/geo/GeoNavLink#GeoNavLink'],
+      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard', '/components/admin/geo/GeoDashboardCard#GeoDashboardCard'],
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
@@ -71,7 +78,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms, AnalyticsDaily, CrawlImports],
+  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms, AnalyticsDaily, CrawlImports, BenchmarkPrompts, BenchmarkRuns, BenchmarkResponses],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage, InfoPages],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.

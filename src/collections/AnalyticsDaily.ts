@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isEditorOrAdmin } from '../access'
 import { crawlImportHandler } from '../lib/analytics/crawl-import'
+import { analyticsExportHandler } from '../lib/geo/endpoints'
 import { METRIC_LABELS, METRICS } from '../lib/analytics/metrics'
 
 /**
@@ -33,7 +34,11 @@ export const AnalyticsDaily: CollectionConfig = {
   },
   defaultSort: '-day',
   // Crawl log importi (admin/muharrir): POST /api/analytics-daily/import-crawl/ (multipart `file`).
-  endpoints: [{ path: '/import-crawl', method: 'post', handler: crawlImportHandler }],
+  // CSV eksport (admin/muharrir): GET /api/analytics-daily/export/?from=YYYY-MM-DD&to=YYYY-MM-DD&metric=…
+  endpoints: [
+    { path: '/import-crawl', method: 'post', handler: crawlImportHandler },
+    { path: '/export', method: 'get', handler: analyticsExportHandler },
+  ],
   indexes: [{ fields: ['day', 'metric', 'dim1', 'dim2', 'dim3'], unique: true }],
   fields: [
     { name: 'day', type: 'text', required: true, index: true, label: 'Kun (YYYY-MM-DD, Toshkent)', admin: { readOnly: true } },
