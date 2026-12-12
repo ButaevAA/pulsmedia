@@ -158,6 +158,24 @@ for (const [key, c] of Object.entries(data.companies)) {
   if (!org.description && c.desc) await payload.update({ collection: 'organizations', id: org.id, locale: 'uz', data: { description: c.desc } as never })
 }
 
+// Bilimlar bazasi (PR 9): faqat V26 fixture’dagi haqiqiy ma’lumot — D.entities['source-cbu'] (isReal, url, “O‘zbekiston Respublikasi
+// Markaziy banki”) → cbu tashkiloti: rasmiy sayt, davlat va shu saytdagi manbalar. Litsenziya, egalik, identifikatorlar — noma’lum (bo‘sh).
+// Faqat bo‘sh maydonlar to‘ldiriladi (muharrir kiritgani ustidan yozilmaydi).
+{
+  const real = (data.entities as Record<string, { isReal?: boolean; url?: string }>)['source-cbu']
+  const cbuId = organizations.cbu
+  if (real?.isReal && real.url && cbuId) {
+    const org = (await payload.findByID({ collection: 'organizations', id: cbuId, locale: 'uz', depth: 0 })) as unknown as { website?: string; country?: string; sources?: unknown[] }
+    const host = new URL(real.url).host
+    const own = await payload.find({ collection: 'sources', where: { url: { like: `https://${host}/` } }, depth: 0, limit: 100, pagination: false })
+    const patch: Record<string, unknown> = {}
+    if (!org.website) patch.website = real.url
+    if (!org.country) patch.country = 'UZ'
+    if (!org.sources?.length && own.docs.length) patch.sources = own.docs.map((s) => s.id)
+    if (Object.keys(patch).length) await payload.update({ collection: 'organizations', id: cbuId, locale: 'uz', data: patch as never })
+  }
+}
+
 // Matn: V26 p12body qoidasi — manba nomi birinchi uchragan joyda havola bo‘ladi.
 const text = (t: string) => ({ type: 'text', version: 1, text: t, format: 0, detail: 0, mode: 'normal', style: '' })
 const link = (t: string, url: string) => ({
