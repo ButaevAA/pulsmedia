@@ -1,3 +1,4 @@
+import { APIError } from 'payload'
 import type { CollectionConfig } from 'payload'
 
 import { hookOnlyField, isEditorOrAdmin } from '../access'
@@ -15,7 +16,16 @@ export const Datasets: CollectionConfig = {
   access: { read: () => true, create: isEditorOrAdmin, update: isEditorOrAdmin, delete: isEditorOrAdmin },
   // CSV import (addendum 6): POST /api/datasets/:id/import — muharrir, admin, muallif (faqat qoralama versiya yaratadi).
   endpoints: [{ path: '/:id/import', method: 'post', handler: datasetImportHandler }],
-  hooks: { afterChange: [async ({ doc }) => (await revalidateSite(), doc)], afterDelete: [async ({ doc }) => (await revalidateSite(), doc)] },
+  hooks: {
+    // Versiyalar tarix: versiyasi bor to‘plam o‘chirilmaydi (aniq xabar bilan; aks holda baza FK xatosi).
+    beforeDelete: [
+      async ({ id, req }) => {
+        const n = await req.payload.count({ collection: 'dataset-versions', where: { dataset: { equals: id } }, req, overrideAccess: true })
+        if (n.totalDocs) throw new APIError('Bu to‘plamning versiyalar tarixi bor, shuning uchun o‘chirilmaydi. Uni “ichki” litsenziyaga o‘tkazib yashiring.', 400)
+      },
+    ],
+    afterChange: [async ({ doc }) => (await revalidateSite(), doc)], afterDelete: [async ({ doc }) => (await revalidateSite(), doc)],
+  },
   fields: [
     { name: 'name', type: 'text', required: true, localized: true, label: 'Nomi' },
     { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'ASCII, barcha tillarda bir xil: /uz/data/<slug>/' } },

@@ -8,13 +8,27 @@ export type ChartData = { name: string; unit: string; years: string[] }
 const esc = (x: unknown) => String(x).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
 
 /** V26 jadval va o‘q raqami formati: toLocaleString('en-US'). */
-export const chartNumber = (v: number) => v.toLocaleString('en-US')
+export const chartNumber = (v: number | null | undefined) => (typeof v === 'number' && Number.isFinite(v) ? v.toLocaleString('en-US') : '—')
+
+const known = (v: number | null | undefined): v is number => typeof v === 'number' && Number.isFinite(v)
+
+/** Ma’lum qiymatlar ketma-ketligi bo‘laklari (noma’lum qiymat chiziqni uzadi, taxmin bilan to‘ldirilmaydi). */
+function segments(years: string[], at: (yr: string) => number | null | undefined): number[][] {
+  const out: number[][] = []
+  let cur: number[] = []
+  years.forEach((yr, i) => {
+    if (known(at(yr))) cur.push(i)
+    else if (cur.length) (out.push(cur), (cur = []))
+  })
+  if (cur.length) out.push(cur)
+  return out
+}
 
 /** <svg> ichki qismi (title, fon, o‘qlar, chiziqlar, nuqtalar, yillar). */
 export function chartInner(d: ChartData, series: ChartSeries[], years: string[]): string {
   if (!series.length || !years.length) return ''
   const at = (s: ChartSeries, yr: string) => s.values[d.years.indexOf(yr)]
-  const values = series.flatMap((s) => years.map((yr) => at(s, yr)))
+  const values = series.flatMap((s) => years.map((yr) => at(s, yr))).filter(known)
   const max = Math.ceil((Math.max(...values) * 1.12) / 4) * 4 || 4
   const x = (i: number) => 80 + (i * 570) / Math.max(1, years.length - 1)
   const y = (v: number) => 255 - (v / max) * 215
@@ -41,14 +55,19 @@ export function chartInner(d: ChartData, series: ChartSeries[], years: string[])
     series
       .map(
         (s) =>
-          '<polyline points="' +
-          years.map((yr, i) => x(i) + ',' + y(at(s, yr))).join(' ') +
-          '" fill="none" stroke="' +
-          esc(s.color) +
-          '" stroke-width="3"></polyline>' +
-          years
+          segments(years, (yr) => at(s, yr))
             .map(
-              (yr, i) =>
+              (seg) =>
+                '<polyline points="' +
+                seg.map((i) => x(i) + ',' + y(at(s, years[i]!))).join(' ') +
+                '" fill="none" stroke="' +
+                esc(s.color) +
+                '" stroke-width="3"></polyline>',
+            )
+            .join('') +
+          years
+            .map((yr, i) =>
+              !known(at(s, yr)) ? '' :
                 '<circle cx="' +
                 x(i) +
                 '" cy="' +
