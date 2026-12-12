@@ -188,15 +188,25 @@ image’ni ishga tushiring. Shuning uchun har yangilashdan oldin `./scripts/back
 
 ## 8. Rejalashtirilgan nashr (jobs)
 
-> Bu bo‘lim keyinroq to‘ldiriladi (CMS tahririyat ish jarayoni tayyor bo‘lganda).
+Payload Jobs `app` konteyneri ichida ishlaydi: `src/instrumentation.ts` server ishga tushganda
+Payload’ni `cron: true` bilan ishga tushiradi, `jobs.autoRun` har daqiqada (`* * * * *`, `default`
+navbati) vazifalarni bajaradi. Alohida worker yoki tashqi cron kerak emas.
 
-Hozirgi holat: Payload Jobs `app` konteyneri ichida har daqiqada ishlaydi
-(`src/payload.config.ts`, `jobs.autoRun`), alohida worker yoki cron kerak emas. Shuning uchun
-`app` bitta nusxada ishlashi kerak (bir nechta replika bir xil vazifani ikki marta bajarishi mumkin).
-`PAYLOAD_DISABLE_JOBS=1` production’da qo‘yilmasin.
-
-To‘ldirilishi kerak: qaysi vazifalar bor, vaqt mintaqasi (Asia/Samarkand), muvaffaqiyatsiz
-vazifalarni qanday ko‘rish va qayta ishga tushirish.
+- **Vazifalar:** rejalashtirilgan nashr va nashrdan olish (Payload `schedulePublish`). Nashr vaqtida
+  rol, tasdiq (`approved`) va nashrga tayyorlik qayta tekshiriladi. Tayyor bo‘lmasa material nashr
+  qilinmaydi, vazifa qayta urinmaydi (`retries: 0`), sababi audit log’ga (`schedule_failed`) va
+  materialning “Nashrga tayyorlik” panelida yoziladi.
+- **Vaqt mintaqasi:** admin faqat Asia/Samarkand (UTC+5) ni taklif qiladi; baza UTC saqlaydi,
+  server vaqt mintaqasi ahamiyatsiz.
+- **Bitta nusxa:** `app` bitta nusxada ishlasin. Bir nechta replika bo‘lsa, jobs faqat bittasida
+  yoqiladi, qolganlarida `PAYLOAD_DISABLE_JOBS=1`. Production’dagi asosiy `app`da bu o‘zgaruvchi
+  qo‘yilmasin. `seed`, `seed:v26`, `smoke:publish` skriptlari uni o‘zi qo‘yadi.
+- **Build vaqtida ishlamaydi** (`NEXT_PHASE` tekshiruvi), DB ishga tushishda o‘chiq bo‘lsa ham sayt
+  ishga tushadi (xato logga yoziladi).
+- **Kuzatish:** admin → Tizim → Audit log (`schedule_failed`, `publish`); `docker compose logs app`
+  da muvaffaqiyatsiz vazifa uzun JSON xato bloki bilan chiqadi. Qayta urinish: muallif/muharrir
+  sababni tuzatib, nashr vaqtini qayta belgilaydi.
+- **Ruxsat:** jobs endpointlari (run/queue/cancel) faqat muharrir va admin uchun.
 
 ## 9. Hal qilinmagan masalalar
 
@@ -210,7 +220,9 @@ vazifalarni qanday ko‘rish va qayta ishga tushirish.
 - **Monitoring**: `/healthz/` tayyor; tashqi uptime tekshiruvi va ogohlantirish kanali tanlanmagan.
 - **CDN**: yo‘q (Cloudflare ishlatilmaydi). Caddy statik fayllarni uzoq kesh bilan beradi.
 - **Server o‘lchami** va swap, avtomatik xavfsizlik yangilanishlari (`unattended-upgrades`).
-- **Telegram, IndexNow** — keyingi bosqichlar (`.env.example` dagi bo‘sh o‘zgaruvchilar).
+- **Telegram** — keyingi bosqich. **IndexNow** tayyor: `INDEXNOW_KEY` qo‘yilsa va CMSdagi “Indekslash yoqilgan” belgilansa ishlaydi.
+- **Indekslash:** CMS → Sayt sozlamalari → “Indekslash yoqilgan” standart o‘chiq (robots.txt `Disallow: /`). Domen ishga tushgach egasi yoqadi.
+- **`NEXT_PUBLIC_SITE_URL`** production’da `https://pulsnotes.uz` bo‘lishi shart (canonical, sitemap, admin cookie tekshiruvi).
 - **CI’dan avtomatik deploy** yo‘q: deploy qo‘lda (4-bo‘lim). CI faqat image’ni yig‘ib, sinab ko‘radi.
 
 ## Ilova: lokal tekshiruv
