@@ -15,93 +15,99 @@ import * as migration_20261210_193122_seo_title_templates from './20261210_19312
 import * as migration_20261212_095742_sources_facts from './20261212_095742_sources_facts';
 import * as migration_20261212_100403_seo_geo_gate from './20261212_100403_seo_geo_gate';
 import * as migration_20261212_122823_merge_snapshot from './20261212_122823_merge_snapshot';
+import * as migration_20261212_125740_kb_products from './20261212_125740_kb_products';
 import * as migration_20261212_125907_kb_entities from './20261212_125907_kb_entities';
 
 export const migrations = [
   {
     up: migration_20261207_131004_initial.up,
     down: migration_20261207_131004_initial.down,
-    name: '20261207_131004_initial',
+    name: '20261207_131004_initial'
   },
   {
     up: migration_20261207_150841_cms_core.up,
     down: migration_20261207_150841_cms_core.down,
-    name: '20261207_150841_cms_core',
+    name: '20261207_150841_cms_core'
   },
   {
     up: migration_20261207_150933_cms_optional_localized.up,
     down: migration_20261207_150933_cms_optional_localized.down,
-    name: '20261207_150933_cms_optional_localized',
+    name: '20261207_150933_cms_optional_localized'
   },
   {
     up: migration_20261209_133301_article_related.up,
     down: migration_20261209_133301_article_related.down,
-    name: '20261209_133301_article_related',
+    name: '20261209_133301_article_related'
   },
   {
     up: migration_20261210_092436_article_date_only.up,
     down: migration_20261210_092436_article_date_only.down,
-    name: '20261210_092436_article_date_only',
+    name: '20261210_092436_article_date_only'
   },
   {
     up: migration_20261210_092701_article_live_locales.up,
     down: migration_20261210_092701_article_live_locales.down,
-    name: '20261210_092701_article_live_locales',
+    name: '20261210_092701_article_live_locales'
   },
   {
     up: migration_20261210_093700_home_fields.up,
     down: migration_20261210_093700_home_fields.down,
-    name: '20261210_093700_home_fields',
+    name: '20261210_093700_home_fields'
   },
   {
     up: migration_20261210_102107_topic_dossier.up,
     down: migration_20261210_102107_topic_dossier.down,
-    name: '20261210_102107_topic_dossier',
+    name: '20261210_102107_topic_dossier'
   },
   {
     up: migration_20261210_142909_data_datasets.up,
     down: migration_20261210_142909_data_datasets.down,
-    name: '20261210_142909_data_datasets',
+    name: '20261210_142909_data_datasets'
   },
   {
     up: migration_20261210_142941_digest_digests.up,
     down: migration_20261210_142941_digest_digests.down,
-    name: '20261210_142941_digest_digests',
+    name: '20261210_142941_digest_digests'
   },
   {
     up: migration_20261210_143014_org_pages_profile.up,
     down: migration_20261210_143014_org_pages_profile.down,
-    name: '20261210_143014_org_pages_profile',
+    name: '20261210_143014_org_pages_profile'
   },
   {
     up: migration_20261210_192516_feeds_site_settings.up,
     down: migration_20261210_192516_feeds_site_settings.down,
-    name: '20261210_192516_feeds_site_settings',
+    name: '20261210_192516_feeds_site_settings'
   },
   {
     up: migration_20261210_193031_cms_workflow.up,
     down: migration_20261210_193031_cms_workflow.down,
-    name: '20261210_193031_cms_workflow',
+    name: '20261210_193031_cms_workflow'
   },
   {
     up: migration_20261210_193122_seo_title_templates.up,
     down: migration_20261210_193122_seo_title_templates.down,
-    name: '20261210_193122_seo_title_templates',
+    name: '20261210_193122_seo_title_templates'
   },
   {
     up: migration_20261212_095742_sources_facts.up,
     down: migration_20261212_095742_sources_facts.down,
-    name: '20261212_095742_sources_facts',
+    name: '20261212_095742_sources_facts'
   },
   {
     up: migration_20261212_100403_seo_geo_gate.up,
     down: migration_20261212_100403_seo_geo_gate.down,
-    name: '20261212_100403_seo_geo_gate',
+    name: '20261212_100403_seo_geo_gate'
   },
   {
     up: migration_20261212_122823_merge_snapshot.up,
     down: migration_20261212_122823_merge_snapshot.down,
-    name: '20261212_122823_merge_snapshot',
+    name: '20261212_122823_merge_snapshot'
+  },
+  {
+    up: migration_20261212_125740_kb_products.up,
+    down: migration_20261212_125740_kb_products.down,
+    name: '20261212_125740_kb_products'
   },
   {
     up: migration_20261212_125907_kb_entities.up,
