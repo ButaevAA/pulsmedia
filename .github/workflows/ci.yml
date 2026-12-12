@@ -58,3 +58,38 @@ jobs:
           name: visual-diff
           path: tests/visual/output/
           if-no-files-found: ignore
+
+  # Production Docker image: build (push yo‘q), postgres bilan ishga tushirish, /healthz/ va /uz/.
+  docker:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: puls
+          POSTGRES_PASSWORD: puls
+          POSTGRES_DB: puls
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U puls" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Docker image build
+        run: docker build --build-arg GIT_SHA=${{ github.sha }} --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 -t puls:ci .
+      - name: Image’ni ishga tushirish (migratsiyalar + server)
+        run: |
+          docker run -d --name puls --network host \
+            -e DATABASE_URL=postgres://puls:puls@localhost:5432/puls \
+            -e PAYLOAD_SECRET=ci-only-secret-not-for-production \
+            puls:ci
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:3000/healthz/ > /dev/null && break
+            sleep 2
+          done
+          curl -s http://localhost:3000/healthz/ | tee /dev/stderr | grep -q '"ok":true'
+          curl -s http://localhost:3000/healthz/ | grep -q '"version":"${{ github.sha }}"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/xx/)" = 404
+          test "$(docker exec puls id -u)" != 0
+      - if: always()
+        run: docker logs puls || true
