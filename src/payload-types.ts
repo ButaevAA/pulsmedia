@@ -28,6 +28,8 @@ export interface Config {
     organizations: Organization;
     regulations: Regulation;
     datasets: Dataset;
+    'dataset-versions': DatasetVersion;
+    observations: Observation;
     sections: Section;
     media: Media;
     redirects: Redirect;
@@ -52,6 +54,8 @@ export interface Config {
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
     regulations: RegulationsSelect<false> | RegulationsSelect<true>;
     datasets: DatasetsSelect<false> | DatasetsSelect<true>;
+    'dataset-versions': DatasetVersionsSelect<false> | DatasetVersionsSelect<true>;
+    observations: ObservationsSelect<false> | ObservationsSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -514,6 +518,40 @@ export interface Dataset {
     url?: string | null;
   };
   articles?: (number | Article)[] | null;
+  /**
+   * Versiya tasdiqlanganda avtomatik. Bo‘sh bo‘lsa sayt eski “Qatorlar” qiymatlarini ko‘rsatadi.
+   */
+  currentVersion?: (number | null) | DatasetVersion;
+  /**
+   * Cheklangan va ichki to‘plamlar public ro‘yxat, sahifa, CSV va JSON’da ko‘rinmaydi.
+   */
+  license: 'cc-by-4.0' | 'restricted' | 'internal';
+  /**
+   * Masalan: O‘zbekiston tijorat banklari, 2023–2026.
+   */
+  coverage?: string | null;
+  /**
+   * Ma’lumotdan foydalanishdagi cheklov va izohlar.
+   */
+  limitations?: string | null;
+  /**
+   * Saytda o‘qish paytida hisoblanadi (bazada saqlanmaydi). yoy: (x[t] / x[bir yil oldin] − 1) × 100, % (choraklikda 4, oylikda 12 davr oldin). share: tashkilot qiymati / shu davrdagi barcha tashkilotlar yig‘indisi × 100, % (birorta qiymat noma’lum bo‘lsa — bo‘sh). pp-change: x[t] − x[t−1], foiz punkti — faqat birligi foiz bo‘lgan to‘plamda. Hammasi shu to‘plam ichida: turli birlik yoki davr turi aralashmaydi.
+   */
+  derived?:
+    | {
+        label: string;
+        kind: 'yoy' | 'share' | 'pp-change';
+        /**
+         * Bo‘sh bo‘lsa — har bir tashkilot uchun.
+         */
+        organization?: (number | null) | Organization;
+        /**
+         * Bo‘sh bo‘lsa: yoy/share — %, pp-change — f.p.
+         */
+        unit?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   dataUpdatedAt: string;
   /**
    * Kichigi birinchi; birinchisi /data/ sahifasida standart.
@@ -815,6 +853,68 @@ export interface Source {
   createdAt: string;
 }
 /**
+ * CSV import har safar yangi qoralama versiya yaratadi. Holatni “Tasdiqlangan”ga o‘tkazish (faqat muharrir/admin) uni saytdagi joriy versiyaga aylantiradi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dataset-versions".
+ */
+export interface DatasetVersion {
+  id: number;
+  dataset: number | Dataset;
+  /**
+   * Avtomatik: har to‘plam uchun 1, 2, 3…
+   */
+  version?: number | null;
+  status: 'draft' | 'approved' | 'superseded';
+  changeNote?: string | null;
+  importedFile?: string | null;
+  rowCount?: number | null;
+  /**
+   * added / changed / removed / unchanged — import paytidagi joriy versiyaga nisbatan.
+   */
+  diff?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  approvedBy?: (number | null) | User;
+  approvedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: number;
+  name?: string | null;
+  role: 'admin' | 'editor' | 'author';
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "authors".
  */
@@ -891,34 +991,6 @@ export interface Author {
   bioReviewedAt?: string | null;
   updatedAt: string;
   createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
- */
-export interface User {
-  id: number;
-  name?: string | null;
-  role: 'admin' | 'editor' | 'author';
-  updatedAt: string;
-  createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1076,6 +1148,33 @@ export interface Digest {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Versiyadagi qiymatlar. Faqat to‘plam sahifasidagi CSV import orqali yoziladi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "observations".
+ */
+export interface Observation {
+  id: number;
+  dataset: number | Dataset;
+  version: number | DatasetVersion;
+  organization: number | Organization;
+  /**
+   * To‘plam davrlaridan biri (masalan, 2025).
+   */
+  period: string;
+  /**
+   * Bo‘sh — noma’lum (0 emas).
+   */
+  value?: number | null;
+  unit?: string | null;
+  currency?: string | null;
+  sourceRef?: (number | null) | Source;
+  locator?: string | null;
+  note?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1423,6 +1522,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'datasets';
         value: number | Dataset;
+      } | null)
+    | ({
+        relationTo: 'dataset-versions';
+        value: number | DatasetVersion;
+      } | null)
+    | ({
+        relationTo: 'observations';
+        value: number | Observation;
       } | null)
     | ({
         relationTo: 'sections';
@@ -1937,10 +2044,58 @@ export interface DatasetsSelect<T extends boolean = true> {
         url?: T;
       };
   articles?: T;
+  currentVersion?: T;
+  license?: T;
+  coverage?: T;
+  limitations?: T;
+  derived?:
+    | T
+    | {
+        label?: T;
+        kind?: T;
+        organization?: T;
+        unit?: T;
+        id?: T;
+      };
   dataUpdatedAt?: T;
   order?: T;
   seoTitle?: T;
   seoDescription?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "dataset-versions_select".
+ */
+export interface DatasetVersionsSelect<T extends boolean = true> {
+  dataset?: T;
+  version?: T;
+  status?: T;
+  changeNote?: T;
+  importedFile?: T;
+  rowCount?: T;
+  diff?: T;
+  approvedBy?: T;
+  approvedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "observations_select".
+ */
+export interface ObservationsSelect<T extends boolean = true> {
+  dataset?: T;
+  version?: T;
+  organization?: T;
+  period?: T;
+  value?: T;
+  unit?: T;
+  currency?: T;
+  sourceRef?: T;
+  locator?: T;
+  note?: T;
   updatedAt?: T;
   createdAt?: T;
 }

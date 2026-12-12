@@ -20,6 +20,7 @@ import * as migration_20261212_125710_kb_pages from './20261212_125710_kb_pages'
 import * as migration_20261212_125740_kb_products from './20261212_125740_kb_products';
 import * as migration_20261212_125801_kb_regs from './20261212_125801_kb_regs';
 import * as migration_20261212_173059_merge_snapshot from './20261212_173059_merge_snapshot';
+import * as migration_20261212_180653_kb_datasets_v2 from './20261212_180653_kb_datasets_v2';
 
 export const migrations = [
   {
@@ -131,5 +132,10 @@ export const migrations = [
     up: migration_20261212_173059_merge_snapshot.up,
     down: migration_20261212_173059_merge_snapshot.down,
     name: '20261212_173059_merge_snapshot'
+  },
+  {
+    up: migration_20261212_180653_kb_datasets_v2.up,
+    down: migration_20261212_180653_kb_datasets_v2.down,
+    name: '20261212_180653_kb_datasets_v2'
   },
 ];

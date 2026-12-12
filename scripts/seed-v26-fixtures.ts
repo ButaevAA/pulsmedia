@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { getPayload } from 'payload'
 
 import { slugify } from '../src/lib/slugify'
+import { createDatasetVersion } from '../src/lib/dataset-versions'
 import { findOrCreateSource } from '../src/lib/source-refs'
 import config from '../src/payload.config'
 
@@ -439,8 +440,20 @@ for (const [index, ds] of Object.values(data.datasets).entries()) {
     order: index,
   }
   const found = await one(payload.find({ collection: 'datasets', where: { slug: { equals: ds.id } }, limit: 1, depth: 0 }))
-  if (found) await payload.update({ collection: 'datasets', id: found.id, locale: 'uz', data: fields as never })
-  else await payload.create({ collection: 'datasets', locale: 'uz', data: fields as never })
+  const saved = found
+    ? await payload.update({ collection: 'datasets', id: found.id, locale: 'uz', data: fields as never })
+    : await payload.create({ collection: 'datasets', locale: 'uz', data: fields as never })
+  // Datasets v2: versiyasi yo‘q to‘plamga 1-versiya (tasdiqlangan) + series × periods kuzatuvlari (migratsiyadagi ko‘chirish bilan bir xil).
+  const hasVersion = (await payload.count({ collection: 'dataset-versions', where: { dataset: { equals: saved.id } } })).totalDocs > 0
+  if (!hasVersion) {
+    const observations = ds.series.flatMap((s) =>
+      ds.years.map((period, i) => ({ organization: entityOrg[s.entity], period, value: typeof s.values[i] === 'number' ? s.values[i] : null })),
+    )
+    await createDatasetVersion(
+      payload,
+      { dataset: saved, observations, status: 'approved', changeNote: 'Dastlabki ko‘chirish', diff: { added: observations.length, changed: 0, removed: 0, unchanged: 0 }, keepDataUpdatedAt: true },
+    )
+  }
 }
 
 // “Puls haqida” va Premium sahifalari (V26 #/about, #/premium yakuniy DOM). Uch tilda: ru/en — tabiiy tarjima.

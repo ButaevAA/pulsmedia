@@ -5,7 +5,7 @@ import { Icon } from '@/components/Icon'
 import { chartNumber } from '@/lib/chart'
 import { getArticleDictionary } from '@/lib/dict-article'
 import { getDataDictionary } from '@/lib/dict-data'
-import { LICENSE_NAME, LICENSE_URL, csvFilename, csvHref, getDatasetArticles, type DataSelection, type DataSet } from '@/lib/datasets'
+import { LICENSE_NAME, LICENSE_URL, csvFilename, csvHref, getDatasetArticles, jsonHref, type DataSelection, type DataSet } from '@/lib/datasets'
 import { formatDate } from '@/lib/format'
 import { ORG_ID, WEBSITE_ID } from '@/lib/jsonld'
 import type { Locale } from '@/lib/i18n'
@@ -40,7 +40,11 @@ function datasetJsonLd(ds: DataSet, locale: Locale, sampleNote: string) {
     dateModified: ds.updatedAt?.slice(0, 10),
     ...(ds.years.length ? { temporalCoverage: `${ds.years[0]}/${ds.years.at(-1)}` } : {}),
     variableMeasured: ds.series.map((s) => ({ '@type': 'PropertyValue', name: `${ds.name} — ${s.name}`, unitText: ds.unit })),
-    distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + csvHref(locale, ds), license: LICENSE_URL }],
+    ...(ds.version ? { version: String(ds.version) } : {}),
+    distribution: [
+      { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: SITE + csvHref(locale, ds), license: LICENSE_URL },
+      { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: SITE + jsonHref(locale, ds), license: LICENSE_URL },
+    ],
     includedInDataCatalog: { '@type': 'DataCatalog', name: 'Puls Data', url: SITE + href(locale, 'data') },
   }
 }

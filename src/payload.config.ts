@@ -12,6 +12,8 @@ import { AuditLog } from './collections/AuditLog'
 import { SeoGeoAudits } from './collections/SeoGeoAudits'
 import { Authors } from './collections/Authors'
 import { Datasets } from './collections/Datasets'
+import { DatasetVersions } from './collections/DatasetVersions'
+import { Observations } from './collections/Observations'
 import { Digests } from './collections/Digests'
 import { GlossaryTerms } from './collections/GlossaryTerms'
 import { Media } from './collections/Media'
@@ -67,7 +69,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms],
+  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage, InfoPages],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
