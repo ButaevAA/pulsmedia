@@ -2,6 +2,7 @@ import { APIError, type CollectionConfig } from 'payload'
 
 import { editorFieldOnly, isLoggedIn, ownOrEditor, publishedOrLoggedIn } from '../access'
 import { articleAfterChange, articleBeforeChange, articleBeforeValidate, articlePath } from '../hooks/articles'
+import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
 
@@ -40,8 +41,10 @@ export const Articles: CollectionConfig = {
   },
   hooks: {
     beforeValidate: [articleBeforeValidate],
-    beforeChange: [articleBeforeChange],
-    afterChange: [articleAfterChange],
+    beforeChange: [articleBeforeChange, indexNowBeforeChange],
+    afterChange: [articleAfterChange, indexNowAfterChange],
+    beforeDelete: [indexNowBeforeDelete],
+    afterDelete: [indexNowAfterDelete],
   },
   fields: [
     {

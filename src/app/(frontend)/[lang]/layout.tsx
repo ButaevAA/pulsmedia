@@ -27,5 +27,10 @@ export async function generateMetadata(props: { params: Promise<{ lang: string }
 export default async function LocaleLayout(props: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await props.params
   if (!isLocale(lang)) notFound()
-  return <SiteFrame locale={lang}>{props.children}</SiteFrame>
+  return (
+    <SiteFrame locale={lang}>
+      <link rel="alternate" type="application/rss+xml" title="puls." href={`/${lang}/rss.xml`} />
+      {props.children}
+    </SiteFrame>
+  )
 }

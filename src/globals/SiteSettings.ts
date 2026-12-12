@@ -42,6 +42,16 @@ export const SiteSettings: GlobalConfig = {
           label: 'Botlar va indekslar',
           fields: [
             {
+              name: 'indexingEnabled',
+              type: 'checkbox',
+              defaultValue: false,
+              label: 'Saytni qidiruv tizimlariga ochish (indekslash yoqilgan)',
+              admin: {
+                description:
+                  'O‘chiq bo‘lsa robots.txt hamma botlarga “Disallow: /” beradi va IndexNow xabar yubormaydi (test/staging sayt tasodifan indekslanmasligi uchun). Faqat asosiy domendagi ishchi saytda yoqing.',
+              },
+            },
+            {
               name: 'crawlers',
               type: 'group',
               label: 'robots.txt (standart: ruxsat)',
