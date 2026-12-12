@@ -102,7 +102,7 @@ function escapeBlockText(s: string): string {
 }
 
 /** Havola manzili: bo‘shliq va qavslar kodlanadi; nisbiy yo‘l mutlaqqa aylanadi. */
-function absUrl(url: string, site: string): string {
+export function absUrl(url: string, site: string): string {
   const u = url.trim()
   const full = /^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith('#') ? u : u.startsWith('/') ? site + u : `${site}/${u}`
   return full.replace(/[\s()<>]/g, (c) => encodeURIComponent(c).replace(/[()]/g, (p) => (p === '(' ? '%28' : '%29')))
@@ -303,6 +303,32 @@ function cell(s: string): string {
   return s.replace(/\s*\n\s*/g, ' ').trim()
 }
 
+// ---------- HTML ↔ Markdown ↔ JSON uchun umumiy tanlov (Public Data API ham shulardan foydalanadi) ----------
+
+type ArticleSource = NonNullable<Article['sources']>[number]
+type ArticleFact = NonNullable<Article['facts']>[number]
+
+/** Ochiq manbalar: URL’i borlari, CMS tartibida. */
+export const publicSources = (a: Article): ArticleSource[] => (a.sources ?? []).filter((s) => s.url)
+
+/** Ochiq faktlar: faqat tasdiqlangan va matni borlari. */
+export const publicFacts = (a: Article): ArticleFact[] => (a.facts ?? []).filter((f) => f.verified && f.claim)
+
+/** Nashr va yangilanish sanalari (Markdown metadata bilan bir xil qiymatlar). */
+export function articleDates(a: Article, locale: Locale): { published: string | null; modified: string | null } {
+  return { published: publishedStamp(a.publishedAt, locale, !!a.dateOnly)?.dateTime ?? null, modified: isoDateTime(a.contentUpdatedAt) }
+}
+
+/** Tuzatish eslatmasi (sana — mazmun yangilangan yoki oxirgi tahrir kuni). */
+export function correctionOf(a: Article): { text: string; date: string | null } | null {
+  const text = a.correctionNote?.trim()
+  return text ? { text, date: isoDate(a.contentUpdatedAt || a.updatedAt) } : null
+}
+
+/** Sana (YYYY-MM-DD, Asia/Samarkand) — JSON va Markdown uchun. */
+export const isoDay = isoDate
+export const isoDateTimeOf = isoDateTime
+
 /** Maqolaning Markdown ko‘rinishi (ochiq HTML sahifa anonim o‘quvchiga ko‘rsatadigan matn). */
 export function articleToMarkdown(a: Article, locale: Locale, opts: MarkdownOptions): string {
   const site = opts.siteUrl.replace(/\/+$/, '')
@@ -317,11 +343,10 @@ export function articleToMarkdown(a: Article, locale: Locale, opts: MarkdownOpti
   if (a.lead) out.push(paragraphs(a.lead))
 
   // Metadata: ArticleView byline’i kabi — birinchi muallif yoki tahririyat.
-  const stamp = publishedStamp(a.publishedAt, locale, !!a.dateOnly)
-  const modified = isoDateTime(a.contentUpdatedAt)
+  const { published, modified } = articleDates(a, locale)
   const meta = [
     `- ${t.author}: ${escapeMarkdown(author?.name ?? dict.editorialLabel)}`,
-    stamp ? `- ${t.published}: ${stamp.dateTime}` : null,
+    published ? `- ${t.published}: ${published}` : null,
     modified ? `- ${t.modified}: ${modified}` : null,
     section?.name ? `- ${t.section}: ${escapeMarkdown(section.name)}` : null,
     `- ${t.canonical}: ${canonical}`,
@@ -349,7 +374,7 @@ export function articleToMarkdown(a: Article, locale: Locale, opts: MarkdownOpti
     if (md) out.push(md)
   }
 
-  const sources = (a.sources ?? []).filter((s) => s.url)
+  const sources = publicSources(a)
   if (sources.length) {
     const lines = sources.map((s) => {
       const date = isoDate(s.publishedAt)
@@ -358,7 +383,7 @@ export function articleToMarkdown(a: Article, locale: Locale, opts: MarkdownOpti
     out.push(`## ${t.sources}\n\n${lines.join('\n')}`)
   }
 
-  const facts = (a.facts ?? []).filter((f) => f.verified && f.claim)
+  const facts = publicFacts(a)
   if (facts.length) {
     const row = (cells: string[]) => `| ${cells.join(' | ')} |`
     const lines = [
@@ -378,9 +403,9 @@ export function articleToMarkdown(a: Article, locale: Locale, opts: MarkdownOpti
     out.push(`## ${t.facts}\n\n${lines.join('\n')}`)
   }
 
-  if (a.correctionNote?.trim()) {
-    const date = isoDate(a.contentUpdatedAt || a.updatedAt)
-    out.push(`## ${t.correction}\n\n${date ? `${date}: ` : ''}${paragraphs(a.correctionNote)}`)
+  const correction = correctionOf(a)
+  if (correction) {
+    out.push(`## ${t.correction}\n\n${correction.date ? `${correction.date}: ` : ''}${paragraphs(correction.text)}`)
   }
 
   return out.join('\n\n') + '\n'

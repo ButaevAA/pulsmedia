@@ -223,6 +223,9 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
     add(Object.fromEntries(locales.map((l) => [l, langs.includes(l) ? href(l, key) : undefined])) as L<string>)
   }
 
+  // Dasturchilar (Public Data API): statik matn, barcha tillarda.
+  add(ALL((l) => href(l, 'developers')))
+
   // Lug‘at: indeks (kamida bitta atama bo‘lgan tillarda) va atamalar (slug + matn bor tillarda).
   const terms = await getTermRows()
   const glossaryLangs = locales.filter((l) => terms.some((t) => t.langs.includes(l)))
