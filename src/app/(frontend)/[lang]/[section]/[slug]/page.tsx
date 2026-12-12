@@ -20,12 +20,13 @@ import * as documentView from '@/views/document'
 import * as organizationView from '@/views/organization'
 import * as productView from '@/views/product'
 import * as topicView from '@/views/topic'
+import * as glossaryTermView from '@/views/glossary-term'
 
 type Params = Promise<{ lang: string; section: string; slug: string }>
 type Search = Promise<Record<string, string | string[] | undefined>>
 
 /** Maqoladan boshqa ikki bo‘lakli sahifalar: /{til}/mavzu/{slug}/, /{til}/authors/{slug}/. */
-const VIEWS = { topic: topicView, authors: authorView, organization: organizationView, currency: currencyView, data: datasetView, digest: digestView, product: productView, document: documentView } as const
+const VIEWS = { topic: topicView, authors: authorView, organization: organizationView, currency: currencyView, data: datasetView, digest: digestView, product: productView, document: documentView, glossary: glossaryTermView } as const
 
 async function viewFor(params: Params) {
   const { lang, section, slug } = await params

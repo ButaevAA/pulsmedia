@@ -15,9 +15,11 @@ import * as migration_20261210_193122_seo_title_templates from './20261210_19312
 import * as migration_20261212_095742_sources_facts from './20261212_095742_sources_facts';
 import * as migration_20261212_100403_seo_geo_gate from './20261212_100403_seo_geo_gate';
 import * as migration_20261212_122823_merge_snapshot from './20261212_122823_merge_snapshot';
+import * as migration_20261212_125700_kb_entities from './20261212_125700_kb_entities';
+import * as migration_20261212_125710_kb_pages from './20261212_125710_kb_pages';
 import * as migration_20261212_125740_kb_products from './20261212_125740_kb_products';
 import * as migration_20261212_125801_kb_regs from './20261212_125801_kb_regs';
-import * as migration_20261212_125907_kb_entities from './20261212_125907_kb_entities';
+import * as migration_20261212_173059_merge_snapshot from './20261212_173059_merge_snapshot';
 
 export const migrations = [
   {
@@ -106,6 +108,16 @@ export const migrations = [
     name: '20261212_122823_merge_snapshot'
   },
   {
+    up: migration_20261212_125700_kb_entities.up,
+    down: migration_20261212_125700_kb_entities.down,
+    name: '20261212_125700_kb_entities'
+  },
+  {
+    up: migration_20261212_125710_kb_pages.up,
+    down: migration_20261212_125710_kb_pages.down,
+    name: '20261212_125710_kb_pages'
+  },
+  {
     up: migration_20261212_125740_kb_products.up,
     down: migration_20261212_125740_kb_products.down,
     name: '20261212_125740_kb_products'
@@ -116,8 +128,8 @@ export const migrations = [
     name: '20261212_125801_kb_regs'
   },
   {
-    up: migration_20261212_125907_kb_entities.up,
-    down: migration_20261212_125907_kb_entities.down,
-    name: '20261212_125907_kb_entities'
+    up: migration_20261212_173059_merge_snapshot.up,
+    down: migration_20261212_173059_merge_snapshot.down,
+    name: '20261212_173059_merge_snapshot'
   },
 ];

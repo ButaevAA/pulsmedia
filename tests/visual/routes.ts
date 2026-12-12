@@ -41,6 +41,10 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'not-found', v26: '#/xyz', site: '/uz/xyz/' },
   { name: 'product-business-account', v26: '#/product/business-account', site: '/uz/mahsulot/business-account/' },
   { name: 'document-bank-a', v26: '#/document/doc-bank-a', site: '/uz/hujjat/bank-a-xizmat-va-malumotlar-hujjati/' },
+  { name: 'policy', v26: '#/policy', site: '/uz/tahririy-siyosat/' },
+  { name: 'corrections', v26: '#/corrections', site: '/uz/tuzatishlar/' },
+  { name: 'contact', v26: '#/contact', site: '/uz/aloqa/' },
+  { name: 'author-editorial', v26: '#/author/editorial', site: '/uz/authors/puls-tahririyati/' },
 ]
 
 /** Tayyorlik mezonlaridagi kengliklar (PLAN.md 0-bo‘lim). */

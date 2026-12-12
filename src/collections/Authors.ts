@@ -33,6 +33,16 @@ export const Authors: CollectionConfig = {
     { name: 'shortBio', type: 'textarea', label: 'Qisqa bio', localized: true },
     { name: 'bio', type: 'richText', label: 'To‘liq bio', localized: true },
     { name: 'photo', type: 'upload', relationTo: 'media', label: 'Foto (faqat haqiqiy fotosurat)' },
+    {
+      // V26 p18Pool: arxiv qaydlari (archive-*) muallif profilida ko‘rinmaydi (Topics.excludedArticles bilan bir xil qoida).
+      name: 'excludedArticles',
+      type: 'relationship',
+      relationTo: 'articles',
+      hasMany: true,
+      maxDepth: 0,
+      label: 'Profilda ko‘rsatilmaydigan materiallar',
+      admin: { description: 'Profil sahifasi muallifning barcha materiallarini avtomatik ko‘rsatadi; bu yerda tanlanganlar (masalan, arxiv qaydlari) chiqarib tashlanadi.' },
+    },
     { name: 'expertise', type: 'array', label: 'Ekspertlik yo‘nalishlari', fields: [{ name: 'label', type: 'text', localized: true }] },
     {
       name: 'links',
