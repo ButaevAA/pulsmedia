@@ -4,7 +4,10 @@ import { useConfig, useDocumentInfo, useField, useFormFields } from '@payloadcms
 import type { JSONFieldClientComponent } from 'payload'
 import { useEffect, useState } from 'react'
 
+import type { Locale } from '../../lib/i18n'
+import { REVIEW_NOTE_MIN, SCORE_MIN, type GateResult, type GateState } from '../../lib/quality-gate'
 import { localeStatuses, publishIssues, type Issue, type LocaleStatus, type Readiness } from '../../lib/readiness'
+import type { Criterion, LocaleScore, Scores } from '../../lib/seo-geo-score'
 
 const STATUS: Record<LocaleStatus['status'], { label: string; color: string; hint: string }> = {
   ready: { label: 'Tayyor', color: '#1f7a4d', hint: 'Nashr qilish mumkin.' },
@@ -34,6 +37,77 @@ const List = ({ title, items, color }: { title: string; items: Issue[]; color: s
     </div>
   ) : null
 
+const GATE: Record<GateResult, { label: string; color: string }> = {
+  pass: { label: 'Ball yetarli', color: '#1f7a4d' },
+  override: { label: 'Tahrirchi bahosi bilan', color: '#a86a00' },
+  blocked: { label: 'Nashr to‘xtaydi', color: '#b42318' },
+}
+const num = (n: number | null | undefined) => (n == null ? '—' : String(Math.round(n * 100) / 100))
+const scoreColor = (n: number | null | undefined) => (n == null ? '#667085' : n >= SCORE_MIN ? '#1f7a4d' : '#b42318')
+
+const ScoreBox = ({ label, auto, editor }: { label: string; auto: number | null | undefined; editor: number | null | undefined }) => (
+  <div style={{ border: `1px solid ${scoreColor(auto)}`, borderRadius: 6, padding: '6px 10px', minWidth: 120 }}>
+    <div style={{ fontSize: 12, opacity: 0.75 }}>{label}</div>
+    <div style={{ fontSize: 20, fontWeight: 700, color: scoreColor(auto) }}>{num(auto)}<span style={{ fontSize: 12, fontWeight: 400, opacity: 0.7 }}> / 10</span></div>
+    <div style={{ fontSize: 12, opacity: 0.8 }}>Tahrirchi: {editor == null ? 'baholanmagan' : `${num(editor)} / 10`}</div>
+  </div>
+)
+
+const CriteriaTable = ({ title, items }: { title: string; items: Criterion[] }) => (
+  <div style={{ marginTop: 8 }}>
+    <strong style={{ fontSize: 13 }}>{title}</strong>
+    <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 4, fontSize: 13 }}>
+      <tbody>
+        {items.map((c) => (
+          <tr key={c.key} style={{ borderTop: '1px solid var(--theme-elevation-100, #eee)', verticalAlign: 'top' }}>
+            <td style={{ padding: '4px 6px 4px 0' }}>
+              {c.label}
+              {c.tasks.length ? (
+                <ul style={{ margin: '2px 0 0', paddingLeft: 18, opacity: 0.9 }}>
+                  {c.tasks.map((t, n) => (
+                    <li key={n}>{t}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </td>
+            <td style={{ padding: '4px 0', whiteSpace: 'nowrap', textAlign: 'right', fontWeight: 600, color: c.points < c.max ? STATUS.review.color : STATUS.ready.color }}>
+              {num(c.points)} / {num(c.max)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)
+
+/** Til bo‘yicha SEO va GEO bali (avtomatik va tahrirchi), mezonlar va tuzatish vazifalari (PLAN.md 12.2 qaror 1). */
+const ScorePanel = ({ score, gate }: { score: LocaleScore | undefined; gate: GateState[Locale] | undefined }) => {
+  if (!score) return <p style={{ margin: '8px 0 0', opacity: 0.7 }}>SEO/GEO bali: bu tilda hali mazmun yo‘q.</p>
+  return (
+    <div style={{ marginTop: 10 }}>
+      <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'stretch' }}>
+        <ScoreBox label="SEO (avtomatik)" auto={score.seo} editor={gate?.editorSeo} />
+        <ScoreBox label="GEO (avtomatik)" auto={score.geo} editor={gate?.editorGeo} />
+        {gate ? (
+          <div style={{ alignSelf: 'center' }}>
+            <span style={{ background: GATE[gate.result].color, color: '#fff', borderRadius: 999, padding: '2px 10px', fontWeight: 600, fontSize: 12 }}>{GATE[gate.result].label}</span>
+            {gate.overridden.length ? <div style={{ fontSize: 12, marginTop: 4 }}>Override: {gate.overridden.map((k) => k.toUpperCase()).join(', ')} (jurnalga yoziladi)</div> : null}
+          </div>
+        ) : (
+          <span style={{ alignSelf: 'center', fontSize: 12, opacity: 0.7 }}>Til “Tayyor” bo‘lganda nashr sharti tekshiriladi.</span>
+        )}
+      </div>
+      <details style={{ marginTop: 8 }} open={!!score.tasks.length && (score.seo < SCORE_MIN || score.geo < SCORE_MIN)}>
+        <summary style={{ cursor: 'pointer', fontSize: 13 }}>
+          Mezonlar va tuzatish vazifalari ({score.tasks.length})
+        </summary>
+        <CriteriaTable title="SEO" items={score.criteria.seo} />
+        <CriteriaTable title="GEO" items={score.criteria.geo} />
+      </details>
+    </div>
+  )
+}
+
 type ScheduleFailure = { reason?: string; createdAt: string }
 
 /** Oxirgi bajarilmagan rejalashtirilgan nashr (audit jurnali; faqat muharrir/admin o‘qiy oladi). */
@@ -54,7 +128,7 @@ function useScheduleFailure(id: number | string | undefined, apiRoute: string): 
 
 /** "Nashrga tayyorlik" yorlig‘i: server tekshiruvi natijasi har til bo‘yicha (PLAN.md 7.5). */
 export const ReadinessField: JSONFieldClientComponent = ({ path }) => {
-  const { value } = useField<(Readiness & { checkedAt?: string }) | null>({ path })
+  const { value } = useField<(Readiness & { checkedAt?: string; scores?: Scores; gate?: GateState }) | null>({ path })
   const workflow = useFormFields(([fields]) => fields.workflow?.value as string | undefined)
   const { id } = useDocumentInfo()
   const { config } = useConfig()
@@ -103,9 +177,15 @@ export const ReadinessField: JSONFieldClientComponent = ({ path }) => {
             ) : null}
             <List title="To‘suvchi" items={s.blocking} color={STATUS.fix.color} />
             <List title="Ogohlantirish" items={s.warnings} color={STATUS.review.color} />
+            <ScorePanel score={value.scores?.[s.locale]} gate={value.gate?.[s.locale]} />
           </div>
         ))}
       </div>
+      <p style={{ marginTop: 12, fontSize: 12, opacity: 0.8 }}>
+        SEO/GEO — puls. ichki QA rubrikasi (addendum 4.4), qidiruv tizimlarining reytingi emas; faqat admin panelda ko‘rinadi. Nashr sharti: har tilda
+        avtomatik SEO va GEO ≥ {SCORE_MIN}, yoki muharrir/admin pastdagi “Tahrirchi bahosi”da ≥ {SCORE_MIN} va izoh (kamida {REVIEW_NOTE_MIN} belgi) beradi.
+        To‘suvchilar (masalan, noindex, tarjima yo‘q, jiddiy faktik xato) balldan qat’i nazar nashrni to‘xtatadi.
+      </p>
     </div>
   )
 }

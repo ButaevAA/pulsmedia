@@ -14,6 +14,8 @@ type Input = {
  * Payload’ning o‘rnatilgan `schedulePublish` vazifasini (3.94.2, payload/dist/versions/schedule/job.js) kengaytiradi:
  * - nashr shu foydalanuvchi nomidan `payload.update` orqali o‘tadi, ya’ni rol, tasdiq va nashrga tayyorlik hook’lari
  *   rejalashtirilgan vaqtda ham tekshiriladi (PLAN.md 7.5);
+ *   shu jumladan SEO/GEO Quality Gate (PLAN.md 12.2 qaror 1): ball rejalashtirilgan vaqtda qayta hisoblanadi, 9 dan past
+ *   (tahrirchi bahosisiz) yoki critical blocker bo‘lsa nashr rad etiladi va `seo-geo-audits`ga “scheduled / blocked” yoziladi;
  * - hook’lar uchun `context.scheduledPublish` (audit “rejalashtirilgan” deb yozadi);
  * - nashr rad etilsa, material nashr qilinmaydi, vazifa xato bilan tugaydi (qayta urinilmaydi) va sabab
  *   audit jurnaliga (`schedule_failed`) yoziladi.

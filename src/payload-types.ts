@@ -31,6 +31,7 @@ export interface Config {
     redirects: Redirect;
     users: User;
     'audit-log': AuditLog;
+    'seo-geo-audits': SeoGeoAudit;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -50,6 +51,7 @@ export interface Config {
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
+    'seo-geo-audits': SeoGeoAuditsSelect<false> | SeoGeoAuditsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -215,7 +217,7 @@ export interface Article {
       }[]
     | null;
   /**
-   * Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.
+   * Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak, har til uchun SEO va GEO bali.
    */
   readiness?:
     | {
@@ -226,6 +228,17 @@ export interface Article {
     | number
     | boolean
     | null;
+  /**
+   * Faqat muharrir yoki admin; har til uchun alohida (tepadagi til almashtirgich). Avtomatik ball 9 dan past bo‘lsa, 9+ baho va izoh (kamida 10 belgi) nashrga ruxsat beradi — “override” sifatida jurnalga yoziladi. Critical blocker’larni bekor qilmaydi.
+   */
+  editorialReview?: {
+    seoScore?: number | null;
+    geoScore?: number | null;
+    notes?: string | null;
+    majorIssue?: boolean | null;
+    reviewedBy?: (number | null) | User;
+    reviewedAt?: string | null;
+  };
   section?: (number | null) | Section;
   format?:
     | (
@@ -755,6 +768,46 @@ export interface AuditLog {
   createdAt: string;
 }
 /**
+ * Nashr urinishlaridagi SEO va GEO ballari (avtomatik va tahrirchi), natija va sabablar. Yozuvlar avtomatik qo‘shiladi.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-geo-audits".
+ */
+export interface SeoGeoAudit {
+  id: number;
+  summary?: string | null;
+  article?: (number | null) | Article;
+  locale?: ('uz' | 'ru' | 'en') | null;
+  trigger?: ('manual' | 'scheduled') | null;
+  result: 'pass' | 'blocked' | 'override';
+  autoSeo?: number | null;
+  autoGeo?: number | null;
+  editorSeo?: number | null;
+  editorGeo?: number | null;
+  editorNotes?: string | null;
+  reasons?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  tasks?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  user?: (number | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -913,6 +966,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'audit-log';
         value: number | AuditLog;
+      } | null)
+    | ({
+        relationTo: 'seo-geo-audits';
+        value: number | SeoGeoAudit;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1024,6 +1081,16 @@ export interface ArticlesSelect<T extends boolean = true> {
         id?: T;
       };
   readiness?: T;
+  editorialReview?:
+    | T
+    | {
+        seoScore?: T;
+        geoScore?: T;
+        notes?: T;
+        majorIssue?: T;
+        reviewedBy?: T;
+        reviewedAt?: T;
+      };
   section?: T;
   format?: T;
   rubric?: T;
@@ -1392,6 +1459,27 @@ export interface AuditLogSelect<T extends boolean = true> {
   fromUrl?: T;
   toUrl?: T;
   details?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "seo-geo-audits_select".
+ */
+export interface SeoGeoAuditsSelect<T extends boolean = true> {
+  summary?: T;
+  article?: T;
+  locale?: T;
+  trigger?: T;
+  result?: T;
+  autoSeo?: T;
+  autoGeo?: T;
+  editorSeo?: T;
+  editorGeo?: T;
+  editorNotes?: T;
+  reasons?: T;
+  tasks?: T;
+  user?: T;
   updatedAt?: T;
   createdAt?: T;
 }
