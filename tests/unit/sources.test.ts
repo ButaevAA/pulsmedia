@@ -84,3 +84,9 @@ describe('sourceDisplayName', () => {
     expect(sourceDisplayName('', null, '')).toBe('')
   })
 })
+
+describe('classifySource (organization link on official domains)', () => {
+  it('links the owning organization even for known official domains', () => {
+    expect(classifySource('https://cbu.uz/uz/press_center/releases/1/', ['https://xb.uz', 'https://cbu.uz/'])).toEqual({ kind: 'primary', sourceType: 'regulator', orgIndex: 1 })
+  })
+})

@@ -52,12 +52,15 @@ export const PRIMARY_DOMAINS: ReadonlyArray<{ domain: string; type: SourceType }
  */
 export function classifySource(url: string | null | undefined, orgDomains: ReadonlyArray<string | null | undefined> = []): { kind: SourceKind; sourceType: SourceType; orgIndex: number } {
   const host = hostOf(url)
+  // Tashkilot sayti: rasmiy domen bo‘lsa ham manba egasi sifatida bog‘lanadi (masalan, cbu.uz → Markaziy bank).
+  const orgIndex = host
+    ? orgDomains.findIndex((d) => {
+        const h = hostOf(d) || hostOf(`https://${String(d ?? '').trim()}`)
+        return !!h && hostMatches(host, h)
+      })
+    : -1
   const known = PRIMARY_DOMAINS.find((p) => hostMatches(host, p.domain))
-  if (known) return { kind: 'primary', sourceType: known.type, orgIndex: -1 }
-  const orgIndex = orgDomains.findIndex((d) => {
-    const h = hostOf(d) || hostOf(`https://${String(d ?? '').trim()}`)
-    return !!h && hostMatches(host, h)
-  })
+  if (known) return { kind: 'primary', sourceType: known.type, orgIndex }
   if (orgIndex >= 0) return { kind: 'primary', sourceType: 'company', orgIndex }
   return { kind: 'secondary', sourceType: 'other', orgIndex: -1 }
 }
