@@ -125,9 +125,12 @@ export async function pageMetadata(p: PageSeo): Promise<Metadata> {
   return buildMetadata(p, { settings, draft })
 }
 
-/** Topilmagan sahifa (ISR ichidagi NotFoundPage): indekslanmaydi. */
+/**
+ * Topilmagan sahifa: faqat sarlavha. notFound() (to‘g‘ridan-to‘g‘ri yoki NotFoundPage ichida) javobiga Next o‘zi
+ * `<meta name="robots" content="noindex">` qo‘shadi; bu yerda ham bersak ikkinchi robots tegi chiqadi.
+ */
 export function notFoundMetadata(title: string): Metadata {
-  return { title, robots: { ...NOINDEX_ROBOTS } }
+  return { title }
 }
 
 export { SITE }

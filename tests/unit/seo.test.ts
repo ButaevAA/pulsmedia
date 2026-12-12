@@ -140,7 +140,7 @@ describe('JSON-LD: maqola', () => {
       inLanguage: 'uz',
       url,
       mainEntityOfPage: url,
-      datePublished: '2026-11-28T09:30:00+05:00',
+      datePublished: '2026-11-28T10:00:00+05:00',
       dateModified: '2026-11-29T15:15:00+05:00',
       publisher: { '@id': ORG_ID },
       isPartOf: { '@id': WEBSITE_ID },
@@ -155,7 +155,8 @@ describe('JSON-LD: maqola', () => {
     expect(art.isAccessibleForFree).toBeUndefined()
   })
 
-  it('sana: firstPublishedAt bo‘lmasa publishedAt; contentUpdatedAt bo‘lmasa nashr sanasi', () => {
+  it('sana: ko‘rinadigan publishedAt, bo‘lmasa firstPublishedAt; contentUpdatedAt bo‘lmasa nashr sanasi', () => {
+    expect(byType(make({ publishedAt: null }, [founder]), 'NewsArticle').datePublished).toBe('2026-11-28T09:30:00+05:00')
     const art = byType(make({ firstPublishedAt: null, contentUpdatedAt: null }, [founder]), 'NewsArticle')
     expect(art.datePublished).toBe('2026-11-28T10:00:00+05:00')
     expect(art.dateModified).toBe('2026-11-28T10:00:00+05:00')
@@ -163,9 +164,11 @@ describe('JSON-LD: maqola', () => {
 
   it('janr bo‘yicha tur', () => {
     expect(articleType('news')).toBe('NewsArticle')
-    expect(articleType('analysis')).toBe('AnalysisNewsArticle')
-    expect(articleType('opinion')).toBe('OpinionNewsArticle')
-    expect(articleType('explainer')).toBe('BackgroundNewsArticle')
+    expect(articleType('digest')).toBe('NewsArticle')
+    expect(articleType('update')).toBe('NewsArticle')
+    expect(articleType('analysis')).toBe('Article')
+    expect(articleType('opinion')).toBe('Article')
+    expect(articleType('interview')).toBe('Article')
     expect(articleType('review')).toBe('Article')
     expect(articleType(null)).toBe('Article')
   })
@@ -190,7 +193,7 @@ describe('JSON-LD: maqola', () => {
   })
 
   it('premium: yopilgan qism bo‘lsa isAccessibleForFree=false + hasPart.cssSelector', () => {
-    const art = byType(make({ isPremium: true, format: 'analysis' }, [founder], '.v5-premium-body'), 'AnalysisNewsArticle')
+    const art = byType(make({ isPremium: true, format: 'analysis' }, [founder], '.v5-premium-body'), 'Article')
     expect(art.isAccessibleForFree).toBe(false)
     expect(art.hasPart).toEqual({ '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: '.v5-premium-body' })
   })

@@ -12,6 +12,7 @@
  */
 import type { Article, Author, Media, Section, SiteSetting } from '@/payload-types'
 
+import { contentFormats } from './content'
 import { toIsoWithOffset, type Locale } from './i18n'
 import { articleHref, FOUNDER_SLUG, href, TELEGRAM_URL } from './routes'
 
@@ -248,27 +249,10 @@ export function profileGraph(input: { author: Author; locale: Locale; role?: str
 // ——— Maqola ———
 
 /**
- * Janr → schema.org turi. Google NewsArticle’ning barcha kichik turlarini Article/NewsArticle sifatida o‘qiydi.
- * - news, digest, update, interview → NewsArticle (xabar, voqea yangilanishi, intervyu)
- * - analysis, numbers → AnalysisNewsArticle (dalil va raqamlar talqini)
- * - opinion → OpinionNewsArticle (mualliflik fikri)
- * - explainer → BackgroundNewsArticle (amaliy izoh / kontekst)
- * - review, case → Article (taqqoslash va keyslar: ReviewNewsArticle itemReviewed talab qiladi, bizda yo‘q)
- * - janr berilmagan → Article
+ * Janr → schema.org turi: yangilik formatlari (news, digest, update) → NewsArticle, qolganlari → Article.
+ * Manba: src/lib/content.ts (contentFormats[].schemaType) — CMS formatlari bilan bitta joyda.
  */
-export const ARTICLE_TYPES: Record<NonNullable<Article['format']>, string> = {
-  news: 'NewsArticle',
-  digest: 'NewsArticle',
-  update: 'NewsArticle',
-  interview: 'NewsArticle',
-  analysis: 'AnalysisNewsArticle',
-  numbers: 'AnalysisNewsArticle',
-  opinion: 'OpinionNewsArticle',
-  explainer: 'BackgroundNewsArticle',
-  review: 'Article',
-  case: 'Article',
-}
-export const articleType = (format: Article['format']) => (format ? ARTICLE_TYPES[format] : undefined) ?? 'Article'
+export const articleType = (format: Article['format']): string => contentFormats.find((f) => f.value === format)?.schemaType ?? 'Article'
 
 type ImageObject = { '@type': 'ImageObject'; url: string; width?: number; height?: number }
 
@@ -320,7 +304,8 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
   const author = input.authors.length
     ? input.authors.map((x) => (isEditorialAuthor(x) ? ref(ORG_ID) : { '@type': 'Person', '@id': authorId(x), name: x.name, url: abs(href(locale, 'authors', x.slug)) }))
     : [ref(ORG_ID)]
-  const published = isoDate(a.firstPublishedAt || a.publishedAt)
+  // Sahifadagi ko‘rinadigan sana (byline <time>) publishedAt’dan; JSON-LD u bilan bir xil bo‘lishi kerak.
+  const published = isoDate(a.publishedAt || a.firstPublishedAt)
   const modified = isoDate(a.contentUpdatedAt) || published
   const description = a.seoDescription || a.lead || undefined
   const gated = !!(a.isPremium && input.premiumSelector)

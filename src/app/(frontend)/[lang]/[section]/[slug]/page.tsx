@@ -70,7 +70,7 @@ export async function generateMetadata(props: { params: Params }): Promise<Metad
   const { isEnabled: draft } = await draftMode()
   const slugs = await slugsOf(a, draft)
   const live = (a.liveLocales ?? []).filter((l) => (locales as readonly string[]).includes(l))
-  const published = a.firstPublishedAt || a.publishedAt
+  const published = a.publishedAt || a.firstPublishedAt
   const byline = authorsOf(a).slice(0, 1)
   return pageMetadata({
     locale,
