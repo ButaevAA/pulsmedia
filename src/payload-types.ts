@@ -26,6 +26,7 @@ export interface Config {
     authors: Author;
     topics: Topic;
     organizations: Organization;
+    regulations: Regulation;
     datasets: Dataset;
     sections: Section;
     media: Media;
@@ -47,6 +48,7 @@ export interface Config {
     authors: AuthorsSelect<false> | AuthorsSelect<true>;
     topics: TopicsSelect<false> | TopicsSelect<true>;
     organizations: OrganizationsSelect<false> | OrganizationsSelect<true>;
+    regulations: RegulationsSelect<false> | RegulationsSelect<true>;
     datasets: DatasetsSelect<false> | DatasetsSelect<true>;
     sections: SectionsSelect<false> | SectionsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
@@ -323,6 +325,10 @@ export interface Article {
   rubric?: 'raqamda' | null;
   topics?: (number | Topic)[] | null;
   organizations?: (number | Organization)[] | null;
+  /**
+   * Material tayangan qonun, qaror yoki hujjat.
+   */
+  regulations?: (number | Regulation)[] | null;
   isPremium?: boolean | null;
   /**
    * Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.
@@ -500,6 +506,9 @@ export interface Organization {
         id?: string | null;
       }[]
     | null;
+  /**
+   * eski — ko‘chirildi: hujjatlar endi “Bilimlar bazasi → Hujjatlar va regulyatsiya”da. Bu ro‘yxat faqat zaxira (kolleksiyada hujjat bo‘lmasa sahifada ko‘rinadi).
+   */
   documents?:
     | {
         title: string;
@@ -708,6 +717,89 @@ export interface Section {
   order?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * Qonunlar, qarorlar, nizomlar, hisobotlar va ichki hujjatlar. Tashkilot sahifasining “Hisobotlar” tabi va /hujjat/ sahifasi shu yerdan.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations".
+ */
+export interface Regulation {
+  id: number;
+  title: string;
+  /**
+   * Bo‘sh qoldirilsa nomdan yaratiladi. URL: /uz/hujjat/<slug>/.
+   */
+  slug: string;
+  docType: 'law' | 'decree' | 'resolution' | 'regulation' | 'instruction' | 'letter' | 'report' | 'internal' | 'other';
+  /**
+   * Ixtiyoriy, masalan “Ma’lumotlar hujjati”. Bo‘sh bo‘lsa hujjat turi nomi.
+   */
+  typeText?: string | null;
+  /**
+   * JSON-LD legislationLegalForce shundan (noma’lum bo‘lsa ko‘rsatilmaydi).
+   */
+  status: 'draft-project' | 'adopted' | 'in-force' | 'amended' | 'repealed' | 'unknown';
+  /**
+   * Ixtiyoriy, masalan “Ichki hujjat”, “Muhokamadagi loyiha”. Bo‘sh bo‘lsa holat nomi.
+   */
+  statusText?: string | null;
+  /**
+   * Ro‘yxatdan o‘tkazish raqami yoki hujjat raqami (masalan Lex.uz dagi).
+   */
+  officialId?: string | null;
+  issuer?: (number | null) | Organization;
+  adoptedAt?: string | null;
+  publishedAt?: string | null;
+  effectiveAt?: string | null;
+  expiresAt?: string | null;
+  /**
+   * Masalan lex.uz yoki regulyator saytidagi sahifa.
+   */
+  originalUrl?: string | null;
+  /**
+   * Hujjat haqidagi ma’lumot olingan manba (Manbalar ro‘yxatidan).
+   */
+  sourceRef?: (number | null) | Source;
+  /**
+   * Oddiy tilda qisqa tushuntirish. Xatboshilar bo‘sh qator bilan ajratiladi.
+   */
+  summary?: string | null;
+  /**
+   * Materiallardagi dalil havolalari uchun (#doc-section-<kalit>).
+   */
+  sections?:
+    | {
+        /**
+         * Masalan: scope, conditions, method.
+         */
+        anchor: string;
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Hujjat ta’sir qiladigan banklar, to‘lov tizimlari va boshqalar.
+   */
+  affectedEntities?: (number | Organization)[] | null;
+  relatedArticles?: (number | Article)[] | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Bu hujjat o‘zgartirgan hujjatlar.
+   */
+  amends?: (number | Regulation)[] | null;
+  /**
+   * Bu hujjatni o‘zgartirgan hujjatlar.
+   */
+  amendedBy?: (number | Regulation)[] | null;
+  /**
+   * Tashkilotning eski “Hisobotlar va hujjatlar” qatoridan ko‘chirilgan bo‘lsa.
+   */
+  legacyKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1057,6 +1149,10 @@ export interface PayloadLockedDocument {
         value: number | Organization;
       } | null)
     | ({
+        relationTo: 'regulations';
+        value: number | Regulation;
+      } | null)
+    | ({
         relationTo: 'datasets';
         value: number | Dataset;
       } | null)
@@ -1222,6 +1318,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   rubric?: T;
   topics?: T;
   organizations?: T;
+  regulations?: T;
   isPremium?: T;
   workflow?: T;
   publishedAt?: T;
@@ -1407,6 +1504,44 @@ export interface OrganizationsSelect<T extends boolean = true> {
   seoDescription?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "regulations_select".
+ */
+export interface RegulationsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  docType?: T;
+  typeText?: T;
+  status?: T;
+  statusText?: T;
+  officialId?: T;
+  issuer?: T;
+  adoptedAt?: T;
+  publishedAt?: T;
+  effectiveAt?: T;
+  expiresAt?: T;
+  originalUrl?: T;
+  sourceRef?: T;
+  summary?: T;
+  sections?:
+    | T
+    | {
+        anchor?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  affectedEntities?: T;
+  relatedArticles?: T;
+  topics?: T;
+  amends?: T;
+  amendedBy?: T;
+  legacyKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

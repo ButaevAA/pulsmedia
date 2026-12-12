@@ -14,6 +14,7 @@ import type { Article, Author, Media, Section, SiteSetting } from '@/payload-typ
 
 import { contentFormats } from './content'
 import { toIsoWithOffset, type Locale } from './i18n'
+import { docTypeLabels, isLegalAct, legalForceOf } from './regulations'
 import { articleHref, FOUNDER_SLUG, href, TELEGRAM_URL } from './routes'
 
 /** Sahifa URL’lari uchun asosiy manzil (prod: https://pulsnotes.uz). */
@@ -354,4 +355,101 @@ export function hreflangs(pathFor: (l: Locale) => string | null | undefined, liv
   }
   if (out.uz) out['x-default'] = out.uz
   return out
+}
+
+// ——— Hujjatlar va regulyatsiya ———
+
+/** Tashkilot sahifasidagi Organization tuguni bilan bir xil barqaror @id (views/organization.tsx). */
+export const organizationEntityId = (slug: string) => `${ENTITY_ORIGIN}/#organization-${slug}`
+
+export type RegulationJsonLdInput = {
+  locale: Locale
+  path: string
+  title: string
+  docType?: string | null
+  status?: string | null
+  officialId?: string | null
+  adoptedAt?: string | null
+  publishedAt?: string | null
+  effectiveAt?: string | null
+  expiresAt?: string | null
+  originalUrl?: string | null
+  summary?: string | null
+  issuer?: { slug: string; name: string; path: string } | null
+  affected?: { slug: string; name: string }[]
+  /** O‘zgartirgan / o‘zgartirilgan hujjatlar sahifalari. */
+  amends?: string[]
+  amendedBy?: string[]
+  crumbs: Crumb[]
+  dateModified?: string | null
+  now?: Date
+}
+
+const day10 = (v: string | null | undefined) => {
+  const iso = isoDate(v)
+  return iso ? iso.slice(0, 10) : undefined
+}
+
+/**
+ * Hujjat sahifasi: huquqiy hujjat (qonun, farmon, qaror, nizom, yo‘riqnoma) → Legislation
+ * (legislationIdentifier, legislationDate, legislationLegalForce holatdan, legislationPassedBy → chiqargan tashkilot @id, url → rasmiy matn);
+ * hisobot → Report; qolganlari → DigitalDocument. + WebPage + BreadcrumbList.
+ */
+export function regulationGraph(input: RegulationJsonLdInput): Graph {
+  const url = abs(input.path)
+  const id = `${url}#document`
+  const legal = isLegalAct(input.docType)
+  const force = legal ? legalForceOf(input, input.now) : undefined
+  const issuerRef = input.issuer ? ref(organizationEntityId(input.issuer.slug)) : null
+  const common: Node = {
+    '@id': id,
+    name: input.title,
+    inLanguage: input.locale,
+    mainEntityOfPage: url,
+    ...(input.summary ? { abstract: input.summary } : {}),
+    ...(input.originalUrl ? { url: input.originalUrl } : { url }),
+    ...(input.affected?.length ? { about: input.affected.map((o) => ref(organizationEntityId(o.slug))) } : {}),
+  }
+  const doc: Node = legal
+    ? {
+        '@type': 'Legislation',
+        ...common,
+        ...(input.officialId ? { legislationIdentifier: input.officialId } : {}),
+        ...(day10(input.adoptedAt) ? { legislationDate: day10(input.adoptedAt) } : {}),
+        ...(day10(input.publishedAt) ? { datePublished: day10(input.publishedAt) } : {}),
+        ...(day10(input.effectiveAt) ? { legislationDateOfApplicability: day10(input.effectiveAt) } : {}),
+        ...(day10(input.expiresAt) ? { expires: day10(input.expiresAt) } : {}),
+        ...(force ? { legislationLegalForce: `https://schema.org/${force}` } : {}),
+        ...(issuerRef ? { legislationPassedBy: issuerRef } : {}),
+        ...(input.docType ? { legislationType: docTypeLabels[input.docType as keyof typeof docTypeLabels]?.en } : {}),
+        ...(input.amends?.length ? { legislationChanges: input.amends.map((p) => ref(`${abs(p)}#document`)) } : {}),
+      }
+    : {
+        '@type': input.docType === 'report' ? 'Report' : 'DigitalDocument',
+        ...common,
+        ...(day10(input.publishedAt || input.adoptedAt) ? { datePublished: day10(input.publishedAt || input.adoptedAt) } : {}),
+        ...(day10(input.expiresAt) ? { expires: day10(input.expiresAt) } : {}),
+        ...(issuerRef ? { publisher: issuerRef, author: issuerRef } : {}),
+        ...(input.officialId ? { identifier: input.officialId } : {}),
+      }
+  const orgNodes: Node[] = [input.issuer, ...(input.affected ?? [])]
+    .filter((o): o is { slug: string; name: string; path?: string } => !!o)
+    .filter((o, i, list) => list.findIndex((x) => x.slug === o.slug) === i)
+    .map((o) => ({ '@type': 'Organization', '@id': organizationEntityId(o.slug), name: o.name }))
+  return graph(
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.title,
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      breadcrumb: ref(`${url}#breadcrumb`),
+      mainEntity: ref(id),
+      ...(isoDate(input.dateModified) ? { dateModified: isoDate(input.dateModified) } : {}),
+    },
+    doc,
+    breadcrumbNode(url, input.crumbs),
+    ...orgNodes,
+  )
 }

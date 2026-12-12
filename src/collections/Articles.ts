@@ -316,6 +316,7 @@ export const Articles: CollectionConfig = {
     { name: 'rubric', type: 'select', label: 'Rubrika', options: [{ label: 'Raqamda', value: 'raqamda' }], admin: { position: 'sidebar' } },
     { name: 'topics', type: 'relationship', relationTo: 'topics', hasMany: true, label: 'Mavzular', admin: { position: 'sidebar' } },
     { name: 'organizations', type: 'relationship', relationTo: 'organizations', hasMany: true, label: 'Tashkilotlar', admin: { position: 'sidebar' } },
+    { name: 'regulations', type: 'relationship', relationTo: 'regulations', hasMany: true, label: 'Hujjatlar / regulyatsiya', admin: { position: 'sidebar', description: 'Material tayangan qonun, qaror yoki hujjat.' } },
     { name: 'isPremium', type: 'checkbox', label: 'Premium', admin: { position: 'sidebar' } },
     {
       name: 'workflow',

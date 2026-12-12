@@ -11,10 +11,12 @@ import { fileURLToPath } from 'node:url'
 import { getPayload } from 'payload'
 
 import { findOrCreateSource } from '../src/lib/source-refs'
+import { slugify } from '../src/lib/slugify'
 import config from '../src/payload.config'
 
 type V26Article = {
   id: string
+  documentIds?: string[]
   slug?: string
   cat: string
   genre: string
@@ -43,7 +45,7 @@ type V26Data = {
   curated: Record<string, Array<[string, string]>>
   entities: Record<string, { name: string; type: string; description: string; topics: string[]; aliases?: string[]; isReal?: boolean; productIds: string[]; documentIds: string[]; datasetIds: string[] }>
   products: Record<string, { name: string; type: string; desc: string; articleIds?: string[] }>
-  documents: Record<string, { title: string; date: string; status: string }>
+  documents: Record<string, { title: string; date: string; status: string; type?: string; entity?: string; sections?: Array<{ id: string; title: string; text: string }> }>
   datasets: Record<
     string,
     {
@@ -264,6 +266,34 @@ for (const [key, id] of Object.entries(entityOrgs)) {
         .map((x) => ({ title: x.title, date: `${x.date}T12:00:00+05:00`, status: x.status })),
     } as never,
   })
+}
+
+// Hujjatlar va regulyatsiya (V26 D.documents → #/document/:id). Slug nomdan — eski tashkilot qatoridan ko‘chirilgan
+// (kb_regs migratsiyasi) yozuv bilan bir xil, shuning uchun mavjudi yangilanadi. Namuna: ichki hujjat, holati noma’lum.
+let regulations = 0
+for (const [did, x] of Object.entries(data.documents)) {
+  const orgId = x.entity ? entityOrgs[x.entity] : undefined
+  if (!orgId) continue
+  const slug = slugify(x.title)
+  const doc = {
+    title: x.title,
+    slug,
+    docType: 'internal',
+    typeText: x.type ?? null,
+    status: 'unknown',
+    statusText: x.status,
+    issuer: orgId,
+    publishedAt: `${x.date}T12:00:00+05:00`,
+    sections: (x.sections ?? []).map((sec) => ({ anchor: sec.id, title: sec.title, text: sec.text })),
+    relatedArticles: data.articles.filter((a) => a.documentIds?.includes(did) && ids[a.id]).map((a) => ids[a.id]),
+    _status: 'published',
+  }
+  const found = await one(payload.find({ collection: 'regulations', where: { slug: { equals: slug } }, limit: 1, depth: 0, draft: true }))
+  // Mavjud bo‘lim ID’lari saqlanadi (lokal matnlar yozilishi uchun, dayjest bandlaridagi kabi).
+  if (found) doc.sections.forEach((sec, i) => Object.assign(sec, found.sections?.[i]?.id ? { id: found.sections[i]!.id } : {}))
+  if (found) await payload.update({ collection: 'regulations', id: found.id, locale: 'uz', data: doc as never })
+  else await payload.create({ collection: 'regulations', locale: 'uz', data: doc as never })
+  regulations++
 }
 
 // Mavzu dossyesi (V26 p18Hub → p18Pool): arxiv qaydlari (archive-*) mavzu sahifasida ko‘rinmaydi.
@@ -506,5 +536,5 @@ await seedGlobal('premium-page', {
   }),
 })
 
-console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
+console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset, ${regulations} hujjat.`)
 process.exit(0)

@@ -62,6 +62,7 @@ export const Organizations: CollectionConfig = {
       type: 'array',
       label: 'Hisobotlar va hujjatlar',
       labels: { singular: 'Hujjat', plural: 'Hujjatlar' },
+      admin: { description: 'eski — ko‘chirildi: hujjatlar endi “Bilimlar bazasi → Hujjatlar va regulyatsiya”da. Bu ro‘yxat faqat zaxira (kolleksiyada hujjat bo‘lmasa sahifada ko‘rinadi).' },
       fields: [
         { name: 'title', type: 'text', required: true, localized: true, label: 'Nomi' },
         { name: 'date', type: 'date', label: 'Sana', admin: { date: { pickerAppearance: 'dayOnly' } } },

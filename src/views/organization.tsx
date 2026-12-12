@@ -13,6 +13,8 @@ import { isLiveIn, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary, type ArticleDictionary } from '@/lib/dict-article'
 import { getHomeDictionary } from '@/lib/dict-home'
 import { getOrgDictionary } from '@/lib/dict-org'
+import { docStatusLabel, primaryDate } from '@/lib/regulations'
+import { getOrganizationRegulations } from '@/lib/regulations-data'
 import { formatDate, publishedStamp } from '@/lib/format'
 import { locales, type Locale } from '@/lib/i18n'
 import { collectionGraph, ENTITY_ORIGIN } from '@/lib/jsonld'
@@ -189,9 +191,21 @@ export async function View({ locale, slug }: SlugViewProps) {
       tag={d.dataTag}
     />
   ))
-  const documentRows = documents.map((x) => (
-    <RowLink key={x.id} title={x.title} desc={[day(x.date, locale), x.status].filter(Boolean).join(' · ')} url={x.url} tag={d.documentTag} external />
-  ))
+  // Hujjatlar “Hujjatlar va regulyatsiya” kolleksiyasidan (tashkilot chiqargan yoki unga tegishli); bo‘lmasa eski massiv (zaxira).
+  const regulations = await getOrganizationRegulations(locale, o.id)
+  const documentRows = regulations.length
+    ? regulations.map((x) => (
+        <RowLink
+          key={`r${x.id}`}
+          title={x.title}
+          desc={[day(primaryDate(x), locale), x.statusText || docStatusLabel(x.status, locale)].filter(Boolean).join(' · ')}
+          url={href(locale, 'document', x.slug)}
+          tag={d.documentTag}
+        />
+      ))
+    : documents.map((x) => (
+        <RowLink key={x.id} title={x.title} desc={[day(x.date, locale), x.status].filter(Boolean).join(' · ')} url={x.url} tag={d.documentTag} external />
+      ))
 
   const overview = (
     <>

@@ -39,6 +39,7 @@ export const visualRoutes: VisualRoute[] = [
   { name: 'premium', v26: '#/premium', site: '/uz/premium/', sortCards: true },
   { name: 'about', v26: '#/about', site: '/uz/haqida/' },
   { name: 'not-found', v26: '#/xyz', site: '/uz/xyz/' },
+  { name: 'document-bank-a', v26: '#/document/doc-bank-a', site: '/uz/hujjat/bank-a-xizmat-va-malumotlar-hujjati/' },
 ]
 
 /** Tayyorlik mezonlaridagi kengliklar (PLAN.md 0-bo‘lim). */
