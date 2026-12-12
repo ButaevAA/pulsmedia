@@ -84,6 +84,8 @@ await check('Muallif: Draft → Tahrirda', () =>
 await check('Tahrirdagi materialni muallif endi tahrirlay olmaydi', () =>
   payload.update({ collection: 'articles', id: draft.id, locale: 'uz', draft: true, data: { lead: 'O‘zgartirish' } as never, ...asUser(writer, {}) }), /not allowed|not found|muharrirga yuborilgan/i)
 
+ok('Muallif vazifalarni (payload-jobs run/queue) qo‘lda ishga tushira olmaydi', !(await payload.config.jobs.access?.run?.({ req: { user: writer } } as never)) && !(await payload.config.jobs.access?.queue?.({ req: { user: writer } } as never)) && !!(await payload.config.jobs.access?.run?.({ req: { user: editor } } as never)))
+
 // ── 2. Muharrir: tasdiqsiz nashr yo‘q; tasdiq; istisno sabab bilan ──
 await check('Tasdiqsiz nashr bloklanadi (muharrir ham)', () =>
   payload.update({ collection: 'articles', id: draft.id, locale: 'uz', data: { _status: 'published', publishException: { enabled: true, reason: 'Shoshilinch yangilik, tarjima 2 soatda.' } } as never, ...asUser(editor, {}) }), /Tasdiqlanmagan holat/)

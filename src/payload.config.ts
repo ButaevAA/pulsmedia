@@ -24,6 +24,8 @@ import { PremiumPage } from './globals/PremiumPage'
 import { SiteSettings } from './globals/SiteSettings'
 import { patchSchedulePublish } from './lib/schedule-publish'
 
+const jobsEditorOnly = ({ req }: { req: { user?: unknown } }) => ['admin', 'editor'].includes((req.user as { role?: string } | null)?.role ?? '')
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -61,6 +63,8 @@ export default buildConfig({
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
     autoRun: [{ cron: '* * * * *', queue: 'default' }],
     shouldAutoRun: () => process.env.PAYLOAD_DISABLE_JOBS !== '1',
+    // Vazifalarni qo‘lda ishga tushirish / navbatga qo‘yish / bekor qilish (REST) — faqat muharrir va admin.
+    access: { run: jobsEditorOnly, queue: jobsEditorOnly, cancel: jobsEditorOnly },
   },
   editor: lexicalEditor(),
   localization: {
