@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 
 import { getPayload } from 'payload'
 
+import { findOrCreateSource } from '../src/lib/source-refs'
 import config from '../src/payload.config'
 
 type V26Article = {
@@ -199,6 +200,8 @@ const ids: Record<string, number> = {}
 for (const a of data.articles) {
   const slug = a.slug ?? a.id
   const source = sourceOf(a)
+  // Manbalar jadvali (PR 8): migratsiya va material hook’i bilan bir xil qoida — URL bo‘yicha topiladi yoki yaratiladi.
+  const sourceRef = source ? await findOrCreateSource(payload, source) : null
   const doc = {
     title: a.title,
     slug,
@@ -214,7 +217,7 @@ for (const a of data.articles) {
       .map(([k]) => organizations[k])
       .concat(a.entity && entityOrgs[a.entity] ? [entityOrgs[a.entity]] : []),
     authors: [a.author === 'founder' ? founder.id : editorial.id],
-    sources: source ? [{ name: source.name, url: source.url }] : [],
+    sources: source ? [{ name: source.name, url: source.url, ref: sourceRef?.id, kind: sourceRef?.kind }] : [],
     isPremium: !!a.premium,
     publishedAt: a.publishedAt,
     dateOnly: !!a.sourceDateOnly || a.publishedAt.length === 10,
