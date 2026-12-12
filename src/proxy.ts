@@ -20,8 +20,11 @@ import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
  *    chegaradan tashqari sahifa (?page=999) ham sayt qobig‘i bilan haqiqiy 404 oladi.
  */
 
-/** Tilsiz, lekin haqiqiy birinchi bo‘laklar (sayt ildizidagi marshrutlar). public/ fayllari nuqtali bo‘lgani uchun o‘tkaziladi. */
-const RESERVED_ROOTS = new Set(['admin', 'api', '_next', 'preview', 'healthz', 'rss', 'feed', 'sitemap', 'robots', 'llms', 'news-sitemap', '.well-known'])
+/**
+ * Tilsiz, lekin haqiqiy birinchi bo‘laklar (sayt ildizidagi marshrutlar va public/ papkalari).
+ * Nuqtali oxirgi bo‘lakli manzillar (fayllar: /favicon.ico, /sitemap.xml) ham o‘tkaziladi.
+ */
+const RESERVED_ROOTS = new Set(['admin', 'api', '_next', 'assets', 'preview', 'healthz', 'rss', 'feed', 'sitemap', 'robots', 'news-sitemap', '.well-known'])
 
 /** Hamma noma’lum manzillar bitta ISR kesh yozuviga tushadi. */
 const notFoundPath = (lang: string) => `/${lang}/_/_/_/`
@@ -61,12 +64,13 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url, 301)
   }
 
-  const [lang, segment, ...more] = request.nextUrl.pathname.split('/').filter(Boolean)
+  const parts = request.nextUrl.pathname.split('/').filter(Boolean)
+  const [lang, segment, ...more] = parts
   if (!lang) return NextResponse.next()
 
   // 2a. Noma’lum til (/xx/...). Fayllar (nuqtali) va zaxiralangan bo‘laklarga tegilmaydi.
   if (!isLocale(lang)) {
-    if (lang.includes('.') || RESERVED_ROOTS.has(lang)) return NextResponse.next()
+    if (RESERVED_ROOTS.has(lang) || parts[parts.length - 1]!.includes('.')) return NextResponse.next()
     return rewriteTo(request, notFoundPath(defaultLocale))
   }
   if (!segment) return NextResponse.next()

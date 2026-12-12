@@ -23,7 +23,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
     if [ -f /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca; fi; \
     pnpm install --frozen-lockfile
 
-# 2. Build: .next/standalone + dist/migrate.mjs.
+# 2. Build: .next/standalone + dist/migrate-prod.mjs, dist/seed-prod.mjs (payload CLI’siz skriptlar).
 FROM base AS build
 RUN corepack enable
 COPY --from=deps /app/node_modules ./node_modules
@@ -33,16 +33,17 @@ ARG NEXT_PUBLIC_SITE_URL=https://pulsnotes.uz
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} PULS_STANDALONE=1 PULS_BUILD_WITHOUT_DB=1
 # Build vaqtidagi soxta qiymatlar: baza ulanmaydi, sir image’ga tushmaydi.
 RUN DATABASE_URL=postgres://build:build@127.0.0.1:1/build PAYLOAD_SECRET=build-only \
-    pnpm build && pnpm build:migrate
+    pnpm build && pnpm build:scripts
 
-# 3. Runtime: faqat standalone server, statik fayllar va migratsiya skripti. root emas.
+# 3. Runtime: faqat standalone server, statik fayllar, migratsiya va seed skriptlari. root emas.
 FROM base AS run
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup -S -g 1001 puls && adduser -S -u 1001 -G puls puls
 COPY --from=build --chown=puls:puls /app/.next/standalone ./
 COPY --from=build --chown=puls:puls /app/.next/static ./.next/static
 COPY --from=build --chown=puls:puls /app/public ./public
-COPY --from=build --chown=puls:puls /app/dist/migrate.mjs ./migrate.mjs
+COPY --from=build --chown=puls:puls /app/dist/migrate-prod.mjs ./migrate.mjs
+COPY --from=build --chown=puls:puls /app/dist/seed-prod.mjs ./seed.mjs
 COPY --chown=puls:puls scripts/docker-entrypoint.sh ./docker-entrypoint.sh
 # media/ — mahalliy media fayllari (volume); .next/cache — ISR keshi.
 RUN mkdir -p media .next/cache && chown puls:puls media .next/cache && chmod +x docker-entrypoint.sh

@@ -91,5 +91,13 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/xx/)" = 404
           test "$(docker exec puls id -u)" != 0
+      - name: Seed (image ichidagi seed.mjs) va bo‘lim sahifalari
+        run: |
+          docker exec puls node seed.mjs
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/banklar/)" = 200
+          test "$(curl -s -o /dev/null -w '%{http_code}' 'http://localhost:3000/uz/banklar/?page=999')" = 404
+          # 404 — sayt qobig‘i bilan haqiqiy sahifa (bo‘sh __next_error__ emas).
+          curl -s http://localhost:3000/xx/ | grep -q 'v5-pagehead'
+          curl -s 'http://localhost:3000/uz/banklar/?page=999' | grep -q 'v5-pagehead'
       - if: always()
         run: docker logs puls || true
