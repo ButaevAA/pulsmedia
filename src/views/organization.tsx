@@ -13,9 +13,11 @@ import { isLiveIn, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary, type ArticleDictionary } from '@/lib/dict-article'
 import { getHomeDictionary } from '@/lib/dict-home'
 import { getOrgDictionary } from '@/lib/dict-org'
+import { productTypeLabel } from '@/lib/dict-product'
 import { formatDate, publishedStamp } from '@/lib/format'
 import { locales, type Locale } from '@/lib/i18n'
 import { collectionGraph, ENTITY_ORIGIN } from '@/lib/jsonld'
+import { getProviderProducts } from '@/lib/products-data'
 import { articleHref, href } from '@/lib/routes'
 import { getSiteSettings, hreflangs, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Article, Organization, Topic } from '@/payload-types'
@@ -93,7 +95,7 @@ function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]
 }
 
 /** V26 rowLink(title, desc, url, tag). Havola bo‘lmasa sarlavha oddiy matn. */
-function RowLink({ title, desc, url, tag, external = false }: { title: string; desc?: string | null; url?: string | null; tag?: string | null; external?: boolean }) {
+export function RowLink({ title, desc, url, tag, external = false }: { title: string; desc?: string | null; url?: string | null; tag?: string | null; external?: boolean }) {
   return (
     <article className="v6-result">
       {tag ? <span className="v5-genre">{tag}</span> : null}
@@ -116,7 +118,7 @@ function RowLink({ title, desc, url, tag, external = false }: { title: string; d
 }
 
 /** V26 newsrow(a) + p24Metadata. */
-function NewsRow({ article: a, locale, t }: { article: Article; locale: Locale; t: ArticleDictionary }) {
+export function NewsRow({ article: a, locale, t }: { article: Article; locale: Locale; t: ArticleDictionary }) {
   const path = pathOf(a, locale)
   const id = String(a.id)
   return (
@@ -170,16 +172,24 @@ export async function View({ locale, slug }: SlugViewProps) {
   const h = getHomeDictionary(locale)
   const items = await getOrganizationArticles(locale, o.id)
   const topics = (o.topics ?? []).map((x) => rel<Topic>(x)).filter((x): x is Topic => !!x?.name && !!x.slug)
-  const products = (o.products ?? []).filter((p) => p.name)
+  // Mahsulotlar: “Moliyaviy mahsulotlar” kolleksiyasidan (V26 productLink → mahsulot sahifasi);
+  // tashkilotda kolleksiyada nashr qilingan mahsulot bo‘lmasa — eski Organizations.products[].
+  const collectionProducts = await getProviderProducts(locale, o.id)
   const datasets = (o.datasets ?? []).filter((x) => x.name)
   const documents = (o.documents ?? []).filter((x) => x.title)
   const profileNodes = lexicalChildren(o.profile)
 
-  const productRows = products.map((p) => {
-    const article = rel<Article>(p.article)
-    const url = article?.slug && isLiveIn(article, locale) ? pathOf(article, locale) : p.url || null
-    return <RowLink key={p.id} title={p.name} desc={p.description} url={url} tag={p.category} external={!article && !!p.url} />
-  })
+  const productRows = collectionProducts.length
+    ? collectionProducts
+        .filter((p) => p.name)
+        .map((p) => <RowLink key={`fp-${p.id}`} title={p.name} desc={p.description} url={href(locale, 'product', p.slug)} tag={p.categoryLabel || productTypeLabel(locale, p.productType)} />)
+    : (o.products ?? [])
+        .filter((p) => p.name)
+        .map((p) => {
+          const article = rel<Article>(p.article)
+          const url = article?.slug && isLiveIn(article, locale) ? pathOf(article, locale) : p.url || null
+          return <RowLink key={p.id} title={p.name} desc={p.description} url={url} tag={p.category} external={!article && !!p.url} />
+        })
   const datasetRows = datasets.map((x) => (
     <RowLink
       key={x.id}

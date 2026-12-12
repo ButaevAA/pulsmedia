@@ -33,6 +33,7 @@ export interface Config {
     users: User;
     'audit-log': AuditLog;
     'seo-geo-audits': SeoGeoAudit;
+    'financial-products': FinancialProduct;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -54,6 +55,7 @@ export interface Config {
     users: UsersSelect<false> | UsersSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'seo-geo-audits': SeoGeoAuditsSelect<false> | SeoGeoAuditsSelect<true>;
+    'financial-products': FinancialProductsSelect<false> | FinancialProductsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -473,6 +475,9 @@ export interface Organization {
    */
   profileUpdatedAt?: string | null;
   topics?: (number | Topic)[] | null;
+  /**
+   * eski — Moliyaviy mahsulotlar kolleksiyasiga ko‘chirildi. Yangi mahsulotni “Bilimlar bazasi → Moliyaviy mahsulotlar”da kiriting; bu ro‘yxat faqat tashkilotning kolleksiyada nashr qilingan mahsuloti bo‘lmasa ko‘rinadi.
+   */
   products?:
     | {
         name: string;
@@ -917,6 +922,73 @@ export interface SeoGeoAudit {
   createdAt: string;
 }
 /**
+ * Bank va fintex mahsulotlari: shartlar tarixi, amal qilish sanasi va manbasi bilan. Noma’lum qiymat bo‘sh qoldiriladi (0 yozilmaydi).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "financial-products".
+ */
+export interface FinancialProduct {
+  id: number;
+  name: string;
+  /**
+   * ASCII, barcha tillarda bir xil: /uz/mahsulot/<slug>/
+   */
+  slug: string;
+  provider: number | Organization;
+  productType:
+    'deposit' | 'loan' | 'mortgage' | 'card' | 'account' | 'transfer' | 'payment' | 'bnpl' | 'islamic' | 'other';
+  /**
+   * Sahifada “Turi” qatorida va tashkilot sahifasida yorliq sifatida. Masalan: “Hisob va to‘lovlar”. Bo‘sh bo‘lsa mahsulot turi nomi.
+   */
+  categoryLabel?: string | null;
+  description?: string | null;
+  currency?: ('UZS' | 'USD' | 'EUR' | 'RUB' | 'GBP' | 'CNY' | 'KZT')[] | null;
+  eligibility?: string | null;
+  officialUrl?: string | null;
+  article?: (number | null) | Article;
+  /**
+   * Sahifadagi “Mahsulot tahlillari” bloki (faqat shu tilda nashr qilinganlari).
+   */
+  relatedArticles?: (number | Article)[] | null;
+  topics?: (number | Topic)[] | null;
+  /**
+   * Shart o‘zgarsa eski qator o‘chirilmaydi: unga “Amal qilish tugashi” sanasi qo‘yiladi va yangi qator qo‘shiladi. Joriy — boshlanish sanasi bugungacha, tugash sanasi yo‘q yoki hali kelmagan (tugash kuni ham kiradi).
+   */
+  terms?:
+    | {
+        /**
+         * Masalan: “Yillik stavka”.
+         */
+        label: string;
+        /**
+         * Noma’lum bo‘lsa bo‘sh.
+         */
+        value?: number | null;
+        /**
+         * Masalan: %, so‘m / oy, oy.
+         */
+        unit?: string | null;
+        currency?: ('UZS' | 'USD' | 'EUR' | 'RUB' | 'GBP' | 'CNY' | 'KZT') | null;
+        /**
+         * Raqam bo‘lmagan shart yoki izoh.
+         */
+        valueText?: string | null;
+        effectiveFrom: string;
+        effectiveTo?: string | null;
+        verifiedAt?: string | null;
+        sourceRef?: (number | null) | Source;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Tashkilot “Mahsulotlar” ro‘yxatidagi asl qator (org ID:qator ID). Takroriy ko‘chirishdan himoya.
+   */
+  legacyRef?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1083,6 +1155,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'seo-geo-audits';
         value: number | SeoGeoAudit;
+      } | null)
+    | ({
+        relationTo: 'financial-products';
+        value: number | FinancialProduct;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1627,6 +1703,42 @@ export interface SeoGeoAuditsSelect<T extends boolean = true> {
   user?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "financial-products_select".
+ */
+export interface FinancialProductsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  provider?: T;
+  productType?: T;
+  categoryLabel?: T;
+  description?: T;
+  currency?: T;
+  eligibility?: T;
+  officialUrl?: T;
+  article?: T;
+  relatedArticles?: T;
+  topics?: T;
+  terms?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        unit?: T;
+        currency?: T;
+        valueText?: T;
+        effectiveFrom?: T;
+        effectiveTo?: T;
+        verifiedAt?: T;
+        sourceRef?: T;
+        id?: T;
+      };
+  legacyRef?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

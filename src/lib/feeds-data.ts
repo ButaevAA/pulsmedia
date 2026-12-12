@@ -172,6 +172,15 @@ export async function pagesSitemap(locale: Locale): Promise<SitemapUrl[]> {
     add(Object.fromEntries(locales.map((l) => [l, names[l] ? href(l, 'organization', o.slug) : undefined])) as L<string>, o.profileUpdatedAt)
   }
 
+  // Moliyaviy mahsulotlar: faqat nashr qilinganlari, nomi kiritilgan tillarda (product.tsx bilan bir xil qoida).
+  const products = (
+    await payload.find({ collection: 'financial-products', locale: 'all', depth: 0, pagination: false, sort: 'id', where: { _status: { equals: 'published' } }, select: { slug: true, name: true, updatedAt: true } })
+  ).docs
+  for (const x of products) {
+    const names = loc<string>(x.name)
+    add(Object.fromEntries(locales.map((l) => [l, names[l] ? href(l, 'product', x.slug) : undefined])) as L<string>, x.updatedAt)
+  }
+
   // Puls Data va to‘plamlar.
   // To‘plam faqat nomi va birligi kiritilgan tillarda mavjud (getDatasets), hreflang ham faqat o‘sha tillarga.
   const dsByLocale = Object.fromEntries(await Promise.all(locales.map(async (l) => [l, await getDatasets(l)] as const))) as Record<Locale, Awaited<ReturnType<typeof getDatasets>>>

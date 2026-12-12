@@ -42,7 +42,7 @@ type V26Data = {
   companies: Record<string, { name: string; desc?: string; articles: string[] }>
   curated: Record<string, Array<[string, string]>>
   entities: Record<string, { name: string; type: string; description: string; topics: string[]; aliases?: string[]; isReal?: boolean; productIds: string[]; documentIds: string[]; datasetIds: string[] }>
-  products: Record<string, { name: string; type: string; desc: string; articleIds?: string[] }>
+  products: Record<string, { name: string; entity: string; type: string; desc: string; date: string; topics: string[]; conditions: [string, string][]; docId?: string; articleIds?: string[] }>
   documents: Record<string, { title: string; date: string; status: string }>
   datasets: Record<
     string,
@@ -264,6 +264,37 @@ for (const [key, id] of Object.entries(entityOrgs)) {
         .map((x) => ({ title: x.title, date: `${x.date}T12:00:00+05:00`, status: x.status })),
     } as never,
   })
+}
+
+// Moliyaviy mahsulotlar (V26 D.products → #/product/:id): slug — V26 ID, shartlar V26 conditions matni bilan
+// (raqam taxmin qilinmaydi: value bo‘sh, matn valueText’da), amal qilish sanasi — V26 p.date.
+// Migratsiya (kb_products) eski massivdan avval ko‘chirgan yozuv bo‘lsa (shu provayder, shu nom), o‘sha yangilanadi.
+const PRODUCT_TYPE: Record<string, string> = { 'business-account': 'account', nasiya: 'bnpl', 'merchant-pay': 'payment' }
+let productCount = 0
+for (const [key, x] of Object.entries(data.products)) {
+  const provider = entityOrgs[x.entity]
+  if (!provider) continue
+  const doc = {
+    slug: key,
+    name: x.name,
+    provider,
+    productType: PRODUCT_TYPE[key] ?? 'other',
+    categoryLabel: x.type,
+    description: x.desc,
+    article: x.articleIds?.map((aid) => ids[aid]).find(Boolean) ?? null,
+    relatedArticles: (x.articleIds ?? []).map((aid) => ids[aid]).filter(Boolean),
+    topics: x.topics.map((t) => topics[t]).filter(Boolean),
+    terms: x.conditions.map(([label, valueText]) => ({ label, value: null, valueText, effectiveFrom: `${x.date}T12:00:00+05:00` })),
+    _status: 'published',
+  }
+  const found =
+    (await one(payload.find({ collection: 'financial-products', where: { slug: { equals: key } }, limit: 1, depth: 0, draft: true }))) ??
+    (await one(payload.find({ collection: 'financial-products', locale: 'uz', where: { and: [{ provider: { equals: provider } }, { name: { equals: x.name } }] }, limit: 1, depth: 0, draft: true })))
+  // Mavjud shart qatorlari ID’lari saqlanadi (lokal matnlar yo‘qolmasin).
+  if (found) doc.terms.forEach((row, i) => Object.assign(row, found.terms?.[i]?.id ? { id: found.terms[i]!.id } : {}))
+  if (found) await payload.update({ collection: 'financial-products', id: found.id, locale: 'uz', data: doc as never })
+  else await payload.create({ collection: 'financial-products', locale: 'uz', data: doc as never })
+  productCount++
 }
 
 // Mavzu dossyesi (V26 p18Hub → p18Pool): arxiv qaydlari (archive-*) mavzu sahifasida ko‘rinmaydi.
@@ -506,5 +537,5 @@ await seedGlobal('premium-page', {
   }),
 })
 
-console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset.`)
+console.log(`V26 namunalari: ${Object.keys(ids).length} material, ${editions} dayjest, ${Object.keys(topics).length} mavzu, ${Object.keys(media).length} muqova, ${Object.keys(data.datasets).length} dataset, ${productCount} mahsulot.`)
 process.exit(0)

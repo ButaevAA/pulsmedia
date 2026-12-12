@@ -15,6 +15,7 @@ import * as migration_20261210_193122_seo_title_templates from './20261210_19312
 import * as migration_20261212_095742_sources_facts from './20261212_095742_sources_facts';
 import * as migration_20261212_100403_seo_geo_gate from './20261212_100403_seo_geo_gate';
 import * as migration_20261212_122823_merge_snapshot from './20261212_122823_merge_snapshot';
+import * as migration_20261212_125740_kb_products from './20261212_125740_kb_products';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261212_122823_merge_snapshot.up,
     down: migration_20261212_122823_merge_snapshot.down,
-    name: '20261212_122823_merge_snapshot'
+    name: '20261212_122823_merge_snapshot',
+  },
+  {
+    up: migration_20261212_125740_kb_products.up,
+    down: migration_20261212_125740_kb_products.down,
+    name: '20261212_125740_kb_products'
   },
 ];

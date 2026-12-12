@@ -338,6 +338,92 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
   return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, founder, locale }), ...persons)
 }
 
+// ——— Moliyaviy mahsulot (PLAN.md 12.3 PR 9) ———
+
+/** Tashkilotning barqaror @id’si (organization.tsx dagi orgJsonLdId bilan bir xil format). */
+export const organizationEntityId = (slug: string) => `${ENTITY_ORIGIN}/#organization-${slug}`
+export const productEntityId = (slug: string) => `${ENTITY_ORIGIN}/#product-${slug}`
+
+/** Mahsulot turi → schema.org turi. */
+export function productSchemaType(productType: string | null | undefined): 'BankAccount' | 'LoanOrCredit' | 'FinancialProduct' {
+  if (productType === 'deposit' || productType === 'account') return 'BankAccount'
+  if (productType === 'loan' || productType === 'mortgage' || productType === 'bnpl') return 'LoanOrCredit'
+  return 'FinancialProduct'
+}
+
+export type ProductTermLd = { label: string; value: number | null; unit?: string | null; currency?: string | null; effectiveFrom?: string | null; effectiveTo?: string | null }
+
+export type ProductJsonLdInput = {
+  locale: Locale
+  path: string
+  slug: string
+  name: string
+  description?: string | null
+  productType?: string | null
+  category?: string | null
+  officialUrl?: string | null
+  currency?: string[] | null
+  provider: { slug: string; name: string; type?: string | null; website?: string | null }
+  /** Faqat joriy shartlar. Raqamli qiymati bo‘lmaganlari offers’ga kirmaydi (soxta qiymat yo‘q). */
+  terms: ProductTermLd[]
+  crumbs: Crumb[]
+}
+
+/**
+ * Mahsulot sahifasi: ItemPage + BreadcrumbList + FinancialProduct/BankAccount/LoanOrCredit (+ havola qilingan tashkilot).
+ * offers: faqat raqamli qiymati kiritilgan joriy shartlar (UnitPriceSpecification, amal qilish sanalari bilan).
+ */
+export function productGraph(input: ProductJsonLdInput): Graph {
+  const url = abs(input.path)
+  const id = productEntityId(input.slug)
+  const providerId = organizationEntityId(input.provider.slug)
+  const specs = input.terms
+    .filter((t) => typeof t.value === 'number' && Number.isFinite(t.value))
+    .map((t) => ({
+      '@type': 'UnitPriceSpecification',
+      name: t.label,
+      price: t.value,
+      ...(t.currency ? { priceCurrency: t.currency } : {}),
+      ...(t.unit ? { unitText: t.unit } : {}),
+      ...(isoDate(t.effectiveFrom) ? { validFrom: isoDate(t.effectiveFrom) } : {}),
+      ...(isoDate(t.effectiveTo) ? { validThrough: isoDate(t.effectiveTo) } : {}),
+    }))
+  const type = productSchemaType(input.productType)
+  const currency = uniq(input.currency ?? [])
+  return graph(
+    {
+      '@type': 'ItemPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: input.name,
+      ...(input.description ? { description: input.description } : {}),
+      inLanguage: input.locale,
+      isPartOf: ref(WEBSITE_ID),
+      about: ref(id),
+      breadcrumb: ref(`${url}#breadcrumb`),
+    },
+    breadcrumbNode(url, input.crumbs),
+    {
+      '@type': type,
+      '@id': id,
+      name: input.name,
+      url,
+      ...(input.description ? { description: input.description } : {}),
+      ...(input.category ? { category: input.category } : {}),
+      ...(input.officialUrl ? { sameAs: [input.officialUrl] } : {}),
+      ...(type === 'LoanOrCredit' && currency.length === 1 ? { currency: currency[0] } : {}),
+      provider: ref(providerId),
+      ...(specs.length ? { offers: { '@type': 'Offer', url, offeredBy: ref(providerId), priceSpecification: specs } } : {}),
+    },
+    {
+      '@type': input.provider.type === 'bank' ? 'BankOrCreditUnion' : input.provider.type === 'regulator' ? 'GovernmentOrganization' : 'Organization',
+      '@id': providerId,
+      name: input.provider.name,
+      ...(input.provider.website ? { url: input.provider.website } : {}),
+    },
+  )
+}
+
 // ——— hreflang ———
 
 /**

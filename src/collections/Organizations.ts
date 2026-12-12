@@ -38,6 +38,10 @@ export const Organizations: CollectionConfig = {
       type: 'array',
       label: 'Mahsulotlar',
       labels: { singular: 'Mahsulot', plural: 'Mahsulotlar' },
+      admin: {
+        description:
+          'eski — Moliyaviy mahsulotlar kolleksiyasiga ko‘chirildi. Yangi mahsulotni “Bilimlar bazasi → Moliyaviy mahsulotlar”da kiriting; bu ro‘yxat faqat tashkilotning kolleksiyada nashr qilingan mahsuloti bo‘lmasa ko‘rinadi.',
+      },
       fields: [
         { name: 'name', type: 'text', required: true, localized: true, label: 'Nomi' },
         { name: 'category', type: 'text', localized: true, label: 'Turi', admin: { description: 'Masalan: “Hisob va to‘lovlar”.' } },
