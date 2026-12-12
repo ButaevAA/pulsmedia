@@ -16,6 +16,7 @@
 | [docs/PLAN.md](docs/PLAN.md) | Qurish rejasi: inventarizatsiya, sayt xaritasi, komponentlar, stack, kontent modeli, CMS, bosqichlar |
 | [docs/Puls_Claude_Master_Prompt_V1.md](docs/Puls_Claude_Master_Prompt_V1.md) | Asosiy topshiriq |
 | [docs/Puls_SEO_GEO_Founder_Addon_V1.md](docs/Puls_SEO_GEO_Founder_Addon_V1.md) | SEO/GEO va asoschi profili bo‘yicha qo‘shimcha topshiriq |
+| [docs/Puls_Claude_GEO_AI_Knowledge_Layer_Addendum_V1.md](docs/Puls_Claude_GEO_AI_Knowledge_Layer_Addendum_V1.md) | GEO va AI Knowledge Layer: Knowledge Base, datasetlar, crawler access, GEO Analytics, Markdown, Public API, Knowledge Hub (reja: PLAN.md 12-bo‘lim) |
 | [docs/design/Puls_V26.html](docs/design/Puls_V26.html) | Tasdiqlangan dizayn (brauzerda oching) |
 | [docs/design/puls-logo.jpg](docs/design/puls-logo.jpg) | puls. logotipi |
 

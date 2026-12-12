@@ -9,21 +9,29 @@ import { getEdition, getLatestEdition } from '@/lib/digests'
 import { formatDate } from '@/lib/format'
 import type { Locale } from '@/lib/i18n'
 import { digestHref, digestKindForSegment, type DigestKind } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 import type { Digest } from '@/payload-types'
 
 import type { SlugViewProps } from './types'
 
-function editionMeta(locale: Locale, kind: DigestKind, date: string, edition: Digest | null): Metadata {
+/**
+ * Nashr sahifasi: sarlavha sana bilan (har nashr o‘z sarlavhasi; takror title bo‘lmasin), hreflang — nashr qilingan tillar.
+ * `latest` — /{til}/dayjest/{tur}/ (doimiy manzil, V26 kabi sarlavha “Tongi Puls”).
+ */
+function editionMeta(locale: Locale, kind: DigestKind, date: string, edition: Digest | null, latest = false): Promise<Metadata> {
   const t = getDigestDictionary(locale)
-  const title = `${t.kinds[kind]} · ${formatDate(new Date(`${date}T12:00:00+05:00`), locale)}`
+  const title = latest ? t.kinds[kind] : `${t.kinds[kind]} · ${formatDate(new Date(`${date}T12:00:00+05:00`), locale)}`
   const first = edition?.items?.[0]?.title
-  return {
+  const live = edition ? (edition.liveLocales ?? []) : null
+  return pageMetadata({
+    locale,
+    path: latest ? digestHref(locale, kind) : digestHref(locale, kind, date),
     title,
     description: first ? `${t.editionDesc} ${first}` : t.editionDesc,
-    alternates: { canonical: digestHref(locale, kind, date) },
+    languages: hreflangs((l) => (latest ? digestHref(l, kind) : digestHref(l, kind, date)), latest ? null : live),
     // Nashr bo‘lmagan sana sahifasi indekslanmaydi (bo‘sh holat).
-    robots: edition ? undefined : { index: false },
-  }
+    noindex: !edition,
+  })
 }
 
 /** /{til}/dayjest/{tur}/ — shu turdagi eng so‘nggi nashr (V26 #/digest/morning). */
@@ -31,8 +39,7 @@ export async function metadata(locale: Locale, slug: string): Promise<Metadata |
   const kind = digestKindForSegment(locale, slug)
   if (!kind) return null
   const edition = await getLatestEdition(locale, kind)
-  if (!edition) return { title: getDigestDictionary(locale).kinds[kind], alternates: { canonical: digestHref(locale, kind) }, robots: { index: false } }
-  return editionMeta(locale, kind, edition.date, edition)
+  return editionMeta(locale, kind, edition?.date ?? '', edition, true)
 }
 
 export async function View({ locale, slug }: SlugViewProps) {

@@ -9,6 +9,9 @@ import * as migration_20261210_102107_topic_dossier from './20261210_102107_topi
 import * as migration_20261210_142909_data_datasets from './20261210_142909_data_datasets';
 import * as migration_20261210_142941_digest_digests from './20261210_142941_digest_digests';
 import * as migration_20261210_143014_org_pages_profile from './20261210_143014_org_pages_profile';
+import * as migration_20261210_192516_feeds_site_settings from './20261210_192516_feeds_site_settings';
+import * as migration_20261210_193031_cms_workflow from './20261210_193031_cms_workflow';
+import * as migration_20261210_193122_seo_title_templates from './20261210_193122_seo_title_templates';
 
 export const migrations = [
   {
@@ -64,6 +67,21 @@ export const migrations = [
   {
     up: migration_20261210_143014_org_pages_profile.up,
     down: migration_20261210_143014_org_pages_profile.down,
-    name: '20261210_143014_org_pages_profile'
+    name: '20261210_143014_org_pages_profile',
+  },
+  {
+    up: migration_20261210_192516_feeds_site_settings.up,
+    down: migration_20261210_192516_feeds_site_settings.down,
+    name: '20261210_192516_feeds_site_settings',
+  },
+  {
+    up: migration_20261210_193031_cms_workflow.up,
+    down: migration_20261210_193031_cms_workflow.down,
+    name: '20261210_193031_cms_workflow',
+  },
+  {
+    up: migration_20261210_193122_seo_title_templates.up,
+    down: migration_20261210_193122_seo_title_templates.down,
+    name: '20261210_193122_seo_title_templates'
   },
 ];

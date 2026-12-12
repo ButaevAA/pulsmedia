@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Articles } from './collections/Articles'
+import { AuditLog } from './collections/AuditLog'
 import { Authors } from './collections/Authors'
 import { Datasets } from './collections/Datasets'
 import { Digests } from './collections/Digests'
@@ -21,10 +22,14 @@ import { AboutPage } from './globals/AboutPage'
 import { Homepage } from './globals/Homepage'
 import { PremiumPage } from './globals/PremiumPage'
 import { SiteSettings } from './globals/SiteSettings'
+import { patchSchedulePublish } from './lib/schedule-publish'
+
+const jobsEditorOnly = ({ req }: { req: { user?: unknown } }) => ['admin', 'editor'].includes((req.user as { role?: string } | null)?.role ?? '')
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+// patchSchedulePublish: rejalashtirilgan nashr ham rol/tasdiq/tayyorlik hook’laridan o‘tadi, rad etilsa audit’ga yoziladi.
 export default buildConfig({
   serverURL: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   admin: {
@@ -37,6 +42,11 @@ export default buildConfig({
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
+    // Sana tanlagichlari va “Nashrni rejalashtirish” oynasi tahririyat vaqtida (UTC+5).
+    timezones: {
+      supportedTimezones: [{ label: 'Samarqand / Toshkent (UTC+5)', value: 'Asia/Samarkand' }],
+      defaultTimezone: 'Asia/Samarkand',
+    },
     livePreview: {
       breakpoints: [
         { name: 'mobile', label: 'Mobil', width: 390, height: 844 },
@@ -47,12 +57,14 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users],
+  collections: [Articles, Digests, Authors, Topics, Organizations, Datasets, Sections, Media, Redirects, Users, AuditLog],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
     autoRun: [{ cron: '* * * * *', queue: 'default' }],
     shouldAutoRun: () => process.env.PAYLOAD_DISABLE_JOBS !== '1',
+    // Vazifalarni qo‘lda ishga tushirish / navbatga qo‘yish / bekor qilish (REST) — faqat muharrir va admin.
+    access: { run: jobsEditorOnly, queue: jobsEditorOnly, cancel: jobsEditorOnly },
   },
   editor: lexicalEditor(),
   localization: {
@@ -74,4 +86,4 @@ export default buildConfig({
     push: false,
   }),
   sharp,
-})
+}).then(patchSchedulePublish)

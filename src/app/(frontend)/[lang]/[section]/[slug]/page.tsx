@@ -5,9 +5,13 @@ import { LivePreviewRefresh } from '@/components/site/LivePreviewRefresh'
 import { NotFoundPage } from '@/components/site/NotFoundPage'
 
 import { ArticleView } from '@/components/article/ArticleView'
-import { getArticle, sectionOf } from '@/lib/articles'
-import { defaultLocale, isLocale, type Locale } from '@/lib/i18n'
-import { articleHref, keyForSegment, sectionKeyForSegment } from '@/lib/routes'
+import { authorsOf, coverOf, getArticle, payloadClient, sectionOf, topicsOf } from '@/lib/articles'
+import { getDictionary } from '@/lib/dictionaries'
+import { defaultLocale, isLocale, locales, type Locale } from '@/lib/i18n'
+import { SITE } from '@/lib/jsonld'
+import { articleHref, href, keyForSegment, sectionKeyForSegment } from '@/lib/routes'
+import { hreflangs, notFoundMetadata, pageMetadata } from '@/lib/seo'
+import type { Article, Media } from '@/payload-types'
 import * as authorView from '@/views/author'
 import * as currencyView from '@/views/currency'
 import * as datasetView from '@/views/dataset'
@@ -46,19 +50,48 @@ async function load(params: Params) {
   return article ? { article, locale: lang as Locale } : null
 }
 
+/** Har tildagi slug (hreflang uchun): faqat liveLocales dagi tillar ishlatiladi. */
+async function slugsOf(a: Article, draft: boolean): Promise<Partial<Record<Locale, string>>> {
+  const payload = await payloadClient()
+  const all = await payload.findByID({ collection: 'articles', id: a.id, locale: 'all', depth: 0, draft }).catch(() => null)
+  const slug = (all?.slug ?? {}) as unknown as Partial<Record<Locale, string>>
+  return typeof slug === 'object' && slug ? slug : {}
+}
+
+const notFoundTitle = (lang: string) => getDictionary(isLocale(lang) ? lang : defaultLocale).notFound
+
 export async function generateMetadata(props: { params: Params }): Promise<Metadata> {
   const v = await viewFor(props.params)
-  if (v) return (await v.view.metadata(v.locale, v.slug)) ?? {}
+  if (v) return (await v.view.metadata(v.locale, v.slug)) ?? notFoundMetadata(notFoundTitle(v.locale))
   const data = await load(props.params)
-  if (!data) return {}
+  if (!data) return notFoundMetadata(notFoundTitle((await props.params).lang))
   const { article: a, locale } = data
-  const path = articleHref(locale, sectionOf(a)?.key, a.slug)
-  return {
-    title: a.seoTitle || a.title || undefined,
-    description: a.seoDescription || a.lead || undefined,
-    alternates: { canonical: path },
-    robots: a.robots?.noindex ? { index: false } : undefined,
-  }
+  const section = sectionOf(a)
+  const { isEnabled: draft } = await draftMode()
+  const slugs = await slugsOf(a, draft)
+  const live = (a.liveLocales ?? []).filter((l) => (locales as readonly string[]).includes(l))
+  const published = a.publishedAt || a.firstPublishedAt
+  const byline = authorsOf(a).slice(0, 1)
+  return pageMetadata({
+    locale,
+    path: articleHref(locale, section?.key, a.slug),
+    title: a.seoTitle || a.title,
+    description: a.seoDescription || a.lead,
+    ogTitle: a.ogTitle,
+    ogDescription: a.ogDescription,
+    languages: hreflangs((l) => (l === locale ? articleHref(l, section?.key, a.slug) : slugs[l] ? articleHref(l, section?.key, slugs[l]) : null), live),
+    image: (a.ogImage && typeof a.ogImage === 'object' ? (a.ogImage as Media) : null) ?? coverOf(a),
+    type: 'article',
+    article: {
+      publishedTime: published,
+      modifiedTime: a.contentUpdatedAt || published,
+      section: section?.name,
+      authors: byline.map((x) => SITE + href(locale, 'authors', x.slug)),
+      tags: topicsOf(a).map((x) => x.name).filter(Boolean),
+    },
+    noindex: !!a.robots?.noindex,
+    nosnippet: !!a.robots?.nosnippet,
+  })
 }
 
 export default async function ArticlePage(props: { params: Params; searchParams: Search }) {

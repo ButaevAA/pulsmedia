@@ -7,6 +7,7 @@ import { SaveButton } from '@/components/article/SaveButton'
 import { CardShare } from '@/components/article/ShareBar'
 import { CardMeta, SITE, StoryCard, cardShareLabels, saveLabels } from '@/components/cards/StoryCard'
 import { FollowButton } from '@/components/home/FollowButton'
+import { JsonLd } from '@/components/site/JsonLd'
 import { OrgTabs, type OrgTab } from '@/components/org/OrgTabs'
 import { isLiveIn, payloadClient, sectionOf } from '@/lib/articles'
 import { formatLabels, getArticleDictionary, type ArticleDictionary } from '@/lib/dict-article'
@@ -14,7 +15,9 @@ import { getHomeDictionary } from '@/lib/dict-home'
 import { getOrgDictionary } from '@/lib/dict-org'
 import { formatDate, publishedStamp } from '@/lib/format'
 import { locales, type Locale } from '@/lib/i18n'
+import { collectionGraph, ENTITY_ORIGIN } from '@/lib/jsonld'
 import { articleHref, href } from '@/lib/routes'
+import { getSiteSettings, hreflangs, pageMetadata, templateTitle } from '@/lib/seo'
 import type { Article, Organization, Topic } from '@/payload-types'
 
 import type { SlugViewProps } from './types'
@@ -59,28 +62,24 @@ const pathOf = (a: Article, locale: Locale) => articleHref(locale, sectionOf(a)?
 const day = (value: string | null | undefined, locale: Locale) => (value ? formatDate(new Date(value), locale) : '')
 
 /** Barqaror JSON-LD @id (tilga bog‘liq emas), nashr va asoschi ID’lari uslubida. */
-const orgJsonLdId = (o: Organization) => `${SITE}/#organization-${o.slug}`
+const orgJsonLdId = (o: Organization) => `${ENTITY_ORIGIN}/#organization-${o.slug}`
 
 const SCHEMA_TYPE: Record<string, string> = { bank: 'BankOrCreditUnion', regulator: 'GovernmentOrganization' }
 
 function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]) {
-  const url = SITE + href(locale, 'organization', o.slug)
   const aliases = (o.aliases ?? []).map((x) => x.value).filter((v) => v && v !== o.name && v !== o.slug)
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'CollectionPage',
-        '@id': `${url}#webpage`,
-        url,
-        name: o.name,
-        inLanguage: locale,
-        isPartOf: { '@id': `${SITE}/#website` },
-        about: { '@id': orgJsonLdId(o) },
-        ...(articles.length
-          ? { mainEntity: { '@type': 'ItemList', itemListElement: articles.slice(0, 10).map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + pathOf(a, locale), name: a.title })) } }
-          : {}),
-      },
+  return collectionGraph({
+    locale,
+    path: href(locale, 'organization', o.slug),
+    name: o.name,
+    description: o.description || undefined,
+    crumbs: [
+      { name: getArticleDictionary(locale).home, path: href(locale) },
+      { name: o.name, path: href(locale, 'organization', o.slug) },
+    ],
+    about: orgJsonLdId(o),
+    items: articles.map((a) => ({ url: pathOf(a, locale), name: a.title })),
+    extra: [
       {
         '@type': SCHEMA_TYPE[o.type] ?? 'Organization',
         '@id': orgJsonLdId(o),
@@ -90,7 +89,7 @@ function organizationJsonLd(o: Organization, locale: Locale, articles: Article[]
         ...(o.website ? { url: o.website, sameAs: [o.website] } : {}),
       },
     ],
-  }
+  })
 }
 
 /** V26 rowLink(title, desc, url, tag). Havola bo‘lmasa sarlavha oddiy matn. */
@@ -149,16 +148,17 @@ export async function metadata(locale: Locale, slug: string): Promise<Metadata |
   const all = await payload.findByID({ collection: 'organizations', id: o.id, locale: 'all', depth: 0 })
   const names = (all.name ?? {}) as unknown as Partial<Record<Locale, string>>
   const ready = locales.filter((l) => names[l])
-  return {
-    title: o.seoTitle || d.seoTitle(o.name),
-    description: o.seoDescription || o.description || undefined,
-    alternates: {
-      canonical: path,
-      languages: Object.fromEntries([...ready.map((l) => [l, href(l, 'organization', o.slug)]), ...(ready.includes('uz') ? [['x-default', href('uz', 'organization', o.slug)]] : [])]),
-    },
-    robots: names[locale] ? undefined : { index: false },
-    openGraph: { type: 'website', url: path, title: o.name },
-  }
+  const settings = await getSiteSettings(locale)
+  return pageMetadata({
+    locale,
+    path,
+    // PLAN.md 11: tashkilot sahifasi sarlavhasi shablondan (“Kapitalbank yangiliklari | puls.”).
+    title: o.seoTitle || (settings?.organizationTitleTemplate ? templateTitle(settings.organizationTitleTemplate, o.name) : d.seoTitle(o.name)),
+    description: o.seoDescription || o.description,
+    languages: hreflangs((l) => href(l, 'organization', o.slug), ready),
+    ogTitle: o.name,
+    noindex: !names[locale],
+  })
 }
 
 /** Tashkilot sahifasi (V26 #/bank/:id, yakuniy bank() + p-yamoqlari). */
@@ -316,10 +316,10 @@ export async function View({ locale, slug }: SlugViewProps) {
   ]
   const tabs = candidates.filter((x): x is OrgTab => !!x)
 
-  const ld = JSON.stringify(organizationJsonLd(o, locale, items)).replace(/</g, '\\u003c')
+  const ld = organizationJsonLd(o, locale, items)
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
+      <JsonLd data={ld} />
       <div className="v5-pagehead">
         <div>
           <div className="v5-kicker">{d.kicker}</div>

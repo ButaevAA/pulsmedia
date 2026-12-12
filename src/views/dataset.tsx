@@ -5,6 +5,7 @@ import { getDataDictionary } from '@/lib/dict-data'
 import { getDataset, getDatasets, selectData } from '@/lib/datasets'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { SlugViewProps } from './types'
 
@@ -13,11 +14,13 @@ export async function metadata(locale: Locale, slug: string): Promise<Metadata |
   const ds = await getDataset(locale, slug)
   if (!ds) return null
   const d = getDataDictionary(locale)
-  return {
+  return pageMetadata({
+    locale,
+    path: href(locale, 'data', ds.slug),
     title: ds.seoTitle || `${ds.name} · ${d.title}`,
     description: ds.seoDescription || ds.description || d.metaDesc,
-    alternates: { canonical: href(locale, 'data', ds.slug) },
-  }
+    languages: hreflangs((l) => href(l, 'data', ds.slug)),
+  })
 }
 
 export async function View({ locale, slug }: SlugViewProps) {

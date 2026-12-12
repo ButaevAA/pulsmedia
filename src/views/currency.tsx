@@ -10,8 +10,9 @@ import { getCbuNextRates, getCbuRates, type CbuRate } from '@/lib/cbu'
 import { getArticleDictionary } from '@/lib/dict-article'
 import { getCurrencyDictionary } from '@/lib/dict-currency'
 import { formatDate, formatNumber, formatSigned } from '@/lib/format'
-import { locales, type Locale } from '@/lib/i18n'
+import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { SlugViewProps } from './types'
 
@@ -24,14 +25,8 @@ export async function metadata(locale: Locale, slug: string): Promise<Metadata |
   if (!isCode(slug)) return null
   const c = getCurrencyDictionary(locale)
   const code = slug.toUpperCase()
-  return {
-    title: `${c.title}: ${code}`,
-    description: c.metaDesc(code),
-    alternates: {
-      canonical: href(locale, 'currency', slug),
-      languages: Object.fromEntries([...locales.map((l) => [l, href(l, 'currency', slug)]), ['x-default', href('uz', 'currency', slug)]]),
-    },
-  }
+  // V26 setMeta('Valyuta kurslari', …): sarlavha “Valyuta kurslari | puls.”; valyuta kodi tavsifda.
+  return pageMetadata({ locale, path: href(locale, 'currency', slug), title: c.title, description: c.metaDesc(code), languages: hreflangs((l) => href(l, 'currency', slug)) })
 }
 
 function Delta({ value, locale }: { value: number; locale: Locale }) {

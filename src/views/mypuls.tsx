@@ -9,13 +9,14 @@ import { getHomeDictionary } from '@/lib/dict-home'
 import { getReaderDictionary } from '@/lib/dict-reader'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
 /** Mening Puls’im (V26 #/mypuls). Shaxsiy ma’lumot faqat shu brauzerda (localStorage), shuning uchun noindex. */
 export async function metadata(locale: Locale): Promise<Metadata | null> {
   const t = getReaderDictionary(locale)
-  return { title: t.mypulsTitle, description: t.mypulsDesc, alternates: { canonical: href(locale, 'mypuls') }, robots: { index: false, follow: true } }
+  return pageMetadata({ locale, path: href(locale, 'mypuls'), title: t.mypulsTitle, description: t.mypulsDesc, languages: hreflangs((l) => href(l, 'mypuls')), noindex: true })
 }
 
 /** V26 “Kuzatuvlar” tabi: barcha mavzu, tashkilot va mualliflar kuzatish tugmasi bilan. */

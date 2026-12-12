@@ -5,6 +5,7 @@ import { getDataDictionary } from '@/lib/dict-data'
 import { getDatasets, selectData, type DataQuery } from '@/lib/datasets'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
@@ -21,11 +22,7 @@ export function parseDataQuery(sp: ViewProps['searchParams']): DataQuery & { dat
 /** Puls Data (V26 #/data): birinchi to‘plam yoki ?dataset= bo‘yicha tanlov. */
 export async function metadata(locale: Locale): Promise<Metadata | null> {
   const d = getDataDictionary(locale)
-  return {
-    title: d.title,
-    description: d.metaDesc,
-    alternates: { canonical: href(locale, 'data') },
-  }
+  return pageMetadata({ locale, path: href(locale, 'data'), title: d.title, description: d.metaDesc, languages: hreflangs((l) => href(l, 'data')) })
 }
 
 export async function View({ locale, searchParams }: ViewProps) {

@@ -1,7 +1,26 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+
+import { writeAudit } from '../lib/audit'
 
 export const roles = ['admin', 'editor', 'author'] as const
 export type Role = (typeof roles)[number]
+
+const ROLE_LABEL: Record<string, string> = { admin: 'Admin', editor: 'Muharrir', author: 'Muallif' }
+
+/** Rol o‘zgarishi audit jurnaliga yoziladi (kim, kimning, qaysi roldan qaysiga). */
+export const userRoleAudit: CollectionAfterChangeHook = async ({ doc, previousDoc, operation, req }) => {
+  if (operation !== 'update' || !previousDoc || previousDoc.role === doc.role) return doc
+  const from = ROLE_LABEL[previousDoc.role] ?? previousDoc.role
+  const to = ROLE_LABEL[doc.role] ?? doc.role
+  await writeAudit({ req }, {
+    action: 'role_change',
+    summary: `Rol o‘zgardi: ${doc.email} — ${from} → ${to}`,
+    user: (req.user as { id?: number } | null)?.id ?? null,
+    targetUser: doc.id,
+    details: { from: previousDoc.role, to: doc.role },
+  })
+  return doc
+}
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -9,6 +28,7 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
     group: 'Tizim',
   },
+  hooks: { afterChange: [userRoleAudit] },
   auth: {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,

@@ -7,6 +7,7 @@ import { getArticleDictionary } from '@/lib/dict-article'
 import { getDataDictionary } from '@/lib/dict-data'
 import { LICENSE_NAME, LICENSE_URL, csvFilename, csvHref, getDatasetArticles, type DataSelection, type DataSet } from '@/lib/datasets'
 import { formatDate } from '@/lib/format'
+import { ORG_ID, WEBSITE_ID } from '@/lib/jsonld'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
 
@@ -33,8 +34,9 @@ function datasetJsonLd(ds: DataSet, locale: Locale, sampleNote: string) {
     inLanguage: locale,
     license: LICENSE_URL,
     isAccessibleForFree: true,
-    creator: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'puls.', url: SITE },
-    publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'puls.' },
+    creator: { '@type': 'NewsMediaOrganization', '@id': ORG_ID, name: 'puls.', url: `${SITE}/` },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': WEBSITE_ID },
     dateModified: ds.updatedAt?.slice(0, 10),
     ...(ds.years.length ? { temporalCoverage: `${ds.years[0]}/${ds.years.at(-1)}` } : {}),
     variableMeasured: ds.series.map((s) => ({ '@type': 'PropertyValue', name: `${ds.name} — ${s.name}`, unitText: ds.unit })),

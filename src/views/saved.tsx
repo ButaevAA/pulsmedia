@@ -4,13 +4,14 @@ import { SavedList } from '@/components/reader/SavedList'
 import { getReaderDictionary } from '@/lib/dict-reader'
 import type { Locale } from '@/lib/i18n'
 import { href } from '@/lib/routes'
+import { hreflangs, pageMetadata } from '@/lib/seo'
 
 import type { ViewProps } from './types'
 
 /** Saqlanganlar (V26 #/saved). Ro‘yxat faqat shu brauzerda (localStorage), shuning uchun noindex. */
 export async function metadata(locale: Locale): Promise<Metadata | null> {
   const t = getReaderDictionary(locale)
-  return { title: t.savedTitle, description: t.savedDesc, alternates: { canonical: href(locale, 'saved') }, robots: { index: false, follow: true } }
+  return pageMetadata({ locale, path: href(locale, 'saved'), title: t.savedTitle, description: t.savedDesc, languages: hreflangs((l) => href(l, 'saved')), noindex: true })
 }
 
 export async function View({ locale }: ViewProps) {

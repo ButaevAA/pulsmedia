@@ -32,15 +32,25 @@ export const SiteSettings: GlobalConfig = {
           fields: [
             { name: 'homeTitle', type: 'text', localized: true },
             { name: 'homeDescription', type: 'textarea', localized: true },
-            { name: 'sectionTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
-            { name: 'topicTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
-            { name: 'organizationTitleTemplate', type: 'text', localized: true, defaultValue: '{name} yangiliklari — puls.' },
-            { name: 'authorTitleTemplate', type: 'text', localized: true, defaultValue: '{name} — puls.' },
+            { name: 'sectionTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
+            { name: 'topicTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
+            { name: 'organizationTitleTemplate', type: 'text', localized: true, defaultValue: '{name} yangiliklari | puls.' },
+            { name: 'authorTitleTemplate', type: 'text', localized: true, defaultValue: '{name} | puls.' },
           ],
         },
         {
           label: 'Botlar va indekslar',
           fields: [
+            {
+              name: 'indexingEnabled',
+              type: 'checkbox',
+              defaultValue: false,
+              label: 'Saytni qidiruv tizimlariga ochish (indekslash yoqilgan)',
+              admin: {
+                description:
+                  'O‘chiq bo‘lsa robots.txt hamma botlarga “Disallow: /” beradi va IndexNow xabar yubormaydi (test/staging sayt tasodifan indekslanmasligi uchun). Faqat asosiy domendagi ishchi saytda yoqing.',
+              },
+            },
             {
               name: 'crawlers',
               type: 'group',
