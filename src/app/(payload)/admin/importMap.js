@@ -24,6 +24,9 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { ReadinessField as ReadinessField_89ae2ce8fdfaf9a94a028cfa6863ea4c } from '../../../components/admin/ReadinessField'
 import { Icon as Icon_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
+import { QaNavLink as QaNavLink_d16bb821ed21c23789f7c0f19b683b63 } from '../../../components/admin/qa/QaNavLink'
+import { QaDashboardCard as QaDashboardCard_7abd67e78c82830efcf14b4c84320595 } from '../../../components/admin/qa/QaDashboardCard'
+import { QaView as QaView_8251078981fdba0e22ba49a0370fa580 } from '../../../components/admin/qa/QaView'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
@@ -54,5 +57,8 @@ export const importMap = {
   "/components/admin/ReadinessField#ReadinessField": ReadinessField_89ae2ce8fdfaf9a94a028cfa6863ea4c,
   "/components/admin/Brand#Icon": Icon_81fda60f3e3709e861f40982a767707d,
   "/components/admin/Brand#Logo": Logo_81fda60f3e3709e861f40982a767707d,
+  "/components/admin/qa/QaNavLink#QaNavLink": QaNavLink_d16bb821ed21c23789f7c0f19b683b63,
+  "/components/admin/qa/QaDashboardCard#QaDashboardCard": QaDashboardCard_7abd67e78c82830efcf14b4c84320595,
+  "/components/admin/qa/QaView#QaView": QaView_8251078981fdba0e22ba49a0370fa580,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
