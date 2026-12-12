@@ -9,6 +9,8 @@ export const isLoggedIn: Access = ({ req }) => !!req.user
 export const editorFieldOnly: FieldAccess = ({ req }) => ['admin', 'editor'].includes(role(req.user) ?? '')
 /** Faqat server hook’lari yozadigan maydon (masalan, “Nashrga tasdiqlagan”). */
 export const hookOnlyField: FieldAccess = () => false
+/** Faqat tizimga kirganlar o‘qiydigan maydon (ichki QA: public API’da ko‘rinmaydi). */
+export const loggedInField: FieldAccess = ({ req }) => !!req.user
 
 /** Ochiq o‘qish: faqat nashr qilinganlar; tizimga kirganlar draftlarni ham ko‘radi. */
 export const publishedOrLoggedIn: Access = ({ req }) => (req.user ? true : { _status: { equals: 'published' } })

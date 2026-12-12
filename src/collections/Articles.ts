@@ -1,11 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, publishedOrLoggedIn } from '../access'
-import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, publishExceptionGuard } from '../hooks/articles'
+import { articleCreate, articleUpdate, editorFieldOnly, hookOnlyField, loggedInField, publishedOrLoggedIn } from '../access'
+import { articleAfterChange, articleAuditAfterChange, articleBeforeChange, articleBeforeValidate, articlePath, editorialReviewGuard, publishExceptionGuard } from '../hooks/articles'
 import { articleSourceRefsBeforeChange } from '../hooks/sources'
 import { indexNowAfterChange, indexNowAfterDelete, indexNowBeforeChange, indexNowBeforeDelete } from '../hooks/indexnow'
 import { previewLocale, previewURL } from '../lib/preview'
 import { contentFormats } from '../lib/content'
+import { REVIEW_NOTE_MIN, reviewScoreValid, SCORE_MIN } from '../lib/quality-gate'
 import { EXCEPTION_REASON_MIN } from '../lib/workflow'
 
 /**
@@ -267,11 +268,43 @@ export const Articles: CollectionConfig = {
               name: 'readiness',
               type: 'json',
               label: 'Oxirgi tekshiruv natijasi',
+              // Ichki QA (ballar, sabablar): faqat admin panel; public API’da ko‘rinmaydi.
+              access: { read: loggedInField },
               admin: {
                 readOnly: true,
-                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.',
+                description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak, har til uchun SEO va GEO bali.',
                 components: { Field: '/components/admin/ReadinessField#ReadinessField' },
               },
+            },
+            {
+              name: 'editorialReview',
+              type: 'group',
+              label: 'Tahrirchi bahosi (SEO/GEO)',
+              localized: true,
+              // Avtomatik ball readiness ichida, tahrirchi bahosi shu yerda — alohida saqlanadi (addendum 4.4).
+              access: { read: loggedInField, create: editorFieldOnly, update: editorFieldOnly },
+              hooks: { beforeValidate: [editorialReviewGuard] },
+              admin: {
+                description: `Faqat muharrir yoki admin; har til uchun alohida (tepadagi til almashtirgich). Avtomatik ball ${SCORE_MIN} dan past bo‘lsa, ${SCORE_MIN}+ baho va izoh (kamida ${REVIEW_NOTE_MIN} belgi) nashrga ruxsat beradi — “override” sifatida jurnalga yoziladi. Critical blocker’larni bekor qilmaydi.`,
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'seoScore', type: 'number', label: 'SEO bahosi (0–10)', min: 0, max: 10, validate: reviewScoreValid, admin: { step: 0.5, width: '50%' } },
+                    { name: 'geoScore', type: 'number', label: 'GEO bahosi (0–10)', min: 0, max: 10, validate: reviewScoreValid, admin: { step: 0.5, width: '50%' } },
+                  ],
+                },
+                { name: 'notes', type: 'textarea', label: 'Izoh (nima tekshirildi, nega shu baho)' },
+                { name: 'majorIssue', type: 'checkbox', label: 'Jiddiy faktik xato aniqlangan (nashrni to‘xtatadi)' },
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'reviewedBy', type: 'relationship', relationTo: 'users', label: 'Baholagan', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, width: '50%' } },
+                    { name: 'reviewedAt', type: 'date', label: 'Baholangan vaqt', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, width: '50%', date: { pickerAppearance: 'dayAndTime' } } },
+                  ],
+                },
+              ],
             },
           ],
         },
