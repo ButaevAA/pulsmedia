@@ -3,6 +3,10 @@
 Bu hujjat saytni (Next.js 16 + Payload 3 CMS + PostgreSQL) bitta Ubuntu VPS’da Docker orqali
 ishga tushirish, yangilash, zaxiralash va orqaga qaytarish tartibini tushuntiradi.
 
+> **pulsnotes.uz hozirgi serveri umumiy** (80/443 ni Traefik egallagan, boshqa loyihalar ham bor).
+> U yerda `docker-compose.prod.yml` (Caddy) **ishlatilmaydi** — 10-bo‘limdagi
+> `docker-compose.traefik.yml` tartibiga amal qiling. 1–9-bo‘limlar alohida bo‘sh VPS uchun.
+
 Qisqacha arxitektura (`docker-compose.prod.yml`):
 
 | Xizmat  | Image                | Vazifasi |
@@ -224,6 +228,87 @@ navbati) vazifalarni bajaradi. Alohida worker yoki tashqi cron kerak emas.
 - **Indekslash:** CMS → Sayt sozlamalari → “Indekslash yoqilgan” standart o‘chiq (robots.txt `Disallow: /`). Domen ishga tushgach egasi yoqadi.
 - **`NEXT_PUBLIC_SITE_URL`** production’da `https://pulsnotes.uz` bo‘lishi shart (canonical, sitemap, admin cookie tekshiruvi).
 - **CI’dan avtomatik deploy** yo‘q: deploy qo‘lda (4-bo‘lim). CI faqat image’ni yig‘ib, sinab ko‘radi.
+
+## 10. Umumiy server: Traefik ortida (`docker-compose.traefik.yml`)
+
+pulsnotes.uz serveri (`77.83.192.142`, foydalanuvchi `vm-user`, sudo) boshqa loyihalar bilan umumiy:
+
+- 80/443 ni faqat **Traefik** (`/opt/traefik`, v3) egallaydi; har loyiha uning ortida Docker labels
+  bilan ulanadi, `ports:` ochilmaydi. Tashqi tarmoq: `proxy`. Sertifikat: certresolver `le`
+  (Let’s Encrypt, HTTP challenge). Entrypoint: `websecure`. Umumiy middleware’lar `@file` orqali.
+- `/opt/puls` va `puls_*` volume’lar — **boshqa, eski loyiha** (Puls Ecosystem). Ularga tegmang.
+  Shu sababli bu sayt `/opt/pulsmedia` da, compose loyiha nomi `pulsmedia`
+  (volume’lar: `pulsmedia_pgdata`, `pulsmedia_media`). `docker-compose.prod.yml` dagi `name: puls`
+  bu serverda eski bazaga ulanib qolardi — uni bu yerda ishga tushirmang.
+- RAM kam (3,8 GB, boshqa loyihalar bilan umumiy): `app` 1 GB, `db` 512 MB bilan cheklangan.
+  Next.js build’i serverda qilinmaydi — image boshqa mashinada yig‘ilib, ssh orqali keltiriladi.
+- Xavfsizlik sarlavhalarini ilova o‘zi beradi (`next.config.mjs`). Serverdagi umumiy
+  `secure-headers@file` `X-Frame-Options: DENY` qo‘yadi va CMS live preview’ni buzadi —
+  shuning uchun ulanmagan. `www` → apex 301 — `pulsmedia-www` middleware (va zaxira sifatida `src/proxy.ts`).
+
+### 10.1. Birinchi o‘rnatish (serverda)
+
+```sh
+sudo mkdir -p /opt/pulsmedia && sudo chown vm-user: /opt/pulsmedia
+docker network inspect proxy >/dev/null   # Traefik tarmog‘i bor bo‘lishi kerak
+```
+
+Kod (repo yopiq, serverda GitHub kaliti saqlanmaydi) — repo nusxasi bor mashinadan:
+
+```sh
+git fetch origin main
+SHA=$(git rev-parse --short origin/main)
+git archive --format=tar origin/main | ssh vm-user@77.83.192.142 'tar -x -C /opt/pulsmedia'
+ssh vm-user@77.83.192.142 "echo $SHA > /opt/pulsmedia/REVISION"
+```
+
+`.env` (serverda, qiymatlarni o‘sha yerda yarating, hech qayerga chiqarmang):
+
+```sh
+cd /opt/pulsmedia && cp .env.example .env && chmod 600 .env
+sed -i "s|^PAYLOAD_SECRET=.*|PAYLOAD_SECRET=$(openssl rand -hex 32)|" .env
+sed -i "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(openssl rand -hex 24)|" .env
+sed -i "s|^NEXT_PUBLIC_SITE_URL=.*|NEXT_PUBLIC_SITE_URL=https://pulsnotes.uz|" .env
+# SITE_DOMAIN=pulsnotes.uz (standart). ACME_EMAIL bu variantda ishlatilmaydi (sertifikat — Traefik’da).
+```
+
+### 10.2. Image’ni yig‘ish va keltirish
+
+Server arxitekturasini tekshiring (`ssh … uname -m`: `x86_64` → `linux/amd64`). Docker bor
+mashinada (Apple Silicon’da emulyatsiya bilan 15–30 daqiqa):
+
+```sh
+SHA=$(git rev-parse --short origin/main)
+git archive --format=tar origin/main | (rm -rf /tmp/pulsmedia-build && mkdir /tmp/pulsmedia-build && tar -x -C /tmp/pulsmedia-build)
+docker buildx build --platform linux/amd64 \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://pulsnotes.uz --build-arg GIT_SHA=$SHA \
+  -t pulsmedia-app:$SHA --load /tmp/pulsmedia-build
+docker save pulsmedia-app:$SHA | gzip | ssh vm-user@77.83.192.142 'gunzip | docker load'
+```
+
+### 10.3. Ishga tushirish va tekshirish (serverda)
+
+```sh
+cd /opt/pulsmedia
+C="docker compose -f docker-compose.traefik.yml"
+GIT_SHA=$(cat REVISION) $C up -d --no-build
+$C ps                                     # app: healthy
+$C exec app node seed.mjs                 # bo‘limlar, mualliflar, mavzular (idempotent; demo yo‘q)
+curl -s https://pulsnotes.uz/healthz/     # {"ok":true,"db":"up","version":"<sha>"}
+curl -sI https://www.pulsnotes.uz/ | head -3   # 301 → https://pulsnotes.uz/
+```
+
+So‘ng darhol 3-bo‘lim: `/admin/` da birinchi administratorni yarating.
+
+### 10.4. Yangilash, zaxira, orqaga qaytarish
+
+- Yangilash: 10.1 dagi `git archive` (yangi SHA, `REVISION`) + 10.2 + `GIT_SHA=$(cat REVISION) $C up -d --no-build app`.
+  Undan oldin zaxira.
+- Zaxira: `COMPOSE_FILE=docker-compose.traefik.yml ./scripts/backup.sh`. Cron (vm-user):
+  `15 3 * * * cd /opt/pulsmedia && COMPOSE_FILE=docker-compose.traefik.yml ./scripts/backup.sh >> /opt/pulsmedia/backup.log 2>&1`
+- Orqaga qaytarish: eski `pulsmedia-app:<sha>` image serverda qoladi →
+  `GIT_SHA=<eski-sha> $C up -d --no-build app` (migratsiyalar haqida 7-bo‘limga qarang).
+- Hech qachon `down -v` va Traefik/boshqa loyihalar sozlamalarini o‘zgartirmang.
 
 ## Ilova: lokal tekshiruv
 
