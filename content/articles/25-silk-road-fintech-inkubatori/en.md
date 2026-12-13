@@ -13,6 +13,6 @@ keyPoints:
   - "Silk Road Ventures may consider promising teams for investment."
 ---
 
-Teams operating in Uzbekistan with a working early product can apply. The programme covers testing demand, bringing products to market and developing sales. [Primary source](https://cbu.uz/uz/press_center/news/5158872/).
+Teams operating in Uzbekistan with a working early product can apply. [The programme](https://cbu.uz/uz/press_center/news/5158872/) covers testing demand, bringing products to market and developing sales.
 
 Silk Road Ventures may consider promising teams for investment. Its cited $50 million is the fund’s charter capital, not guaranteed funding for participants.

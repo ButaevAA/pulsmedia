@@ -13,6 +13,6 @@ keyPoints:
   - "The presentation outlines areas of development but does not give an availability date for each service intended for farmers."
 ---
 
-The official figure of 1.9 million hectares describes satellite monitoring. It does not measure AI deployment or automated credit decisions across those farms. [Primary source](https://president.uz/oz/lists/view/9921).
+[The official figure](https://president.uz/oz/lists/view/9921) of 1.9 million hectares describes satellite monitoring. It does not measure AI deployment or automated credit decisions across those farms.
 
 The presentation outlines areas of development but does not give an availability date for each service intended for farmers.

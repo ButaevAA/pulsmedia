@@ -13,7 +13,7 @@ keyPoints:
   - "Командная версия minis пока доступна в предварительном режиме."
 ---
 
-Агент предназначен для задач в несколько шагов, тогда как minis помогают выполнять более узкие повторяющиеся задачи. [Официальный источник](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace).
+[Агент](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) предназначен для задач в несколько шагов, тогда как minis помогают выполнять более узкие повторяющиеся задачи.
 
 Для новых клиентов агент поэтапно открывается сначала на тарифах Business Standard и Business Plus. Google Workspace for Education и личные аккаунты Google One в этот этап не входят.
 

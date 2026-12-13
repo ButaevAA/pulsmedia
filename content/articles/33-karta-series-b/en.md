@@ -13,7 +13,7 @@ keyPoints:
   - "It plans to develop the assistant and expand to Europe, the Middle East and Asia-Pacific."
 ---
 
-The fintech offers U.S.-issued cards and an AI assistant through WhatsApp. The company says it distributes its products through more than 130 partners. [Primary source](https://www.conkarta.com/series-b/).
+The fintech offers U.S.-issued cards and an AI assistant through WhatsApp. The company says it distributes its products through [more than 130 partners](https://www.conkarta.com/series-b/).
 
 Norwest led the round, with existing investors Galaxy, Canary and Illuminate also taking part. The company says it has raised more than $80 million in total.
 

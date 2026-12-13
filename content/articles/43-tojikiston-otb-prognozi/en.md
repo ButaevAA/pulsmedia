@@ -13,7 +13,7 @@ keyPoints:
   - "ADB cited domestic demand and construction activity for some of the region’s upward revisions."
 ---
 
-The December estimate is 0.3 percentage points above September’s. The bank left its 2027 forecast at 6.8%. [Primary source](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5).
+[The December estimate](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5) is 0.3 percentage points above September’s. The bank left its 2027 forecast at 6.8%.
 
 The projection appears in the December edition of ADB’s Asian Development Outlook and uses information available as of 20 November.
 

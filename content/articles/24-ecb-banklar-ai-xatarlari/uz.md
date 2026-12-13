@@ -13,6 +13,6 @@ keyPoints:
   - "Reja topshirilishi choralarning to‘liq joriy etilganini bildirmaydi."
 ---
 
-Rejalar kiberxavfsizlik, texnologiyaga sarmoya, xodimlar va IT xatarlarini kamaytirish choralarini qamrab oladi. Regulyator ularni har bir bank bo‘yicha va sektor kesimida o‘rganmoqda. [Asl e’lon](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html).
+Rejalar kiberxavfsizlik, texnologiyaga sarmoya, xodimlar va IT xatarlarini kamaytirish choralarini qamrab oladi. [Regulyator](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html) ularni har bir bank bo‘yicha va sektor kesimida o‘rganmoqda.
 
 Reja topshirilishi choralarning to‘liq joriy etilganini bildirmaydi. Elderson bank xizmatlarini hodisadan keyin tiklash qobiliyati ham muhimligini ta’kidladi.

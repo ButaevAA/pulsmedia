@@ -13,7 +13,7 @@ keyPoints:
   - "Bank mijozlari uchun SI mahsuloti ishga tushgani yoki ommaviy foydalanish sanasi tasdiqlanmagan."
 ---
 
-Bank korporativ vositalardan foydalanish va 2027-yil uchun sun’iy intellekt bo‘yicha yo‘l xaritasini tayyorlashni ko‘zlamoqda. 90 kun sinov rejasiga tegishli. [Asl e’lon](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/).
+Bank korporativ vositalardan foydalanish va 2027-yil uchun sun’iy intellekt bo‘yicha [yo‘l xaritasini](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/) tayyorlashni ko‘zlamoqda. 90 kun sinov rejasiga tegishli.
 
 Bayonotga ko‘ra, MBANK jamoalari ChatGPT Enterprise va Codex’dan foydalanadi, rahbariyat va bo‘lim boshliqlarini qo‘shganda 500 kishi o‘qitiladi.
 

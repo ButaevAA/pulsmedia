@@ -13,7 +13,7 @@ keyPoints:
   - "Affirm expects the bank to supplement its existing arrangements."
 ---
 
-The planned Nevada institution would take deposits and originate loans. Affirm currently funds platform loans with partner banks and capital-market investors. [Primary source](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank).
+[The planned Nevada institution](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank) would take deposits and originate loans. Affirm currently funds platform loans with partner banks and capital-market investors.
 
 The bank would be a Nevada-chartered industrial loan company supervised by the FDIC and the Nevada Financial Institutions Division.
 

@@ -13,6 +13,6 @@ keyPoints:
   - "Birinchi guruhga materiallar ikki oy bepul."
 ---
 
-Astana Hub va Alem.ai Foundation onlayn kursi olti modul va 40 videodarsni o‘z ichiga oladi. Dasturda hujjat tahlili, odatiy ishlarni avtomatlashtirish va SI javoblarini tekshirish o‘rgatiladi. [Asl e’lon](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa).
+Astana Hub va Alem.ai Foundation [onlayn kursi](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa) olti modul va 40 videodarsni o‘z ichiga oladi. Dasturda hujjat tahlili, odatiy ishlarni avtomatlashtirish va SI javoblarini tekshirish o‘rgatiladi.
 
 Birinchi guruhga materiallar ikki oy bepul. Keyingi guruhlar shartlari xabarda ko‘rsatilmagan.

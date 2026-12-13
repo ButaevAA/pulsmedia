@@ -13,6 +13,6 @@ keyPoints:
   - "Nazorat yoki sezilarli ta’sir haqidagi eski istisno ayni shaklda uzaytirilmaydi."
 ---
 
-Reja sanksiya xavfiga oid ayrim ma’lumotlarni, jumladan ba’zi rahbarlar va qayta tashkil etish shartlarini oshkor qilmaslik choralarini qamrab oladi. [Asl e’lon](https://www.cbr.ru/press/pr/?file=639322408251709976BANK_SECTOR.htm).
+[Reja](https://www.cbr.ru/press/pr/?file=639322408251709976BANK_SECTOR.htm) sanksiya xavfiga oid ayrim ma’lumotlarni, jumladan ba’zi rahbarlar va qayta tashkil etish shartlarini oshkor qilmaslik choralarini qamrab oladi.
 
 Nazorat yoki sezilarli ta’sir haqidagi eski istisno ayni shaklda uzaytirilmaydi. Regulyator 1-yanvardan mulkchilik haqida shaxsni aniqlab bo‘lmaydigan jamlanma ma’lumot e’lon qilishni ko‘zlamoqda.

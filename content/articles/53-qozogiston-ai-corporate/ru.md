@@ -13,6 +13,6 @@ keyPoints:
   - "У первого потока два месяца бесплатного доступа к материалам."
 ---
 
-Онлайн-курс Astana Hub и Alem.ai Foundation состоит из 40 видеоуроков в шести модулях. Темы охватывают анализ документов, автоматизацию и проверку результатов ИИ. [Официальный источник](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa).
+[Онлайн-курс](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa) Astana Hub и Alem.ai Foundation состоит из 40 видеоуроков в шести модулях. Темы охватывают анализ документов, автоматизацию и проверку результатов ИИ.
 
 У первого потока два месяца бесплатного доступа к материалам. Условия для следующих групп не уточняются.

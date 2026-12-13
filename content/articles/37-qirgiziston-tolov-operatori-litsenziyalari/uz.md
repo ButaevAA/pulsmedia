@@ -13,7 +13,7 @@ keyPoints:
   - "Ikkalasi ham bekor qilinmagan."
 ---
 
-Birinchi litsenziya to‘lovlarni qabul qilish va o‘tkazishga, ikkinchisi operatsiyalarni qayta ishlash va kliringga tegishli. [Asl e’lon](https://www.nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135484).
+[Birinchi litsenziya](https://www.nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135484) to‘lovlarni qabul qilish va o‘tkazishga, ikkinchisi operatsiyalarni qayta ishlash va kliringga tegishli.
 
 Regulyator to‘xtatish sababi sifatida Qirg‘iziston qonunchiligi va Milliy bank normativ hujjatlari buzilganini ko‘rsatgan, lekin qaysi talablar buzilganini aniqlashtirmagan.
 

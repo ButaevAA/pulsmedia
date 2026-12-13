@@ -13,7 +13,7 @@ keyPoints:
   - "The consultation does not create immediate obligations."
 ---
 
-The proposal concerns services outside the current scope of the Online Safety Act. It addresses which providers should assess and reduce the risk of unlawful content. [Primary source](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties).
+[The proposal](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties) concerns services outside the current scope of the Online Safety Act. It addresses which providers should assess and reduce the risk of unlawful content.
 
 Under the proposal, Ofcom would enforce the duties. The consultation also proposes exemptions, such as customer service bots and internal business tools.
 

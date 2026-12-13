@@ -13,7 +13,7 @@ keyPoints:
   - "The regulator did not revoke the licences."
 ---
 
-One covers accepting and executing payments; the other covers processing and clearing. [Primary source](https://www.nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135484).
+One covers [accepting and executing payments](https://www.nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135484); the other covers processing and clearing.
 
 The regulator cited breaches of Kyrgyz law and National Bank regulations as the reason but did not specify which requirements were breached.
 

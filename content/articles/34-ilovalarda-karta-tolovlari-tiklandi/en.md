@@ -13,6 +13,6 @@ keyPoints:
   - "A failure in a particular app did not amount to a network outage."
 ---
 
-The regulator described it as a local technical problem. It reported that the UZCARD and HUMO networks continued to operate. [Primary source](https://cbu.uz/uz/press_center/releases/5138519/).
+[The regulator](https://cbu.uz/uz/press_center/releases/5138519/) described it as a local technical problem. It reported that the UZCARD and HUMO networks continued to operate.
 
 A failure in a particular app did not amount to a network outage. The central bank did not list the affected apps or say how long the disruption lasted.

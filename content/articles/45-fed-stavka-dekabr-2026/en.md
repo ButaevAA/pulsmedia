@@ -13,7 +13,7 @@ keyPoints:
   - "The range is a target for the federal funds market."
 ---
 
-The committee said inflation remained elevated. [Primary source](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm).
+[The committee](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) said inflation remained elevated.
 
 The decision was unanimous, with 12 votes in favour. The committee said the move would help return inflation to its 2% goal.
 

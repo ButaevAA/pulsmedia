@@ -13,7 +13,7 @@ keyPoints:
   - "Yangi bank mavjud tizimni to‘ldirishi kutilmoqda."
 ---
 
-Nevadada ochilishi rejalangan bank omonat qabul qilishi va kredit berishi ko‘zda tutilgan. Hozir Affirm kreditlarni hamkor banklar va kapital bozori investorlari orqali moliyalashtiradi. [Asl e’lon](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank).
+[Nevadada ochilishi rejalangan bank](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank) omonat qabul qilishi va kredit berishi ko‘zda tutilgan. Hozir Affirm kreditlarni hamkor banklar va kapital bozori investorlari orqali moliyalashtiradi.
 
 Bank Nevada shtatida sanoat kredit kompaniyasi sifatida ro‘yxatdan o‘tadi va FDIC hamda Nevada moliya institutlari bo‘limi nazoratida bo‘ladi.
 

@@ -13,7 +13,7 @@ keyPoints:
   - "36 oydan 37 oyga o‘tilganda e’lon qilingan stavka bir foiz bandga oshadi."
 ---
 
-36 oygacha yillik 19%, 37 oydan boshlab 20% stavka qo‘llanadi. Bank yangi shartlar amal qilayotganini ma’lum qilgan. [Asl e’lon](https://kapitalbank.uz/uz/about/novosti-banka/ot-19-godovyh-kapitalbank-sdelal-kredity-dlya-malogo-biznesa-eshyo-dostupnee).
+36 oygacha yillik 19%, 37 oydan boshlab 20% stavka qo‘llanadi. Bank [yangi shartlar](https://kapitalbank.uz/uz/about/novosti-banka/ot-19-godovyh-kapitalbank-sdelal-kredity-dlya-malogo-biznesa-eshyo-dostupnee) amal qilayotganini ma’lum qilgan.
 
 Bank ma’lumotiga ko‘ra, shartlar yakka tartibdagi tadbirkorlar va kichik korxonalar uchun allaqachon amal qilmoqda va taklif muddatsiz.
 

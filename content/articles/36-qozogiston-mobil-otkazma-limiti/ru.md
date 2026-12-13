@@ -13,6 +13,6 @@ keyPoints:
   - "Например, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) объявил лимит в 1 млн тенге на операцию с 13 декабря."
 ---
 
-Это верхняя граница для системы. В приложении конкретного банка для переводов по номеру телефона может действовать более низкий лимит. [Официальный источник](https://nationalbank.kz/file/download/141788#page=1).
+Это [верхняя граница](https://nationalbank.kz/file/download/141788#page=1) для системы. В приложении конкретного банка для переводов по номеру телефона может действовать более низкий лимит.
 
 Например, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) объявил лимит в 1 млн тенге на операцию с 13 декабря.

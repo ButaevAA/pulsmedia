@@ -14,7 +14,7 @@ keyPoints:
   - "Hozircha muayyan tizim ishga tushirilgani e’lon qilinmagan."
 ---
 
-Davra suhbatini Qonunchilik palatasining Innovatsion rivojlanish va axborot texnologiyalari qo‘mitasi Parlament tadqiqotlari instituti bilan birga tashkil etdi. Unda deputatlar, Adliya vazirligi va Raqamli texnologiyalar vazirligi huzuridagi Sun’iy intellekt va raqamli iqtisodiyotni rivojlantirish markazi vakillari qatnashdi. [Asl e’lon](https://pri.oliymajlis.uz/en/news/490-the-use-of-artificial-intelligence-technologies-in-law-making.html).
+[Davra suhbatini](https://pri.oliymajlis.uz/en/news/490-the-use-of-artificial-intelligence-technologies-in-law-making.html) Qonunchilik palatasining Innovatsion rivojlanish va axborot texnologiyalari qo‘mitasi Parlament tadqiqotlari instituti bilan birga tashkil etdi. Unda deputatlar, Adliya vazirligi va Raqamli texnologiyalar vazirligi huzuridagi Sun’iy intellekt va raqamli iqtisodiyotni rivojlantirish markazi vakillari qatnashdi.
 
 Ishtirokchilar inson nazorati, ma’lumotlar maxfiyligi va kiberxavfsizlikka alohida e’tibor qaratdi. Muhokama yakunida sun’iy intellektni qonun ijodkorligiga joriy etishning huquqiy va tashkiliy asoslarini mustahkamlash bo‘yicha takliflar tayyorlashga kelishildi.
 

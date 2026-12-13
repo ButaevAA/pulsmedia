@@ -13,6 +13,6 @@ keyPoints:
   - "The requirements are not final."
 ---
 
-The proposal addresses net capital, customer asset protection and recordkeeping. It includes a separate rule for intermediaries that hold customer crypto assets that are not securities. [Primary source](https://www.sec.gov/rules-regulations/2026/12/s7-2026-41).
+[The proposal](https://www.sec.gov/rules-regulations/2026/12/s7-2026-41) addresses net capital, customer asset protection and recordkeeping. It includes a separate rule for intermediaries that hold customer crypto assets that are not securities.
 
 The requirements are not final. The SEC has allowed 60 days for comments after publication in the Federal Register.

@@ -13,6 +13,6 @@ keyPoints:
   - "Singapur menejment universitetidagi ikki haftalik amaliy dastur alohida bo‘lib, 100 ishtirokchiga mo‘ljallangan."
 ---
 
-40 soatlik onlayn kursda 680 ta o‘rin bor; mavzular raqamli bank xizmatlari, to‘lovlar, SI va blokcheynni qamraydi. Arizalar 10-yanvargacha olinadi. [Asl e’lon](https://cbu.uz/uz/press_center/news/5158888/).
+[40 soatlik onlayn kursda](https://cbu.uz/uz/press_center/news/5158888/) 680 ta o‘rin bor; mavzular raqamli bank xizmatlari, to‘lovlar, SI va blokcheynni qamraydi. Arizalar 10-yanvargacha olinadi.
 
 Singapur menejment universitetidagi ikki haftalik amaliy dastur alohida bo‘lib, 100 ishtirokchiga mo‘ljallangan.

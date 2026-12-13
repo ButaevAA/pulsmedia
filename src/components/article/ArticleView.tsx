@@ -99,7 +99,6 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
   const uniqueTags = tags.filter((x, i) => tags.findIndex((y) => y.name === x.name) === i).slice(0, 6)
 
   const body = lexicalChildren(a.body)
-  const firstP = body.findIndex((n) => n.type === 'paragraph')
   const bodyNodes = renderNodes(body)
   const photo = cover ? (alt: string, cls: string) => <Photo media={cover} alt={alt} className={cls} /> : null
   const join = promoText(locale).join
@@ -121,6 +120,8 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
           </div>
           <h1 className="v5-read-title">{a.title}</h1>
           <p className="v5-read-deck">{a.lead}</p>
+          {/* Tahririyat qarori (2026-12-13): sarlavha → lead → rasm, keyin muallif va asosiy fikrlar. */}
+          {photo?.(coverAlt, 'p26-photo-lead')}
           <div className="v5-byline">
             <Link className="v5-avatar" href={authorUrl}>
               {authorName.slice(0, 1)}
@@ -160,18 +161,8 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
             </ul>
           </section>
           <span hidden />
-          {photo?.(coverAlt, 'p26-photo-desktop')}
           <div id="v6-body" className="v5-read-body" data-read-body="">
-            {bodyNodes.map((node, i) =>
-              i === firstP && photo ? (
-                <Fragment key={i}>
-                  {node}
-                  {photo(coverAlt, 'p26-photo-mobile')}
-                </Fragment>
-              ) : (
-                node
-              ),
-            )}
+            {bodyNodes}
           </div>
           <div className="p18-story-footer">
             <TelegramEnd locale={locale} t={t} />

@@ -13,6 +13,6 @@ keyPoints:
   - "Absa barcha yo‘nalishlar e’lon kuni ishga tushganini aytmagan. 155 dan ortiq yo‘nalish hamkorlikning e’lon qilingan qamrovi."
 ---
 
-Hamkorlik mijozlarga ko‘proq yo‘nalishlarda pul yuborish imkonini berishi mumkin. Yo‘nalishlar bo‘yicha tarif va yetib borish muddati bir xil bo‘lishi shart emas. [Asl e’lon](https://www.absa.africa/media-statements/2026/absa-and-terrapay-partner-to-expand-cross-border-payments-for-customers/).
+[Hamkorlik](https://www.absa.africa/media-statements/2026/absa-and-terrapay-partner-to-expand-cross-border-payments-for-customers/) mijozlarga ko‘proq yo‘nalishlarda pul yuborish imkonini berishi mumkin. Yo‘nalishlar bo‘yicha tarif va yetib borish muddati bir xil bo‘lishi shart emas.
 
 Absa barcha yo‘nalishlar e’lon kuni ishga tushganini aytmagan. 155 dan ortiq yo‘nalish hamkorlikning e’lon qilingan qamrovi.

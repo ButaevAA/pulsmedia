@@ -13,7 +13,7 @@ keyPoints:
   - "Jamoaviy «minis» sinov versiyasida."
 ---
 
-Agent bir necha bosqichli topshiriqlarga mo‘ljallangan. «Minis» torroq va takroriy vazifalarga moslashtiriladi. [Asl e’lon](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace).
+[Agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) bir necha bosqichli topshiriqlarga mo‘ljallangan. «Minis» torroq va takroriy vazifalarga moslashtiriladi.
 
 Yangi mijozlar uchun agent avval Business Standard va Business Plus tariflarida bosqichma-bosqich ochiladi. Google Workspace for Education va shaxsiy Google One akkauntlari bu bosqichga kirmagan.
 

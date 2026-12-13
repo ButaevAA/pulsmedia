@@ -13,6 +13,6 @@ keyPoints:
   - "The monthly fall and annual rise reflect different comparisons: the preceding month and the corresponding month a year earlier."
 ---
 
-Core CPI, excluding food and energy, rose 0.2% monthly and 2.9% year on year. Headline CPI had risen 0.4% in October. [Primary source](https://www.bls.gov/news.release/archives/cpi_12102026.htm).
+[Core CPI](https://www.bls.gov/news.release/archives/cpi_12102026.htm), excluding food and energy, rose 0.2% monthly and 2.9% year on year. Headline CPI had risen 0.4% in October.
 
 The monthly fall and annual rise reflect different comparisons: the preceding month and the corresponding month a year earlier.

@@ -13,6 +13,6 @@ keyPoints:
   - "The 13.5% figure is an expected annual average, not an end-year rate or a policy decision."
 ---
 
-That is up 0.7 percentage points from the previous survey. Respondents estimated an average of 14.6% for 2026 and 11% for 2028. [Primary source](https://www.cbr.ru/content/document/file/193892/survey_pdf.pdf#page=5).
+That is up 0.7 percentage points from [the previous survey](https://www.cbr.ru/content/document/file/193892/survey_pdf.pdf#page=5). Respondents estimated an average of 14.6% for 2026 and 11% for 2028.
 
 The 13.5% figure is an expected annual average, not an end-year rate or a policy decision.

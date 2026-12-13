@@ -13,6 +13,6 @@ keyPoints:
   - "13,5% yil davomidagi o‘rtacha kutilma."
 ---
 
-Bu avvalgi so‘rovdagidan 0,7 foiz band yuqori. Ishtirokchilar 2026-yil bo‘yicha o‘rtacha stavkani 14,6%, 2028-yil uchun 11% deb baholagan. [Asl e’lon](https://www.cbr.ru/content/document/file/193892/survey_pdf.pdf#page=5).
+Bu [avvalgi so‘rovdagidan](https://www.cbr.ru/content/document/file/193892/survey_pdf.pdf#page=5) 0,7 foiz band yuqori. Ishtirokchilar 2026-yil bo‘yicha o‘rtacha stavkani 14,6%, 2028-yil uchun 11% deb baholagan.
 
 13,5% yil davomidagi o‘rtacha kutilma. U yil oxiridagi stavka yoki regulyator qabul qilgan qaror emas.

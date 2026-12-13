@@ -13,6 +13,6 @@ keyPoints:
   - "A separate, two-week practical programme at Singapore Management University has capacity for 100 participants."
 ---
 
-The 40-hour online course has 680 places and covers digital banking, payments, AI and blockchain. Applications run through 10 January. [Primary source](https://cbu.uz/uz/press_center/news/5158888/).
+[The 40-hour online course](https://cbu.uz/uz/press_center/news/5158888/) has 680 places and covers digital banking, payments, AI and blockchain. Applications run through 10 January.
 
 A separate, two-week practical programme at Singapore Management University has capacity for 100 participants.

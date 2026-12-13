@@ -13,6 +13,6 @@ keyPoints:
   - "Existing registered firms are automatically classified in the second category and can continue operating under their current arrangements."
 ---
 
-The regime covers company accounts and payments for export and import transactions. The regulator has up to 30 business days to consider applications. [Primary source](https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20966).
+[The regime](https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20966) covers company accounts and payments for export and import transactions. The regulator has up to 30 business days to consider applications.
 
 Existing registered firms are automatically classified in the second category and can continue operating under their current arrangements.

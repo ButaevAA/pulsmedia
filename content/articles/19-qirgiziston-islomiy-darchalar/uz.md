@@ -13,6 +13,6 @@ keyPoints:
   - "Islomiy darcha odatiy bank ichida islomiy moliya xizmatlarini ko‘rsatadigan yo‘nalish."
 ---
 
-Qaror darchalarga qo‘yiladigan talablarni aniqlashtiradi va murobaha qoidalarini Fuqarolik kodeksining 8-iyundagi o‘zgartirishlariga moslashtiradi. Murobahada tovar tannarxi va sotuvchi ustamasi oldindan ma’lum qilinadi. [Asl e’lon](https://nbkr.kg/printver.jsp?item=31&lang=RUS&material=135508).
+[Qaror](https://nbkr.kg/printver.jsp?item=31&lang=RUS&material=135508) darchalarga qo‘yiladigan talablarni aniqlashtiradi va murobaha qoidalarini Fuqarolik kodeksining 8-iyundagi o‘zgartirishlariga moslashtiradi. Murobahada tovar tannarxi va sotuvchi ustamasi oldindan ma’lum qilinadi.
 
 Islomiy darcha odatiy bank ichida islomiy moliya xizmatlarini ko‘rsatadigan yo‘nalish. Qaror uning ish tartibini yangilaydi, alohida bankda yangi mahsulot ishga tushganini anglatmaydi.

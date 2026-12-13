@@ -14,7 +14,7 @@ keyPoints:
   - "No specific system launch has been announced."
 ---
 
-The roundtable was organised by the chamber’s Committee on Innovative Development and Information Technologies together with the Parliamentary Research Institute. Deputies, the Ministry of Justice and the Centre for the Development of Artificial Intelligence and Digital Economy under the Ministry of Digital Technologies took part. [Primary source](https://pri.oliymajlis.uz/en/news/490-the-use-of-artificial-intelligence-technologies-in-law-making.html).
+[The roundtable](https://pri.oliymajlis.uz/en/news/490-the-use-of-artificial-intelligence-technologies-in-law-making.html) was organised by the chamber’s Committee on Innovative Development and Information Technologies together with the Parliamentary Research Institute. Deputies, the Ministry of Justice and the Centre for the Development of Artificial Intelligence and Digital Economy under the Ministry of Digital Technologies took part.
 
 Participants stressed human control over decisions, data privacy and cybersecurity. They agreed to prepare proposals to strengthen the legal and organisational basis for using AI in law-making.
 

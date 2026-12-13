@@ -13,6 +13,6 @@ keyPoints:
   - "If the bank cannot resolve a complaint, the platform offers a route to the banking ombudsman under the applicable process."
 ---
 
-Individuals can submit a complaint about a product or service free of charge and track its review online. [Primary source](https://forte.kz/ru/news/forte-bank-podklyuchilsya-k-czifrovoj-platforme-fin-otinish).
+Individuals can [submit a complaint](https://forte.kz/ru/news/forte-bank-podklyuchilsya-k-czifrovoj-platforme-fin-otinish) about a product or service free of charge and track its review online.
 
 If the bank cannot resolve a complaint, the platform offers a route to the banking ombudsman under the applicable process. Existing bank support channels remain open.

@@ -13,7 +13,7 @@ keyPoints:
   - "The three-month figure compares August–October with May–July and measures a wider period than the October headline."
 ---
 
-Monthly GDP rose 0.2% in September after no growth in August. Services made the largest contribution to the three-month rise. [Primary source](https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026).
+Monthly GDP rose 0.2% in September after no growth in August. [Services](https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026) made the largest contribution to the three-month rise.
 
 In the three months to October, services output grew 0.6% and production 0.9%, while construction fell 0.3%.
 

@@ -13,6 +13,6 @@ keyPoints:
   - "The change concerns how teams reach the services."
 ---
 
-AI Studio provides tools for developing AI applications, while SourceCraft supports software development. AI2B groups the products under one offering. [Primary source](https://yandex.cloud/ru/blog/ai2b-new).
+AI Studio provides tools for developing AI applications, while SourceCraft supports software development. [AI2B](https://yandex.cloud/ru/blog/ai2b-new) groups the products under one offering.
 
 The change concerns how teams reach the services. It does not establish one price or identical availability for every tool.

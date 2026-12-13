@@ -13,6 +13,6 @@ keyPoints:
   - "E’lon karta egasi uchun yangi mahsulot yoki komissiya haqida emas."
 ---
 
-Kompaniya markazni 2028-yil yozida ishga tushirishni rejalagan. Infratuzilma Yevropa Ittifoqi hududida tranzaksiyalarni qayta ishlash quvvatini oshirishga qaratilgan. [Asl e’lon](https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-chooses-france-for-eu-data-centre.html).
+Kompaniya markazni [2028-yil yozida](https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-chooses-france-for-eu-data-centre.html) ishga tushirishni rejalagan. Infratuzilma Yevropa Ittifoqi hududida tranzaksiyalarni qayta ishlash quvvatini oshirishga qaratilgan.
 
 E’lon karta egasi uchun yangi mahsulot yoki komissiya haqida emas. Tanlangan hudud va rejalashtirilgan muddat markaz ishga tushganini anglatmaydi.

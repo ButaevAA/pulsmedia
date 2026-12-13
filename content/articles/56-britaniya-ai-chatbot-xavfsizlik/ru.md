@@ -13,7 +13,7 @@ keyPoints:
   - "Консультация не вводит новые обязанности."
 ---
 
-Предложение касается сервисов, не охваченных действующими правилами Online Safety Act. Речь об оценке и снижении рисков со стороны поставщиков. [Официальный источник](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties).
+[Предложение](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties) касается сервисов, не охваченных действующими правилами Online Safety Act. Речь об оценке и снижении рисков со стороны поставщиков.
 
 По предложению, соблюдение требований будет контролировать Ofcom. В консультации также предложены исключения, например для ботов клиентской поддержки и внутренних инструментов компаний.
 

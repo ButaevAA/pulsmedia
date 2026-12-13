@@ -13,6 +13,6 @@ keyPoints:
   - "The announcement describes access to account data; it does not mention payments through Claude."
 ---
 
-Customers approve access in their banking app and choose what to share. Claude can help them examine spending and subscriptions. [Primary source](https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/).
+Customers [approve access](https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/) in their banking app and choose what to share. Claude can help them examine spending and subscriptions.
 
 The announcement describes access to account data; it does not mention payments through Claude. TrueLayer operates the service, and customers can revoke access.

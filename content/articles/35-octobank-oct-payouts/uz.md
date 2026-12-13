@@ -13,6 +13,6 @@ keyPoints:
   - "Bu jismoniy shaxslar kartadan kartaga pul yuboradigan yangi tarif emas."
 ---
 
-Xizmat qaytarim, bonus yoki kompensatsiyalar uchun mo‘ljallangan. API bank xizmatini biznesning o‘z tizimiga ulash imkonini beradi. [Asl e’lon](https://t.me/Octobank_AJ/6068).
+[Xizmat](https://t.me/Octobank_AJ/6068) qaytarim, bonus yoki kompensatsiyalar uchun mo‘ljallangan. API bank xizmatini biznesning o‘z tizimiga ulash imkonini beradi.
 
 Bu jismoniy shaxslar kartadan kartaga pul yuboradigan yangi tarif emas. Bank e’lonida to‘liq tijoriy shartlar berilmagan.
