@@ -51,5 +51,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Terence Ong / Wikimedia Commons · CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/) · https://commons.wikimedia.org/wiki/File:Singapore_Management_University_8.JPG",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Singapore Management University kampusi.",
+      "ru": "Кампус Singapore Management University.",
+      "en": "The Singapore Management University campus."
+    },
+    "caption": {
+      "uz": "Arxiv surati: dasturda qatnashuvchi Singapore Management University kampusi; dastur tadbiridan emas. Foto: Terence Ong / Wikimedia Commons, CC BY 2.5.",
+      "ru": "Архивное фото: кампус Singapore Management University, участника программы; не с мероприятия программы. Фото: Terence Ong / Wikimedia Commons, CC BY 2.5.",
+      "en": "Archive photo: the campus of Singapore Management University, a programme participant; not from a programme event. Photo: Terence Ong / Wikimedia Commons, CC BY 2.5."
+    }
+  }
 }

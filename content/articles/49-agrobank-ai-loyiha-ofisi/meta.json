@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Kuwanishbek / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Qaraqalpaqsan_Respublikasi_Agro_Bank_imarati.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Qoraqalpog‘istondagi Agrobank binosi.",
+      "ru": "Здание Агробанка в Каракалпакстане.",
+      "en": "An Agrobank building in Karakalpakstan."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Agrobankning Qoraqalpog‘istondagi binosi, 2024-yil; Toshkentdagi taqdimotdan emas. Foto: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: здание Агробанка в Каракалпакстане, 2024 год; не с презентации в Ташкенте. Фото: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: an Agrobank building in Karakalpakstan, 2024; not from the presentation in Tashkent. Photo: Kuwanishbek / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

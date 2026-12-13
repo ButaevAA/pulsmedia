@@ -50,5 +50,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Bestalex / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Aerial_view_of_Tashkent%2C_2026-05-06.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkent shahrining havodan ko‘rinishi.",
+      "ru": "Вид Ташкента с высоты.",
+      "en": "Aerial view of Tashkent."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Toshkentning havodan ko‘rinishi, 2026-yil may; kompaniya yoki litsenziya topshirilishi tasvirlanmagan. Foto: Bestalex / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: Ташкент с высоты, май 2026 года; компания и выдача лицензии не изображены. Фото: Bestalex / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: aerial view of Tashkent, May 2026; the company and the licence award are not shown. Photo: Bestalex / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

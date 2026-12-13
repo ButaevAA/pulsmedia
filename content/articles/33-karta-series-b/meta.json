@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Sharon Hahn Darlin / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · https://commons.wikimedia.org/wiki/File:Brickell%2C_Miami%2C_Florida_June_2021_-_Skyscrapers.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Mayamidagi Brickell mavzesining osmono‘par binolari.",
+      "ru": "Небоскрёбы района Брикелл в Майами.",
+      "en": "Skyscrapers in Miami's Brickell district."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Karta joylashgan Mayamidagi Brickell mavzesi, 2021-yil; kompaniya ofisi emas. Foto: Sharon Hahn Darlin / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Архивное фото: район Брикелл в Майами, где базируется Karta, 2021 год; не офис компании. Фото: Sharon Hahn Darlin / Wikimedia Commons, CC BY 2.0.",
+      "en": "Archive photo: Brickell in Miami, where Karta is based, 2021; not the company's office. Photo: Sharon Hahn Darlin / Wikimedia Commons, CC BY 2.0."
+    }
+  }
 }

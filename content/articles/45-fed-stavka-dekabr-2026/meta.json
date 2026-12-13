@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Britt Leckman / Federal Reserve / Wikimedia Commons · US public domain · https://commons.wikimedia.org/wiki/File:Ec_05_%2826114196145%29.jpg",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Vashingtondagi Federal rezerv binosi.",
+      "ru": "Здание Федеральной резервной системы в Вашингтоне.",
+      "en": "The Federal Reserve building in Washington."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Federal rezervning Vashingtondagi Marriner S. Eccles binosi, 2012-yil. Foto: Britt Leckman / Federal Reserve / Wikimedia Commons, AQSh jamoat mulki.",
+      "ru": "Архивное фото: здание Марринера С. Экклза Федеральной резервной системы в Вашингтоне, 2012 год. Фото: Britt Leckman / Federal Reserve / Wikimedia Commons, общественное достояние США.",
+      "en": "Archive photo: the Federal Reserve's Marriner S. Eccles Building in Washington, 2012. Photo: Britt Leckman / Federal Reserve / Wikimedia Commons, US public domain."
+    }
+  }
 }

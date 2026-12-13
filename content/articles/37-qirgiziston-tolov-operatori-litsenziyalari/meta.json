@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Zisterna / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Central_Bank_of_Kyrgyz.png",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Qirg‘iziston Milliy banki binosi.",
+      "ru": "Здание Национального банка Кыргызстана.",
+      "en": "The National Bank of the Kyrgyz Republic building."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Qirg‘iziston Milliy banki binosi; operator ofisi emas. Foto: Zisterna / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: здание Национального банка Кыргызстана; не офис оператора. Фото: Zisterna / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: the National Bank of the Kyrgyz Republic building; not the operator's office. Photo: Zisterna / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Tom Page / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Finsbury_Square_2026-05-11.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Londondagi Finsbury Square maydoni.",
+      "ru": "Площадь Финсбери-сквер в Лондоне.",
+      "en": "Finsbury Square in London."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Londondagi Finsbury Square, TrueLayer ofisi joylashgan hudud; ofisning o‘zi emas. Foto: Tom Page / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: Финсбери-сквер в Лондоне, район офиса TrueLayer; не сам офис. Фото: Tom Page / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: Finsbury Square in London, the area of TrueLayer's office; not the office itself. Photo: Tom Page / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

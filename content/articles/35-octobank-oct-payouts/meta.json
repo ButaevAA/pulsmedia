@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Hloom Templates / Adam Szuly Photography / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · https://commons.wikimedia.org/wiki/File:Paying_with_a_Credit_Card_%2828886645201%29.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "To‘lov terminaliga bank kartasini kiritayotgan qo‘l.",
+      "ru": "Рука вставляет банковскую карту в платёжный терминал.",
+      "en": "A hand inserting a bank card into a payment terminal."
+    },
+    "caption": {
+      "uz": "Arxiv surati: bank kartasi bilan to‘lov; OCT Payouts xizmati tasvirlanmagan. Foto: Hloom Templates / Adam Szuly Photography / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Архивное фото: оплата банковской картой; сервис OCT Payouts не изображён. Фото: Hloom Templates / Adam Szuly Photography / Wikimedia Commons, CC BY 2.0.",
+      "en": "Archive photo: paying with a bank card; the OCT Payouts service is not shown. Photo: Hloom Templates / Adam Szuly Photography / Wikimedia Commons, CC BY 2.0."
+    }
+  }
 }

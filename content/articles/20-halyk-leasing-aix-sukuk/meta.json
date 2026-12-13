@@ -47,5 +47,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Lauraqqqqq / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Astana_International_Exchange.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Ostonadagi Astana International Exchange binosi.",
+      "ru": "Здание Astana International Exchange в Астане.",
+      "en": "The Astana International Exchange building in Astana."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Astana International Exchange binosi, 2021-yil; sukuk listing marosimidan emas. Foto: Lauraqqqqq / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: здание Astana International Exchange, 2021 год; не с церемонии листинга сукука. Фото: Lauraqqqqq / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: the Astana International Exchange building, 2021; not from the sukuk listing ceremony. Photo: Lauraqqqqq / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

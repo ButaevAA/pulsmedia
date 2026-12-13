@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Daderot / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Vegetables_in_the_supermarket_-_Massachusetts.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Supermarket peshtaxtasidagi sabzavotlar.",
+      "ru": "Овощи на прилавке супермаркета.",
+      "en": "Vegetables on a supermarket shelf."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Massachusets supermarketida sotilayotgan sabzavotlar, 2025-yil. Foto: Daderot / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: овощи в супермаркете в Массачусетсе, 2025 год. Фото: Daderot / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: vegetables on sale in a Massachusetts supermarket, 2025. Photo: Daderot / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

@@ -44,5 +44,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Bogdan Hoyaux / European Commission / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:P059743-268089.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Kontaktsiz to‘lov belgisi tushirilgan terminal ekrani.",
+      "ru": "Экран терминала со значком бесконтактной оплаты.",
+      "en": "A terminal screen showing the contactless payment symbol."
+    },
+    "caption": {
+      "uz": "Arxiv surati: elektron to‘lov mavzusidagi surat; Qozog‘istondagi limit o‘zgarishi tasvirlanmagan. Foto: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: фото на тему электронных платежей; изменение лимита в Казахстане не изображено. Фото: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
+      "en": "Archive photo: a photo on electronic payments; the limit change in Kazakhstan is not shown. Photo: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

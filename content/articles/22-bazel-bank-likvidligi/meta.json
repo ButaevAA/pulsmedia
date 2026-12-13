@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "1904.CC / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:BIS_Tower_and_Meret_Oppenheim_Tower_Basel_02.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Bazeldagi Xalqaro hisob-kitoblar banki minorasi.",
+      "ru": "Башня Банка международных расчётов в Базеле.",
+      "en": "The Bank for International Settlements tower in Basel."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Bazeldagi Xalqaro hisob-kitoblar banki (BIS) minorasi. Foto: 1904.CC / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: башня Банка международных расчётов (BIS) в Базеле. Фото: 1904.CC / Wikimedia Commons, CC BY 4.0.",
+      "en": "Archive photo: the Bank for International Settlements (BIS) tower in Basel. Photo: 1904.CC / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

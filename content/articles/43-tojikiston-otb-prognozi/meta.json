@@ -48,5 +48,21 @@
         "en": "ADB forecasts"
       }
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Ninara / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · https://commons.wikimedia.org/wiki/File:Modern_Center_of_Dushanbe%2C_Tajikistan_%2829935238838%29.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Dushanbe markazidagi Rudakiy bog‘i.",
+      "ru": "Парк Рудаки в центре Душанбе.",
+      "en": "Rudaki Park in central Dushanbe."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Dushanbe markazidagi Rudakiy bog‘i, 2018-yil. Foto: Ninara / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Архивное фото: парк Рудаки в центре Душанбе, 2018 год. Фото: Ninara / Wikimedia Commons, CC BY 2.0.",
+      "en": "Archive photo: Rudaki Park in central Dushanbe, 2018. Photo: Ninara / Wikimedia Commons, CC BY 2.0."
+    }
+  }
 }
