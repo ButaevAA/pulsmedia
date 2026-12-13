@@ -1,0 +1,92 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "oliy-majlis-senati",
+      "type": "government",
+      "website": "https://senat.uz",
+      "name": {
+        "uz": "Oliy Majlis Senati",
+        "ru": "Сенат Олий Мажлиса",
+        "en": "Senate of the Oliy Majlis"
+      },
+      "aliases": [
+        "Senat",
+        "Сенат",
+        "Senate"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "oliy-majlis-senati"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Oliy Majlis Senati",
+      "url": "https://senat.uz/plenary-sessions/post-6602",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Prezidentning PF-11-son farmoni (lex.uz)",
+      "url": "https://lex.uz/uz/acts/-7353734",
+      "kind": "primary",
+      "publishedAt": "2025-01-27",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Ulushdorlar mablag‘i vakolatli banklardagi eskrou hisobvaraqlarida saqlanadi va obyekt topshirilgach quruvchiga o‘tkaziladi",
+        "ru": "Средства дольщиков хранятся на эскроу-счетах уполномоченных банков и переходят застройщику после передачи объекта",
+        "en": "Buyers’ funds stay in escrow accounts at authorised banks and go to the developer after handover"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://senat.uz/plenary-sessions/post-6602",
+      "locator": "4-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "eventDate": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Obyekt foydalanishga ruxsatnomadan keyin 3 oydan kechiktirmay topshirilishi kerak",
+        "ru": "Объект должен быть передан не позднее 3 месяцев после разрешения на эксплуатацию",
+        "en": "The property must be handed over within 3 months of the permit to use it"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://senat.uz/plenary-sessions/post-6602",
+      "locator": "5-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 3,
+      "unit": "oy",
+      "period": "ruxsatnomadan keyin",
+      "eventDate": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Senat qonunni ma’qulladi; kuchga kirish sanasi xabarda berilmagan",
+        "ru": "Сенат одобрил закон; дата вступления в силу в сообщении не указана",
+        "en": "The Senate approved the law; the notice gives no effective date"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://senat.uz/plenary-sessions/post-6602",
+      "locator": "oxirgi xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "eventDate": "2026-12-09"
+    }
+  ]
+}

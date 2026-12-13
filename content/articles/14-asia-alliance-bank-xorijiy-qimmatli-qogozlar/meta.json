@@ -1,0 +1,110 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "asia-alliance-bank",
+      "type": "bank",
+      "website": "https://aab.uz",
+      "name": {
+        "uz": "Asia Alliance Bank",
+        "ru": "Asia Alliance Bank",
+        "en": "Asia Alliance Bank"
+      },
+      "aliases": [
+        "ASIA ALLIANCE BANK",
+        "AAB",
+        "Азия Альянс Банк"
+      ]
+    },
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    },
+    {
+      "slug": "finance-invest-brok",
+      "type": "other",
+      "website": "",
+      "name": {
+        "uz": "Finance Invest Brok",
+        "ru": "Finance Invest Brok",
+        "en": "Finance Invest Brok"
+      },
+      "aliases": [
+        "FINANCE INVEST BROK"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "asia-alliance-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/news/asia-alliance-bank-atbga-kapital-bozori-sohasida-tartibga-solish-qumdoni-maxsus-huquqiy-rejimi-doirasida-xorijiy-qimmatli-qog-ozlar-bilan-bog-liq-hisob-kitoblarni-amalga-oshiruvchi-agent-bank-sifatida-faoliyat-yuritish-huquqi-berildi",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi (Finance Invest Brok)",
+      "url": "https://napp.uz/uz/news/finance-invest-brok-mchj-kapital-bozori-sohasida-tartibga-solish-qumdoni-maxsus-huquqiy-rejimi-doirasida-xorijiy-qimmatli-qog-ozlar-muomalasini-tashkil-etish-tashabbuskori-sifatida-qabul-qilindi",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Nizom, ro‘yxat raqami 3971 (lex.uz)",
+      "url": "https://lex.uz/docs/8583679",
+      "kind": "primary",
+      "publishedAt": "2026-11-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Asia Alliance Bank tartibga solish qumdonida xorijiy qimmatli qog‘ozlar bo‘yicha agent-bank sifatida qabul qilindi",
+        "ru": "Asia Alliance Bank допущен в регуляторную песочницу как банк-агент по расчётам с иностранными ценными бумагами",
+        "en": "Asia Alliance Bank was admitted to the sandbox as a settlement agent bank for foreign securities"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://napp.uz/oz/news/asia-alliance-bank-atbga-kapital-bozori-sohasida-tartibga-solish-qumdoni-maxsus-huquqiy-rejimi-doirasida-xorijiy-qimmatli-qog-ozlar-bilan-bog-liq-hisob-kitoblarni-amalga-oshiruvchi-agent-bank-sifatida-faoliyat-yuritish-huquqi-berildi",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "announcedAt": "2026-12-12"
+    },
+    {
+      "claim": {
+        "uz": "Finance Invest Brok xorijiy qimmatli qog‘ozlar muomalasini tashkil etish tashabbuskori sifatida qabul qilindi",
+        "ru": "Finance Invest Brok допущен как инициатор организации обращения иностранных ценных бумаг",
+        "en": "Finance Invest Brok was admitted as an initiator for organising the circulation of foreign securities"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://napp.uz/uz/news/finance-invest-brok-mchj-kapital-bozori-sohasida-tartibga-solish-qumdoni-maxsus-huquqiy-rejimi-doirasida-xorijiy-qimmatli-qog-ozlar-muomalasini-tashkil-etish-tashabbuskori-sifatida-qabul-qilindi",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "announcedAt": "2026-12-10"
+    }
+  ]
+}

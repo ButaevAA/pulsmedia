@@ -1,0 +1,124 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "raqamli-texnologiyalar-vazirligi",
+      "type": "government",
+      "website": "https://digital.gov.uz",
+      "name": {
+        "uz": "Raqamli texnologiyalar vazirligi",
+        "ru": "Министерство цифровых технологий",
+        "en": "Ministry of Digital Technologies"
+      },
+      "aliases": [
+        "Минцифры"
+      ]
+    },
+    {
+      "slug": "talim-va-ilm-fan-vazirligi",
+      "type": "government",
+      "website": "https://gov.uz/oz/edu",
+      "name": {
+        "uz": "Ta’lim va ilm-fan vazirligi",
+        "ru": "Министерство образования и науки",
+        "en": "Ministry of Education and Science"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "raqamli-texnologiyalar-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Ta’lim va ilm-fan vazirligi",
+      "url": "https://gov.uz/uz/uzedu/news/view/232137",
+      "kind": "primary",
+      "publishedAt": "2026-12-13",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Raqamli texnologiyalar vazirligi",
+      "url": "https://digital.gov.uz/oz/digital/news/view/186470",
+      "kind": "primary",
+      "publishedAt": "2026-07-01",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Ikki tanlovda 85 ta g‘olib aniqlandi",
+        "ru": "В двух конкурсах выбраны 85 победителей",
+        "en": "The two competitions selected 85 winners"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://gov.uz/uz/uzedu/news/view/232137",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 85,
+      "unit": "g‘olib",
+      "period": "2026",
+      "eventDate": "2026-12-13"
+    },
+    {
+      "claim": {
+        "uz": "1 800 dan ortiq ariza kelib tushdi",
+        "ru": "Поступило более 1 800 заявок",
+        "en": "More than 1,800 applications were received"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://gov.uz/uz/uzedu/news/view/232137",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 1800,
+      "unit": "ariza",
+      "period": "2026",
+      "eventDate": "2026-12-13"
+    },
+    {
+      "claim": {
+        "uz": "G‘oliblarning 15 tasi President AI Award tanlovidan",
+        "ru": "15 победителей — из President AI Award",
+        "en": "15 winners came from the President AI Award"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://gov.uz/uz/uzedu/news/view/232137",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 15,
+      "unit": "g‘olib",
+      "period": "2026",
+      "eventDate": "2026-12-13"
+    },
+    {
+      "claim": {
+        "uz": "Umumiy mukofot jamg‘armasi 6 mln dollar",
+        "ru": "Общий призовой фонд — $6 млн",
+        "en": "Combined prize fund: US$6 million"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://gov.uz/uz/uzedu/news/view/232137",
+      "locator": "e’lon matni",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 6,
+      "unit": "mln",
+      "currency": "USD",
+      "period": "2026",
+      "eventDate": "2026-12-13"
+    }
+  ]
+}

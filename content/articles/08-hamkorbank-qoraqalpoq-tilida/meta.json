@@ -1,0 +1,108 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "hamkorbank",
+      "type": "bank",
+      "website": "https://hamkorbank.uz",
+      "name": {
+        "uz": "Hamkorbank",
+        "ru": "Hamkorbank",
+        "en": "Hamkorbank"
+      },
+      "aliases": [
+        "Hamkor bank",
+        "Хамкорбанк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "hamkorbank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Hamkorbank",
+      "url": "https://hamkorbank.uz/uz/press-center/news/business-remote-support-karakalpak-language/",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Hamkorbank (RU)",
+      "url": "https://hamkorbank.uz/press-center/news/business-remote-support-karakalpak-language/",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Qoraqalpog‘istondagi yuridik shaxslar va tadbirkorlar biznesni masofaviy qo‘llab-quvvatlash xizmatidan qoraqalpoq tilida maslahat olishi mumkin",
+        "ru": "Юрлица и предприниматели Каракалпакстана могут получать консультации службы дистанционной поддержки бизнеса на каракалпакском языке",
+        "en": "Legal entities and entrepreneurs in Karakalpakstan can get advice from the remote business support service in Karakalpak"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://hamkorbank.uz/uz/press-center/news/business-remote-support-karakalpak-language/",
+      "locator": "1-xatboshi",
+      "announcedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Qoraqalpoq tilida maslahat dushanba–juma 08:30–17:30",
+        "ru": "Консультации на каракалпакском: понедельник–пятница, 08:30–17:30",
+        "en": "Karakalpak-language support: Monday to Friday, 08:30–17:30"
+      },
+      "claimType": "fact",
+      "unit": "ish vaqti",
+      "period": "dushanba–juma",
+      "sourceUrl": "https://hamkorbank.uz/uz/press-center/news/business-remote-support-karakalpak-language/",
+      "locator": "“Masofaviy xizmat ko‘rsatish vaqti”, qoraqalpoq tilida",
+      "announcedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "O‘zbek tilida: dushanba–juma 08:30–20:00, shanba 09:00–18:00",
+        "ru": "На узбекском: понедельник–пятница 08:30–20:00, суббота 09:00–18:00",
+        "en": "Uzbek-language support: Monday to Friday 08:30–20:00, Saturday 09:00–18:00"
+      },
+      "claimType": "fact",
+      "unit": "ish vaqti",
+      "period": "dushanba–shanba",
+      "sourceUrl": "https://hamkorbank.uz/uz/press-center/news/business-remote-support-karakalpak-language/",
+      "locator": "“Masofaviy xizmat ko‘rsatish vaqti”, o‘zbek tilida",
+      "announcedAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.jpg",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Garnitura taqqan masofaviy xizmat maslahatchisi.",
+      "ru": "Консультант службы дистанционной поддержки в гарнитуре.",
+      "en": "A remote support adviser wearing a headset."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}
