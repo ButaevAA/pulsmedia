@@ -342,6 +342,12 @@ export const Articles: CollectionConfig = {
       ],
     },
     // Yon panel
+    {
+      // Maqola statistikasi (30 kun) — faqat saqlangan hujjatda va faqat muharrir/admin uchun (komponent ichida tekshiriladi). `ui`: DB’ga ta’sir qilmaydi.
+      name: 'statsPanel',
+      type: 'ui',
+      admin: { position: 'sidebar', components: { Field: '/components/admin/stats/StatsSidebarField#StatsSidebarField' } },
+    },
     { name: 'section', type: 'relationship', relationTo: 'sections', label: 'Bo‘lim', admin: { position: 'sidebar' } },
     { name: 'format', type: 'select', label: 'Janr', options: contentFormats.map((f) => ({ label: f.label, value: f.value })), admin: { position: 'sidebar' } },
     { name: 'rubric', type: 'select', label: 'Rubrika', options: [{ label: 'Raqamda', value: 'raqamda' }], admin: { position: 'sidebar' } },

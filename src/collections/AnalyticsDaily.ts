@@ -4,6 +4,7 @@ import { isEditorOrAdmin } from '../access'
 import { crawlImportHandler } from '../lib/analytics/crawl-import'
 import { analyticsExportHandler } from '../lib/geo/endpoints'
 import { METRIC_LABELS, METRICS } from '../lib/analytics/metrics'
+import { articleStatsCsvHandler } from '../lib/stats/endpoint'
 
 /**
  * GEO tahlil: kunlik agregat hisoblagichlar (PLAN.md 12.3 PR 12, GEO-05).
@@ -35,9 +36,11 @@ export const AnalyticsDaily: CollectionConfig = {
   defaultSort: '-day',
   // Crawl log importi (admin/muharrir): POST /api/analytics-daily/import-crawl/ (multipart `file`).
   // CSV eksport (admin/muharrir): GET /api/analytics-daily/export/?from=YYYY-MM-DD&to=YYYY-MM-DD&metric=…
+  // Maqolalar statistikasi CSV (admin/muharrir): GET /api/analytics-daily/article-stats/?from&to&locale&section&author
   endpoints: [
     { path: '/import-crawl', method: 'post', handler: crawlImportHandler },
     { path: '/export', method: 'get', handler: analyticsExportHandler },
+    { path: '/article-stats', method: 'get', handler: articleStatsCsvHandler },
   ],
   indexes: [{ fields: ['day', 'metric', 'dim1', 'dim2', 'dim3'], unique: true }],
   fields: [

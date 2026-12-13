@@ -57,9 +57,11 @@ export default buildConfig({
       views: {
         seoGeoQa: { Component: '/components/admin/qa/QaView#QaView', path: '/seo-geo-qa', meta: { title: 'SEO/GEO QA' } },
         geoAnalytics: { Component: '/components/admin/geo/GeoView#GeoView', path: '/geo-analytics', meta: { title: 'GEO Analytics' } },
+        // Maqolalar statistikasi: /admin/statistika (ro‘yxat) va /admin/statistika/:id (maqola) — bitta ko‘rinish, segmentlar bo‘yicha.
+        statistika: { Component: '/components/admin/stats/StatsView#StatsView', path: '/statistika', meta: { title: 'Statistika' } },
       },
-      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink', '/components/admin/geo/GeoNavLink#GeoNavLink'],
-      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard', '/components/admin/geo/GeoDashboardCard#GeoDashboardCard'],
+      afterNavLinks: ['/components/admin/qa/QaNavLink#QaNavLink', '/components/admin/geo/GeoNavLink#GeoNavLink', '/components/admin/stats/StatsNavLink#StatsNavLink'],
+      beforeDashboard: ['/components/admin/qa/QaDashboardCard#QaDashboardCard', '/components/admin/geo/GeoDashboardCard#GeoDashboardCard', '/components/admin/stats/StatsDashboardCard#StatsDashboardCard'],
     },
     importMap: { baseDir: path.resolve(dirname) },
     dateFormat: 'dd.MM.yyyy HH:mm',
