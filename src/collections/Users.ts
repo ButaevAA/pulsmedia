@@ -1,4 +1,4 @@
-import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { writeAudit } from '../lib/audit'
 
@@ -22,13 +22,23 @@ export const userRoleAudit: CollectionAfterChangeHook = async ({ doc, previousDo
   return doc
 }
 
+/**
+ * Birinchi foydalanuvchi (/admin “Create first user”) har doim admin bo‘ladi.
+ * Aks holda rol standart “author” bo‘lib qoladi va CMS’da hech kim nashr qila olmaydi.
+ */
+export const firstUserIsAdmin: CollectionBeforeChangeHook = async ({ data, operation, req }) => {
+  if (operation !== 'create') return data
+  const { totalDocs } = await req.payload.count({ collection: 'users', overrideAccess: true, req })
+  return totalDocs === 0 ? { ...data, role: 'admin' } : data
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
     useAsTitle: 'email',
     group: 'Tizim',
   },
-  hooks: { afterChange: [userRoleAudit] },
+  hooks: { beforeChange: [firstUserIsAdmin], afterChange: [userRoleAudit] },
   auth: {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
