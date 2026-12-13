@@ -1,0 +1,40 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "it-park",
+      "type": "government",
+      "website": "https://www.it-park.uz",
+      "name": {
+        "uz": "IT Park Uzbekistan",
+        "ru": "IT Park Uzbekistan",
+        "en": "IT Park Uzbekistan"
+      },
+      "aliases": [
+        "IT Park"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "it-park"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "IT Park Uzbekistan",
+      "url": "https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

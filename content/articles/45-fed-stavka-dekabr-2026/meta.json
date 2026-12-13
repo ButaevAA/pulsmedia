@@ -1,0 +1,41 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "federal-rezerv",
+      "type": "regulator",
+      "website": "https://www.federalreserve.gov",
+      "name": {
+        "uz": "AQSh Federal rezerv tizimi",
+        "ru": "Федеральная резервная система США",
+        "en": "Federal Reserve"
+      },
+      "aliases": [
+        "Fed",
+        "ФРС"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "federal-rezerv"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "AQSh Federal rezervi",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

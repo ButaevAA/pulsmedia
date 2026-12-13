@@ -1,0 +1,38 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "truelayer",
+      "type": "fintech",
+      "website": "https://truelayer.com",
+      "name": {
+        "uz": "TrueLayer",
+        "ru": "TrueLayer",
+        "en": "TrueLayer"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "truelayer"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "TrueLayer",
+      "url": "https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

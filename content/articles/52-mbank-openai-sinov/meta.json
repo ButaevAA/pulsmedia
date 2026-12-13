@@ -1,0 +1,49 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "mbank",
+      "type": "bank",
+      "website": "https://mbank.kg",
+      "name": {
+        "uz": "MBANK",
+        "ru": "MBANK",
+        "en": "MBANK"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "openai",
+      "type": "international",
+      "website": "https://openai.com",
+      "name": {
+        "uz": "OpenAI",
+        "ru": "OpenAI",
+        "en": "OpenAI"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "mbank"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "MBANK rasmiy bayonoti",
+      "url": "https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

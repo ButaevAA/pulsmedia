@@ -1,0 +1,40 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "buyuk-britaniya-hukumati",
+      "type": "government",
+      "website": "https://www.gov.uk",
+      "name": {
+        "uz": "Buyuk Britaniya hukumati",
+        "ru": "Правительство Великобритании",
+        "en": "UK Government"
+      },
+      "aliases": [
+        "GOV.UK"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "buyuk-britaniya-hukumati"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Buyuk Britaniya hukumati",
+      "url": "https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties",
+      "kind": "primary",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

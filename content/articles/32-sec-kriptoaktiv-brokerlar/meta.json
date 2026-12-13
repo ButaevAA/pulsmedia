@@ -1,0 +1,40 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "kriptovalyuta"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "sec",
+      "type": "regulator",
+      "website": "https://www.sec.gov",
+      "name": {
+        "uz": "AQSh Qimmatli qog‘ozlar va birjalar komissiyasi",
+        "ru": "Комиссия по ценным бумагам и биржам США",
+        "en": "U.S. Securities and Exchange Commission"
+      },
+      "aliases": [
+        "SEC"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "sec"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "AQSh Qimmatli qog‘ozlar va birjalar komissiyasi",
+      "url": "https://www.sec.gov/rules-regulations/2026/12/s7-2026-41",
+      "kind": "primary",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

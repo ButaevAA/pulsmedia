@@ -1,0 +1,52 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "osiyo-taraqqiyot-banki",
+      "type": "international",
+      "website": "https://www.adb.org",
+      "name": {
+        "uz": "Osiyo taraqqiyot banki",
+        "ru": "Азиатский банк развития",
+        "en": "Asian Development Bank"
+      },
+      "aliases": [
+        "OTB",
+        "АБР",
+        "ADB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "osiyo-taraqqiyot-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Osiyo taraqqiyot banki",
+      "url": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [],
+  "related": [
+    {
+      "key": "13-otb-osish-prognozi",
+      "reason": {
+        "uz": "OTB prognozlari",
+        "ru": "Прогнозы АБР",
+        "en": "ADB forecasts"
+      }
+    }
+  ]
+}

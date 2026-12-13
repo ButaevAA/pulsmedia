@@ -1,0 +1,41 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qirgiziston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbkr.kg",
+      "name": {
+        "uz": "Qirg‘iziston Respublikasi Milliy banki",
+        "ru": "Национальный банк Кыргызской Республики",
+        "en": "National Bank of the Kyrgyz Republic"
+      },
+      "aliases": [
+        "НБКР",
+        "NBKR"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qirgiziston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qirg‘iziston Milliy banki",
+      "url": "https://www.nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135484",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

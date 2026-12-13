@@ -1,0 +1,40 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "bazel-qomitasi",
+      "type": "international",
+      "website": "https://www.bis.org/bcbs/",
+      "name": {
+        "uz": "Bank nazorati bo‘yicha Bazel qo‘mitasi",
+        "ru": "Базельский комитет по банковскому надзору",
+        "en": "Basel Committee on Banking Supervision"
+      },
+      "aliases": [
+        "BCBS"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "bazel-qomitasi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Bank nazorati bo‘yicha Bazel qo‘mitasi",
+      "url": "https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and",
+      "kind": "primary",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

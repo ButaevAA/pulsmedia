@@ -1,0 +1,55 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    },
+    {
+      "slug": "gftn",
+      "type": "international",
+      "website": "https://gftn.co",
+      "name": {
+        "uz": "Global Finance & Technology Network",
+        "ru": "Global Finance & Technology Network",
+        "en": "Global Finance & Technology Network"
+      },
+      "aliases": [
+        "GFTN"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Markaziy banki",
+      "url": "https://cbu.uz/uz/press_center/news/5158888/",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

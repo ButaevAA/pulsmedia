@@ -1,0 +1,38 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "google",
+      "type": "international",
+      "website": "https://workspace.google.com",
+      "name": {
+        "uz": "Google",
+        "ru": "Google",
+        "en": "Google"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "google"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Google Workspace",
+      "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

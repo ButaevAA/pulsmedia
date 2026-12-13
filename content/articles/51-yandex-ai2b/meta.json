@@ -1,0 +1,41 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yandex",
+      "type": "international",
+      "website": "https://yandex.cloud",
+      "name": {
+        "uz": "Yandex",
+        "ru": "Яндекс",
+        "en": "Yandex"
+      },
+      "aliases": [
+        "Yandex Cloud",
+        "Яндекс"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "yandex"
+  ],
+  "geoCoverage": "cis",
+  "sources": [
+    {
+      "name": "Yandex Cloud",
+      "url": "https://yandex.cloud/ru/blog/ai2b-new",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

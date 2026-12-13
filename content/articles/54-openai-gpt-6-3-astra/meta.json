@@ -1,0 +1,38 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "openai",
+      "type": "international",
+      "website": "https://openai.com",
+      "name": {
+        "uz": "OpenAI",
+        "ru": "OpenAI",
+        "en": "OpenAI"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "openai"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

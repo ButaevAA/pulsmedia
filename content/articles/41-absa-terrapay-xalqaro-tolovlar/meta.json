@@ -1,0 +1,49 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "absa",
+      "type": "bank",
+      "website": "https://www.absa.africa",
+      "name": {
+        "uz": "Absa",
+        "ru": "Absa",
+        "en": "Absa"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "terrapay",
+      "type": "payments",
+      "website": "https://www.terrapay.com",
+      "name": {
+        "uz": "TerraPay",
+        "ru": "TerraPay",
+        "en": "TerraPay"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "absa"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Absa",
+      "url": "https://www.absa.africa/media-statements/2026/absa-and-terrapay-partner-to-expand-cross-border-payments-for-customers/",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}
