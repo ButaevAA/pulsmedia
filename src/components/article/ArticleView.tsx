@@ -152,17 +152,14 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
               telegramLabel: t.telegramLabel,
             }}
           />
-          {/* Qisqa yangilikda asosiy fikrlar lead va matnni takrorlaydi: faqat tahlil, izoh va boshqa formatlarda. */}
-          {a.format !== 'news' ? (
-            <section className="p12-keypoints" aria-labelledby="p12-keypoints-title">
-              <h2 id="p12-keypoints-title">{t.keyPoints}</h2>
-              <ul>
-                {points.map((p, i) => (
-                  <li key={i}>{p}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+          <section className="p12-keypoints" aria-labelledby="p12-keypoints-title">
+            <h2 id="p12-keypoints-title">{t.keyPoints}</h2>
+            <ul>
+              {points.map((p, i) => (
+                <li key={i}>{p}</li>
+              ))}
+            </ul>
+          </section>
           <span hidden />
           <div id="v6-body" className="v5-read-body" data-read-body="">
             {bodyNodes}

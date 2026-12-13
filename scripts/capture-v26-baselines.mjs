@@ -56,19 +56,24 @@ const PATCHES = {
 }
 
 /**
- * Tasdiqlangan maqola tartibi (Abdulla, 2026-12-13): sarlavha → lead → rasm → muallif;
- * yangilikda “Asosiy fikrlar” ko‘rsatilmaydi. Etalon V26 sahifasi shu tartibga keltiriladi.
+ * Tasdiqlangan maqola tartibi (Abdulla, 2026-12-13): sarlavha → lead → rasm → muallif → asosiy fikrlar → matn.
+ * Etalon V26 sahifasi shu tartibga keltiriladi.
  */
 async function applyArticleLayout(page, name) {
   if (name !== 'article') return
   const ok = await page.evaluate(() => {
-    const art = document.querySelector('article')
-    const deck = art?.querySelector('.v5-read-deck')
-    const photo = art?.querySelector('figure.p8-reading-photo')
-    if (!deck || !photo) return false
-    deck.after(photo)
-    art.querySelector('section.p12-keypoints')?.remove()
-    return true
+    // V26 maqolani qayta chizsa (masalan, to‘liq sahifa skrinshotidagi resize’da), tartib yana qo‘llanadi.
+    const fix = () => {
+      const art = document.querySelector('article')
+      const deck = art?.querySelector('.v5-read-deck')
+      const photo = art?.querySelector('figure.p8-reading-photo')
+      if (!deck || !photo) return false
+      if (deck.nextElementSibling !== photo) deck.after(photo)
+      return true
+    }
+    const done = fix()
+    new MutationObserver(fix).observe(document.body, { childList: true, subtree: true })
+    return done
   })
   if (!ok) throw new Error('V26 maqola tartibi: lead yoki rasm topilmadi')
 }
