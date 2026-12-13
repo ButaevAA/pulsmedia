@@ -2,7 +2,7 @@
  * AC-01, AC-12: admin kirish sahifasi; muallif nashr qila olmaydi (darvoza); anonim REST ichki kolleksiyalarni
  * ko‘rmaydi; anonim maqola/dayjest so‘rovlarida draftlar va ichki tahririy maydonlar (baho, istisno sababi, QA) yo‘q.
  */
-import { expect, test } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
 
 import { adminHeaders, BASE, goodArticle, login, state } from './helpers'
 
@@ -80,4 +80,43 @@ test('anonim GraphQL: maqolada ichki maydonlar yo‘q', async ({ request }) => {
   const docs = (body?.data?.Articles?.docs ?? []) as Array<Record<string, any>>
   expect(docs.filter((d) => d._status !== 'published')).toEqual([])
   expect(docs.filter((d) => d.publishException?.reason || d.editorialReview?.notes).map((d) => d.id), 'GraphQL: istisno sababi / baho izohi').toEqual([])
+})
+
+// ── Admin “Statistika” (maqolalar statistikasi): faqat muharrir va admin ──
+async function adminPage(page: Page, request: APIRequestContext, email: string) {
+  const token = await login(request, email, s.password)
+  await page.context().addCookies([{ name: 'payload-token', value: token, url: BASE }])
+  return token
+}
+
+test('statistika: muharrir /admin/statistika ni ochadi va “Statistika” sarlavhasini ko‘radi', async ({ page, request }) => {
+  await adminPage(page, request, s.editor.email)
+  const res = await page.goto('/admin/statistika')
+  expect(res?.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1, name: 'Statistika' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByText('Ruxsat yo‘q')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 2, name: /^Maqolalar/ })).toBeVisible()
+  await expect(page.getByText('Raqamlar quyi chegara: DNT/GPC, bloklovchilar va botlar sanalmaydi.')).toBeVisible()
+})
+
+test('statistika: muallif “Ruxsat yo‘q” ko‘radi, ma’lumot chiqmaydi', async ({ page, request }) => {
+  await adminPage(page, request, s.author.email)
+  const res = await page.goto('/admin/statistika')
+  expect(res?.status()).toBe(200)
+  await expect(page.getByRole('heading', { level: 1, name: 'Statistika' })).toBeVisible({ timeout: 60_000 })
+  await expect(page.getByRole('alert').filter({ hasText: 'Ruxsat yo‘q' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: /^Maqolalar/ })).toHaveCount(0)
+  await expect(page.locator('#nav-statistika')).toHaveCount(0)
+})
+
+test('statistika CSV: muallif va anonim uchun 403, muharrir uchun CSV', async ({ request }) => {
+  const url = `${BASE}/api/analytics-daily/article-stats/?from=2026-12-01&to=2026-12-13`
+  const authorToken = await login(request, s.author.email, s.password)
+  expect((await request.get(url, { headers: adminHeaders(authorToken) })).status()).toBe(403)
+  expect((await request.get(url)).status()).toBe(403)
+  const editorToken = await login(request, s.editor.email, s.password)
+  const ok = await request.get(url, { headers: adminHeaders(editorToken) })
+  expect(ok.status()).toBe(200)
+  expect(ok.headers()['content-type']).toContain('text/csv')
+  expect((await ok.text()).replace(/^﻿/, '').split('\r\n')[0]).toMatch(/^articleId,title,section,/)
 })
