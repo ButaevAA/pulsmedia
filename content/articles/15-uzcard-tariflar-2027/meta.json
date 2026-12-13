@@ -1,0 +1,72 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "uzcard",
+      "type": "payments",
+      "website": "https://uzcard.uz",
+      "name": {
+        "uz": "UZCARD",
+        "ru": "UZCARD",
+        "en": "UZCARD"
+      },
+      "aliases": [
+        "Uzcard",
+        "Yagona umumrespublika protsessing markazi",
+        "ЕОПЦ"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "uzcard"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "UZCARD",
+      "url": "https://api.uzcard.uz/news/new_version_of_uzcard_service_tariffs_11_12_26/",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "UZCARD banklar va to‘lov xizmatlari provayderlari uchun yangi tariflari 2027-yil 1-yanvardan amal qiladi",
+        "ru": "Новые тарифы UZCARD для банков и поставщиков платёжных услуг действуют с 1 января 2027 года",
+        "en": "UZCARD’s new tariffs for banks and payment providers apply from 1 January 2027"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://api.uzcard.uz/news/new_version_of_uzcard_service_tariffs_11_12_26/",
+      "locator": "2-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "unit": "sana",
+      "period": "2027-01-01",
+      "announcedAt": "2026-12-11",
+      "effectiveAt": "2027-01-01"
+    },
+    {
+      "claim": {
+        "uz": "Savdo terminallaridagi operatsiyalar haqida PUSH xabarnoma ofertasi yangilandi",
+        "ru": "Обновлена оферта на PUSH-уведомления об операциях в терминалах ТСП",
+        "en": "The offer for PUSH notifications on merchant-terminal transactions was updated"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://api.uzcard.uz/news/new_version_of_uzcard_service_tariffs_11_12_26/",
+      "locator": "4-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "announcedAt": "2026-12-11"
+    }
+  ]
+}

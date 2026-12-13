@@ -1,0 +1,125 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "osiyo-taraqqiyot-banki",
+      "type": "international",
+      "website": "https://www.adb.org",
+      "name": {
+        "uz": "Osiyo taraqqiyot banki",
+        "ru": "Азиатский банк развития",
+        "en": "Asian Development Bank"
+      },
+      "aliases": [
+        "OTB",
+        "АБР",
+        "ADB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "osiyo-taraqqiyot-banki"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Osiyo taraqqiyot banki: Asian Development Outlook, dekabr 2026",
+      "url": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Osiyo taraqqiyot banki",
+      "url": "https://www.adb.org/news/growth-developing-asia-and-pacific-holds-steady-even-headwinds-persist",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "2026-yil YaIM o‘sishi prognozi 8%",
+        "ru": "Прогноз роста ВВП на 2026 год — 8%",
+        "en": "2026 GDP growth forecast: 8%"
+      },
+      "claimType": "forecast",
+      "sourceUrl": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "locator": "1-jadval",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 8,
+      "unit": "%",
+      "period": "2026-yil",
+      "baseline": "sentabr prognozi: 7%",
+      "announcedAt": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "2027-yil YaIM o‘sishi prognozi 7,5%",
+        "ru": "Прогноз роста ВВП на 2027 год — 7,5%",
+        "en": "2027 GDP growth forecast: 7.5%"
+      },
+      "claimType": "forecast",
+      "sourceUrl": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "locator": "1-jadval",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 7.5,
+      "unit": "%",
+      "period": "2027-yil",
+      "baseline": "sentabr prognozi: 6,8%",
+      "announcedAt": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Inflyatsiya prognozi: 2026-yil 7%, 2027-yil 5%",
+        "ru": "Прогноз инфляции: 7% в 2026 году, 5% в 2027 году",
+        "en": "Inflation forecast: 7% in 2026, 5% in 2027"
+      },
+      "claimType": "forecast",
+      "sourceUrl": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "locator": "1-jadval",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 7,
+      "unit": "%",
+      "period": "2026-yil",
+      "announcedAt": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Prognozlar 20-noyabrgacha bo‘lgan ma’lumotlarga asoslangan",
+        "ru": "Прогнозы основаны на данных до 20 ноября",
+        "en": "Forecasts use information available up to 20 November"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "locator": "1-jadval izohi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "unit": "sana",
+      "period": "2026-11-20",
+      "eventDate": "2026-11-20"
+    }
+  ],
+  "related": [
+    {
+      "key": "09-budjet-2027-qarz-limitlari",
+      "reason": {
+        "uz": "2027-yilgi budjet",
+        "ru": "Бюджет на 2027 год",
+        "en": "The 2027 budget"
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "uzrvb",
+      "type": "other",
+      "website": "https://www.uzrvb.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublika valyuta birjasi",
+        "ru": "Узбекская республиканская валютная биржа",
+        "en": "Uzbek Republican Currency Exchange"
+      },
+      "aliases": [
+        "O‘zRVB",
+        "УзРВБ",
+        "UzRVB"
+      ]
+    },
+    {
+      "slug": "tenge-bank",
+      "type": "bank",
+      "website": "https://tengebank.uz",
+      "name": {
+        "uz": "Tenge Bank",
+        "ru": "Tenge Bank",
+        "en": "Tenge Bank"
+      },
+      "aliases": [
+        "Тенге Банк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "uzrvb"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zRVB",
+      "url": "https://www.uzrvb.uz/oz/press-center/yangiliklar-va-elonlar/3317.htm",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "O‘zRVB (market-meyker)",
+      "url": "https://www.uzrvb.uz/press-center/novosti-i-obyavleniya/3337.htm",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Birjada tenge va so‘mning to‘g‘ridan-to‘g‘ri savdosi boshlandi",
+        "ru": "На бирже начались прямые торги тенге за сумы",
+        "en": "Direct tenge–soum trading started on the exchange"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://www.uzrvb.uz/oz/press-center/yangiliklar-va-elonlar/3317.htm",
+      "locator": "1-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "eventDate": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "KZT/UZS_TOM bitimlari bo‘yicha hisob-kitob keyingi 1 ish kunida",
+        "ru": "Расчёты по KZT/UZS_TOM — на следующий 1 рабочий день",
+        "en": "KZT/UZS_TOM trades settle on the next 1 business day"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://www.uzrvb.uz/oz/press-center/yangiliklar-va-elonlar/3317.htm",
+      "locator": "1-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 1,
+      "unit": "ish kuni",
+      "period": "T+1",
+      "eventDate": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Tenge Bank juftlik bo‘yicha birinchi market-meyker bo‘ldi",
+        "ru": "Tenge Bank стал первым маркет-мейкером по паре",
+        "en": "Tenge Bank became the pair’s first market maker"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://www.uzrvb.uz/press-center/novosti-i-obyavleniya/3337.htm",
+      "locator": "sarlavha va 1-xatboshi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "announcedAt": "2026-12-10"
+    }
+  ]
+}

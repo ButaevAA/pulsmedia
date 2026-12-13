@@ -1,0 +1,119 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "iqtisodiyot-va-moliya-vazirligi",
+      "type": "government",
+      "website": "https://imv.uz",
+      "name": {
+        "uz": "Iqtisodiyot va moliya vazirligi",
+        "ru": "Министерство экономики и финансов",
+        "en": "Ministry of Economy and Finance"
+      },
+      "aliases": [
+        "IMV",
+        "Минэкономфин"
+      ]
+    },
+    {
+      "slug": "qonunchilik-palatasi",
+      "type": "government",
+      "website": "https://parliament.gov.uz",
+      "name": {
+        "uz": "Oliy Majlis Qonunchilik palatasi",
+        "ru": "Законодательная палата Олий Мажлиса",
+        "en": "Legislative Chamber of the Oliy Majlis"
+      },
+      "aliases": [
+        "Qonunchilik palatasi",
+        "Законодательная палата",
+        "Legislative Chamber"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "iqtisodiyot-va-moliya-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "2027-yilgi Davlat budjeti to‘g‘risidagi qonun loyihasi",
+      "url": "https://api-portal.gov.uz/uploads/3/2026/12/09/e283b5ab-51f8-0e62-22ab-7deca1557fec_media_.pdf",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Oliy Majlis Qonunchilik palatasi",
+      "url": "https://parliament.gov.uz/news/deputatlar-2027-yil-uchun-davlat-budjeti-togrisidagi-qonun-loyihasini-korib-chiqdi",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Budjet ehtiyojlari uchun yangi qarz bitimlari limiti 85 trln so‘m",
+        "ru": "Лимит новых заимствований на бюджетные нужды — 85 трлн сумов",
+        "en": "Cap on new borrowing for budget needs: UZS 85 trillion"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://api-portal.gov.uz/uploads/3/2026/12/09/e283b5ab-51f8-0e62-22ab-7deca1557fec_media_.pdf",
+      "locator": "10-modda",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 85,
+      "unit": "trln so‘m",
+      "currency": "UZS",
+      "period": "2027-yil",
+      "announcedAt": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Investitsiya loyihalari uchun yangi tashqi qarz limiti 4 mlrd dollar",
+        "ru": "Лимит новых внешних займов на инвестпроекты — $4 млрд",
+        "en": "Cap on new external borrowing for investment projects: US$4 billion"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://api-portal.gov.uz/uploads/3/2026/12/09/e283b5ab-51f8-0e62-22ab-7deca1557fec_media_.pdf",
+      "locator": "10-modda",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "value": 4,
+      "unit": "mlrd",
+      "currency": "USD",
+      "period": "2027-yil",
+      "announcedAt": "2026-12-09"
+    },
+    {
+      "claim": {
+        "uz": "Qonunchilik palatasi loyihani birinchi o‘qishda konseptual qabul qildi",
+        "ru": "Законодательная палата концептуально приняла проект в первом чтении",
+        "en": "The Legislative Chamber endorsed the draft in principle at first reading"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://parliament.gov.uz/news/deputatlar-2027-yil-uchun-davlat-budjeti-togrisidagi-qonun-loyihasini-korib-chiqdi",
+      "locator": "“Kelgusi yil uchun asosiy moliyaviy hujjat” bo‘limi",
+      "checkedAt": "2026-12-13",
+      "verified": true,
+      "eventDate": "2026-12-09"
+    }
+  ],
+  "related": [
+    {
+      "key": "13-otb-osish-prognozi",
+      "reason": {
+        "uz": "O‘sish prognozi",
+        "ru": "Прогноз роста",
+        "en": "Growth forecast"
+      }
+    }
+  ]
+}
