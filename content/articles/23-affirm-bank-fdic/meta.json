@@ -1,0 +1,51 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "bnpl-va-nasiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "affirm",
+      "type": "fintech",
+      "website": "https://www.affirm.com",
+      "name": {
+        "uz": "Affirm",
+        "ru": "Affirm",
+        "en": "Affirm"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "fdic",
+      "type": "regulator",
+      "website": "https://www.fdic.gov",
+      "name": {
+        "uz": "AQSh Federal omonatlarni sug‘urtalash korporatsiyasi (FDIC)",
+        "ru": "Федеральная корпорация по страхованию вкладов США (FDIC)",
+        "en": "Federal Deposit Insurance Corporation"
+      },
+      "aliases": [
+        "FDIC"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "affirm"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Affirm Holdings",
+      "url": "https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

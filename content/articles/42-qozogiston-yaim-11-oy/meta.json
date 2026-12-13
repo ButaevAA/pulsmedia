@@ -1,0 +1,48 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-iqtisodiyot-vazirligi",
+      "type": "government",
+      "website": "https://www.gov.kz/memleket/entities/economy",
+      "name": {
+        "uz": "Qozog‘iston Milliy iqtisodiyot vazirligi",
+        "ru": "Министерство национальной экономики Республики Казахстан",
+        "en": "Ministry of National Economy of Kazakhstan"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-iqtisodiyot-vazirligi"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston Iqtisodiyot vazirligi",
+      "url": "https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [],
+  "related": [
+    {
+      "key": "13-otb-osish-prognozi",
+      "reason": {
+        "uz": "OTB prognozlari",
+        "ru": "Прогнозы АБР",
+        "en": "ADB forecasts"
+      }
+    }
+  ]
+}

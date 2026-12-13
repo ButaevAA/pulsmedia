@@ -1,0 +1,41 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-milliy-banki",
+      "type": "regulator",
+      "website": "https://nationalbank.kz",
+      "name": {
+        "uz": "Qozog‘iston Respublikasi Milliy banki",
+        "ru": "Национальный банк Республики Казахстан",
+        "en": "National Bank of Kazakhstan"
+      },
+      "aliases": [
+        "Нацбанк РК",
+        "NBK"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston Milliy banki",
+      "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20966",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

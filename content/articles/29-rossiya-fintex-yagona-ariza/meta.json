@@ -1,0 +1,41 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "rossiya-banki",
+      "type": "regulator",
+      "website": "https://www.cbr.ru",
+      "name": {
+        "uz": "Rossiya banki",
+        "ru": "Банк России",
+        "en": "Bank of Russia"
+      },
+      "aliases": [
+        "ЦБ РФ",
+        "Bank of Russia"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "rossiya-banki"
+  ],
+  "geoCoverage": "cis",
+  "sources": [
+    {
+      "name": "Rossiya banki",
+      "url": "https://www.cbr.ru/press/event/?id=33055",
+      "kind": "primary",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

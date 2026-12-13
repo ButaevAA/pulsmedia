@@ -1,0 +1,39 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p",
+    "islomiy-moliya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "meezan-bank",
+      "type": "bank",
+      "website": "https://www.meezanbank.com",
+      "name": {
+        "uz": "Meezan Bank",
+        "ru": "Meezan Bank",
+        "en": "Meezan Bank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "meezan-bank"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Meezan Bank",
+      "url": "https://www.meezanbank.com/apple-pay-launch-pakistan/",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

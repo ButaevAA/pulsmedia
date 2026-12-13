@@ -1,0 +1,54 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    },
+    {
+      "slug": "finsprint",
+      "type": "fintech",
+      "website": "",
+      "name": {
+        "uz": "Fınsprınt",
+        "ru": "Fınsprınt",
+        "en": "Fınsprınt"
+      },
+      "aliases": [
+        "Finsprint"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "istiqbolli-loyihalar-milliy-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/news/investitsiya-vositachisi-sifatida-qimmatli-qog-ozlar-bozorida-professional-faoliyatni-amalga-oshirish-uchun-litsenziya-berildi-2",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

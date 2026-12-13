@@ -1,0 +1,41 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yevropa-markaziy-banki",
+      "type": "regulator",
+      "website": "https://www.ecb.europa.eu",
+      "name": {
+        "uz": "Yevropa Markaziy banki",
+        "ru": "Европейский центральный банк",
+        "en": "European Central Bank"
+      },
+      "aliases": [
+        "ECB",
+        "ЕЦБ"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "yevropa-markaziy-banki"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Yevropa Markaziy banki",
+      "url": "https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

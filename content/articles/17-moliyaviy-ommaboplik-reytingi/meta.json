@@ -1,0 +1,68 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    },
+    {
+      "slug": "xalq-banki",
+      "type": "bank",
+      "website": "https://xb.uz",
+      "name": {
+        "uz": "Xalq banki",
+        "ru": "Народный банк",
+        "en": "Xalq Bank"
+      },
+      "aliases": [
+        "Народный банк"
+      ]
+    },
+    {
+      "slug": "agrobank",
+      "type": "bank",
+      "website": "https://agrobank.uz",
+      "name": {
+        "uz": "Agrobank",
+        "ru": "Агробанк",
+        "en": "Agrobank"
+      },
+      "aliases": [
+        "Агробанк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Markaziy banki",
+      "url": "https://cbu.uz/uz/press_center/releases/5168918/",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

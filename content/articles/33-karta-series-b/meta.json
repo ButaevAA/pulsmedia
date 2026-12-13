@@ -1,0 +1,38 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "karta",
+      "type": "fintech",
+      "website": "https://www.conkarta.com",
+      "name": {
+        "uz": "Karta",
+        "ru": "Karta",
+        "en": "Karta"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "karta"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Karta",
+      "url": "https://www.conkarta.com/series-b/",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

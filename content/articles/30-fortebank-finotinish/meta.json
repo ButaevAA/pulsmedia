@@ -1,0 +1,38 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "fortebank",
+      "type": "bank",
+      "website": "https://forte.kz",
+      "name": {
+        "uz": "ForteBank",
+        "ru": "ForteBank",
+        "en": "ForteBank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "fortebank"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "ForteBank",
+      "url": "https://forte.kz/ru/news/forte-bank-podklyuchilsya-k-czifrovoj-platforme-fin-otinish",
+      "kind": "primary",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

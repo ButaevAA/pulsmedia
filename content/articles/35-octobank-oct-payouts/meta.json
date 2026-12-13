@@ -1,0 +1,38 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "octobank",
+      "type": "bank",
+      "website": "https://octobank.uz",
+      "name": {
+        "uz": "Octobank",
+        "ru": "Octobank",
+        "en": "Octobank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "octobank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Octobank",
+      "url": "https://t.me/Octobank_AJ/6068",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

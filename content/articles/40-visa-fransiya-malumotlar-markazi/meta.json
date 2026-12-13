@@ -1,0 +1,38 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "visa",
+      "type": "payments",
+      "website": "https://www.visa.com",
+      "name": {
+        "uz": "Visa",
+        "ru": "Visa",
+        "en": "Visa"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "visa"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Visa",
+      "url": "https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-chooses-france-for-eu-data-centre.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

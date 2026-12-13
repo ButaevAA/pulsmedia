@@ -1,0 +1,40 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kapitalbank",
+      "type": "bank",
+      "website": "https://kapitalbank.uz",
+      "name": {
+        "uz": "Kapitalbank",
+        "ru": "Капиталбанк",
+        "en": "Kapitalbank"
+      },
+      "aliases": [
+        "Капиталбанк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "kapitalbank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Kapitalbank",
+      "url": "https://kapitalbank.uz/uz/about/novosti-banka/ot-19-godovyh-kapitalbank-sdelal-kredity-dlya-malogo-biznesa-eshyo-dostupnee",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

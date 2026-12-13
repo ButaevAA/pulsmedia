@@ -1,0 +1,42 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qonunchilik-palatasi",
+      "type": "government",
+      "website": "https://parliament.gov.uz",
+      "name": {
+        "uz": "Oliy Majlis Qonunchilik palatasi",
+        "ru": "Законодательная палата Олий Мажлиса",
+        "en": "Legislative Chamber of the Oliy Majlis"
+      },
+      "aliases": [
+        "Qonunchilik palatasi",
+        "Законодательная палата",
+        "Legislative Chamber"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qonunchilik-palatasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Oliy Majlis Qonunchilik palatasi",
+      "url": "https://parliament.gov.uz/en/news/parlament-faoliyatida-suniy-intellekt-texnologiyalarini-qollash-muhokama-markazida",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

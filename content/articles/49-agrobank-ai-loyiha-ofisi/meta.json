@@ -1,0 +1,40 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "agrobank",
+      "type": "bank",
+      "website": "https://agrobank.uz",
+      "name": {
+        "uz": "Agrobank",
+        "ru": "Агробанк",
+        "en": "Agrobank"
+      },
+      "aliases": [
+        "Агробанк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "agrobank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Prezidenti matbuot xizmati",
+      "url": "https://president.uz/oz/lists/view/9921",
+      "kind": "primary",
+      "publishedAt": "2026-12-07",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}

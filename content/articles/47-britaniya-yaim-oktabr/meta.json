@@ -1,0 +1,50 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "britaniya-milliy-statistika-idorasi",
+      "type": "government",
+      "website": "https://www.ons.gov.uk",
+      "name": {
+        "uz": "Buyuk Britaniya Milliy statistika idorasi",
+        "ru": "Управление национальной статистики Великобритании",
+        "en": "Office for National Statistics"
+      },
+      "aliases": [
+        "ONS"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "britaniya-milliy-statistika-idorasi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Britaniya Milliy statistika idorasi",
+      "url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [],
+  "related": [
+    {
+      "key": "13-otb-osish-prognozi",
+      "reason": {
+        "uz": "OTB prognozlari",
+        "ru": "Прогнозы АБР",
+        "en": "ADB forecasts"
+      }
+    }
+  ]
+}

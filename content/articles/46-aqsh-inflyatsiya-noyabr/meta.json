@@ -1,0 +1,40 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "aqsh-mehnat-statistikasi-byurosi",
+      "type": "government",
+      "website": "https://www.bls.gov",
+      "name": {
+        "uz": "AQSh Mehnat statistikasi byurosi",
+        "ru": "Бюро статистики труда США",
+        "en": "U.S. Bureau of Labor Statistics"
+      },
+      "aliases": [
+        "BLS"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "aqsh-mehnat-statistikasi-byurosi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "AQSh Mehnat statistikasi byurosi",
+      "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}
