@@ -1,0 +1,135 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "istiqbolli-loyihalar-milliy-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘RQ-1173-son qonun (lex.uz)",
+      "url": "https://lex.uz/docs/-8468724",
+      "kind": "primary",
+      "publishedAt": "2026-09-11",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "«Elektron tijorat to‘g‘risida»gi qonun, 23-modda (lex.uz)",
+      "url": "https://lex.uz/uz/docs/-6213382",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/news/elektron-tijorat-sohasida-hisob-kitoblarni-amalga-oshirish-tartibi-yuzasidan-agentlikning-rasmiy-tushuntirishi",
+      "kind": "primary",
+      "publishedAt": "2026-11-27",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Vazirlar Mahkamasining 885-son qarori (lex.uz)",
+      "url": "https://lex.uz/uz/mact/-7282643",
+      "kind": "primary",
+      "publishedAt": "2024-12-26",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "O‘RQ-1173-son qonun 2026-yil 12-dekabrdan kuchga kirdi",
+        "ru": "Закон ЗРУ-1173 вступил в силу 12 декабря 2026 года",
+        "en": "Law O‘RQ-1173 took effect on 12 December 2026"
+      },
+      "claimType": "fact",
+      "unit": "sana",
+      "period": "2026-12-12",
+      "sourceUrl": "https://lex.uz/docs/-8468724",
+      "locator": "Hujjat kartochkasi: kuchga kirish sanasi; 5-modda",
+      "announcedAt": "2026-09-11",
+      "effectiveAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Yakka tartibdagi tadbirkorlar va qonunda ko‘rsatilgan o‘zini o‘zi band qilganlar elektron tijorat hisob-kitoblarida elektron hamyondan ham foydalanishi mumkin",
+        "ru": "ИП и указанные в законе самозанятые могут использовать для расчётов в электронной торговле и электронный кошелёк",
+        "en": "Sole proprietors and self-employed workers specified in the law may also use an e-wallet for e-commerce settlements"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://lex.uz/docs/-8468724",
+      "locator": "2-modda, 14-band (23-moddaning beshinchi qismi)",
+      "announcedAt": "2026-09-11",
+      "effectiveAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Elektron tijorat operatorlari va sotuvchi yuridik shaxslar hisob-kitoblarni faqat alohida bank hisobvaraqlari orqali amalga oshiradi",
+        "ru": "Операторы электронной коммерции и продавцы-юрлица проводят расчёты только через отдельные банковские счета",
+        "en": "E-commerce operators and sellers that are legal entities settle only through separate bank accounts"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://lex.uz/docs/-8468724",
+      "locator": "2-modda, 14-band (23-moddaning beshinchi qismi)",
+      "announcedAt": "2026-09-11",
+      "effectiveAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Qonun rasmiy e’lon qilingan kundan uch oy o‘tib kuchga kiradi",
+        "ru": "Закон вступает в силу через три месяца после официального опубликования",
+        "en": "The law takes effect three months after its official publication"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://lex.uz/docs/-8468724",
+      "locator": "5-modda",
+      "announcedAt": "2026-09-11",
+      "effectiveAt": "2026-12-12",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Alohida hisobvaraq orqali hisob-kitob tartibi Vazirlar Mahkamasi qarori asosida avval ham qo‘llanib kelgan",
+        "ru": "Порядок расчётов через отдельные счета и раньше применялся на основании постановления Кабмина",
+        "en": "Settlement through separate accounts already applied under a Cabinet of Ministers resolution"
+      },
+      "claimType": "fact",
+      "sourceUrl": "https://napp.uz/oz/news/elektron-tijorat-sohasida-hisob-kitoblarni-amalga-oshirish-tartibi-yuzasidan-agentlikning-rasmiy-tushuntirishi",
+      "locator": "Agentlik tushuntirishi; VM qarori, 5–6-bandlar",
+      "eventDate": "2025-07-01",
+      "announcedAt": "2026-11-27",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    }
+  ]
+}
