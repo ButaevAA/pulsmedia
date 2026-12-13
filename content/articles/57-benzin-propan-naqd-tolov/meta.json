@@ -1,0 +1,62 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "vazirlar-mahkamasi",
+      "type": "government",
+      "website": "https://gov.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Vazirlar Mahkamasi",
+        "ru": "Кабинет Министров Республики Узбекистан",
+        "en": "Cabinet of Ministers of Uzbekistan"
+      },
+      "aliases": [
+        "Vazirlar Mahkamasi",
+        "Кабмин"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "vazirlar-mahkamasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Rasmiy axborot (Telegram)",
+      "url": "https://t.me/Rasmiy_axborot_official/21053",
+      "kind": "primary",
+      "publishedAt": "2026-12-13",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Gazeta.uz",
+      "url": "https://www.gazeta.uz/uz/2026/12/13/cash-benzin/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-13",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Kun.uz",
+      "url": "https://kun.uz/news/2026/12/13/benzinga-naqd-pulda-tolov-qilishga-ruxsat-berildi-64618",
+      "kind": "secondary",
+      "publishedAt": "2026-12-13",
+      "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Prezidentning PF-246-son farmoni (lex.uz)",
+      "url": "https://lex.uz/docs/-7897630",
+      "kind": "primary",
+      "publishedAt": "2025-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": []
+}
