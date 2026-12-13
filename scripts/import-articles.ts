@@ -94,7 +94,7 @@ async function ensureOrganization(o: NonNullable<BundleArticle['meta']['organiza
 async function ensureCover(a: BundleArticle) {
   const c = a.meta.cover
   if (!c || !a.cover) return undefined
-  const existing = await payload.find({ collection: 'media', where: { filename: { like: a.cover.name.replace(/\.[^.]+$/, '') } }, limit: 1, depth: 0 })
+  const existing = await payload.find({ collection: 'media', where: { filename: { like: `${a.cover.name.replace(/\.[^.]+$/, '')}.` } }, limit: 1, depth: 0 })
   const data = { alt: c.alt.uz, caption: c.caption?.uz, credit: c.credit, rights: c.rights ?? 'own', isAIIllustration: !!c.isAIIllustration }
   const doc = existing.docs[0]
     ? await payload.update({ collection: 'media', id: existing.docs[0].id, locale: 'uz', data: data as never })

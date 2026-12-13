@@ -5,6 +5,7 @@
  *   meta.json            — barcha tillar uchun umumiy: bo‘lim, janr, mavzular, mualliflar, manbalar, faktlar, muqova
  *   uz.md, ru.md, en.md  — frontmatter (sarlavha, slug, lead, asosiy fikrlar, SEO, intent) + Markdown matn
  */
+import { createHash } from 'node:crypto'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join } from 'node:path'
 
@@ -145,7 +146,10 @@ export function readArticleDir(dir: string, key: string): BundleArticle {
     const p = join(dir, meta.cover.file)
     const mimetype = MIME[extname(p).toLowerCase()]
     if (!mimetype) throw new Error(`${key}: muqova formati qo‘llanmaydi (${meta.cover.file})`)
-    cover = { name: `${key}-${meta.cover.file}`, mimetype, base64: readFileSync(p).toString('base64') }
+    // Fayl nomida mazmun xeshi: rasm almashtirilsa — yangi media yozuvi (eski rasm kutubxonada qoladi).
+    const buf = readFileSync(p)
+    const hash = createHash('sha256').update(buf).digest('hex').slice(0, 8)
+    cover = { name: `${key}-${hash}${extname(p).toLowerCase()}`, mimetype, base64: buf.toString('base64') }
   }
   return { key, meta, variants, cover }
 }
