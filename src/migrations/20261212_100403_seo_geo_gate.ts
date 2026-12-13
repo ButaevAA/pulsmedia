@@ -63,7 +63,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "seo_geo_audits" CASCADE;
   ALTER TABLE "articles_locales" DROP CONSTRAINT "articles_locales_editorial_review_reviewed_by_id_users_id_fk";
   ALTER TABLE "_articles_v_locales" DROP CONSTRAINT "_articles_v_locales_version_editorial_review_review_61a1ad3b_fk";
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_seo_geo_audits_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_seo_geo_audits_fk";
   DROP INDEX "articles_editorial_review_editorial_review_reviewed_by_idx";
   DROP INDEX "_articles_v_version_editorial_review_version_editorial_r_idx";
   DROP INDEX "payload_locked_documents_rels_seo_geo_audits_id_idx";

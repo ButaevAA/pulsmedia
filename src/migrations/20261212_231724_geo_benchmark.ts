@@ -143,11 +143,11 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "benchmark_runs" CASCADE;
   DROP TABLE "benchmark_responses_citations" CASCADE;
   DROP TABLE "benchmark_responses" CASCADE;
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_benchmark_prompts_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_benchmark_prompts_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_benchmark_runs_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_benchmark_runs_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_benchmark_responses_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_benchmark_responses_fk";
   
   DROP INDEX "payload_locked_documents_rels_benchmark_prompts_id_idx";
   DROP INDEX "payload_locked_documents_rels_benchmark_runs_id_idx";

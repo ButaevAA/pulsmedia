@@ -271,7 +271,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   
   ALTER TABLE "_articles_v_rels" DROP CONSTRAINT "_articles_v_rels_datasets_fk";
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_glossary_terms_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_glossary_terms_fk";
   
   ALTER TABLE "articles" ALTER COLUMN "format" SET DATA TYPE text;
   DROP TYPE "public"."enum_articles_format";

@@ -74,7 +74,7 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "audit_log_locales_missing" CASCADE;
   DROP TABLE "audit_log" CASCADE;
   
-  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT "payload_locked_documents_rels_audit_log_fk";
+  ALTER TABLE "payload_locked_documents_rels" DROP CONSTRAINT IF EXISTS "payload_locked_documents_rels_audit_log_fk";
   DROP INDEX "payload_locked_documents_rels_audit_log_id_idx";
   ALTER TABLE "articles" DROP COLUMN "approved_at";
   ALTER TABLE "articles" DROP COLUMN "publishedat_tz";
