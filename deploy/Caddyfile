@@ -41,3 +41,37 @@ www.{$SITE_DOMAIN} {
 		format json
 	}
 }
+
+# Knowledge Hub (PLAN.md 12.3 PR 13, docs/DEPLOY.md “Knowledge Hub”): o‘sha ilova, Host sarlavhasi o‘zgarmaydi —
+# src/proxy.ts agents.* hostini taniydi (hub sahifalari, qolgani 301 asosiy saytga). DNS yozuvi faqat egasi
+# tasdiqlagandan keyin qo‘shiladi; yozuv bo‘lmaguncha Caddy bu blok uchun sertifikat ololmaydi (boshqa bloklarga ta’siri yo‘q).
+agents.{$SITE_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		?X-Content-Type-Options "nosniff"
+		?Referrer-Policy "strict-origin-when-cross-origin"
+		?X-Frame-Options "SAMEORIGIN"
+		?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+		?Strict-Transport-Security "max-age=31536000"
+		-Server
+		-X-Powered-By
+	}
+
+	@static path /_next/static/*
+	header @static >Cache-Control "public, max-age=31536000, immutable"
+
+	# Hub hostida CMS va Payload REST yo‘q: faqat Public Data API (/api/v1/) va media fayllari ochiq.
+	@blocked {
+		path /admin /admin/* /api /api/*
+		not path /api/v1/* /api/media/*
+	}
+	respond @blocked 404
+
+	reverse_proxy app:3000
+
+	log {
+		output stdout
+		format json
+	}
+}

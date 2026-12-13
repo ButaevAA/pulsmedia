@@ -17,6 +17,10 @@ const securityHeaders = [
     : []),
 ]
 
+/** Knowledge Hub hosti: HUB_HOST yoki `agents.` bilan boshlanadigan har qanday host (src/lib/hub.ts isHubHost bilan bir xil). */
+const hubHost = (process.env.HUB_HOST || 'agents.pulsnotes.uz').split(':')[0].toLowerCase()
+const hubHostPattern = `(?:agents\\..*|${hubHost.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Docker image: kichik .next/standalone/server.js (+ .next/static, public). Dockerfile PULS_STANDALONE=1
@@ -35,7 +39,8 @@ const nextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
   async redirects() {
-    return [{ source: '/', destination: '/uz/', permanent: true }]
+    // Knowledge Hub hostida (agents.*) `/` → 302 /uz/ proxy’da (PLAN.md 12.3 PR 13); bu yerdagi 308 faqat asosiy sayt uchun.
+    return [{ source: '/', missing: [{ type: 'host', value: hubHostPattern }], destination: '/uz/', permanent: true }]
   },
 }
 
