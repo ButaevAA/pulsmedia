@@ -3,7 +3,8 @@
  * Matn tilsiz (bitta rasm uch tilda ishlatiladi): asosiy raqam + oddiy motiv + puls. belgisi.
  *
  *   node scripts/make-cover.mjs content/articles/<kalit>
- * meta.json → "coverArt": { "figure": "14%", "motif": "bars" | "line" | "dots" | "none", "series": [3, 5, 4, 8] }
+ * meta.json → "coverArt": { "figure": "14%", "motif": "bars" | "line" | "dots" | "units" | "none", "series": [3, 5, 4, 8] }
+ *   "units": [{ "n": 4, "style": "fill" }, { "n": 1, "style": "outline" }] — sanoqli birliklar (motif "units").
  * Natija: content/articles/<kalit>/cover.png (meta.json’dagi "cover.file" shu faylni ko‘rsatadi).
  */
 import { readFileSync } from 'node:fs'
@@ -29,6 +30,24 @@ function motif() {
     const pts = series.map((v, i) => `${pad + (i / (series.length - 1)) * (W - 2 * pad)},${y(v)}`).join(' ')
     const last = pts.split(' ').at(-1).split(',')
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${[0, 1 / 3, 2 / 3, 1].map((f) => `<line x1="0" x2="${W}" y1="${pad + f * (H - 2 * pad)}" y2="${pad + f * (H - 2 * pad)}" stroke="#D8D8D8" stroke-width="2"/>`).join('')}<polyline points="${pts}" fill="none" stroke="#0274B6" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${last[0]}" cy="${last[1]}" r="14" fill="#0274B6"/></svg>`
+  }
+  if (art.motif === 'units') {
+    // Sanoqli birliklar: [{ "n": 4, "style": "fill" }, { "n": 1, "style": "outline" }] — fill (#0274B6), outline, muted (#D8D8D8).
+    const items = (art.units ?? []).flatMap((u) => Array.from({ length: Math.max(0, Number(u.n) || 0) }, () => u.style ?? 'fill'))
+    const n = items.length || 1
+    const cols = Math.min(n, n <= 6 ? n : Math.ceil(Math.sqrt(n * 1.5)))
+    const rows = Math.ceil(n / cols)
+    const gap = 24
+    const size = Math.min((W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows, 150)
+    const x0 = W - cols * size - (cols - 1) * gap
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${items
+      .map((st, i) => {
+        const x = x0 + (i % cols) * (size + gap), y = Math.floor(i / cols) * (size + gap) + (H - rows * size - (rows - 1) * gap) / 2
+        return st === 'outline'
+          ? `<rect x="${x + 4}" y="${y + 4}" width="${size - 8}" height="${size - 8}" fill="none" stroke="#0274B6" stroke-width="8"/>`
+          : `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${st === 'muted' ? '#D8D8D8' : '#0274B6'}"/>`
+      })
+      .join('')}</svg>`
   }
   if (art.motif === 'dots') {
     const cols = 10, rows = 6, r = 16, gx = W / cols, gy = H / rows
