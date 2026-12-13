@@ -158,6 +158,29 @@ Domen DNS’i ahost.uz panelida. Kerakli yozuvlar (server: `77.83.192.142`):
 - `www.pulsnotes.uz` → `https://pulsnotes.uz` (301) Caddy’da; ilova (`src/proxy.ts`) ham zaxira
   sifatida shuni qiladi. HSTS (`max-age=1 yil`, subdomenlarsiz) faqat HTTPS production’da yuboriladi.
 
+### Knowledge Hub (agents.pulsnotes.uz)
+
+Knowledge Hub (PLAN.md 12.3 PR 13, GEO-08) — o‘sha ilova, alohida host: `https://agents.pulsnotes.uz/{til}/{bo‘lim}/`
+(banks, fintech, payments, statistics, datasets, regulations, islamic-finance, research, questions, about, search).
+Hub asosiy sayt bilan bir xil faktlarni ko‘rsatadi; nusxa bo‘ladigan sahifalar (tashkilot profili, lug‘at) asosiy saytga 301.
+
+**DNS faqat egasi tasdiqlagandan keyin qo‘shiladi.** Kerakli yozuvlar (ahost.uz panelida):
+
+| Turi | Nomi | Qiymati | Qachon |
+|------|------|---------|--------|
+| A (yoki CNAME → `pulsnotes.uz.`) | `agents` | `77.83.192.142` | Hub ishga tushirilganda |
+| A (yoki CNAME → `pulsnotes.uz.`) | `api` | `77.83.192.142` | Keyinroq, alohida API hosti kerak bo‘lsa (hozir Caddy bloki yo‘q) |
+
+- Caddy: `deploy/Caddyfile` dagi `agents.{$SITE_DOMAIN}` bloki (Let’s Encrypt sertifikati DNS yozuvi paydo bo‘lgach avtomatik).
+  Bu hostda `/admin*` va `/api/*` 404 (faqat `/api/v1/*` va `/api/media/*` ochiq).
+- Ilova hostni `src/proxy.ts` da taniydi: `HUB_HOST` (standart `agents.pulsnotes.uz`) yoki `agents.` bilan boshlanadigan har qanday host.
+  `/` → 302 `/uz/`; `/openapi.json` → 301 `https://pulsnotes.uz/api/v1/openapi.json`; hub bo‘limi bo‘lmagan har qanday yo‘l → 301 asosiy saytga.
+  Hub’ning o‘z `robots.txt` (asosiy sayt bilan bir xil “Indekslash yoqilgan” o‘chirgichi) va `sitemap.xml` (faqat indekslanadigan sahifalar) bor.
+- Muhit o‘zgaruvchilari (`.env.example`): `HUB_HOST` (ixtiyoriy) va `NEXT_PUBLIC_HUB_URL` (standart `https://agents.pulsnotes.uz`;
+  `NEXT_PUBLIC_*` sifatida build vaqtida kodga yoziladi — o‘zgartirsangiz image’ni qayta yig‘ing).
+- Tekshirish (DNS’siz, serverda): `curl -sI -H 'Host: agents.pulsnotes.uz' http://127.0.0.1:3000/uz/` → 200;
+  lokal: `http://agents.localhost:3000/uz/` (Chromium `*.localhost` ni 127.0.0.1 ga yo‘naltiradi).
+
 ## 7. Loglar va orqaga qaytarish
 
 ### Loglar

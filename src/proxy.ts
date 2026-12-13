@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { defaultLocale, isLocale } from '@/lib/i18n'
+import { hubDecision, isHubHost } from '@/lib/hub'
 import { indexNowKeyFile } from '@/lib/indexnow'
 import { prefersMarkdown } from '@/lib/markdown'
 import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
@@ -24,6 +25,9 @@ import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
  *    text/markdown’ni text/html’dan aniq ustun qo‘ygan so‘rov ichki /_md/{til}/{bo‘lim}/{slug}/
  *    marshrutiga rewrite qilinadi; HTML javobga `Vary: Accept`. User-Agent hech qachon hisobga olinmaydi.
  *    /_md/... ga tashqaridan to‘g‘ridan-to‘g‘ri kirish → 404 (2a: `_md` til emas).
+ * 5. Knowledge Hub (PLAN.md 12.3 PR 13): HUB_HOST yoki `agents.` bilan boshlanadigan hostda qaror lib/hub.ts dagi
+ *    hubDecision()’da — hub sahifalari ichki /_hub/... marshrutlariga rewrite, qolgani 301 asosiy saytga.
+ *    /_hub/... ga to‘g‘ridan-to‘g‘ri kirish istalgan hostda → 404 (`_hub` til emas).
  */
 
 /**
@@ -61,7 +65,20 @@ function decode(segment: string): string {
   }
 }
 
+function hubProxy(request: NextRequest) {
+  const d = hubDecision(request.nextUrl.pathname, request.nextUrl.search)
+  if (d.kind === 'next') return NextResponse.next()
+  if (d.kind === 'notfound') return rewriteTo(request, notFoundPath(defaultLocale))
+  if (d.kind === 'redirect') return NextResponse.redirect(new URL(d.location, request.nextUrl), d.status)
+  const url = request.nextUrl.clone()
+  url.pathname = d.pathname
+  return NextResponse.rewrite(url)
+}
+
 export function proxy(request: NextRequest) {
+  // 5. Knowledge Hub hosti — o‘z qoidalari bilan (asosiy sayt qoidalariga tushmaydi).
+  if (isHubHost(request.headers.get('host'))) return hubProxy(request)
+
   // 1. www → apex (faqat production domeni; localhost’da hech qachon).
   const host = (request.headers.get('host') || '').split(':')[0]!.toLowerCase()
   const apex = siteHost()
@@ -77,6 +94,9 @@ export function proxy(request: NextRequest) {
   const parts = request.nextUrl.pathname.split('/').filter(Boolean)
   const [lang, segment, ...more] = parts
   if (!lang) return NextResponse.next()
+
+  // 5. Hub’ning ichki marshrutlari faqat hub hostidan rewrite orqali (fayllar ham: /_hub/robots.txt).
+  if (lang === '_hub') return rewriteTo(request, notFoundPath(defaultLocale))
 
   // 2a. Noma’lum til (/xx/...). Fayllar (nuqtali) va zaxiralangan bo‘laklarga tegilmaydi.
   // /_md/... (Markdown ichki marshruti) ham shu yerda 404 oladi: unga faqat 4-banddagi rewrite olib boradi.
