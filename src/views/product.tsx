@@ -12,6 +12,7 @@ import { locales, type Locale } from '@/lib/i18n'
 import { productGraph } from '@/lib/jsonld'
 import { formatTermValue, selectTerms, STALE_AFTER_DAYS, termsDate, verification } from '@/lib/products'
 import { getProduct } from '@/lib/products-data'
+import { getOrganizationRegulations } from '@/lib/regulations-data'
 import { href } from '@/lib/routes'
 import { hreflangs, pageMetadata } from '@/lib/seo'
 import type { Article, FinancialProduct, Organization, Source, Topic } from '@/payload-types'
@@ -105,6 +106,16 @@ export async function View({ locale, slug }: SlugViewProps) {
   // Manba: joriy shartlarning manbalari; ular kiritilmagan bo‘lsa — provayderning hisobot va hujjatlari (V26 docLink).
   const sources = current.map((x) => rel<Source>(x.sourceRef)).filter((s, i, a): s is Source => !!s && a.findIndex((y) => y?.id === s.id) === i)
   const providerPath = href(locale, 'organization', provider.slug)
+  // Provayder hujjati uchun alohida hujjat sahifasi (/{til}/hujjat/{slug}/) bo‘lsa — o‘sha sahifaga:
+  // avval migratsiya kaliti (legacyKey), keyin shu tildagi nom bo‘yicha. Topilmasa — avvalgidek.
+  const regulations = sources.length ? [] : await getOrganizationRegulations(locale, provider.id)
+  const norm = (t: string | null | undefined) => (t ?? '').trim().toLowerCase()
+  const documentPage = (x: { id?: string | null; title?: string | null }) => {
+    const hit =
+      regulations.find((r) => x.id && r.legacyKey === `organizations:${provider.id}:documents:${x.id}`) ??
+      regulations.find((r) => norm(r.title) && norm(r.title) === norm(x.title))
+    return hit ? href(locale, 'document', hit.slug) : null
+  }
   const sourceRows = sources.length
     ? sources.map((s) => (
         <RowLink key={`s-${s.id}`} title={s.title || s.name} desc={[day(s.documentDate, locale), s.title ? s.name : null].filter(Boolean).join(' · ')} url={s.url} tag={d.sourceTag} external />
@@ -116,9 +127,9 @@ export async function View({ locale, slug }: SlugViewProps) {
             key={`d-${x.id}`}
             title={x.title}
             desc={[day(x.date, locale), x.status].filter(Boolean).join(' · ')}
-            url={x.url || `${providerPath}#documents`}
+            url={documentPage(x) || x.url || `${providerPath}#documents`}
             tag={od.documentTag}
-            external={!!x.url}
+            external={!documentPage(x) && !!x.url}
           />
         ))
   const topics = (p.topics ?? []).map((x) => rel<Topic>(x)).filter((x): x is Topic => !!x?.name && !!x.slug)
