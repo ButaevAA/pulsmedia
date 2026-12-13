@@ -239,6 +239,12 @@ Migratsiyalar faqat oldinga yuradi. Yangi versiya bazaga migratsiya qo‘shgan b
 versiya u bilan ishlamasa — yangilashdan oldingi zaxiradan bazani tiklang (5-bo‘lim), keyin eski
 image’ni ishga tushiring. Shuning uchun har yangilashdan oldin `./scripts/backup.sh`.
 
+Kod darajasida ham orqaga qaytarish bor: `pnpm payload migrate:down` oxirgi **batch**ni (bitta yangilashda
+qo‘llangan migratsiyalar to‘plamini) qaytaradi, bitta faylni emas. Har deploy faqat yangi migratsiyalarni
+qo‘llaydi, shuning uchun u o‘z batch’i bo‘ladi. Birinchi o‘rnatish esa bitta katta batch: uni `migrate:down`
+qilish butun sxemani o‘chiradi, shuning uchun productionda faqat zaxiradan tiklash ishlatiladi. Barcha
+`down()` funksiyalari toza bazada sinovdan o‘tgan (PR 14).
+
 ## 8. Rejalashtirilgan nashr (jobs)
 
 Payload Jobs `app` konteyneri ichida ishlaydi: `src/instrumentation.ts` server ishga tushganda
