@@ -35,6 +35,17 @@ describe('proxy', () => {
     expect(run('http://localhost:3000/uz/', 'localhost:3000').location).toBeNull()
   })
 
+  it('buzilgan percent-encoding: saytda 404 qobig‘i, /api/v1/ da JSON 400; to‘g‘ri API so‘rovi o‘tkaziladi', async () => {
+    expect(run('http://localhost:3000/uz/banklar/%E0%A4%A/').rewrite).toContain('/uz/_/_/_/')
+    expect(run('http://localhost:3000/uz/tashkilot/%FF%FE/').rewrite).toContain('/uz/_/_/_/')
+    const api = proxy(new NextRequest('http://localhost:3000/api/v1/articles/%FF/'))
+    expect(api.status).toBe(400)
+    expect((await api.json()).error.code).toBe('bad_request')
+    const ok = run('http://localhost:3000/api/v1/articles/12/')
+    expect(ok.status).toBe(200)
+    expect(ok.rewrite).toBeNull()
+  })
+
   it('noma’lum til va bo‘lak → ISR 404 marshruti', () => {
     expect(run('http://localhost:3000/xx/').rewrite).toContain('/uz/_/_/_/')
     expect(run('http://localhost:3000/xx/yy/').rewrite).toContain('/uz/_/_/_/')

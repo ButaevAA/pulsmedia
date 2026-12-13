@@ -51,6 +51,8 @@ export function keyForSegment(locale: Locale, segment: string): PathKey | undefi
 export const TELEGRAM_URL = 'https://t.me/pulsnotes'
 export const FIMPLE_URL = 'https://fimple.co.uk/'
 export const FOUNDER_SLUG = 'abdulla-butaev'
+/** “Puls tahririyati” muallif sahifasi (V26 footer: #/author/editorial). */
+export const EDITORIAL_SLUG = 'puls-tahririyati'
 
 /** Bo‘lim kalitlari (maqola URL’ining birinchi bo‘lagi). */
 export const SECTION_KEYS = ['banks', 'fintech', 'payments', 'economy', 'ai'] as const

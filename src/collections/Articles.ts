@@ -116,7 +116,8 @@ export const Articles: CollectionConfig = {
               name: 'publishException',
               type: 'group',
               label: 'Istisno: barcha tillarsiz nashr',
-              access: { create: editorFieldOnly, update: editorFieldOnly },
+              // Sabab — ichki tahririy izoh: anonim REST/GraphQL’da ko‘rinmasin (PR 14 xavfsizlik tekshiruvi).
+              access: { read: loggedInField, create: editorFieldOnly, update: editorFieldOnly },
               hooks: { beforeValidate: [publishExceptionGuard] },
               admin: { description: 'Faqat muharrir yoki admin. Nashr va sabab audit jurnaliga yoziladi.' },
               fields: [
@@ -216,7 +217,7 @@ export const Articles: CollectionConfig = {
               relationTo: 'users',
               label: 'Nashrga tasdiqlagan',
               // Faqat server yozadi: “Tasdiqlangan”ga o‘tkazgan foydalanuvchi; tasdiqdan chiqsa tozalanadi.
-              access: { create: hookOnlyField, update: hookOnlyField },
+              access: { read: loggedInField, create: hookOnlyField, update: hookOnlyField },
               admin: { readOnly: true, description: 'Avtomatik: materialni “Tasdiqlangan” holatiga o‘tkazgan muharrir.' },
             },
             { name: 'approvedAt', type: 'date', label: 'Tasdiqlangan vaqt', access: { create: hookOnlyField, update: hookOnlyField }, admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } } },
@@ -393,6 +394,6 @@ export const Articles: CollectionConfig = {
       min: 1,
       admin: { position: 'sidebar', description: 'Bo‘sh bo‘lsa, matn uzunligidan hisoblanadi.' },
     },
-    { name: 'createdBy', type: 'relationship', relationTo: 'users', admin: { position: 'sidebar', readOnly: true } },
+    { name: 'createdBy', type: 'relationship', relationTo: 'users', access: { read: loggedInField }, admin: { position: 'sidebar', readOnly: true } },
   ],
 }

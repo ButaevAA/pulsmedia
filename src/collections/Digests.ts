@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { editorFieldOnly, isEditorOrAdmin, publishedOrLoggedIn } from '../access'
+import { editorFieldOnly, isEditorOrAdmin, loggedInField, publishedOrLoggedIn } from '../access'
 import { digestAfterChange, digestBeforeChange, digestBeforeValidate } from '../hooks/digests'
 import { isValidDate } from '../lib/digest-readiness'
 import { previewLocale, previewURL } from '../lib/preview'
@@ -110,7 +110,8 @@ export const Digests: CollectionConfig = {
               name: 'publishException',
               type: 'group',
               label: 'Istisno: barcha tillarsiz nashr',
-              access: { update: editorFieldOnly },
+              // Sabab — ichki tahririy izoh: anonim REST/GraphQL’da ko‘rinmasin (PR 14 xavfsizlik tekshiruvi).
+              access: { read: loggedInField, update: editorFieldOnly },
               fields: [
                 { name: 'enabled', type: 'checkbox', label: 'Istisno qilish' },
                 { name: 'reason', type: 'textarea', label: 'Sabab (majburiy)' },
@@ -125,6 +126,8 @@ export const Digests: CollectionConfig = {
               name: 'readiness',
               type: 'json',
               label: 'Oxirgi tekshiruv natijasi',
+              // Ichki QA natijasi (istisno sababini ham o‘z ichiga oladi) — faqat tizimga kirganlar uchun.
+              access: { read: loggedInField },
               admin: {
                 readOnly: true,
                 description: 'Har saqlashda serverda yangilanadi: Tayyor / Tuzatish kerak / Tekshirish kerak.',

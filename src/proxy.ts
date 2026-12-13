@@ -75,7 +75,28 @@ function hubProxy(request: NextRequest) {
   return NextResponse.rewrite(url)
 }
 
+/** Buzilgan percent-encoding (masalan /uz/banklar/%E0%A4%A/): Next parametrlarni ochishda 500 beradi. */
+function malformedPath(pathname: string): boolean {
+  try {
+    decodeURIComponent(pathname)
+    return false
+  } catch {
+    return true
+  }
+}
+
 export function proxy(request: NextRequest) {
+  // 0. Buzilgan URL kodlash → 4xx (hech qachon 500): Public API’da JSON 400, saytda sayt qobig‘i bilan 404.
+  const malformed = malformedPath(request.nextUrl.pathname)
+  if (request.nextUrl.pathname.startsWith('/api/')) {
+    if (!malformed) return NextResponse.next()
+    return NextResponse.json(
+      { error: { code: 'bad_request', message: 'Malformed percent-encoding in the URL path.' } },
+      { status: 400, headers: { 'Cache-Control': 'no-store' } },
+    )
+  }
+  if (malformed) return rewriteTo(request, notFoundPath(defaultLocale))
+
   // 5. Knowledge Hub hosti — o‘z qoidalari bilan (asosiy sayt qoidalariga tushmaydi).
   if (isHubHost(request.headers.get('host'))) return hubProxy(request)
 
@@ -137,5 +158,6 @@ export function proxy(request: NextRequest) {
 export const config = {
   // Admin, API (katta media yuklash tanasi proxy orqali o‘tmasin), Next statik fayllari va
   // /healthz/ proxy’dan o‘tmaydi.
-  matcher: ['/((?!api/|api$|admin|_next/|healthz).*)'],
+  // Istisno: /api/v1/ (faqat GET, kichik so‘rovlar) — faqat buzilgan URL kodlashni 400 ga aylantirish uchun.
+  matcher: ['/((?!api/|api$|admin|_next/|healthz).*)', '/api/v1/:path*'],
 }

@@ -22,6 +22,9 @@ import { FollowButton } from './FollowButton'
 import { NewsletterForm } from './NewsletterForm'
 import { PulsDataChart } from './PulsDataChart'
 
+/** Ekranda ko‘rinmaydigan, ekran o‘quvchi va qidiruv uchun matn (CSS’siz, V26 piksellariga ta’sir qilmaydi). */
+const SR_ONLY = { position: 'absolute', width: 1, height: 1, margin: -1, padding: 0, overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap', border: 0 } as const
+
 type Ctx = { locale: Locale; t: ArticleDictionary; h: HomeDictionary }
 
 const pathOf = (a: Article, locale: Locale) => articleHref(locale, sectionOf(a)?.key, a.slug)
@@ -39,7 +42,14 @@ export function HomeView({ locale, data, today }: { locale: Locale; data: HomeDa
         <span className="v5-tiny">{date}</span>
       </div>
       <div className="v5-hero-grid">
-        {data.lead ? <Lead ctx={ctx} a={data.lead} briefs={data.briefs} /> : <section className="v5-lead" />}
+        {data.lead ? (
+          <Lead ctx={ctx} a={data.lead} briefs={data.briefs} />
+        ) : (
+          <section className="v5-lead">
+            {/* Shu tilda bosh material yo‘q: sahifada baribir bitta <h1> bo‘lsin (AC-02), ko‘rinmas — dizayn o‘zgarmaydi. */}
+            <h1 style={SR_ONLY}>puls.</h1>
+          </section>
+        )}
         <Latest ctx={ctx} rows={data.latest} leadCount={(data.lead ? 1 : 0) + data.briefs.length} />
       </div>
       {data.dossiers.length ? <Dossiers ctx={ctx} topics={data.dossiers} /> : null}

@@ -52,11 +52,22 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/)" = 200
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3000/uz/banklar/yoq-maqola/)" = 404
           pnpm test:visual --trace off
+      # End-to-end (PR 14): o‘sha ishlab turgan serverga qarshi; test foydalanuvchilari va materiallari
+      # setup’da yaratiladi (tasodifiy parol, gitignore’dagi vaqtinchalik fayl), teardown’da o‘chiriladi.
+      - name: E2E setup
+        run: pnpm test:e2e:setup
+      - name: E2E test (navigatsiya, nashr oqimi, admin/REST ruxsatlari, API va hub)
+        run: PLAYWRIGHT_BASE_URL=http://localhost:3000 NEXT_PUBLIC_HUB_URL=http://agents.localhost:3000 pnpm test:e2e --trace off
+      - name: E2E teardown
+        if: always()
+        run: pnpm test:e2e:teardown
       - if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: visual-diff
-          path: tests/visual/output/
+          path: |
+            tests/visual/output/
+            test-results/
           if-no-files-found: ignore
 
   # Production Docker image: build (push yo‘q), postgres bilan ishga tushirish, /healthz/ va /uz/.
