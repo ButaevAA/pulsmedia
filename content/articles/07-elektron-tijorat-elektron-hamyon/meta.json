@@ -131,5 +131,21 @@
       "checkedAt": "2026-12-13",
       "verified": true
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.jpg",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Onlayn buyurtma qutisi yonidagi smartfon.",
+      "ru": "Смартфон рядом с коробкой онлайн-заказа.",
+      "en": "A smartphone beside a parcel from an online order."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
 }
