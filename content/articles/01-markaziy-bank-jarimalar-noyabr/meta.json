@@ -1,0 +1,141 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "abdulla-butaev"
+  ],
+  "editor": "puls-tahririyati",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of Uzbekistan"
+      },
+      "aliases": [
+        "Markaziy bank",
+        "Центральный банк",
+        "ЦБ Узбекистана",
+        "central bank",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "cover": {
+    "file": "cover.jpg",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "O‘zbekiston bayrog‘i yonidagi zamonaviy bino tasviri.",
+      "ru": "Изображение современного здания рядом с флагом Узбекистана.",
+      "en": "Illustration of a modern building beside the flag of Uzbekistan."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  },
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/press_center/news/5157503/",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-13"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Bank nazorati qo‘mitasi noyabrda 6 ta yig‘ilishda 42 ta masalani ko‘rib chiqdi",
+        "ru": "Комитет банковского надзора рассмотрел 42 вопроса на 6 заседаниях в ноябре",
+        "en": "The Banking Supervision Committee reviewed 42 matters over 6 meetings in November"
+      },
+      "claimType": "fact",
+      "value": 42,
+      "unit": "masala",
+      "period": "2026-yil noyabr",
+      "sourceUrl": "https://cbu.uz/uz/press_center/news/5157503/",
+      "locator": "1-xatboshi",
+      "announcedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Ro‘yxatga olish va ruxsat berish bo‘yicha 34 ta masala ko‘rib chiqildi",
+        "ru": "34 вопроса касались регистрации и выдачи разрешений",
+        "en": "34 matters concerned registration and authorisation"
+      },
+      "claimType": "fact",
+      "value": 34,
+      "unit": "masala",
+      "period": "2026-yil noyabr",
+      "sourceUrl": "https://cbu.uz/uz/press_center/news/5157503/",
+      "locator": "2-xatboshi",
+      "announcedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Kredit va to‘lov tashkilotlarining moliyaviy holatiga oid 8 ta masala ko‘rib chiqildi",
+        "ru": "8 вопросов касались финансового состояния кредитных и платёжных организаций",
+        "en": "8 matters related to the financial condition of credit and payment institutions"
+      },
+      "claimType": "fact",
+      "value": 8,
+      "unit": "masala",
+      "period": "2026-yil noyabr",
+      "sourceUrl": "https://cbu.uz/uz/press_center/news/5157503/",
+      "locator": "3-xatboshi",
+      "announcedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Prudensial normativlar va qonunchilik talablariga rioya etilmagani uchun 4 ta kredit tashkilotiga jarima qo‘llanildi",
+        "ru": "4 кредитные организации оштрафованы за несоблюдение пруденциальных нормативов и требований законодательства",
+        "en": "4 credit institutions were fined for breaching prudential standards and legal requirements"
+      },
+      "claimType": "fact",
+      "value": 4,
+      "unit": "tashkilot",
+      "period": "2026-yil noyabr",
+      "sourceUrl": "https://cbu.uz/uz/press_center/news/5157503/",
+      "locator": "4-xatboshi",
+      "announcedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Qo‘mita topshiriqlarini bajarmagani uchun 1 ta bank qat’iy ogohlantirildi",
+        "ru": "1 банк получил строгое предупреждение за невыполнение поручений комитета",
+        "en": "1 bank received a formal warning for failing to carry out the committee’s instructions"
+      },
+      "claimType": "fact",
+      "value": 1,
+      "unit": "bank",
+      "period": "2026-yil noyabr",
+      "sourceUrl": "https://cbu.uz/uz/press_center/news/5157503/",
+      "locator": "5-xatboshi",
+      "announcedAt": "2026-12-10",
+      "checkedAt": "2026-12-13",
+      "verified": true
+    }
+  ]
+}
