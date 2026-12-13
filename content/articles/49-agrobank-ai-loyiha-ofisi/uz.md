@@ -13,6 +13,6 @@ keyPoints:
   - "E’lon bank ishlayotgan yo‘nalishlarni ko‘rsatadi, lekin fermerlar uchun har bir xizmatning ishga tushirish sanasini belgilamaydi."
 ---
 
-Rasmiy xabardagi 1,9 mln gektar sun’iy yo‘ldosh monitoringi maydonini bildiradi. Uni sun’iy intellekt ishlatilgan yoki avtomatik kredit berilgan maydon deb talqin qilib bo‘lmaydi. [Asl e’lon](https://president.uz/oz/lists/view/9921).
+[Rasmiy xabardagi](https://president.uz/oz/lists/view/9921) 1,9 mln gektar sun’iy yo‘ldosh monitoringi maydonini bildiradi. Uni sun’iy intellekt ishlatilgan yoki avtomatik kredit berilgan maydon deb talqin qilib bo‘lmaydi.
 
 E’lon bank ishlayotgan yo‘nalishlarni ko‘rsatadi, lekin fermerlar uchun har bir xizmatning ishga tushirish sanasini belgilamaydi.

@@ -13,6 +13,6 @@ keyPoints:
   - "The exception covering control or significant influence will not continue in its current form."
 ---
 
-The proposals would keep exemptions for certain sanctions-sensitive disclosures, including details concerning some executives and reorganisations. [Primary source](https://www.cbr.ru/press/pr/?file=639322408251709976BANK_SECTOR.htm).
+[The proposals](https://www.cbr.ru/press/pr/?file=639322408251709976BANK_SECTOR.htm) would keep exemptions for certain sanctions-sensitive disclosures, including details concerning some executives and reorganisations.
 
 The exception covering control or significant influence will not continue in its current form. From 1 January, the regulator plans to publish aggregate ownership information without identifying the parties.

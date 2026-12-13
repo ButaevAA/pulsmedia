@@ -33,6 +33,10 @@ Ichki havola: [Iqtisodiyot](/uz/iqtisodiyot/).
 
 Sarlavha, lead va asosiy fikrlardagi raqamlar uch tilda bir xil bo‘lishi kerak (Quality Gate tekshiradi).
 
+Manba havolasi gap ichidagi mazmunli so‘zga qo‘yiladi: `[Regulyator](https://…) nosozlikni lokal muammo deb izohladi.`
+Alohida “Asl e’lon”, “Официальный источник”, “Primary source” kabi havola yozilmaydi.
+Maqola sahifasida tartib: sarlavha → lead → muqova rasmi → muallif → (yangilik bo‘lmasa) asosiy fikrlar → matn.
+
 ## `meta.json`
 
 ```json

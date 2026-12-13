@@ -13,6 +13,6 @@ keyPoints:
   - "The announcement concerns infrastructure rather than a new card product or customer fee."
 ---
 
-The company expects the facility to open in summer 2028. The aim is to expand processing capacity located in the EU. [Primary source](https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-chooses-france-for-eu-data-centre.html).
+The company expects the facility to open in [summer 2028](https://corporate.visa.com/en/sites/visa-perspectives/company-news/visa-chooses-france-for-eu-data-centre.html). The aim is to expand processing capacity located in the EU.
 
 The announcement concerns infrastructure rather than a new card product or customer fee. Site selection does not mean the facility is operational.

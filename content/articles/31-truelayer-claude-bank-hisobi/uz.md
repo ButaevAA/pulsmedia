@@ -13,6 +13,6 @@ keyPoints:
   - "E’londa hisob ma’lumotlarini ko‘rish tasvirlangan; Claude orqali to‘lov qilish haqida aytilmagan."
 ---
 
-Foydalanuvchi bank ilovasida rozilik beradi va qaysi ma’lumotni ulashni tanlaydi. Claude xarajatlar va obunalarni tahlil qilishga yordam beradi. [Asl e’lon](https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/).
+Foydalanuvchi [bank ilovasida rozilik beradi](https://truelayer.com/newsroom/uk-consumers-can-now-ask-claude-about-their-money-using-live-bank-data/) va qaysi ma’lumotni ulashni tanlaydi. Claude xarajatlar va obunalarni tahlil qilishga yordam beradi.
 
 E’londa hisob ma’lumotlarini ko‘rish tasvirlangan; Claude orqali to‘lov qilish haqida aytilmagan. Xizmatni TrueLayer boshqaradi, mijoz esa ruxsatni bekor qila oladi.

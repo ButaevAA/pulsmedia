@@ -13,7 +13,7 @@ keyPoints:
   - "The announcement does not confirm that customers have received a new service or give a date for a public launch."
 ---
 
-The bank is looking at enterprise tools and developing an AI roadmap for 2027. The 90-day period refers to the pilot rather than a rollout promise. [Primary source](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/).
+The bank is looking at enterprise tools and developing an [AI roadmap](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/) for 2027. The 90-day period refers to the pilot rather than a rollout promise.
 
 According to the statement, MBANK teams will use ChatGPT Enterprise and Codex, and 500 people, including senior management and unit heads, will be trained.
 

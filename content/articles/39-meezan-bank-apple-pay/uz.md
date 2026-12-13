@@ -13,6 +13,6 @@ keyPoints:
   - "E’lon Meezan’ning mos kartalariga tegishli."
 ---
 
-Xaridor iPhone yoki Apple Watch bilan mos kontaktsiz terminalda to‘laydi. To‘lov mavjud karta va bank hisobidan o‘tadi; alohida hamyon balansini to‘ldirish shart emas. [Asl e’lon](https://www.meezanbank.com/apple-pay-launch-pakistan/).
+Xaridor iPhone yoki Apple Watch bilan [mos kontaktsiz terminalda](https://www.meezanbank.com/apple-pay-launch-pakistan/) to‘laydi. To‘lov mavjud karta va bank hisobidan o‘tadi; alohida hamyon balansini to‘ldirish shart emas.
 
 E’lon Meezan’ning mos kartalariga tegishli. Bu Pokistondagi barcha bank kartalari xizmatga ulanganini bildirmaydi.

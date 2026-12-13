@@ -13,7 +13,7 @@ keyPoints:
   - "Новый банк должен дополнить эту модель."
 ---
 
-Планируемый банк в Неваде будет принимать вклады и выдавать кредиты. Сейчас Affirm финансирует кредиты при участии банков-партнёров и инвесторов рынка капитала. [Официальный источник](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank).
+[Планируемый банк в Неваде](https://investors.affirm.com/news-releases/news-release-details/affirm-receives-fdic-approval-establish-affirm-bank) будет принимать вклады и выдавать кредиты. Сейчас Affirm финансирует кредиты при участии банков-партнёров и инвесторов рынка капитала.
 
 Банк будет зарегистрирован в Неваде как промышленная кредитная компания под надзором FDIC и финансового регулятора штата.
 

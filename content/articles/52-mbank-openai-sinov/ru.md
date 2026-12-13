@@ -13,7 +13,7 @@ keyPoints:
   - "Запуск нового ИИ-продукта для клиентов не подтверждён, даты публичного запуска в заявлении нет."
 ---
 
-Банк рассматривает использование корпоративных инструментов и намерен разработать собственную дорожную карту по ИИ на 2027 год. Названный срок относится к пилоту. [Официальный источник](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/).
+Банк рассматривает использование корпоративных инструментов и намерен разработать собственную [дорожную карту](https://www.pymnts.com/newswire-announcements/mbank-and-openai-embark-on-kyrgyzstan-first-strategic-collaboration-to-advance-ai-solutions/) по ИИ на 2027 год. Названный срок относится к пилоту.
 
 Согласно заявлению, команды MBANK получат доступ к ChatGPT Enterprise и Codex, а обучение пройдут 500 человек, включая руководство и глав подразделений.
 

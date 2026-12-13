@@ -13,7 +13,7 @@ keyPoints:
   - "The ranking compares access to financial services, not bank soundness or the safety of deposits."
 ---
 
-The assessment used data as of 1 September. It covered 30 banks for retail access and 20 for business access, with the results calculated separately. [Primary source](https://cbu.uz/uz/press_center/releases/5168918/).
+The assessment used [data as of 1 September](https://cbu.uz/uz/press_center/releases/5168918/). It covered 30 banks for retail access and 20 for business access, with the results calculated separately.
 
 The pilot used 31 indicators across seven areas. Final scores were based on three criteria: access to services, actual use and service quality.
 

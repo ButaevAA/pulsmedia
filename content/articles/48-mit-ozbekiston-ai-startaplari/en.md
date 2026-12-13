@@ -13,6 +13,6 @@ keyPoints:
   - "The numbers give an indication of the market’s size."
 ---
 
-The research tracked more than $20 million in investment across over 50 deals. That figure represents identified deals, not a single fund or new commitment. [Primary source](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development).
+[The research](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development) tracked more than $20 million in investment across over 50 deals. That figure represents identified deals, not a single fund or new commitment.
 
 The numbers give an indication of the market’s size. They do not show whether individual businesses earn revenue or have widely deployed products.

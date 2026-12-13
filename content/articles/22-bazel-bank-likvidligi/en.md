@@ -13,6 +13,6 @@ keyPoints:
   - "The committee considers its 2008 principles broadly fit for purpose."
 ---
 
-The proposals address banks’ readiness for sudden liquidity shortages and their ability to turn assets into cash. They clarify operational readiness for central bank funding when a bank relies on it in its plan. [Primary source](https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and).
+[The proposals](https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and) address banks’ readiness for sudden liquidity shortages and their ability to turn assets into cash. They clarify operational readiness for central bank funding when a bank relies on it in its plan.
 
 The committee considers its 2008 principles broadly fit for purpose. This is a targeted consultation, not a new requirement in force.

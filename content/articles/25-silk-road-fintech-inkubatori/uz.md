@@ -13,6 +13,6 @@ keyPoints:
   - "Silk Road Ventures istiqbolli jamoalarni sarmoya uchun ko‘rib chiqishi mumkin."
 ---
 
-Unda O‘zbekistonda faoliyat yuritayotgan va ishlaydigan dastlabki mahsulotga ega jamoalar qatnashishi mumkin. Dastur mijoz ehtiyojini tekshirish, bozorga chiqish va sotuvni qamrab oladi. [Asl e’lon](https://cbu.uz/uz/press_center/news/5158872/).
+Unda O‘zbekistonda faoliyat yuritayotgan va ishlaydigan dastlabki mahsulotga ega jamoalar qatnashishi mumkin. [Dastur](https://cbu.uz/uz/press_center/news/5158872/) mijoz ehtiyojini tekshirish, bozorga chiqish va sotuvni qamrab oladi.
 
 Silk Road Ventures istiqbolli jamoalarni sarmoya uchun ko‘rib chiqishi mumkin.

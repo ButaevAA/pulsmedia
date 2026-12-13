@@ -13,6 +13,6 @@ keyPoints:
   - "Masala bankda hal bo‘lmasa, platforma amaldagi tartibda bank ombudsmaniga murojaat qilish yo‘lini beradi."
 ---
 
-Jismoniy shaxs xizmat yoki bank mahsuloti haqida murojaatni bepul yuborishi va ko‘rib chiqish holatini onlayn kuzatishi mumkin. [Asl e’lon](https://forte.kz/ru/news/forte-bank-podklyuchilsya-k-czifrovoj-platforme-fin-otinish).
+Jismoniy shaxs xizmat yoki bank mahsuloti haqida [murojaatni bepul yuborishi](https://forte.kz/ru/news/forte-bank-podklyuchilsya-k-czifrovoj-platforme-fin-otinish) va ko‘rib chiqish holatini onlayn kuzatishi mumkin.
 
 Masala bankda hal bo‘lmasa, platforma amaldagi tartibda bank ombudsmaniga murojaat qilish yo‘lini beradi. Bankning odatiy kanallari saqlanadi.

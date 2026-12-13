@@ -55,6 +55,24 @@ const PATCHES = {
   ],
 }
 
+/**
+ * Tasdiqlangan maqola tartibi (Abdulla, 2026-12-13): sarlavha → lead → rasm → muallif;
+ * yangilikda “Asosiy fikrlar” ko‘rsatilmaydi. Etalon V26 sahifasi shu tartibga keltiriladi.
+ */
+async function applyArticleLayout(page, name) {
+  if (name !== 'article') return
+  const ok = await page.evaluate(() => {
+    const art = document.querySelector('article')
+    const deck = art?.querySelector('.v5-read-deck')
+    const photo = art?.querySelector('figure.p8-reading-photo')
+    if (!deck || !photo) return false
+    deck.after(photo)
+    art.querySelector('section.p12-keypoints')?.remove()
+    return true
+  })
+  if (!ok) throw new Error('V26 maqola tartibi: lead yoki rasm topilmadi')
+}
+
 async function applyPatches(page, name) {
   for (const patch of PATCHES[name] ?? []) {
     const html = readFileSync(`tests/visual/patches/${patch.file}.html`, 'utf8')
@@ -103,6 +121,7 @@ for (const width of widths) {
     await page.waitForTimeout(800)
     if (r.sortCards) await sortCards(page)
     await applyPatches(page, r.name)
+    await applyArticleLayout(page, r.name)
     if (r.name.startsWith('search')) await sortSearchResults(page)
     await settle(page)
     await page.screenshot({ path: path.join(outDir, `${r.name}-${width}.png`), fullPage: true, animations: 'disabled', ...shotOptions(page) })

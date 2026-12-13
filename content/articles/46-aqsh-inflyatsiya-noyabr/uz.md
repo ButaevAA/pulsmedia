@@ -13,6 +13,6 @@ keyPoints:
   - "Oylik pasayish va yillik o‘sish bir-biriga zid emas: ikkisi narxlarni turli davrlar bilan taqqoslaydi."
 ---
 
-Oziq-ovqat va energiyasiz bazaviy indeks oyma-oy 0,2%, yilma-yil 2,9% oshdi. Umumiy indeks oktabrda oyma-oy 0,4% o‘sgan edi. [Asl e’lon](https://www.bls.gov/news.release/archives/cpi_12102026.htm).
+Oziq-ovqat va energiyasiz [bazaviy indeks](https://www.bls.gov/news.release/archives/cpi_12102026.htm) oyma-oy 0,2%, yilma-yil 2,9% oshdi. Umumiy indeks oktabrda oyma-oy 0,4% o‘sgan edi.
 
 Oylik pasayish va yillik o‘sish bir-biriga zid emas: ikkisi narxlarni turli davrlar bilan taqqoslaydi.

@@ -13,7 +13,7 @@ keyPoints:
   - "В сообщении нет даты начала обслуживания, перечня доступных ценных бумаг и тарифов для клиентов."
 ---
 
-Разрешение касается инвестиционного посредничества. Выдача лицензии не означает, что компания уже открыла доступ к услугам. [Официальный источник](https://napp.uz/oz/news/investitsiya-vositachisi-sifatida-qimmatli-qog-ozlar-bozorida-professional-faoliyatni-amalga-oshirish-uchun-litsenziya-berildi-2).
+[Разрешение](https://napp.uz/oz/news/investitsiya-vositachisi-sifatida-qimmatli-qog-ozlar-bozorida-professional-faoliyatni-amalga-oshirish-uchun-litsenziya-berildi-2) касается инвестиционного посредничества. Выдача лицензии не означает, что компания уже открыла доступ к услугам.
 
 Агентство сообщило, что лицензия внесена в электронный реестр профессиональных участников рынка ценных бумаг.
 

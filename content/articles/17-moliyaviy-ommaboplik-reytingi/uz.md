@@ -13,7 +13,7 @@ keyPoints:
   - "Bu omonat xavfsizligi yoki bank barqarorligini baholaydigan reyting emas."
 ---
 
-Hisob-kitob 1-sentabr holatidagi ma’lumotlarga asoslangan. Birinchi segmentda 30 ta, ikkinchisida 20 ta bank o‘rganilgan; natijalar alohida hisoblangan. [Asl e’lon](https://cbu.uz/uz/press_center/releases/5168918/).
+Hisob-kitob [1-sentabr holatidagi ma’lumotlarga](https://cbu.uz/uz/press_center/releases/5168918/) asoslangan. Birinchi segmentda 30 ta, ikkinchisida 20 ta bank o‘rganilgan; natijalar alohida hisoblangan.
 
 Pilot hisob-kitobda yetti yo‘nalish bo‘yicha 31 ta ko‘rsatkich qo‘llangan. Yakuniy baho uch mezon asosida aniqlangan: xizmatlardan foydalanish imkoniyati, amalda foydalanish darajasi va xizmat sifati.
 

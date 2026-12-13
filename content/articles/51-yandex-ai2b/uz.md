@@ -13,6 +13,6 @@ keyPoints:
   - "Yangilik xizmatlarga kirish usulida."
 ---
 
-AI Studio SI yechimlarini ishlab chiqish, SourceCraft esa dasturiy ta’minot ustida ishlash uchun vosita beradi. AI2B bu xizmatlarni umumiy yo‘nalishga birlashtiradi. [Asl e’lon](https://yandex.cloud/ru/blog/ai2b-new).
+AI Studio SI yechimlarini ishlab chiqish, SourceCraft esa dasturiy ta’minot ustida ishlash uchun vosita beradi. [AI2B](https://yandex.cloud/ru/blog/ai2b-new) bu xizmatlarni umumiy yo‘nalishga birlashtiradi.
 
 Yangilik xizmatlarga kirish usulida. E’lon barcha mahsulotlarning narxi yoki mavjudligi bir xil bo‘lishini anglatmaydi.

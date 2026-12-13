@@ -13,6 +13,6 @@ keyPoints:
   - "The first group has two months of free access."
 ---
 
-The online course from Astana Hub and Alem.ai Foundation has 40 lessons in six modules. It covers document analysis, routine automation and checking AI-generated outputs. [Primary source](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa).
+[The online course](https://astanahub.com/en/article/v-kazakhstane-zapustili-ai-corporate-programmu-obucheniia-iskusstvennomu-intellektu-dlia-biznesa) from Astana Hub and Alem.ai Foundation has 40 lessons in six modules. It covers document analysis, routine automation and checking AI-generated outputs.
 
 The first group has two months of free access. The organisers did not specify terms for later cohorts.

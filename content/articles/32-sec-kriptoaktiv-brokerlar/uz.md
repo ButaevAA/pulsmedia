@@ -13,6 +13,6 @@ keyPoints:
   - "Bu yakuniy qoida emas."
 ---
 
-Hujjat sof kapital, mijoz aktivlarini himoya qilish, hisob yuritish va hisobotni qamraydi. Qimmatli qog‘oz hisoblanmaydigan kriptoaktivlarni saqlash uchun alohida qoida taklif qilingan. [Asl e’lon](https://www.sec.gov/rules-regulations/2026/12/s7-2026-41).
+[Hujjat](https://www.sec.gov/rules-regulations/2026/12/s7-2026-41) sof kapital, mijoz aktivlarini himoya qilish, hisob yuritish va hisobotni qamraydi. Qimmatli qog‘oz hisoblanmaydigan kriptoaktivlarni saqlash uchun alohida qoida taklif qilingan.
 
 Bu yakuniy qoida emas. Federal reyestrda e’lon qilingach, jamoatchilik izoh berishi uchun 60 kun ajratiladi.

@@ -13,7 +13,7 @@ keyPoints:
   - "Bu federal fondlar bozoridagi mo‘ljal."
 ---
 
-Qo‘mita inflyatsiya yuqoriligicha qolayotganini ma’lum qildi. Uning bahosiga ko‘ra, oshirish inflyatsiyani 2% maqsadga qaytarishga yordam beradi. [Asl e’lon](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm).
+[Qo‘mita](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm) inflyatsiya yuqoriligicha qolayotganini ma’lum qildi. Uning bahosiga ko‘ra, oshirish inflyatsiyani 2% maqsadga qaytarishga yordam beradi.
 
 Qaror qo‘mitada 12 ta ovoz bilan, qarshi ovozlarsiz qabul qilingan. Qo‘mita bu qadam inflyatsiyani 2% maqsadga qaytarishga yordam berishini bildirgan.
 

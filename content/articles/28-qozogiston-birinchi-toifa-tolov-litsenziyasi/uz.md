@@ -13,6 +13,6 @@ keyPoints:
   - "Avval ro‘yxatdan o‘tgan provayderlar avtomatik ravishda ikkinchi toifaga o‘tkaziladi va amaldagi tartibda ishlayveradi."
 ---
 
-Yangi rejim yuridik shaxslarning hisobvaraqlarini yuritish va eksport-import to‘lovlarini bajarish imkoniyatlarini qamrab oladi. Ariza 30 ish kunigacha ko‘rib chiqiladi. [Asl e’lon](https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20966).
+[Yangi rejim](https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/20966) yuridik shaxslarning hisobvaraqlarini yuritish va eksport-import to‘lovlarini bajarish imkoniyatlarini qamrab oladi. Ariza 30 ish kunigacha ko‘rib chiqiladi.
 
 Avval ro‘yxatdan o‘tgan provayderlar avtomatik ravishda ikkinchi toifaga o‘tkaziladi va amaldagi tartibda ishlayveradi.

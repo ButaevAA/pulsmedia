@@ -13,6 +13,6 @@ keyPoints:
   - "Числа дают представление о масштабе рынка, но не говорят о выручке отдельных стартапов или распространённости их продуктов."
 ---
 
-Они также зафиксировали свыше $20 млн инвестиций по более чем 50 сделкам. Это суммарные вложения по выявленным сделкам, а не капитал одного фонда. [Официальный источник](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development).
+Они также зафиксировали [свыше $20 млн инвестиций](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development) по более чем 50 сделкам. Это суммарные вложения по выявленным сделкам, а не капитал одного фонда.
 
 Числа дают представление о масштабе рынка, но не говорят о выручке отдельных стартапов или распространённости их продуктов.

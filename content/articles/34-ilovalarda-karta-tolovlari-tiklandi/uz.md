@@ -13,6 +13,6 @@ keyPoints:
   - "Ayrim ilovada to‘lov ishlamagani butun karta tarmog‘i to‘xtaganini anglatmaydi."
 ---
 
-Regulyator nosozlikni lokal texnik muammo deb izohladi. Uning ma’lumotiga ko‘ra, UZCARD va HUMO to‘lov tizimlari ishlashda davom etgan. [Asl e’lon](https://cbu.uz/uz/press_center/releases/5138519/).
+[Regulyator](https://cbu.uz/uz/press_center/releases/5138519/) nosozlikni lokal texnik muammo deb izohladi. Uning ma’lumotiga ko‘ra, UZCARD va HUMO to‘lov tizimlari ishlashda davom etgan.
 
 Ayrim ilovada to‘lov ishlamagani butun karta tarmog‘i to‘xtaganini anglatmaydi. E’londa ta’sirlangan ilovalar ro‘yxati va uzilish davomiyligi ko‘rsatilmagan.

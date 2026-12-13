@@ -13,6 +13,6 @@ keyPoints:
   - "The announcement does not mean all accounts received access on the same day."
 ---
 
-That can help when some evidence comes from speech and some from visible action. Users can ask how a remark relates to an action in a clip. [Primary source](https://openai.com/index/introducing-gpt-6-3-astra/).
+That can help when some evidence comes from speech and some from [visible action](https://openai.com/index/introducing-gpt-6-3-astra/). Users can ask how a remark relates to an action in a clip.
 
 The announcement does not mean all accounts received access on the same day. Availability is rolling out in stages.

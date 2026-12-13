@@ -13,6 +13,6 @@ keyPoints:
   - "The announcement does not say all corridors went live that day."
 ---
 
-A wider network can give customers more ways to send money. It does not imply uniform pricing or settlement times across destinations. [Primary source](https://www.absa.africa/media-statements/2026/absa-and-terrapay-partner-to-expand-cross-border-payments-for-customers/).
+[A wider network](https://www.absa.africa/media-statements/2026/absa-and-terrapay-partner-to-expand-cross-border-payments-for-customers/) can give customers more ways to send money. It does not imply uniform pricing or settlement times across destinations.
 
 The announcement does not say all corridors went live that day. The figure describes the partnership’s intended reach.

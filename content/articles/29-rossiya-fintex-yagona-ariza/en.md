@@ -13,6 +13,6 @@ keyPoints:
   - "The regulator will assess novelty, risk and legal barriers."
 ---
 
-Applicants previously chose between a sandbox and an experimental legal regime. Teams can now submit projects through one channel at different stages of development. [Primary source](https://www.cbr.ru/press/event/?id=33055).
+Applicants previously chose between a sandbox and an experimental legal regime. Teams can now submit projects [through one channel](https://www.cbr.ru/press/event/?id=33055) at different stages of development.
 
 The regulator will assess novelty, risk and legal barriers. Submitting an application does not authorise a company to launch its service.

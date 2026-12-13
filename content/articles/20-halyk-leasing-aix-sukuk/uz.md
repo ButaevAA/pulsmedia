@@ -13,6 +13,6 @@ keyPoints:
   - "Jalb qilingan mablag‘ kompaniyaning ijara shartnomalari asosidagi islomiy lizing faoliyatiga yo‘naltiriladi."
 ---
 
-Sukuk 42 oyga chiqarilgan. Yillik 18% kutilayotgan foyda taqsimoti sifatida e’lon qilingan; u kafolatlangan to‘lov emas. [Asl e’lon](https://www.aixkz.com/en/pages/news/view/debut-public-sukuk-issuance-by-halyk-leasing-on-aix).
+[Sukuk](https://www.aixkz.com/en/pages/news/view/debut-public-sukuk-issuance-by-halyk-leasing-on-aix) 42 oyga chiqarilgan. Yillik 18% kutilayotgan foyda taqsimoti sifatida e’lon qilingan; u kafolatlangan to‘lov emas.
 
 Jalb qilingan mablag‘ kompaniyaning ijara shartnomalari asosidagi islomiy lizing faoliyatiga yo‘naltiriladi. Birja chiqarilishni rasmiy ro‘yxatga kiritdi.

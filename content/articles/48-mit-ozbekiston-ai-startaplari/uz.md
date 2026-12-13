@@ -13,6 +13,6 @@ keyPoints:
   - "Raqamlar bozor ko‘lami haqida tasavvur beradi, alohida startaplarning daromadi yoki mahsuloti ommalashganini ko‘rsatmaydi."
 ---
 
-Tadqiqotchilar 50 dan ortiq investitsiya bitimida jami 20 mln dollardan ziyod sarmoyani aniqlagan. Bu bitta fondning mablag‘i yoki yangi moliyalashtirish paketi emas. [Asl e’lon](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development).
+[Tadqiqotchilar](https://www.it-park.uz/en/itpark/news/uzbekistan-on-the-global-ai-map-new-mit-study-highlights-the-scale-of-the-country-s-technological-development) 50 dan ortiq investitsiya bitimida jami 20 mln dollardan ziyod sarmoyani aniqlagan. Bu bitta fondning mablag‘i yoki yangi moliyalashtirish paketi emas.
 
 Raqamlar bozor ko‘lami haqida tasavvur beradi, alohida startaplarning daromadi yoki mahsuloti ommalashganini ko‘rsatmaydi.

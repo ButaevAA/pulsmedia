@@ -13,6 +13,6 @@ keyPoints:
   - "Regulyator yechimning yangiligi, xatarlari va huquqiy to‘siqlarini baholaydi."
 ---
 
-Ilgari tashabbuskorlar sinov maydoni yoki alohida tajriba rejimi orasida tanlardi. Endi turli tayyorlik bosqichidagi loyihalar bir kanal orqali topshiriladi. [Asl e’lon](https://www.cbr.ru/press/event/?id=33055).
+Ilgari tashabbuskorlar sinov maydoni yoki alohida tajriba rejimi orasida tanlardi. Endi turli tayyorlik bosqichidagi loyihalar [bir kanal orqali](https://www.cbr.ru/press/event/?id=33055) topshiriladi.
 
 Regulyator yechimning yangiligi, xatarlari va huquqiy to‘siqlarini baholaydi. Arizaning o‘zi ishga tushirishga ruxsat emas.

@@ -13,6 +13,6 @@ keyPoints:
   - "Submitting a plan does not establish that action has been taken."
 ---
 
-The plans cover cybersecurity, investment, staffing and IT risk controls. The ECB is reviewing them bank by bank and across the sector to identify common issues. [Primary source](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html).
+The plans cover cybersecurity, investment, staffing and IT risk controls. [The ECB](https://www.bankingsupervision.europa.eu/press/interviews/date/2026/html/ssm.in261209~4b3031feee.en.html) is reviewing them bank by bank and across the sector to identify common issues.
 
 Submitting a plan does not establish that action has been taken. Elderson stressed the ability to restore banking services after an incident as well as to prevent disruption.

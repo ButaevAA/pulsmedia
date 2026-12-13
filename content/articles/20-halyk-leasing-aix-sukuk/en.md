@@ -13,6 +13,6 @@ keyPoints:
   - "Proceeds will finance Islamic leasing through ijara agreements."
 ---
 
-The sukuk has a 42-month term. The stated 18% is the expected annual profit distribution, not a guaranteed payment. [Primary source](https://www.aixkz.com/en/pages/news/view/debut-public-sukuk-issuance-by-halyk-leasing-on-aix).
+[The sukuk](https://www.aixkz.com/en/pages/news/view/debut-public-sukuk-issuance-by-halyk-leasing-on-aix) has a 42-month term. The stated 18% is the expected annual profit distribution, not a guaranteed payment.
 
 Proceeds will finance Islamic leasing through ijara agreements. The exchange admitted the issue to its official list.

@@ -13,7 +13,7 @@ keyPoints:
   - "The 4.7% figure covers 11 months."
 ---
 
-Growth over January–October was 4.5%. Adding November lifted the cumulative rate by 0.2 percentage points. Manufacturing increased 9.9%. [Primary source](https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru).
+Growth over January–October was 4.5%. Adding November lifted the cumulative rate by 0.2 percentage points. [Manufacturing](https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru) increased 9.9%.
 
 According to the ministry, manufacturing growth accelerated to 9.9%.
 

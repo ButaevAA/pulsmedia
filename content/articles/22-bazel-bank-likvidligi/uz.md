@@ -13,6 +13,6 @@ keyPoints:
   - "Qo‘mita 2008-yilgi tamoyillarni to‘liq almashtirmoqchi emas."
 ---
 
-Taklif bankning to‘satdan mablag‘ tanqisligiga tayyorgarligi, aktivlarini pulga aylantirishi va rejasida ko‘rsatilsa, markaziy bank moliyalashtirishidan foydalana olishini qamraydi. [Asl e’lon](https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and).
+[Taklif](https://www.bis.org/media-releases/20261208-basel-committee-publishes-targeted-review-principles-sound-liquidity-risk-management-and) bankning to‘satdan mablag‘ tanqisligiga tayyorgarligi, aktivlarini pulga aylantirishi va rejasida ko‘rsatilsa, markaziy bank moliyalashtirishidan foydalana olishini qamraydi.
 
 Qo‘mita 2008-yilgi tamoyillarni to‘liq almashtirmoqchi emas. Hujjat ayrim talablarni aniqlashtiradi va hali kuchga kirgan qoida emas.

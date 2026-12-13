@@ -13,7 +13,7 @@ keyPoints:
   - "4,7% alohida noyabrga emas, 11 oyga tegishli."
 ---
 
-Yanvar–oktabrda o‘sish 4,5% edi. Noyabr qo‘shilgach, jamlanma sur’at 0,2 foiz bandga ko‘tarildi. Qayta ishlash sanoati 9,9% o‘sdi. [Asl e’lon](https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru).
+Yanvar–oktabrda o‘sish 4,5% edi. Noyabr qo‘shilgach, jamlanma sur’at 0,2 foiz bandga ko‘tarildi. [Qayta ishlash sanoati](https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru) 9,9% o‘sdi.
 
 Vazirlik ma’lumotiga ko‘ra, ishlab chiqarish sanoatidagi o‘sish 9,9% gacha tezlashgan.
 

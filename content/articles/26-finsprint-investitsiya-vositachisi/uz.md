@@ -13,7 +13,7 @@ keyPoints:
   - "Agentlik mijozlarga xizmat ochiladigan sana, taklif qilinadigan qimmatli qog‘ozlar va tariflarni e’lon qilmagan."
 ---
 
-Ruxsat aynan professional vositachilik faoliyatiga tegishli. U kompaniya xizmatlarining amalda ishga tushirilganini tasdiqlamaydi. [Asl e’lon](https://napp.uz/oz/news/investitsiya-vositachisi-sifatida-qimmatli-qog-ozlar-bozorida-professional-faoliyatni-amalga-oshirish-uchun-litsenziya-berildi-2).
+[Ruxsat](https://napp.uz/oz/news/investitsiya-vositachisi-sifatida-qimmatli-qog-ozlar-bozorida-professional-faoliyatni-amalga-oshirish-uchun-litsenziya-berildi-2) aynan professional vositachilik faoliyatiga tegishli. U kompaniya xizmatlarining amalda ishga tushirilganini tasdiqlamaydi.
 
 Agentlik litsenziya qimmatli qog‘ozlar bozori professional ishtirokchilarining elektron reyestriga kiritilganini ma’lum qildi.
 

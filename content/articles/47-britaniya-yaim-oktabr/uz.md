@@ -13,7 +13,7 @@ keyPoints:
   - "Uch oylik natija avgust–oktabrni may–iyul bilan taqqoslaydi; u oktabr oyining alohida natijasi emas."
 ---
 
-YaIM sentabrda oyma-oy 0,2% o‘sgan, avgustda o‘zgarmagan edi. Uch oylik o‘sishga xizmatlar sohasi eng katta hissa qo‘shgan. [Asl e’lon](https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026).
+YaIM sentabrda oyma-oy 0,2% o‘sgan, avgustda o‘zgarmagan edi. Uch oylik o‘sishga [xizmatlar sohasi](https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/october2026) eng katta hissa qo‘shgan.
 
 Avgust–oktabr davrida xizmatlar sohasi 0,6%, ishlab chiqarish 0,9% o‘sgan, qurilish esa 0,3% qisqargan.
 

@@ -13,6 +13,6 @@ keyPoints:
   - "Masalan, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) 13-dekabrdan bitta operatsiya uchun 1 mln tenge limitini bildirgan."
 ---
 
-Bu tizim bo‘yicha yuqori chegara. Ayrim bank ilovalarida telefon raqami orqali yuboriladigan pul uchun bundan past limit amal qilishi mumkin. [Asl e’lon](https://nationalbank.kz/file/download/141788#page=1).
+Bu tizim bo‘yicha [yuqori chegara](https://nationalbank.kz/file/download/141788#page=1). Ayrim bank ilovalarida telefon raqami orqali yuboriladigan pul uchun bundan past limit amal qilishi mumkin.
 
 Masalan, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) 13-dekabrdan bitta operatsiya uchun 1 mln tenge limitini bildirgan.

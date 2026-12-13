@@ -13,7 +13,7 @@ keyPoints:
   - "Google described team minis as being in preview."
 ---
 
-The agent is designed for tasks requiring several steps. Minis are designed for narrower jobs that users need to repeat. [Primary source](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace).
+[The agent](https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace) is designed for tasks requiring several steps. Minis are designed for narrower jobs that users need to repeat.
 
 For new customers, the agent is rolling out first on Business Standard and Business Plus plans. Google Workspace for Education and personal Google One accounts are not included.
 

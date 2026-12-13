@@ -13,6 +13,6 @@ keyPoints:
   - "Taqdimot barcha hisobga bir paytda kirish berilganini anglatmaydi."
 ---
 
-Imkoniyat ma’lumotning bir qismi nutqda, qolgan qismi tasvirda bo‘lganda foydali. Masalan, foydalanuvchi ovozdagi gapning videodagi harakat bilan bog‘liqligini so‘rashi mumkin. [Asl e’lon](https://openai.com/index/introducing-gpt-6-3-astra/).
+[Imkoniyat](https://openai.com/index/introducing-gpt-6-3-astra/) ma’lumotning bir qismi nutqda, qolgan qismi tasvirda bo‘lganda foydali. Masalan, foydalanuvchi ovozdagi gapning videodagi harakat bilan bog‘liqligini so‘rashi mumkin.
 
 Taqdimot barcha hisobga bir paytda kirish berilganini anglatmaydi. Imkoniyatlar bosqichma-bosqich ochiladi.

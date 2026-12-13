@@ -99,7 +99,6 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
   const uniqueTags = tags.filter((x, i) => tags.findIndex((y) => y.name === x.name) === i).slice(0, 6)
 
   const body = lexicalChildren(a.body)
-  const firstP = body.findIndex((n) => n.type === 'paragraph')
   const bodyNodes = renderNodes(body)
   const photo = cover ? (alt: string, cls: string) => <Photo media={cover} alt={alt} className={cls} /> : null
   const join = promoText(locale).join
@@ -121,6 +120,8 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
           </div>
           <h1 className="v5-read-title">{a.title}</h1>
           <p className="v5-read-deck">{a.lead}</p>
+          {/* Tahririyat qarori (2026-12-13): sarlavha → lead → rasm, keyin muallif va asosiy fikrlar. */}
+          {photo?.(coverAlt, 'p26-photo-lead')}
           <div className="v5-byline">
             <Link className="v5-avatar" href={authorUrl}>
               {authorName.slice(0, 1)}
@@ -151,27 +152,20 @@ export async function ArticleView({ article: a, locale }: { article: Article; lo
               telegramLabel: t.telegramLabel,
             }}
           />
-          <section className="p12-keypoints" aria-labelledby="p12-keypoints-title">
-            <h2 id="p12-keypoints-title">{t.keyPoints}</h2>
-            <ul>
-              {points.map((p, i) => (
-                <li key={i}>{p}</li>
-              ))}
-            </ul>
-          </section>
+          {/* Qisqa yangilikda asosiy fikrlar lead va matnni takrorlaydi: faqat tahlil, izoh va boshqa formatlarda. */}
+          {a.format !== 'news' ? (
+            <section className="p12-keypoints" aria-labelledby="p12-keypoints-title">
+              <h2 id="p12-keypoints-title">{t.keyPoints}</h2>
+              <ul>
+                {points.map((p, i) => (
+                  <li key={i}>{p}</li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
           <span hidden />
-          {photo?.(coverAlt, 'p26-photo-desktop')}
           <div id="v6-body" className="v5-read-body" data-read-body="">
-            {bodyNodes.map((node, i) =>
-              i === firstP && photo ? (
-                <Fragment key={i}>
-                  {node}
-                  {photo(coverAlt, 'p26-photo-mobile')}
-                </Fragment>
-              ) : (
-                node
-              ),
-            )}
+            {bodyNodes}
           </div>
           <div className="p18-story-footer">
             <TelegramEnd locale={locale} t={t} />

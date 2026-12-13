@@ -13,6 +13,6 @@ keyPoints:
   - "For example, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) announced a KZT 1 million transaction limit from 13 December."
 ---
 
-The figure is a system-wide ceiling. Individual banks may apply lower limits to transfers by phone number through their apps. [Primary source](https://nationalbank.kz/file/download/141788#page=1).
+The figure is a [system-wide ceiling](https://nationalbank.kz/file/download/141788#page=1). Individual banks may apply lower limits to transfers by phone number through their apps.
 
 For example, [Freedom Bank](https://bankffin.kz/ru/articles/1245-s-13-dekabria-2026-goda-meniaiutsia-limity-na-perevody-po-nomeru-telefona-cerez-mezbankovskuiu-sistemu-mobilnyx-platezei) announced a KZT 1 million transaction limit from 13 December.

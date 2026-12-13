@@ -13,6 +13,6 @@ keyPoints:
   - "This is a business service, not a new consumer card-transfer tariff."
 ---
 
-The bank describes customer refunds, bonuses and compensation as potential uses. Companies can integrate payouts into their own systems through an API. [Primary source](https://t.me/Octobank_AJ/6068).
+[The bank](https://t.me/Octobank_AJ/6068) describes customer refunds, bonuses and compensation as potential uses. Companies can integrate payouts into their own systems through an API.
 
 This is a business service, not a new consumer card-transfer tariff. Octobank did not disclose all commercial terms.

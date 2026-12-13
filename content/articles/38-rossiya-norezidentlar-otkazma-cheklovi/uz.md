@@ -13,6 +13,6 @@ keyPoints:
   - "Bu xalqaro o‘tkazmalarga umumiy taqiq emas."
 ---
 
-Chora Rossiya «do‘stona bo‘lmagan» deb tasniflagan davlatlarning tegishli kompaniyalari va Rossiyada ishlamaydigan shaxslariga taalluqli. Shu guruhdagi Rossiyada ishlovchilar ish haqi doirasida pul o‘tkazishi mumkin. [Asl e’lon](https://www.cbr.ru/press/event/?id=33056).
+[Chora](https://www.cbr.ru/press/event/?id=33056) Rossiya «do‘stona bo‘lmagan» deb tasniflagan davlatlarning tegishli kompaniyalari va Rossiyada ishlamaydigan shaxslariga taalluqli. Shu guruhdagi Rossiyada ishlovchilar ish haqi doirasida pul o‘tkazishi mumkin.
 
 Bu xalqaro o‘tkazmalarga umumiy taqiq emas. Muayyan o‘tkazmaga ta’siri jo‘natuvchi maqomi va istisnolarga bog‘liq.

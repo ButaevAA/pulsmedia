@@ -13,7 +13,7 @@ keyPoints:
   - "Bank mintaqadagi ayrim ijobiy qayta baholashlarni ichki talab va qurilish faolligi bilan bog‘lagan."
 ---
 
-Dekabr bahosi sentabrdagidan 0,3 foiz band yuqori. [Asl e’lon](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5).
+[Dekabr bahosi](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5) sentabrdagidan 0,3 foiz band yuqori.
 
 Prognoz OTBning Asian Development Outlook hisobotining dekabr nashrida e’lon qilingan va 20-noyabrgacha mavjud ma’lumotlarga asoslangan.
 

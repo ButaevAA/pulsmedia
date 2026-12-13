@@ -13,7 +13,7 @@ keyPoints:
   - "Muhokama yangi talablarni darhol kuchga kiritmaydi."
 ---
 
-Taklif Online Safety Act qamrab olmagan ayrim xizmatlarga taalluqli. Asosiy masala provayderlarning xatarlarni aniqlashi va kamaytirishi bilan bog‘liq. [Asl e’lon](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties).
+[Taklif](https://www.gov.uk/government/consultations/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties/ai-chatbots-closing-gaps-and-updating-the-online-safety-acts-illegal-content-duties) Online Safety Act qamrab olmagan ayrim xizmatlarga taalluqli. Asosiy masala provayderlarning xatarlarni aniqlashi va kamaytirishi bilan bog‘liq.
 
 Taklifga ko‘ra, talablar ijrosini Ofcom nazorat qiladi. Konsultatsiyada mijozlarga xizmat ko‘rsatish botlari va kompaniyalarning ichki vositalari kabi istisnolar ham taklif qilingan.
 

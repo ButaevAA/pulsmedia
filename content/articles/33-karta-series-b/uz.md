@@ -13,7 +13,7 @@ keyPoints:
   - "Sarmoya yordamchini rivojlantirish va Yevropa, Yaqin Sharq hamda Osiyo-Tinch okeani bozorlariga chiqish uchun ishlatiladi."
 ---
 
-Kompaniya AQShda chiqariladigan kartalar va WhatsApp orqali ishlaydigan SI yordamchisini taklif qiladi. Kompaniya ularni 130 dan ortiq hamkor orqali tarqatishini aytgan. [Asl e’lon](https://www.conkarta.com/series-b/).
+Kompaniya AQShda chiqariladigan kartalar va WhatsApp orqali ishlaydigan SI yordamchisini taklif qiladi. Kompaniya ularni [130 dan ortiq hamkor](https://www.conkarta.com/series-b/) orqali tarqatishini aytgan.
 
 Raundga Norwest boshchilik qilgan; mavjud investorlar Galaxy, Canary va Illuminate ham qatnashgan. Kompaniya ma’lumotiga ko‘ra, u jami 80 mln dollardan ortiq mablag‘ jalb qilgan.
 
