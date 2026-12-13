@@ -1,0 +1,10 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": ["stavka-va-inflyatsiya"],
+  "authors": ["puls-tahririyati"],
+  "organizations": [{ "slug": "test-regulyator", "name": { "uz": "Test regulyator", "ru": "Тестовый регулятор", "en": "Test regulator" }, "type": "regulator", "website": "https://cbu.uz" }],
+  "publishedAt": "2026-12-13T10:00:00+05:00",
+  "sources": [{ "name": "Test regulyator", "url": "https://cbu.uz/uz/press_center/", "kind": "primary", "publishedAt": "2026-12-12", "checkedAt": "2026-12-13" }],
+  "facts": [{ "claim": { "uz": "Test ko‘rsatkichi 10 foiz", "ru": "Тестовый показатель 10 процентов", "en": "Test indicator is 10 percent" }, "claimType": "fact", "value": 10, "unit": "%", "period": "2026-12", "sourceUrl": "https://cbu.uz/uz/press_center/", "locator": "1-band", "announcedAt": "2026-12-12", "verified": true }]
+}

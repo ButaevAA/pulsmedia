@@ -16,7 +16,7 @@
     "generate:importmap": "payload generate:importmap",
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
-    "build:scripts": "esbuild scripts/migrate-prod.ts scripts/seed-prod.ts --bundle --platform=node --format=esm --target=node22 --outdir=dist --entry-names=[name] --out-extension:.js=.mjs --external:sharp --external:pg-native --external:@opentelemetry/api --loader:.scss=empty --loader:.css=empty --log-level=warning --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
+    "build:scripts": "esbuild scripts/migrate-prod.ts scripts/seed-prod.ts scripts/import-articles-prod.ts scripts/indexing-prod.ts --bundle --platform=node --format=esm --target=node22 --outdir=dist --entry-names=[name] --out-extension:.js=.mjs --external:sharp --external:pg-native --external:@opentelemetry/api --loader:.scss=empty --loader:.css=empty --log-level=warning --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "assets:extract": "node scripts/extract-v26-assets.mjs",
@@ -32,6 +32,8 @@
     "seed": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/seed.ts",
     "smoke:publish": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/smoke-publish-gate.ts",
     "seed:v26": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/seed-v26-fixtures.ts",
+    "import:articles": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/import-articles.ts",
+    "indexing": "PAYLOAD_DISABLE_JOBS=1 payload run scripts/indexing.ts",
     "v26:data": "node scripts/extract-v26-data.mjs"
   },
   "dependencies": {
