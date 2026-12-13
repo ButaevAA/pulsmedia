@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 /**
  * AC-07/08/09 smoke (unit testlar ustidan): Markdown muzokarasi va 304; Public API 400/404/405/429 shakllari;
  * Knowledge Hub hosti: menyu, til, qidiruv, asosiy saytga redirect (bitta portda origin yo‘qoladi — faqat yo‘l tekshiriladi).
@@ -11,17 +13,19 @@ const ARTICLE = '/uz/banklar/banklar-kiberxavfsizligi-talablari-loyihasi/'
 /** Har test o‘z kvota kalitida (X-Forwarded-For), bir-biriga xalaqit bermasin. */
 const ip = (n: number) => ({ 'X-Forwarded-For': `10.99.${n}.${Date.now() % 250}` })
 
-test('Markdown muzokarasi: Accept text/markdown → 200 Markdown, ETag → 304; HTML’da Vary: Accept', async ({ request }) => {
+test('Markdown muzokarasi: Accept text/markdown → 200 Markdown, ETag → 304; Vary: Accept (Markdown ilovada, HTML reverse proxy’da)', async ({ request }) => {
   const html = await request.get(`${BASE}${ARTICLE}`)
   expect(html.status()).toBe(200)
   expect(html.headers()['content-type']).toContain('text/html')
-  // Ma’lum muammo (PR 14 hisobotida): proxy.ts HTML javobiga `Vary: Accept` qo‘yadi, lekin Next 16.5
-  // (build/templates/app-page-runtime.js) sahifa javobida `res.setHeader('Vary', …)` bilan uni almashtiradi;
-  // next.config headers() va proxy rewrite ham saqlanmaydi. CDN’da HTML/Markdown aralashmasligi uchun kerak.
-  expect(html.headers()['vary'] ?? '', 'HTML javobida Vary: Accept').toMatch(/(^|,\s*)Accept(,|$)/)
+  // Next 16.5 sahifa javobidagi Vary’ni o‘zi qayta yozadi (build/templates/app-page-runtime.js), shuning uchun
+  // HTML’dagi `Vary: Accept` reverse proxy qatlamida qo‘yiladi (deploy/Caddyfile `@article`, DEPLOY.md). Shu qoida
+  // borligini tekshiramiz; ilovaning o‘zi esa Markdown javobida Vary: Accept beradi (pastda).
+  const caddy = readFileSync(join(process.cwd(), 'deploy/Caddyfile'), 'utf8')
+  expect(caddy, 'Caddyfile: maqola URL’lariga Vary: Accept').toMatch(/header @article \+Vary "Accept"/)
   const md = await request.get(`${BASE}${ARTICLE}`, { headers: { Accept: 'text/markdown' } })
   expect(md.status()).toBe(200)
   expect(md.headers()['content-type']).toContain('text/markdown')
+  expect(md.headers()['vary'] ?? '').toMatch(/(^|,\s*)Accept(,|$)/)
   const body = await md.text()
   expect(body.startsWith('<!DOCTYPE')).toBe(false)
   expect(body).toMatch(/^# |\n# /)
