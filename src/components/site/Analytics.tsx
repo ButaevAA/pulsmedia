@@ -9,12 +9,16 @@ import type { Locale } from '@/lib/i18n'
 /**
  * Birinchi tomon agregat hisoblagichlari (PLAN.md 12.3 PR 12). DOM chiqarmaydi (null).
  * Cookie, qurilma ID, IP yoki to‘liq URL yuborilmaydi: faqat yo‘l, referrer XOSTI (tabning birinchi
- * sahifasida), ma’lum utm_source, CTA joylashuvi va maqola ID. GPC yoki DNT yoqilgan bo‘lsa — hech narsa.
+ * sahifasida), ma’lum utm_source, CTA joylashuvi, ulashish tarmog‘i va maqola ID. Maqola sahifasida “oxirigacha
+ * o‘qildi” — maqola oxiri (.p18-story-footer) ekranda ko‘ringanda bir marta. GPC yoki DNT yoqilgan bo‘lsa — hech narsa.
  */
 
 const ENDPOINT = '/api/collect/'
 const CTA_SELECTOR = '[data-p7-placement], [data-p25-placement], [data-p7-cta]'
 const REC_SELECTOR = '.p18-next'
+const SHARE_SELECTOR = '[data-article-id] [data-share], [data-article-id] [data-action="copy"], [data-article-id] [data-action="instagram"]'
+const READ_END_SELECTOR = '[data-article-id] .p18-story-footer'
+const SHARE_NETWORKS = new Set(['telegram', 'linkedin', 'copy', 'instagram'])
 
 let firstSent = false
 
@@ -60,6 +64,7 @@ export function Analytics({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!allowed() || !pathname) return
     let observer: IntersectionObserver | null = null
+    let readObserver: IntersectionObserver | null = null
     const seen = new WeakSet<Element>()
     const timers: ReturnType<typeof setTimeout>[] = []
 
@@ -91,13 +96,27 @@ export function Analytics({ locale }: { locale: Locale }) {
               for (const en of entries) {
                 if (!en.isIntersecting) continue
                 observer?.unobserve(en.target)
-                send({ e: 'cta_view', l: locale, p: pathname, k: placementOf(en.target) })
+                const ev: Record<string, string> = { e: 'cta_view', l: locale, p: pathname, k: placementOf(en.target) }
+                const id = articleId()
+                if (id) ev.a = id
+                send(ev)
               }
             },
             { threshold: 0.5 },
           )
           scan()
           timers.push(setTimeout(scan, 1500))
+          // Maqola oxiri ekranda ko‘rindi → bir marta “oxirigacha o‘qildi”.
+          const end = a ? document.querySelector(READ_END_SELECTOR) : null
+          if (end && a) {
+            readObserver = new IntersectionObserver((entries) => {
+              if (!entries.some((en) => en.isIntersecting)) return
+              readObserver?.disconnect()
+              readObserver = null
+              send({ e: 'read', l: locale, p: pathname, a })
+            })
+            readObserver.observe(end)
+          }
         }
       }, 0),
     )
@@ -105,6 +124,8 @@ export function Analytics({ locale }: { locale: Locale }) {
       timers.forEach(clearTimeout)
       observer?.disconnect()
       observer = null
+      readObserver?.disconnect()
+      readObserver = null
     }
   }, [pathname, locale])
 
@@ -112,13 +133,26 @@ export function Analytics({ locale }: { locale: Locale }) {
   useEffect(() => {
     if (!allowed()) return
     const onClick = (e: MouseEvent) => {
-      const link = (e.target as Element | null)?.closest?.('a')
-      if (!link) return
+      const target = e.target as Element | null
       const p = window.location.pathname
+      const share = target?.closest?.(SHARE_SELECTOR) as HTMLElement | null | undefined
+      if (share) {
+        const k = share.dataset.share || share.dataset.action || ''
+        const a = articleId()
+        if (a && SHARE_NETWORKS.has(k)) send({ e: 'share', l: locale, p, k, a })
+        return
+      }
+      const link = target?.closest?.('a')
+      if (!link) return
       const cta = link.closest(CTA_SELECTOR)
       if (cta) {
         const k = placementOf(link.matches(CTA_SELECTOR) ? link : cta)
-        if (k) send({ e: 'cta_click', l: locale, p, k })
+        if (k) {
+          const ev: Record<string, string> = { e: 'cta_click', l: locale, p, k }
+          const a = articleId()
+          if (a) ev.a = a
+          send(ev)
+        }
         return
       }
       if (link.closest(REC_SELECTOR)) {

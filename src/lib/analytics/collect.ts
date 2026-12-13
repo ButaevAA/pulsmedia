@@ -1,16 +1,18 @@
 import { isLocale, type Locale } from '../i18n'
 import { botOf } from './crawlers'
-import type { Metric } from './metrics'
+import { SHARE_NETWORKS, type Metric } from './metrics'
 import { pageTypeOf } from './page-type'
 import { classifyReferrer, normalizeHost } from './referrer'
 
 /**
  * POST /api/collect/ tanasi (birinchi tomon, cookie’siz):
- * { e: 'pv'|'cta_view'|'cta_click'|'rec_click', l: locale, p: pathname, r?: referrer HOST (faqat tabning
- *   birinchi sahifasida; '' = referrer yo‘q), u?: ma’lum utm_source, k?: joylashuv, a?: maqola ID }
+ * { e: 'pv'|'cta_view'|'cta_click'|'rec_click'|'share'|'read', l: locale, p: pathname, r?: referrer HOST (faqat
+ *   tabning birinchi sahifasida; '' = referrer yo‘q), u?: ma’lum utm_source, k?: joylashuv yoki ulashish tarmog‘i,
+ *   a?: maqola ID }
+ * Maqola ID faqat maqola sahifasida (pageTypeOf(p) === 'article') hisobga olinadi.
  */
 export const COLLECT_MAX_BYTES = 2048
-export const COLLECT_EVENTS = ['pv', 'cta_view', 'cta_click', 'rec_click'] as const
+export const COLLECT_EVENTS = ['pv', 'cta_view', 'cta_click', 'rec_click', 'share', 'read'] as const
 export type CollectEvent = { e: (typeof COLLECT_EVENTS)[number]; l: Locale; p: string; r?: string; u?: string; k?: string; a?: string }
 
 const KEYS = new Set(['e', 'l', 'p', 'r', 'u', 'k', 'a'])
@@ -49,7 +51,9 @@ export function parseCollectBody(raw: string): CollectEvent | null {
     ev.a = b.a
   }
   if ((ev.e === 'cta_view' || ev.e === 'cta_click') && !ev.k) return null
-  if (ev.e === 'rec_click' && !ev.a) return null
+  if ((ev.e === 'rec_click' || ev.e === 'share' || ev.e === 'read') && !ev.a) return null
+  if (ev.e === 'share' && !(SHARE_NETWORKS as readonly string[]).includes(ev.k ?? '')) return null
+  if (ev.e === 'read' && ev.k !== undefined) return null
   if (ev.e !== 'pv' && (ev.r !== undefined || ev.u !== undefined)) return null
   return ev
 }
@@ -60,23 +64,37 @@ export function isBotUserAgent(ua: string | null | undefined): boolean {
 }
 
 /** Hodisa → oshiriladigan hisoblagichlar. */
-export function countsForEvent(ev: CollectEvent, siteHosts: string[]): { metric: Metric; dims: [string, string, string] }[] {
+type Count = { metric: Metric; dims: [string, string, string] }
+
+export function countsForEvent(ev: CollectEvent, siteHosts: string[]): Count[] {
+  const type = pageTypeOf(ev.p)
+  // Maqola ID faqat maqola sahifasida ishonchli (boshqa sahifada e’tiborsiz qoldiriladi).
+  const article = type === 'article' && ev.a ? ev.a : ''
   switch (ev.e) {
     case 'pv': {
-      const type = pageTypeOf(ev.p)
-      const out: { metric: Metric; dims: [string, string, string] }[] = [{ metric: 'pageview', dims: [ev.l, type, type === 'article' ? (ev.a ?? '') : ''] }]
+      const out: Count[] = [{ metric: 'pageview', dims: [ev.l, type, article] }]
       // Referrer kaliti faqat tabning birinchi sahifasida yuboriladi: shundagina kirish (landing) sanaladi.
       if (ev.r !== undefined) {
         const c = classifyReferrer(ev.r, siteHosts, ev.u)
-        if (c.channel !== 'internal') out.push({ metric: 'landing', dims: [c.channel, c.source, ev.l] })
+        if (c.channel !== 'internal') {
+          out.push({ metric: 'landing', dims: [c.channel, c.source, ev.l] })
+          if (article) out.push({ metric: 'article_landing', dims: [article, `${c.channel}:${c.source}`, ev.l] })
+        }
       }
       return out
     }
     case 'cta_view':
-    case 'cta_click':
-      return [{ metric: ev.e, dims: [ev.k!, ev.l, ''] }]
+    case 'cta_click': {
+      const out: Count[] = [{ metric: ev.e, dims: [ev.k!, ev.l, ''] }]
+      if (article) out.push({ metric: ev.e === 'cta_view' ? 'article_cta_view' : 'article_cta_click', dims: [article, ev.k!, ev.l] })
+      return out
+    }
     case 'rec_click':
       return [{ metric: 'rec_click', dims: [ev.a!, ev.l, ''] }]
+    case 'share':
+      return article ? [{ metric: 'share_click', dims: [article, ev.k!, ev.l] }] : []
+    case 'read':
+      return article ? [{ metric: 'read_complete', dims: [article, ev.l, ''] }] : []
   }
 }
 

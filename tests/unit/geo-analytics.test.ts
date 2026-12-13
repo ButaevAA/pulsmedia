@@ -126,6 +126,7 @@ describe('collect payload', () => {
     expect(countsForEvent(ev, [SITE])).toEqual([
       { metric: 'pageview', dims: ['uz', 'article', '7'] },
       { metric: 'landing', dims: ['ai', 'chatgpt', 'uz'] },
+      { metric: 'article_landing', dims: ['7', 'ai:chatgpt', 'uz'] },
     ])
     const self = parseCollectBody('{"e":"pv","l":"uz","p":"/uz/","r":"pulsnotes.uz"}')!
     expect(countsForEvent(self, [SITE]).map((c) => c.metric)).toEqual(['pageview'])
@@ -134,6 +135,46 @@ describe('collect payload', () => {
     const direct = parseCollectBody('{"e":"pv","l":"en","p":"/en/","r":""}')!
     expect(countsForEvent(direct, [SITE])[1]).toEqual({ metric: 'landing', dims: ['direct', 'direct', 'en'] })
   })
+
+  it('maqola statistikasi: manba, CTA, ulashish, oxirigacha o‘qish', () => {
+    const land = parseCollectBody('{"e":"pv","l":"ru","p":"/ru/banki/x/","r":"t.me","a":"9"}')!
+    expect(countsForEvent(land, [SITE])).toEqual([
+      { metric: 'pageview', dims: ['ru', 'article', '9'] },
+      { metric: 'landing', dims: ['social', 'telegram', 'ru'] },
+      { metric: 'article_landing', dims: ['9', 'social:telegram', 'ru'] },
+    ])
+    const cta = parseCollectBody('{"e":"cta_click","l":"uz","p":"/uz/banklar/x/","k":"article_rail","a":"9"}')!
+    expect(countsForEvent(cta, [SITE])).toEqual([
+      { metric: 'cta_click', dims: ['article_rail', 'uz', ''] },
+      { metric: 'article_cta_click', dims: ['9', 'article_rail', 'uz'] },
+    ])
+    const view = parseCollectBody('{"e":"cta_view","l":"en","p":"/en/banks/x/","k":"article_end","a":"9"}')!
+    expect(countsForEvent(view, [SITE])[1]).toEqual({ metric: 'article_cta_view', dims: ['9', 'article_end', 'en'] })
+    const share = parseCollectBody('{"e":"share","l":"uz","p":"/uz/banklar/x/","k":"linkedin","a":"9"}')!
+    expect(countsForEvent(share, [SITE])).toEqual([{ metric: 'share_click', dims: ['9', 'linkedin', 'uz'] }])
+    const read = parseCollectBody('{"e":"read","l":"uz","p":"/uz/banklar/x/","a":"9"}')!
+    expect(countsForEvent(read, [SITE])).toEqual([{ metric: 'read_complete', dims: ['9', 'uz', ''] }])
+  })
+
+  it('maqola ID faqat maqola sahifasida hisobga olinadi', () => {
+    const homeCta = parseCollectBody('{"e":"cta_click","l":"uz","p":"/uz/","k":"top_banner","a":"9"}')!
+    expect(countsForEvent(homeCta, [SITE]).map((c) => c.metric)).toEqual(['cta_click'])
+    const homeLand = parseCollectBody('{"e":"pv","l":"uz","p":"/uz/","r":"google.com","a":"9"}')!
+    expect(countsForEvent(homeLand, [SITE]).map((c) => c.metric)).toEqual(['pageview', 'landing'])
+    expect(countsForEvent(parseCollectBody('{"e":"share","l":"uz","p":"/uz/","k":"copy","a":"9"}')!, [SITE])).toEqual([])
+    expect(countsForEvent(parseCollectBody('{"e":"read","l":"uz","p":"/uz/","a":"9"}')!, [SITE])).toEqual([])
+    const self = parseCollectBody('{"e":"pv","l":"uz","p":"/uz/banklar/x/","r":"pulsnotes.uz","a":"9"}')!
+    expect(countsForEvent(self, [SITE]).map((c) => c.metric)).toEqual(['pageview'])
+  })
+
+  it.each([
+    '{"e":"share","l":"uz","p":"/uz/banklar/x/","k":"linkedin"}',
+    '{"e":"share","l":"uz","p":"/uz/banklar/x/","k":"facebook","a":"9"}',
+    '{"e":"share","l":"uz","p":"/uz/banklar/x/","a":"9"}',
+    '{"e":"read","l":"uz","p":"/uz/banklar/x/"}',
+    '{"e":"read","l":"uz","p":"/uz/banklar/x/","a":"9","k":"x"}',
+    '{"e":"read","l":"uz","p":"/uz/banklar/x/","a":"9","r":"t.me"}',
+  ])('yangi hodisa rad etiladi: %s', (raw) => expect(parseCollectBody(raw)).toBeNull())
 
   it('same-origin', () => {
     expect(isSameOrigin(new Headers({ origin: 'https://pulsnotes.uz', 'sec-fetch-site': 'same-origin' }), [SITE])).toBe(true)

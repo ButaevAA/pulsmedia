@@ -1394,7 +1394,20 @@ export interface GlossaryTerm {
 export interface AnalyticsDaily {
   id: number;
   day: string;
-  metric: 'pageview' | 'landing' | 'cta_view' | 'cta_click' | 'rec_click' | 'markdown_fetch' | 'api_request' | 'crawl';
+  metric:
+    | 'pageview'
+    | 'landing'
+    | 'cta_view'
+    | 'cta_click'
+    | 'rec_click'
+    | 'markdown_fetch'
+    | 'api_request'
+    | 'crawl'
+    | 'article_landing'
+    | 'article_cta_view'
+    | 'article_cta_click'
+    | 'share_click'
+    | 'read_complete';
   dim1: string;
   dim2: string;
   dim3: string;

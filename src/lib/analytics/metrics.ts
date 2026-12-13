@@ -14,12 +14,33 @@
  * - crawl           (faqat log importidan) dim1 = bot (CRAWL_BOTS), dim2 = 'verified' | 'unverified',
  *                   dim3 = `${pathGroup}:${statusClass}` (pathGroup = sahifa turi yoki api/markdown/static/other)
  *
+ * Maqola statistikasi (admin “Statistika”): faqat maqola sahifasidagi hodisalar, dim1 doim maqola ID.
+ * - article_landing    dim1 = maqola ID, dim2 = `${kanal}:${manba}` (masalan ai:chatgpt), dim3 = locale
+ * - article_cta_view   dim1 = maqola ID, dim2 = joylashuv (placement), dim3 = locale
+ * - article_cta_click  dim1 = maqola ID, dim2 = joylashuv (placement), dim3 = locale
+ * - share_click        dim1 = maqola ID, dim2 = tarmoq (SHARE_NETWORKS), dim3 = locale
+ * - read_complete      dim1 = maqola ID, dim2 = locale (maqola oxiri — .p18-story-footer — ekranda ko‘rindi)
+ *
  * Eslatma: citation (AI javobida havola) va referral (AI’dan kelgan tashrif) crawler so‘rovi bilan
  * aralashtirilmaydi; faqat User-Agent bo‘yicha aniqlangan bot hech qachon “verified” emas. Referrer’siz
  * AI trafigi to‘liq aniqlanmasligi mumkin (u `direct` ga tushadi).
  */
 
-export const METRICS = ['pageview', 'landing', 'cta_view', 'cta_click', 'rec_click', 'markdown_fetch', 'api_request', 'crawl'] as const
+export const METRICS = [
+  'pageview',
+  'landing',
+  'cta_view',
+  'cta_click',
+  'rec_click',
+  'markdown_fetch',
+  'api_request',
+  'crawl',
+  'article_landing',
+  'article_cta_view',
+  'article_cta_click',
+  'share_click',
+  'read_complete',
+] as const
 export type Metric = (typeof METRICS)[number]
 
 export const METRIC_LABELS: Record<Metric, string> = {
@@ -31,7 +52,16 @@ export const METRIC_LABELS: Record<Metric, string> = {
   markdown_fetch: 'Markdown so‘rovi',
   api_request: 'API so‘rovi',
   crawl: 'Crawler so‘rovi (log)',
+  article_landing: 'Maqolaga kirish (manba)',
+  article_cta_view: 'Maqolada CTA ko‘rindi',
+  article_cta_click: 'Maqolada CTA bosildi',
+  share_click: 'Ulashish bosildi',
+  read_complete: 'Maqola oxirigacha o‘qildi',
 }
+
+/** Ulashish tugmalari (ShareBar: data-share / data-action). */
+export const SHARE_NETWORKS = ['telegram', 'linkedin', 'copy', 'instagram'] as const
+export type ShareNetwork = (typeof SHARE_NETWORKS)[number]
 
 export const LANDING_CHANNELS = ['ai', 'search', 'social', 'other', 'direct'] as const
 export type LandingChannel = (typeof LANDING_CHANNELS)[number]

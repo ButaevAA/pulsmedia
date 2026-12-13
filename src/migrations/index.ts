@@ -23,6 +23,7 @@ import * as migration_20261212_173059_merge_snapshot from './20261212_173059_mer
 import * as migration_20261212_180653_kb_datasets_v2 from './20261212_180653_kb_datasets_v2';
 import * as migration_20261212_230157_geo_analytics_daily from './20261212_230157_geo_analytics_daily';
 import * as migration_20261212_231724_geo_benchmark from './20261212_231724_geo_benchmark';
+import * as migration_20261213_171037_article_stats from './20261213_171037_article_stats';
 
 export const migrations = [
   {
@@ -148,6 +149,11 @@ export const migrations = [
   {
     up: migration_20261212_231724_geo_benchmark.up,
     down: migration_20261212_231724_geo_benchmark.down,
-    name: '20261212_231724_geo_benchmark'
+    name: '20261212_231724_geo_benchmark',
+  },
+  {
+    up: migration_20261213_171037_article_stats.up,
+    down: migration_20261213_171037_article_stats.down,
+    name: '20261213_171037_article_stats'
   },
 ];
