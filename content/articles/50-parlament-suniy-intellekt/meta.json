@@ -23,6 +23,17 @@
         "Законодательная палата",
         "Legislative Chamber"
       ]
+    },
+    {
+      "slug": "parlament-tadqiqotlari-instituti",
+      "type": "government",
+      "website": "https://pri.oliymajlis.uz",
+      "name": {
+        "uz": "Parlament tadqiqotlari instituti",
+        "ru": "Институт парламентских исследований",
+        "en": "Parliamentary Research Institute"
+      },
+      "aliases": []
     }
   ],
   "targetEntities": [
@@ -31,8 +42,8 @@
   "geoCoverage": "uzbekistan",
   "sources": [
     {
-      "name": "Oliy Majlis Qonunchilik palatasi",
-      "url": "https://parliament.gov.uz/en/news/parlament-faoliyatida-suniy-intellekt-texnologiyalarini-qollash-muhokama-markazida",
+      "name": "Parlament tadqiqotlari instituti",
+      "url": "https://pri.oliymajlis.uz/en/news/490-the-use-of-artificial-intelligence-technologies-in-law-making.html",
       "kind": "primary",
       "publishedAt": "2026-12-10",
       "checkedAt": "2026-12-13"
