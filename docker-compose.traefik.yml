@@ -1,0 +1,80 @@
+# puls. production — UMUMIY server varianti: 80/443 ni mavjud Traefik egallagan bo‘lsa.
+# Caddy yo‘q, port ochilmaydi: app Traefik’ning tashqi "proxy" tarmog‘iga labels bilan ulanadi,
+# HTTPS sertifikatini Traefik (certresolver "le") oladi. Baza faqat ichki tarmoqda.
+# Ishga tushirish, image’ni serverdan tashqarida yig‘ish va yangilash: docs/DEPLOY.md, 10-bo‘lim.
+#
+#   GIT_SHA=$(cat REVISION) docker compose -f docker-compose.traefik.yml up -d --no-build
+#
+# Loyiha nomi "pulsmedia": volume’lar pulsmedia_pgdata, pulsmedia_media. Serverdagi boshqa
+# "puls" loyihasining volume’lariga tegmaslik uchun bu nomni o‘zgartirmang.
+name: pulsmedia
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-puls}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env faylida kerak}
+      POSTGRES_DB: ${POSTGRES_DB:-puls}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [internal]
+    mem_limit: 512m
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    logging:
+      driver: json-file
+      options: { max-size: 20m, max-file: '5' }
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://pulsnotes.uz}
+        GIT_SHA: ${GIT_SHA:-}
+    # Image odatda serverdan tashqarida yig‘ilib, `docker load` bilan keltiriladi (DEPLOY.md 10.2).
+    image: pulsmedia-app:${GIT_SHA:-latest}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-puls}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-puls}
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - media:/app/media
+    networks: [proxy, internal]
+    mem_limit: 1g
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.pulsmedia.rule=Host(`${SITE_DOMAIN:-pulsnotes.uz}`) || Host(`www.${SITE_DOMAIN:-pulsnotes.uz}`)
+      - traefik.http.routers.pulsmedia.entrypoints=websecure
+      - traefik.http.routers.pulsmedia.tls.certresolver=le
+      - traefik.http.routers.pulsmedia.middlewares=pulsmedia-www,gzip@file
+      - traefik.http.services.pulsmedia.loadbalancer.server.port=3000
+      # www.<domen> → https://<domen> (301). Ilova (src/proxy.ts) ham zaxira sifatida shuni qiladi.
+      - traefik.http.middlewares.pulsmedia-www.redirectregex.regex=^https?://www\.([^/]+)/(.*)
+      - traefik.http.middlewares.pulsmedia-www.redirectregex.replacement=https://$${1}/$${2}
+      - traefik.http.middlewares.pulsmedia-www.redirectregex.permanent=true
+      # Xavfsizlik sarlavhalarini ilova o‘zi beradi (next.config.mjs, X-Frame-Options SAMEORIGIN —
+      # CMS live preview uchun). Serverdagi umumiy secure-headers@file DENY qo‘yadi, shuning uchun ulanmagan.
+    logging:
+      driver: json-file
+      options: { max-size: 20m, max-file: '5' }
+
+networks:
+  proxy:
+    external: true
+  internal: {}
+
+volumes:
+  pgdata:
+  media:
