@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "acediscovery / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:European_Central_Bank_building%2C_Frankfurt.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Frankfurtdagi Yevropa Markaziy banki binosi.",
+      "ru": "Здание Европейского центрального банка во Франкфурте.",
+      "en": "The European Central Bank building in Frankfurt."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Yevropa Markaziy bankining Frankfurtdagi binosi. Foto: acediscovery / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: здание Европейского центрального банка во Франкфурте. Фото: acediscovery / Wikimedia Commons, CC BY 4.0.",
+      "en": "Archive photo: the European Central Bank building in Frankfurt. Photo: acediscovery / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

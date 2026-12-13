@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "МаратД / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Forte_Bank_in_Almaty.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Olmaotadagi ForteBank binosi.",
+      "ru": "Здание ForteBank в Алматы.",
+      "en": "The ForteBank building in Almaty."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Olmaotadagi ForteBank binosi; FinOtinish platformasi tasvirlanmagan. Foto: МаратД / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: здание ForteBank в Алматы; платформа FinOtinish не изображена. Фото: МаратД / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: the ForteBank building in Almaty; the FinOtinish platform is not shown. Photo: МаратД / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

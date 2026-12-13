@@ -1,20 +1,31 @@
 ---
-title: "Uzbekistan allows cash payments for petrol and propane until 1 April 2027"
-slug: uzbekistan-cash-payments-petrol-propane
-lead: "Under a Cabinet of Ministers decision, filling stations in Uzbekistan may accept cash for petrol and liquefied petroleum gas (propane) as an exception until 1 April 2027."
-seoTitle: "Uzbekistan allows cash for petrol and propane until 1 April"
-seoDescription: "Filling stations in Uzbekistan may take cash for petrol and propane until 1 April 2027. The resolution number has not yet been published."
-ogTitle: "Uzbekistan allows cash payments for petrol and propane until 1 April 2027"
-ogDescription: "Filling stations in Uzbekistan may take cash for petrol and propane until 1 April 2027. The resolution number has not yet been published."
-intent: "Can drivers in Uzbekistan pay cash for petrol and propane?"
+title: "Uzbekistan allows cash payments for petrol and LPG at filling stations until 1 April 2027"
+slug: uzbekistan-cash-payments-petrol-lpg-2027
+lead: "A Cabinet of Ministers decision allows filling stations to accept cash for petrol and liquefied petroleum gas as an exception until 1 April 2027. The Rasmiy axborot Telegram channel reported the decision on 13 December."
+seoTitle: "Cash payments for petrol and LPG allowed until 1 April 2027"
+seoDescription: "Uzbek filling stations may take cash for petrol and LPG until 1 April 2027. The same decision restricts petrol exports and eases fuel imports."
+ogTitle: "Cash for petrol and LPG allowed again until 1 April"
+ogDescription: "Cabinet decision: cash payments, a petrol export ban and simpler imports apply until 1 April 2027."
+intent: "Can you pay cash for petrol and LPG in Uzbekistan, and until when?"
 keyPoints:
-  - "Cash payments for petrol and propane are allowed as an exception until 1 April 2027."
-  - "The announcement does not mention methane, diesel or EV charging."
-  - "The resolution’s number and full text have not yet been published."
+  - "Filling stations may accept cash for petrol and liquefied petroleum gas as an exception until 1 April 2027."
+  - "Until then petrol exports are fully restricted, except tolling volumes and cases the government approves separately."
+  - "Imported petrol may be brought in and sold without a certificate of conformity, and no additional customs duty applies."
+  - "The report does not give the decision's number or date."
 ---
 
-The [Rasmiy axborot](https://t.me/Rasmiy_axborot_official/21053) channel announced the decision on 13 December. According to [Gazeta.uz](https://www.gazeta.uz/uz/2026/12/13/cash-benzin/), the Energy Ministry confirmed it. The resolution’s number, date and full text have not yet been published.
+## What has changed?
 
-[Presidential Decree PF-246](https://lex.uz/docs/-7897630) had required cashless payment for fuel and EV charging from 1 April 2026. The new exception covers only petrol and liquefied gas; the announcement does not mention methane, diesel or EV charging.
+[According to the Rasmiy axborot channel on 13 December](https://t.me/Rasmiy_axborot_official/21053), the Cabinet of Ministers adopted a set of measures to stabilise petrol supply on the domestic market. One of them lets filling stations accept cash for retail sales of petrol and liquefied petroleum gas as an exception until 1 April 2027.
 
-The same decision restricts petrol exports until 1 April 2027 and adds Saturday sessions to exchange trading in petrol.
+The report mentions only petrol and liquefied petroleum gas. It says nothing about methane, diesel or electric vehicle charging.
+
+## Other measures for the petrol market
+
+- **Exports.** Petrol exports are fully restricted until 1 April 2027. Volumes produced under tolling arrangements and cases approved by the Cabinet on the Energy Ministry's proposal are exempt.
+- **Imports.** Petrol of any environmental class may be imported and sold without a certificate of conformity. The certificate-of-origin requirement is dropped for petrol and liquefied petroleum gas, and no additional customs duty is charged. Customs value is based on international exchange quotes and prices from agencies such as Platts and Argus Media.
+- **Exchange trading.** Until the same date, petrol exchange trading also takes place on Saturdays.
+
+## How this differs from the current rules
+
+The current [Presidential Decree PF-246](https://lex.uz/docs/-7897630) sets cashless payment for fuel. The new decision creates a temporary exception. The report does not give the decision's number, date or full text. This article will be updated once the document is officially published.

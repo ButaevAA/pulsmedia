@@ -45,5 +45,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Mbank.kg / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:%D0%9E%D1%84%D0%B8%D1%81_%D0%94%D0%9F.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "MBANK flagman ofisi.",
+      "ru": "Флагманский офис MBANK.",
+      "en": "MBANK's flagship office."
+    },
+    "caption": {
+      "uz": "Arxiv surati: MBANK flagman ofisi, 2023-yil; OpenAI bilan hamkorlik e’lonidan emas. Foto: Mbank.kg / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: флагманский офис MBANK, 2023 год; не с объявления о сотрудничестве с OpenAI. Фото: Mbank.kg / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: MBANK's flagship office, 2023; not from the OpenAI partnership announcement. Photo: Mbank.kg / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

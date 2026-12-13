@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Coolcaesar / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "San-Fransiskodagi OpenAI bosh ofisi binosi.",
+      "ru": "Здание головного офиса OpenAI в Сан-Франциско.",
+      "en": "OpenAI's head office building in San Francisco."
+    },
+    "caption": {
+      "uz": "Arxiv surati: OpenAI’ning San-Fransiskodagi bosh ofisi, 2025-yil; Astra taqdimotidan emas. Foto: Coolcaesar / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: головной офис OpenAI в Сан-Франциско, 2025 год; не с презентации Astra. Фото: Coolcaesar / Wikimedia Commons, CC BY 4.0.",
+      "en": "Archive photo: OpenAI's head office in San Francisco, 2025; not from the Astra launch. Photo: Coolcaesar / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

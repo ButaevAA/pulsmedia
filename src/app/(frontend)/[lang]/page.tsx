@@ -14,7 +14,7 @@ import { getFounder, getSiteSettings, hreflangs, pageMetadata } from '@/lib/seo'
 
 type Params = Promise<{ lang: string }>
 
-export const revalidate = 1800
+export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang } = await params

@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "颲風 / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Expo_2017_%22Nur_Alem%22_Pavilion_Space_Exhibition.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Nur Alem pavilonidagi katta shar shaklidagi ekspozitsiya va tashrif buyuruvchilar.",
+      "ru": "Большая сферическая инсталляция и посетители в павильоне «Нур Алем».",
+      "en": "Visitors beneath a large spherical installation in the Nur Alem pavilion."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Ostonadagi Nur Alem pavilonidagi koinot ko‘rgazmasi, EXPO 2017; AI Corporate ishtirokchilari tasvirlanmagan. Foto: 颲風 / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: космическая экспозиция в павильоне «Нур Алем» в Астане, EXPO 2017; участники AI Corporate не изображены. Фото: 颲風 / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: the space exhibition in the Nur Alem pavilion in Astana, EXPO 2017; AI Corporate participants are not shown. Photo: 颲風 / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

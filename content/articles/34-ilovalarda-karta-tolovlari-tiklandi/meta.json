@@ -38,5 +38,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Bogdan Hoyaux / European Commission / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:P059743-876254.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Smartfonni to‘lov terminaliga tutib to‘lov qilish.",
+      "ru": "Оплата смартфоном через платёжный терминал.",
+      "en": "Paying by holding a smartphone to a payment terminal."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Yevropada smartfon bilan to‘lov; O‘zbekistondagi uzilish yoki tiklanishdan olingan kadr emas. Foto: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: оплата смартфоном в Европе; не кадр сбоя или восстановления в Узбекистане. Фото: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
+      "en": "Archive photo: paying by smartphone in Europe; not an image of the outage or restoration in Uzbekistan. Photo: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

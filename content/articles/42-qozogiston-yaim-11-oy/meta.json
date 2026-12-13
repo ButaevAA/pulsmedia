@@ -44,5 +44,21 @@
         "en": "ADB forecasts"
       }
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Nikolai Bulykin / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0%2C_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%91%D0%B5%D0%BA%D1%82%D1%83%D1%80%D0%BE%D0%B2%D0%B0_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Ostona ko‘chasining havodan ko‘rinishi.",
+      "ru": "Улица Астаны с высоты.",
+      "en": "Aerial view of a street in Astana."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Ostonadagi Abiken Bekturov ko‘chasining havodan ko‘rinishi, 2022-yil. Foto: Nikolai Bulykin / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: улица Абикена Бектурова в Астане с высоты, 2022 год. Фото: Nikolai Bulykin / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: aerial view of Abiken Bekturov Street in Astana, 2022. Photo: Nikolai Bulykin / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

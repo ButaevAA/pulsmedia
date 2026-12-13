@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Txllxt TxllxT / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:London_-_The_Mall_-_Old_Admiralty_Building_1826_Thomas_Ripley.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Londondagi sobiq Admiralteystvo binosi.",
+      "ru": "Здание бывшего Адмиралтейства в Лондоне.",
+      "en": "The Old Admiralty Building in London."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Londondagi sobiq Admiralteystvo binosi, Whitehall hukumat majmuasi; AI bo‘yicha maslahatlashuvdan emas. Foto: Txllxt TxllxT / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: здание бывшего Адмиралтейства в Лондоне, правительственный комплекс Уайтхолл; не с консультаций по ИИ. Фото: Txllxt TxllxT / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: the Old Admiralty Building in London, part of the Whitehall government estate; not from the AI consultation. Photo: Txllxt TxllxT / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

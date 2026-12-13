@@ -3,6 +3,7 @@ import 'server-only'
 import type { Article, Topic } from '@/payload-types'
 
 import { coverOf, isLiveIn, payloadClient, recentPool } from './articles'
+import { homeOrder } from './home-order'
 import type { Locale } from './i18n'
 
 const asDocs = <T,>(list: unknown): T[] => (Array.isArray(list) ? list.filter((x): x is T => !!x && typeof x === 'object') : [])
@@ -25,7 +26,8 @@ export type HomeData = {
 export async function getHome(locale: Locale, draft = false): Promise<HomeData> {
   const payload = await payloadClient()
   const g = await payload.findGlobal({ slug: 'homepage', locale, depth: 2, draft })
-  const pool = await recentPool(locale)
+  // Avtomatik to‘ldirishda avval O‘zbekistonga oid eng yangi materiallar, keyin qolganlari (har guruh ichida -publishedAt).
+  const pool = homeOrder(await recentPool(locale))
   // Jonli ko‘rinishda (draft) qoralamalar ham ko‘rinadi.
   const live = (list: unknown) => asDocs<Article>(list).filter((a) => (draft || a._status !== 'draft') && isLiveIn(a, locale))
   const used = new Set<number>()
@@ -39,7 +41,10 @@ export async function getHome(locale: Locale, draft = false): Promise<HomeData> 
   const lead = leadPicked ?? pool.find((a) => coverOf(a)) ?? pool[0] ?? null
   if (lead) used.add(lead.id)
   const latest = take(live(g.latest).filter((a) => a.id !== lead?.id), (a) => a.format === 'news', 4)
-  const briefs = take(live(g.editorsPicks), (a) => a.format !== 'news', 3)
+  // Tahlil/izoh hali bo‘lmasa, lead yonidagi qisqa ro‘yxat ham yangiliklardan to‘ladi (bo‘sh qolmasin).
+  const editorsPicks = live(g.editorsPicks)
+  let briefs = take(editorsPicks, (a) => a.format !== 'news', 3)
+  if (!editorsPicks.length && briefs.length < 3) briefs = [...briefs, ...take([], () => true, 3 - briefs.length)]
   const analysis = take(live(g.analysis), (a) => a.format === 'analysis', 3)
   const explainers = take(live(g.explainers), (a) => a.format === 'explainer', 3)
 

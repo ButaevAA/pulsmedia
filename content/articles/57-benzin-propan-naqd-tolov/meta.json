@@ -20,7 +20,8 @@
       },
       "aliases": [
         "Vazirlar Mahkamasi",
-        "Кабмин"
+        "Кабинет Министров",
+        "Cabinet of Ministers"
       ]
     }
   ],
@@ -32,31 +33,32 @@
     {
       "name": "Rasmiy axborot (Telegram)",
       "url": "https://t.me/Rasmiy_axborot_official/21053",
-      "kind": "primary",
-      "publishedAt": "2026-12-13",
-      "checkedAt": "2026-12-13"
-    },
-    {
-      "name": "Gazeta.uz",
-      "url": "https://www.gazeta.uz/uz/2026/12/13/cash-benzin/",
       "kind": "secondary",
       "publishedAt": "2026-12-13",
       "checkedAt": "2026-12-13"
     },
     {
-      "name": "Kun.uz",
-      "url": "https://kun.uz/news/2026/12/13/benzinga-naqd-pulda-tolov-qilishga-ruxsat-berildi-64618",
-      "kind": "secondary",
-      "publishedAt": "2026-12-13",
-      "checkedAt": "2026-12-13"
-    },
-    {
-      "name": "Prezidentning PF-246-son farmoni (lex.uz)",
+      "name": "Lex.uz — PF-246-son farmon",
       "url": "https://lex.uz/docs/-7897630",
       "kind": "primary",
-      "publishedAt": "2025-12-10",
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Nenad Stojković (Shixart1985) / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · https://commons.wikimedia.org/wiki/File:Control_panel_and_fuel_nozzle_at_a_gas_station.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Yoqilg‘i quyish shoxobchasidagi boshqaruv paneli va yoqilg‘i quyish to‘pponchasi.",
+      "ru": "Панель управления и топливный пистолет на автозаправочной станции.",
+      "en": "A control panel and fuel nozzle at a filling station."
+    },
+    "caption": {
+      "uz": "Arxiv surati: yoqilg‘i quyish uskunasi; joyi O‘zbekiston ekani tasdiqlanmagan. Foto: Nenad Stojković (Shixart1985) / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Архивное фото: топливораздаточная колонка; место съёмки в Узбекистане не подтверждено. Фото: Nenad Stojković (Shixart1985) / Wikimedia Commons, CC BY 2.0.",
+      "en": "Archive photo: fuel dispensing equipment; not confirmed to be in Uzbekistan. Photo: Nenad Stojković (Shixart1985) / Wikimedia Commons, CC BY 2.0."
+    }
+  }
 }

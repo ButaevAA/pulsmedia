@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Lesless / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Yandex_main_office_%28old%29%2C_Moscow_20240403_125930.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Moskvadagi Yandex’ning sobiq bosh ofisi binosi.",
+      "ru": "Здание бывшего головного офиса Яндекса в Москве.",
+      "en": "Yandex's former head office building in Moscow."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Yandex’ning Moskvadagi sobiq bosh ofisi, 2024-yil; AI2B taqdimotidan emas. Foto: Lesless / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: бывший головной офис Яндекса в Москве, 2024 год; не с презентации AI2B. Фото: Lesless / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: Yandex's former head office in Moscow, 2024; not from the AI2B launch. Photo: Lesless / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

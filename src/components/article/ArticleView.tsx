@@ -10,6 +10,7 @@ import { articleHref, href } from '@/lib/routes'
 import { ReadMark } from '@/components/reader/ReadMark'
 import { JsonLd } from '@/components/site/JsonLd'
 import { articleGraph } from '@/lib/jsonld'
+import { captionParts } from '@/lib/photo-credit'
 import { getFounder, getSiteSettings } from '@/lib/seo'
 import type { Article, Media } from '@/payload-types'
 
@@ -33,7 +34,19 @@ function Photo({ media, alt, className }: { media: Media; alt: string; className
   return (
     <figure className={`v6-photo p8-reading-photo ${className}`}>
       <CoverImage media={media} alt={alt} eager />
-      {caption ? <figcaption>{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption>
+          {captionParts(caption, media.credit).map((p, i) =>
+            p.href ? (
+              <a key={i} href={p.href} rel="noopener license" target="_blank">
+                {p.text}
+              </a>
+            ) : (
+              <Fragment key={i}>{p.text}</Fragment>
+            ),
+          )}
+        </figcaption>
+      ) : null}
     </figure>
   )
 }

@@ -49,5 +49,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Yodgor Sharipov / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Oliy_Majlis_%282475%29.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Oliy Majlis Qonunchilik palatasi binosi.",
+      "ru": "Здание Законодательной палаты Олий Мажлиса в Ташкенте.",
+      "en": "The Legislative Chamber of the Oliy Majlis building in Tashkent."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Toshkentdagi Oliy Majlis Qonunchilik palatasining binosi, 2020-yil; muhokamadan olingan kadr emas. Foto: Yodgor Sharipov / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: здание Законодательной палаты Олий Мажлиса в Ташкенте, 2020 год; не кадр с обсуждения. Фото: Yodgor Sharipov / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: the Legislative Chamber of the Oliy Majlis building in Tashkent, 2020; not from the discussion. Photo: Yodgor Sharipov / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

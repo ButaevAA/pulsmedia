@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Adam Jones / Wikimedia Commons · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) · https://commons.wikimedia.org/wiki/File:Woman_Vendor_in_Chorsu_Bazaar_-_Tashkent_-_Uzbekistan_-_04_%287472119306%29.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Chorsu bozorida peshtaxta ortidagi sotuvchi ayol.",
+      "ru": "Продавщица за прилавком на базаре Чорсу в Ташкенте.",
+      "en": "A woman vendor at her stall in Chorsu Bazaar, Tashkent."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Toshkentdagi Chorsu bozorida savdo, 2012-yil; suratdagi inson Kapitalbank mijozi sifatida ko‘rsatilmagan. Foto: Adam Jones / Wikimedia Commons, CC BY-SA 2.0.",
+      "ru": "Архивное фото: торговля на базаре Чорсу в Ташкенте, 2012 год; человек на фото не показан как клиент Kapitalbank. Фото: Adam Jones / Wikimedia Commons, CC BY-SA 2.0.",
+      "en": "Archive photo: trading at Chorsu Bazaar in Tashkent, 2012; the person pictured is not shown as a Kapitalbank client. Photo: Adam Jones / Wikimedia Commons, CC BY-SA 2.0."
+    }
+  }
 }

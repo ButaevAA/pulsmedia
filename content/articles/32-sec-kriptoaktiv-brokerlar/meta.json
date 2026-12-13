@@ -36,5 +36,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "AgnosticPreachersKid / Wikimedia Commons · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · https://commons.wikimedia.org/wiki/File:U.S._Securities_and_Exchange_Commission_headquarters.JPG",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Vashingtondagi SEC bosh qarorgohi binosi.",
+      "ru": "Здание штаб-квартиры SEC в Вашингтоне.",
+      "en": "The SEC headquarters building in Washington."
+    },
+    "caption": {
+      "uz": "Arxiv surati: AQSh Qimmatli qog‘ozlar va birjalar komissiyasining (SEC) Vashingtondagi bosh qarorgohi, 2009-yil. Foto: AgnosticPreachersKid / Wikimedia Commons, CC BY-SA 3.0.",
+      "ru": "Архивное фото: штаб-квартира Комиссии по ценным бумагам и биржам США (SEC) в Вашингтоне, 2009 год. Фото: AgnosticPreachersKid / Wikimedia Commons, CC BY-SA 3.0.",
+      "en": "Archive photo: U.S. Securities and Exchange Commission (SEC) headquarters in Washington, 2009. Photo: AgnosticPreachersKid / Wikimedia Commons, CC BY-SA 3.0."
+    }
+  }
 }

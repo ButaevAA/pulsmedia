@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Austin McKinley / Wikimedia Commons · CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) · https://commons.wikimedia.org/wiki/File:Google_Campus%2C_Mountain_View%2C_CA.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Kaliforniyadagi Google kampusi.",
+      "ru": "Кампус Google в Калифорнии.",
+      "en": "Google's campus in California."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Google’ning Kaliforniyadagi asosiy kampusi, 2013-yil. Foto: Austin McKinley / Wikimedia Commons, CC BY 3.0.",
+      "ru": "Архивное фото: главный кампус Google в Калифорнии, 2013 год. Фото: Austin McKinley / Wikimedia Commons, CC BY 3.0.",
+      "en": "Archive photo: Google's main campus in California, 2013. Photo: Austin McKinley / Wikimedia Commons, CC BY 3.0."
+    }
+  }
 }

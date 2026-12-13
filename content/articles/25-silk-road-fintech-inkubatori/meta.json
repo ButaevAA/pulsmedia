@@ -38,5 +38,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Kuwanishbek / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:IT_Park_of_the_Republic_of_Karakalpakstan.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Qoraqalpog‘istondagi IT Park binosi.",
+      "ru": "Здание IT Park в Каракалпакстане.",
+      "en": "The IT Park building in Karakalpakstan."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Qoraqalpog‘istondagi IT Park binosi; inkubator aynan shu manzilda o‘tkazilishini bildirmaydi. Foto: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: здание IT Park в Каракалпакстане; не означает, что инкубатор проходит по этому адресу. Фото: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: the IT Park building in Karakalpakstan; it does not mean the incubator is held at this address. Photo: Kuwanishbek / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

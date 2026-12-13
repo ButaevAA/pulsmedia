@@ -35,5 +35,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Nomi887 / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Meezan_Bank_Head_office%2C_Karachi.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Karachidagi Meezan Bank bosh ofisi binosi.",
+      "ru": "Здание головного офиса Meezan Bank в Карачи.",
+      "en": "Meezan Bank's head office building in Karachi."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Meezan Bankning Karachidagi bosh ofisi; Apple Pay ishga tushirilishidan emas. Foto: Nomi887 / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Архивное фото: головной офис Meezan Bank в Карачи; не с запуска Apple Pay. Фото: Nomi887 / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Archive photo: Meezan Bank's head office in Karachi; not from the Apple Pay launch. Photo: Nomi887 / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }

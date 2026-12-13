@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Mirzoulugʻbek / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Banknotes_of_Kyrgyzstan.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Qirg‘iziston somi banknotlari.",
+      "ru": "Банкноты кыргызского сома.",
+      "en": "Kyrgyz som banknotes."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Qirg‘iziston somi banknotlari, 2023-yil; islomiy bank darchasi tasvirlanmagan. Foto: Mirzoulugʻbek / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: банкноты кыргызского сома, 2023 год; исламское банковское окно не изображено. Фото: Mirzoulugʻbek / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: Kyrgyz som banknotes, 2023; no Islamic banking window is shown. Photo: Mirzoulugʻbek / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

@@ -34,5 +34,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Sarah Stierch / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:Visa_headquarters_-_August_2025_-_Sarah_Stierch.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "San-Fransiskodagi Visa bosh ofisi binosi.",
+      "ru": "Здание штаб-квартиры Visa в Сан-Франциско.",
+      "en": "The Visa headquarters building in San Francisco."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Visa bosh ofisi, San-Fransisko, 2025-yil; Fransiyadagi rejalashtirilgan markaz emas. Foto: Sarah Stierch / Wikimedia Commons, CC0 1.0.",
+      "ru": "Архивное фото: штаб-квартира Visa в Сан-Франциско, 2025 год; не планируемый центр во Франции. Фото: Sarah Stierch / Wikimedia Commons, CC0 1.0.",
+      "en": "Archive photo: Visa headquarters in San Francisco, 2025; not the planned centre in France. Photo: Sarah Stierch / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

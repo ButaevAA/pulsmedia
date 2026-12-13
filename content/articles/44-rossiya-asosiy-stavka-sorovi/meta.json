@@ -37,5 +37,21 @@
       "checkedAt": "2026-12-13"
     }
   ],
-  "facts": []
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "NVO / Wikimedia Commons · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · https://commons.wikimedia.org/wiki/File:Moscow%2C_Neglinnaya_12%2C_Central_Bank.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Moskvadagi Rossiya banki bosh binosi.",
+      "ru": "Главное здание Банка России в Москве.",
+      "en": "The Bank of Russia headquarters in Moscow."
+    },
+    "caption": {
+      "uz": "Arxiv surati: Rossiya bankining Moskvadagi bosh binosi, 2007-yil. Foto: NVO / Wikimedia Commons, CC BY-SA 3.0.",
+      "ru": "Архивное фото: главное здание Банка России в Москве, 2007 год. Фото: NVO / Wikimedia Commons, CC BY-SA 3.0.",
+      "en": "Archive photo: the Bank of Russia headquarters in Moscow, 2007. Photo: NVO / Wikimedia Commons, CC BY-SA 3.0."
+    }
+  }
 }
