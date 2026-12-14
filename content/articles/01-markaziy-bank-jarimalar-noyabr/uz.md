@@ -19,3 +19,9 @@ keyPoints:
 ## E’londa nimalar ochiqlanmagan?
 
 Markaziy bank jarimaga tortilgan to‘rtta tashkilotni «kredit tashkilotlari» deb atagan. Ularning barchasi bank ekani yoki ogohlantirilgan bank shu to‘rttalik ichida ekani e’londa aytilmagan. Ogohlantirishning o‘zi bankka jarima solinganini anglatmaydi.
+
+## Oldingi oylar bilan solishtirganda
+
+Markaziy bank har oy qo‘mita natijalarini e’lon qiladi. [Sentabr natijalariga ko‘ra](https://uz.kursiv.media/uz/2026-10-13/8-ta-bankka-jarima/), qo‘mita sakkizta yig‘ilishda 37 ta masalani ko‘rib chiqib, sakkizta bankni jarimaga tortgan. [Oktabrda](https://uz.kursiv.media/?p=2141413) oltita yig‘ilishda 43 ta masala ko‘rilgan: oltita bank va ikkita mikromoliya tashkilotiga jarima qo‘llangan, bir bank va bitta mikromoliya tashkiloti ogohlantirilgan.
+
+Demak, jarimaga tortilganlar soni sentabr va oktabrda 8 tadan bo‘lgan, noyabrda esa 4 taga tushgan. Ko‘rib chiqilgan masalalar soni deyarli o‘zgarmagan: 37, 43 va 42. Bu raqamlar faqat jarimalar sonini ko‘rsatadi: uch oyning birortasida jarima summalari va tashkilotlar nomi ochiqlanmagan, shuning uchun jarimalar og‘irligini solishtirib bo‘lmaydi.

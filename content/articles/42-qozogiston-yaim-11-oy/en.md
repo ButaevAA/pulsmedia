@@ -15,6 +15,10 @@ keyPoints:
 
 Growth over January–October was 4.5%. Adding November lifted the cumulative rate by 0.2 percentage points. [Manufacturing](https://www.gov.kz/org/economy/press/news/details/1346335?lang=ru) increased 9.9%.
 
-According to the ministry, manufacturing growth accelerated to 9.9%.
-
 The 4.7% figure covers 11 months. It is neither a standalone November estimate nor a full-year result.
+
+## How it compares with forecasts and inflation
+
+In December the Asian Development Bank [cut its 2026 growth forecast for Kazakhstan from 4.8% to 4.6%](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5). The 11-month figure of 4.7% is close to that estimate. For comparison, the ADB expects Uzbekistan to [grow 8% in 2026](/en/economy/adb-uzbekistan-gdp-growth-outlook-2026-2027/).
+
+Prices are rising fast as well. On 4 December the National Bank of Kazakhstan held its base rate at 15.75% and put annual inflation in November [at 9.2%](https://nationalbank.kz/ru/news/press-relizy/20925). The next rate decision is scheduled for 22 January 2027.

@@ -54,6 +54,20 @@
       "kind": "primary",
       "publishedAt": "2026-12-10",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Kursiv Uzbekistan (sentabr natijalari)",
+      "url": "https://uz.kursiv.media/uz/2026-10-13/8-ta-bankka-jarima/",
+      "kind": "secondary",
+      "publishedAt": "2026-10-13",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Kursiv Uzbekistan (oktabr natijalari)",
+      "url": "https://uz.kursiv.media/?p=2141413",
+      "kind": "secondary",
+      "publishedAt": "2026-11-11",
+      "checkedAt": "2026-12-14"
     }
   ],
   "facts": [

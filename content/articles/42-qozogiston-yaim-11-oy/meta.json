@@ -32,6 +32,20 @@
       "kind": "primary",
       "publishedAt": "2026-12-10",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Asian Development Bank",
+      "url": "https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5",
+      "kind": "primary",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Национальный банк Казахстана",
+      "url": "https://nationalbank.kz/ru/news/press-relizy/20925",
+      "kind": "primary",
+      "publishedAt": "2026-12-04",
+      "checkedAt": "2026-12-14"
     }
   ],
   "facts": [],

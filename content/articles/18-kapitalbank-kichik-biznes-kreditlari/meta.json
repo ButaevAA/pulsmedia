@@ -34,6 +34,34 @@
       "kind": "primary",
       "publishedAt": "2026-12-12",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Kun.uz",
+      "url": "https://kun.uz/news/2026/11/04/markaziy-bank-asosiy-stavkani-14-foiz-darajasida-saqlab-qoldi-59221",
+      "kind": "secondary",
+      "publishedAt": "2026-11-04",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Интерфакс",
+      "url": "https://www.interfax.ru/world/1127090",
+      "kind": "secondary",
+      "publishedAt": "2026-11-05",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Kursiv Uzbekistan (noyabr inflyatsiyasi)",
+      "url": "https://uz.kursiv.media/uz/2026-12-06/ozbekistonda-yillik-inflyatsiya-7-foizgaca-pasaydi/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-06",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Spot (ноябрьская инфляция)",
+      "url": "https://www.spot.uz/ru/2026/12/07/inflation-nov26/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-07",
+      "checkedAt": "2026-12-14"
     }
   ],
   "facts": [],

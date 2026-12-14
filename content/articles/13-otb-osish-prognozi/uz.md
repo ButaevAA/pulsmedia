@@ -18,3 +18,9 @@ keyPoints:
 Prognozlar bankning «Osiyo taraqqiyot istiqbollari» (Asian Development Outlook) hisobotining dekabr nashrida chop etilgan. Sentabrga nisbatan 2026-yil prognozi 1 foiz bandga, 2027-yilniki esa 0,7 foiz bandga oshdi. Bu rasmiy statistika emas: yil yakunidagi haqiqiy o‘sishni Statistika agentligi e’lon qiladi.
 
 Dekabr prognozi 20-noyabrgacha mavjud ma’lumotlarga asoslangan.
+
+## Qo‘shnilar bilan solishtirganda
+
+[OTB hisobotidagi jadvalga ko‘ra](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5), 2026-yil uchun dekabr prognozi Qirg‘iziston bo‘yicha 9,5%, O‘zbekiston bo‘yicha 8%, Tojikiston bo‘yicha 7,3% va Qozog‘iston bo‘yicha 4,6%. Bu to‘rt davlat ichida O‘zbekistonning bahosi eng ko‘p, 1 foiz bandga oshirilgan; Qozog‘istonniki esa 4,8% dan 4,6% ga pasaytirilgan. 2025-yilda O‘zbekiston iqtisodiyoti jadvalga ko‘ra 7,7% o‘sgan.
+
+OTB 2026-yil uchun kutgan 7% inflyatsiya amaldagi ko‘rsatkichga yaqin: Milliy statistika qo‘mitasi ma’lumotiga ko‘ra, noyabr oxirida yillik inflyatsiya [7% bo‘lgan](https://uz.kursiv.media/uz/2026-12-06/ozbekistonda-yillik-inflyatsiya-7-foizgaca-pasaydi/).
