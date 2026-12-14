@@ -50,7 +50,11 @@ services:
         condition: service_healthy
     volumes:
       - media:/app/media
-    networks: [internal]
+    # Noyob nom: umumiy `proxy` tarmog‘ida boshqa loyihalarda ham `app` nomli xizmat bor
+    # (das-factory), edge esa ikkala tarmoqda — shuning uchun edge faqat shu nomga murojaat qiladi.
+    networks:
+      internal:
+        aliases: [pulsmedia-app]
     mem_limit: 1g
     logging:
       driver: json-file
