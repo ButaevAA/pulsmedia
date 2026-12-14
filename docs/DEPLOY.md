@@ -382,6 +382,10 @@ so‘rovlar Traefik → `edge` (ichki Caddy, `deploy/Caddyfile.traefik`) → `ap
 - Log: `$C logs edge --no-log-prefix --since 24h` (Docker json-file, 5 × 50 MB). Admin’ga import —
   yuqoridagi “Crawler log importi” bo‘limi, faqat `caddy` o‘rniga `edge`.
 - `app` endi faqat ichki tarmoqda; Traefik label’lari `edge` xizmatida (port 8080).
+- `edge` ilovaga faqat `pulsmedia-app:3000` orqali murojaat qiladi. `app:3000` ishlatmang: `edge` umumiy
+  `proxy` tarmog‘ida ham, u yerda `app` nomi boshqa loyihaga (das-factory) tegishli — 2026-12-14 dagi
+  deploy shu sababli boshqa saytni ko‘rsatgan va orqaga qaytarilgan.
+- Deploydan keyin darhol: `curl -s https://pulsnotes.uz/healthz/` javobida `"version"` puls SHA’si bo‘lishi shart.
 - Faqat compose/Caddyfile o‘zgarganda app image qayta yig‘ilmaydi: yangi fayllarni keltiring
   (10.1 dagi `git archive`), lekin `GIT_SHA` ni **ishlab turgan image** SHA’siga qo‘ying:
   `GIT_SHA=<joriy-sha> $C up -d --no-build`.

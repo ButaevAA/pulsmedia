@@ -20,7 +20,8 @@
 	@article path_regexp article ^/(uz|ru|en)/[^/]+/[^/.]+/$
 	header @article +Vary "Accept"
 
-	reverse_proxy app:3000
+	# `app` EMAS: edge umumiy `proxy` tarmog‘ida ham, u yerda `app` boshqa loyihaning konteyneri bo‘lishi mumkin.
+	reverse_proxy pulsmedia-app:3000
 
 	log {
 		output stdout
