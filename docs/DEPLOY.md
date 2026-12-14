@@ -214,6 +214,7 @@ curl -X POST https://pulsnotes.uz/api/analytics-daily/import-crawl/ \
   -H "Authorization: JWT <token>" -F "file=@access-$(date +%F).json"
 ```
 
+- Traefik variantida (10-bo‘lim) xizmat nomi `caddy` emas, `edge`.
 - Natija: admin → Tahlil → “Kunlik hisoblagichlar” (`metric = crawl`; dim1 = bot, dim2 =
   `verified`/`unverified`, dim3 = `sahifa turi:holat`) va “Crawl log importlari” (fayl xeshi, davr).
 - **Bir fayl ikki marta sanalmaydi:** sha256 bir xil bo‘lsa — 409. Qayta eksportda `--since`
@@ -369,6 +370,21 @@ So‘ng darhol 3-bo‘lim: `/admin/` da birinchi administratorni yarating.
 - Orqaga qaytarish: eski `pulsmedia-app:<sha>` image serverda qoladi →
   `GIT_SHA=<eski-sha> $C up -d --no-build app` (migratsiyalar haqida 7-bo‘limga qarang).
 - Hech qachon `down -v` va Traefik/boshqa loyihalar sozlamalarini o‘zgartirmang.
+
+### 10.5. Botlar uchun access log (`edge`)
+
+Traefik’ning umumiy access log’ida User-Agent yo‘q, uning sozlamalariga esa tegilmaydi. Shuning uchun
+so‘rovlar Traefik → `edge` (ichki Caddy, `deploy/Caddyfile.traefik`) → `app` yo‘lidan o‘tadi:
+
+- `edge` faqat JSON access log yozadi (User-Agent, haqiqiy mijoz IP’si `client_ip` — Traefik’ning
+  `X-Forwarded-For` qiymatidan) va maqola URL’lariga `Vary: Accept` qo‘shadi. HTTPS, www → apex, gzip — Traefik’da.
+- Cookie va Authorization sarlavhalari logda `REDACTED` bo‘ladi (Caddy standarti).
+- Log: `$C logs edge --no-log-prefix --since 24h` (Docker json-file, 5 × 50 MB). Admin’ga import —
+  yuqoridagi “Crawler log importi” bo‘limi, faqat `caddy` o‘rniga `edge`.
+- `app` endi faqat ichki tarmoqda; Traefik label’lari `edge` xizmatida (port 8080).
+- Faqat compose/Caddyfile o‘zgarganda app image qayta yig‘ilmaydi: yangi fayllarni keltiring
+  (10.1 dagi `git archive`), lekin `GIT_SHA` ni **ishlab turgan image** SHA’siga qo‘ying:
+  `GIT_SHA=<joriy-sha> $C up -d --no-build`.
 
 ## Ilova: lokal tekshiruv
 

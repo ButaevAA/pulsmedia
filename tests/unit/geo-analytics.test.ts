@@ -217,6 +217,15 @@ describe('crawlers', () => {
     expect(parseCaddyJsonLine('garbage')).toBeNull()
   })
 
+  it('parseCaddyJsonLine: Traefik ortidagi edge (Caddy 2.10) — client_ip X-Forwarded-For dan', () => {
+    // deploy/Caddyfile.traefik bilan lokal olingan haqiqiy qator (remote_ip = Traefik, client_ip = bot).
+    const line = '{"level":"info","ts":1797256600.5,"logger":"http.log.access.log0","msg":"handled request","request":{"remote_ip":"127.0.0.1","remote_port":"59188","client_ip":"20.171.207.1","proto":"HTTP/1.1","method":"GET","host":"127.0.0.1:8089","uri":"/uz/banklar/test/?x=1","headers":{"Accept":["*/*"],"User-Agent":["Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)"],"X-Forwarded-For":["20.171.207.1"],"Cookie":["REDACTED"]}},"bytes_read":0,"user_id":"","duration":0.009310191,"size":335,"status":404,"resp_headers":{"Server":["SimpleHTTP/0.6 Python/3.13.18"],"Date":["Mon, 14 Dec 2026 13:56:31 GMT"],"Content-Type":["text/html;charset=utf-8"],"Content-Length":["335"],"Via":["1.0 Caddy"],"Vary":["Accept"]}}'
+    const hit = parseCaddyJsonLine(line)!
+    expect(hit).toMatchObject({ ip: '20.171.207.1', path: '/uz/banklar/test/', status: 404 })
+    expect(botOf(hit.ua)).toBe('gptbot')
+    expect(line).not.toContain('secret=1')
+  })
+
   it('statuslar', () => {
     expect(crawlStatusClass(200)).toBe('2xx')
     expect(crawlStatusClass(301)).toBe('3xx')
