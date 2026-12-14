@@ -1,6 +1,6 @@
 # puls. production — UMUMIY server varianti: 80/443 ni mavjud Traefik egallagan bo‘lsa.
-# Caddy yo‘q, port ochilmaydi: app Traefik’ning tashqi "proxy" tarmog‘iga labels bilan ulanadi,
-# HTTPS sertifikatini Traefik (certresolver "le") oladi. Baza faqat ichki tarmoqda.
+# Port ochilmaydi: Traefik → edge (ichki Caddy, faqat JSON access log + Vary: Accept) → app.
+# HTTPS sertifikatini Traefik (certresolver "le") oladi. App va baza faqat ichki tarmoqda.
 # Ishga tushirish, image’ni serverdan tashqarida yig‘ish va yangilash: docs/DEPLOY.md, 10-bo‘lim.
 #
 #   GIT_SHA=$(cat REVISION) docker compose -f docker-compose.traefik.yml up -d --no-build
@@ -50,8 +50,22 @@ services:
         condition: service_healthy
     volumes:
       - media:/app/media
-    networks: [proxy, internal]
+    networks: [internal]
     mem_limit: 1g
+    logging:
+      driver: json-file
+      options: { max-size: 20m, max-file: '5' }
+
+  # Traefik’dan keladigan barcha so‘rovlar shu yerdan o‘tadi: User-Agent va mijoz IP’si bilan JSON
+  # access log (botlar statistikasi, docs/DEPLOY.md “Crawler log importi”). deploy/Caddyfile.traefik.
+  edge:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on: [app]
+    volumes:
+      - ./deploy/Caddyfile.traefik:/etc/caddy/Caddyfile:ro
+    networks: [proxy, internal]
+    mem_limit: 128m
     labels:
       - traefik.enable=true
       - traefik.docker.network=proxy
@@ -59,7 +73,7 @@ services:
       - traefik.http.routers.pulsmedia.entrypoints=websecure
       - traefik.http.routers.pulsmedia.tls.certresolver=le
       - traefik.http.routers.pulsmedia.middlewares=pulsmedia-www,gzip@file
-      - traefik.http.services.pulsmedia.loadbalancer.server.port=3000
+      - traefik.http.services.pulsmedia.loadbalancer.server.port=8080
       # www.<domen> → https://<domen> (301). Ilova (src/proxy.ts) ham zaxira sifatida shuni qiladi.
       - traefik.http.middlewares.pulsmedia-www.redirectregex.regex=^https?://www\.([^/]+)/(.*)
       - traefik.http.middlewares.pulsmedia-www.redirectregex.replacement=https://$${1}/$${2}
@@ -68,7 +82,7 @@ services:
       # CMS live preview uchun). Serverdagi umumiy secure-headers@file DENY qo‘yadi, shuning uchun ulanmagan.
     logging:
       driver: json-file
-      options: { max-size: 20m, max-file: '5' }
+      options: { max-size: 50m, max-file: '5' }
 
 networks:
   proxy:

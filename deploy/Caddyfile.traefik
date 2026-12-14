@@ -1,0 +1,29 @@
+# puls. — umumiy server (Traefik ortida) uchun ichki "edge" Caddy: docker-compose.traefik.yml → edge.
+# HTTPS, www → apex va siqish Traefik’da qoladi; bu yerda faqat:
+#   1) JSON access log (User-Agent va haqiqiy mijoz IP bilan) — botlar statistikasi uchun
+#      (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Googlebot, YandexBot va b.);
+#      docs/DEPLOY.md “Crawler log importi”. Cookie/Authorization Caddy’da standart bo‘yicha yashiriladi.
+#   2) Maqola URL’lariga Vary: Accept (HTML/Markdown, deploy/Caddyfile bilan bir xil sabab).
+# Traefik’ning umumiy sozlamalariga tegilmaydi: faqat shu loyiha label’lari edge’ga yo‘naltiriladi.
+{
+	auto_https off
+	admin off
+	servers {
+		# Traefik `proxy` tarmog‘ida (xususiy IP) — undan kelgan X-Forwarded-For ga ishoniladi,
+		# logdagi client_ip — haqiqiy tashrifchi IP’si (botni reverse DNS / IP ro‘yxati bilan tekshirish uchun).
+		trusted_proxies static private_ranges
+		client_ip_headers X-Forwarded-For
+	}
+}
+
+:8080 {
+	@article path_regexp article ^/(uz|ru|en)/[^/]+/[^/.]+/$
+	header @article +Vary "Accept"
+
+	reverse_proxy app:3000
+
+	log {
+		output stdout
+		format json
+	}
+}
