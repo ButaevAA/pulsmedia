@@ -62,6 +62,20 @@
       "kind": "primary",
       "publishedAt": "2026-12-11",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Markaziy bank (taqdimot)",
+      "url": "https://cbu.uz/upload/medialibrary/471/fxbhei4rtstug99sxrbcb90gr22t1dol/CBU_Rating_Presentation_EN_v16_.pdf",
+      "kind": "primary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Spot",
+      "url": "https://www.spot.uz/ru/2026/12/11/banks-availability/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-11",
+      "checkedAt": "2026-12-14"
     }
   ],
   "facts": [],

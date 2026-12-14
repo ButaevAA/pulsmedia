@@ -18,3 +18,9 @@ keyPoints:
 Prognoz OTBning Asian Development Outlook hisobotining dekabr nashrida e’lon qilingan va 20-noyabrgacha mavjud ma’lumotlarga asoslangan.
 
 Bank mintaqadagi ayrim ijobiy qayta baholashlarni ichki talab va qurilish faolligi bilan bog‘lagan. Raqamlar yakuniy milliy statistika emas.
+
+## Mintaqa bilan solishtirganda
+
+[OTBning o‘sha jadvaliga ko‘ra](https://www.adb.org/sites/default/files/publication/1190496/asian-development-outlook-december-2026.pdf#page=5), 2026-yil uchun dekabr prognozi Qirg‘iziston bo‘yicha 9,5%, O‘zbekiston bo‘yicha 8% va Qozog‘iston bo‘yicha 4,6%. Tojikiston 7,3% bilan uchinchi o‘rinda. Uning 2027-yil prognozi 6,8% da o‘zgarishsiz qoldi. 2025-yilda Tojikiston iqtisodiyoti 8,4% o‘sgan.
+
+Inflyatsiya bo‘yicha manzara boshqacha: OTB 2026-yilda Tojikistonda 4,5% kutmoqda. Bu to‘rt davlat ichida eng past ko‘rsatkich: O‘zbekiston uchun 7%, Qozog‘iston uchun 10,4%, Qirg‘iziston uchun 11,2%. O‘zbekiston bo‘yicha batafsil: [OTB O‘zbekiston prognozini oshirdi](/uz/iqtisodiyot/otb-ozbekiston-yaim-prognozi-2026-2027/).

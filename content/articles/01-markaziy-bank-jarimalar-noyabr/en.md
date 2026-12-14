@@ -19,3 +19,9 @@ According to the [central bank’s 10 December notice](https://cbu.uz/uz/press_c
 ## What the notice does not disclose
 
 The central bank describes the four entities as credit institutions. It does not say whether they were all banks or whether the bank that received the warning was among them. The warning does not, on its own, indicate that the bank was fined.
+
+## How November compares
+
+The central bank publishes the committee's results every month. [In September](https://uz.kursiv.media/uz/2026-10-13/8-ta-bankka-jarima/) the committee held eight meetings, reviewed 37 matters and fined eight banks. [In October](https://uz.kursiv.media/?p=2141413) it reviewed 43 matters at six meetings, fined six banks and two microfinance organisations, and issued warnings to one bank and one microfinance organisation.
+
+That means the number of fined institutions was 8 in both September and October and fell to 4 in November. The number of matters reviewed barely changed: 37, 43 and 42. These figures count penalties only. None of the three monthly notices named the institutions or disclosed the amounts, so the severity of the fines cannot be compared.

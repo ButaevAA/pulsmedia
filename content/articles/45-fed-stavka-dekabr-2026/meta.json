@@ -35,6 +35,20 @@
       "kind": "primary",
       "publishedAt": "2026-12-09",
       "checkedAt": "2026-12-13"
+    },
+    {
+      "name": "Kun.uz",
+      "url": "https://kun.uz/news/2026/11/04/markaziy-bank-asosiy-stavkani-14-foiz-darajasida-saqlab-qoldi-59221",
+      "kind": "secondary",
+      "publishedAt": "2026-11-04",
+      "checkedAt": "2026-12-14"
+    },
+    {
+      "name": "Интерфакс",
+      "url": "https://www.interfax.ru/world/1127090",
+      "kind": "secondary",
+      "publishedAt": "2026-11-05",
+      "checkedAt": "2026-12-14"
     }
   ],
   "facts": [],
