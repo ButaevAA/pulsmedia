@@ -5,7 +5,7 @@ import type { Rec } from '@/lib/articles'
 import { coverOf, readingMinutesOf, sectionOf } from '@/lib/articles'
 import { formatLabels, type ArticleDictionary } from '@/lib/dict-article'
 import type { Locale } from '@/lib/i18n'
-import { CHANNEL_URL, PHONE_ASSET, plane, promoText } from '@/lib/promo'
+import { CHANNEL_URL, PHONE_ASSET, PHONE_ASSET_522, plane, promoText } from '@/lib/promo'
 import { articleHref, href } from '@/lib/routes'
 import type { Article, Author } from '@/payload-types'
 
@@ -30,7 +30,17 @@ export function TelegramEnd({ locale, t, home = false }: { locale: Locale; t: Ar
       </div>
       <h2>{c.end}</h2>
       <p>{c.desc}</p>
-      <img className="p25-end-phone" src={PHONE_ASSET} alt={t.phoneAlt} width={960} height={640} loading="lazy" />
+      <img
+        className="p25-end-phone"
+        src={PHONE_ASSET}
+        srcSet={`${PHONE_ASSET_522} 522w, ${PHONE_ASSET} 960w`}
+        sizes="260px"
+        alt={t.phoneAlt}
+        width={960}
+        height={640}
+        loading="lazy"
+        decoding="async"
+      />
       <a className="p25-end-join" href={CHANNEL_URL} target="_blank" rel="noopener noreferrer" data-channel="" data-p25-placement={placement} {...(home ? { 'data-p7-placement': placement } : {})}>
         <Plane size={20} color="#fff" />
         <span>{c.join}</span>

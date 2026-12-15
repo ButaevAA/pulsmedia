@@ -44,7 +44,7 @@ export function MainNav({ locale, t }: { locale: Locale; t: Dictionary }) {
       ))}
       <a className="p12-fimple-nav" href={FIMPLE_URL} target="_blank" rel="noopener noreferrer" aria-label={t.fimpleLabel}>
         <span className="p12-fimple-frame">
-          <img src="/assets/v26/fimple-logo.png" alt="Fimple" width={2048} height={840} />
+          <img src="/assets/v26/fimple-logo-nav.webp" alt="Fimple" width={2048} height={840} loading="lazy" decoding="async" />
         </span>
       </a>
       <Link className="v5-btn p22-nav-account p22-nav-premium" href={link('premium')} data-nav="premium" aria-current={current('premium')}>
