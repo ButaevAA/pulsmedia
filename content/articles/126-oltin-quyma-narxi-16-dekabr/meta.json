@@ -85,29 +85,20 @@
       "verified": true
     }
   ],
-  "coverArt": {
-    "figure": "8,9%",
-    "motif": "bars",
-    "series": [
-      7890000,
-      7186000,
-      7113000
-    ]
-  },
   "cover": {
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
-    "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
-    },
-    "file": "cover.png",
     "alt": {
-      "uz": "Puls tahririy grafikasi: 5 grammlik oltin quyma 7,89 mln so‘m: darhol qaytarilsa 8,9% yo‘qotiladi",
-      "ru": "Редакционная графика Puls: Слиток золота 5 г стоит 7,89 млн сумов: при немедленной продаже теряется 8,9%",
-      "en": "Puls editorial graphic: A 5 g gold bar costs UZS 7.89 mln in Uzbekistan: selling it back loses 8.9%"
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

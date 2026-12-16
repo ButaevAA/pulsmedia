@@ -114,38 +114,20 @@
       "verified": true
     }
   ],
-  "coverArt": {
-    "figure": "12 212,25",
-    "motif": "line",
-    "series": [
-      12021.82,
-      12045.97,
-      12057.03,
-      12084.47,
-      12101.96,
-      12121.4,
-      12147.71,
-      12172.12,
-      12185.77,
-      12198.58,
-      12213.08,
-      12212.25
-    ]
-  },
   "cover": {
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
-    "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
-    },
-    "file": "cover.png",
     "alt": {
-      "uz": "Puls tahririy grafikasi: Dollar ketma-ket 10 marta qimmatlagach, 17-dekabrga 0,83 so‘mga arzonladi",
-      "ru": "Редакционная графика Puls: Доллар подешевел на 0,83 сума к 17 декабря после 10 повышений подряд",
-      "en": "Puls editorial graphic: Uzbekistan’s dollar rate dips UZS 0.83 for 17 December after 10 straight rises"
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

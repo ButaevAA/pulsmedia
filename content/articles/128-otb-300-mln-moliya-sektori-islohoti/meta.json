@@ -85,34 +85,20 @@
       "verified": true
     }
   ],
-  "coverArt": {
-    "figure": "$300 mln",
-    "motif": "units",
-    "units": [
-      {
-        "n": 1,
-        "style": "fill"
-      },
-      {
-        "n": 2,
-        "style": "outline"
-      }
-    ]
-  },
   "cover": {
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
-    "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
-    },
-    "file": "cover.png",
     "alt": {
-      "uz": "Puls tahririy grafikasi: OTB moliya sektori islohoti uchun 300 mln dollar kredit ajratdi",
-      "ru": "Редакционная графика Puls: АБР выделил Узбекистану 300 млн долларов на реформу финансового сектора",
-      "en": "Puls editorial graphic: ADB approves a USD 300 mln loan for Uzbekistan’s financial sector reform"
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }
