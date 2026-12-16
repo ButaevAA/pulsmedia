@@ -1,0 +1,113 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/banknotes-coins/gold-bars/prices/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "5 grammlik quymaning sotish narxi",
+        "ru": "Цена продажи слитка 5 г",
+        "en": "Selling price of a 5 g bar"
+      },
+      "claimType": "fact",
+      "value": 7890000,
+      "unit": "so‘m",
+      "period": "2026-12-16",
+      "sourceUrl": "https://cbu.uz/uz/banknotes-coins/gold-bars/prices/",
+      "locator": "jadval, 5 gramm qatori",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "5 grammlik quymani qaytarib sotib olish narxi (qadog‘i butun)",
+        "ru": "Цена обратного выкупа слитка 5 г (упаковка цела)",
+        "en": "Buy-back price of a 5 g bar (intact packaging)"
+      },
+      "claimType": "fact",
+      "value": 7186000,
+      "unit": "so‘m",
+      "period": "2026-12-16",
+      "sourceUrl": "https://cbu.uz/uz/banknotes-coins/gold-bars/prices/",
+      "locator": "jadval, 5 gramm qatori",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "100 grammlik quymaning sotish narxi",
+        "ru": "Цена продажи слитка 100 г",
+        "en": "Selling price of a 100 g bar"
+      },
+      "claimType": "fact",
+      "value": 157796000,
+      "unit": "so‘m",
+      "period": "2026-12-16",
+      "sourceUrl": "https://cbu.uz/uz/banknotes-coins/gold-bars/prices/",
+      "locator": "jadval, 100 gramm qatori",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    }
+  ],
+  "coverArt": {
+    "figure": "8,9%",
+    "motif": "bars",
+    "series": [
+      7890000,
+      7186000,
+      7113000
+    ]
+  },
+  "cover": {
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    },
+    "file": "cover.png",
+    "alt": {
+      "uz": "Puls tahririy grafikasi: 5 grammlik oltin quyma 7,89 mln so‘m: darhol qaytarilsa 8,9% yo‘qotiladi",
+      "ru": "Редакционная графика Puls: Слиток золота 5 г стоит 7,89 млн сумов: при немедленной продаже теряется 8,9%",
+      "en": "Puls editorial graphic: A 5 g gold bar costs UZS 7.89 mln in Uzbekistan: selling it back loses 8.9%"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13835",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13836",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/publications/press-releases/5204267/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Aholining 12 oylik inflyatsion kutilmalari (noyabr)",
+        "ru": "Инфляционные ожидания населения на 12 месяцев (ноябрь)",
+        "en": "Household 12-month inflation expectations (November)"
+      },
+      "claimType": "fact",
+      "value": 9.1,
+      "unit": "%",
+      "period": "2026-11",
+      "sourceUrl": "https://t.me/centralbankuzbekistan/13835",
+      "locator": "so‘rov natijalari, 1-band",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Tadbirkorlarning inflyatsion kutilmalari (noyabr)",
+        "ru": "Инфляционные ожидания бизнеса (ноябрь)",
+        "en": "Business inflation expectations (November)"
+      },
+      "claimType": "fact",
+      "value": 9.0,
+      "unit": "%",
+      "period": "2026-11",
+      "sourceUrl": "https://t.me/centralbankuzbekistan/13835",
+      "locator": "so‘rov natijalari, 2-band",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Aholi sezgan inflyatsiya (noyabr)",
+        "ru": "Воспринимаемая инфляция (ноябрь)",
+        "en": "Perceived inflation (November)"
+      },
+      "claimType": "fact",
+      "value": 10.2,
+      "unit": "%",
+      "period": "2026-11",
+      "sourceUrl": "https://t.me/centralbankuzbekistan/13836",
+      "locator": "1-band",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Noyabrdagi yillik inflyatsiya",
+        "ru": "Годовая инфляция в ноябре",
+        "en": "Annual inflation in November"
+      },
+      "claimType": "fact",
+      "value": 7,
+      "unit": "%",
+      "period": "2026-11",
+      "sourceUrl": "https://cbu.uz/uz/monetary-policy/publications/press-releases/5204267/",
+      "locator": "press-reliz, 1-band",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Aholi kelgusi yil inflyatsiyani 9,1% kutmoqda, rasmiy ko‘rsatkich 7%",
+      "ru": "Население ждёт инфляцию 9,1% на год вперёд при официальных 7%",
+      "en": "Uzbek households expect 9.1% inflation a year ahead, above the official 7%"
+    },
+    "caption": {
+      "uz": "Markaziy bankning aholi va tadbirkorlar inflyatsion kutilmalari grafigi. Foto: Markaziy bank",
+      "ru": "График ЦБ Узбекистана по инфляционным ожиданиям населения и бизнеса. Фото: Центральный банк",
+      "en": "Central bank chart of household and business inflation expectations. Photo: Central Bank of Uzbekistan"
+    }
+  }
+}

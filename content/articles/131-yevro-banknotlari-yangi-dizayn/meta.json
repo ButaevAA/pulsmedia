@@ -1,0 +1,108 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yevropa-markaziy-banki",
+      "type": "regulator",
+      "website": "https://www.ecb.europa.eu",
+      "name": {
+        "uz": "Yevropa Markaziy banki",
+        "ru": "Европейский центральный банк",
+        "en": "European Central Bank"
+      },
+      "aliases": [
+        "ECB",
+        "ЕЦБ"
+      ]
+    },
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "yevropa-markaziy-banki"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Yevropa Markaziy banki",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/EUR/2026-12-17/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Onlayn so‘rovdagi javoblar soni",
+        "ru": "Число ответов в онлайн-опросе",
+        "en": "Responses to the online survey"
+      },
+      "claimType": "fact",
+      "value": 10,
+      "unit": "mln",
+      "period": "2026",
+      "sourceUrl": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
+      "locator": "press-reliz",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "17-dekabr uchun rasmiy yevro kursi",
+        "ru": "Официальный курс евро на 17 декабря",
+        "en": "Official euro rate for 17 December"
+      },
+      "claimType": "fact",
+      "value": 13071.99,
+      "unit": "so‘m",
+      "period": "2026-12-17",
+      "sourceUrl": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/EUR/2026-12-17/",
+      "locator": "Rate maydoni",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Yevropa Markaziy banki",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Yevro banknotlari “daryolar va qushlar” dizayniga o‘tadi, eski pullar amalda qoladi",
+      "ru": "Банкноты евро перейдут на дизайн «реки и птицы», старые деньги останутся в обороте",
+      "en": "Euro banknotes will switch to a “rivers and birds” design; current notes stay valid"
+    },
+    "caption": {
+      "uz": "Yevro banknotlarining “Daryolar va qushlar” mavzusidagi yangi dizayni. Foto: Yevropa Markaziy banki",
+      "ru": "Новый дизайн банкнот евро на тему «Реки и птицы». Фото: Европейский центральный банк",
+      "en": "The new “Rivers and birds” euro banknote design. Image: European Central Bank"
+    }
+  }
+}

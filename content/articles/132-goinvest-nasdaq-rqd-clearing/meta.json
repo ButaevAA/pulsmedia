@@ -1,0 +1,88 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "goinvest",
+      "type": "fintech",
+      "website": "https://goinvest.uz",
+      "name": {
+        "uz": "GOINVEST",
+        "ru": "GOINVEST",
+        "en": "GOINVEST"
+      },
+      "aliases": [
+        "GoInvest"
+      ]
+    },
+    {
+      "slug": "paynet",
+      "type": "payments",
+      "website": "https://paynet.uz",
+      "name": {
+        "uz": "Paynet",
+        "ru": "Paynet",
+        "en": "Paynet"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "goinvest"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "GOINVEST",
+      "url": "https://t.me/goinvestuz/747",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Spot.uz",
+      "url": "https://www.spot.uz/ru/2026/11/14/shares-rules",
+      "kind": "secondary",
+      "publishedAt": "2026-11-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "GOINVEST",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "GoInvest AQSh aksiyalariga kirish uchun Nasdaq va RQD Clearing bilan shartnoma tuzdi",
+      "ru": "GoInvest заключил соглашения с Nasdaq и RQD Clearing для доступа к акциям США",
+      "en": "GoInvest signs Nasdaq and RQD Clearing deals to offer US shares in Uzbekistan"
+    },
+    "caption": {
+      "uz": "Nyu-Yorkdagi Times Square’da, Nasdaq Tower ekranida GoInvest videoroligi. Foto: GOINVEST",
+      "ru": "Ролик GoInvest на экране Nasdaq Tower на Таймс-сквер в Нью-Йорке. Фото: GOINVEST",
+      "en": "A GoInvest video on the Nasdaq Tower screen in Times Square, New York. Photo: GOINVEST"
+    }
+  }
+}
