@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        # Docker Hub anonim limiti (429) CI’ni to‘xtatmasin: o‘sha rasmiy image’ning AWS ECR Public nusxasi.
+        image: public.ecr.aws/docker/library/postgres:16-alpine
         env:
           POSTGRES_USER: puls
           POSTGRES_PASSWORD: puls
@@ -75,7 +76,8 @@ jobs:
     runs-on: ubuntu-latest
     services:
       postgres:
-        image: postgres:16-alpine
+        # Docker Hub anonim limiti (429) CI’ni to‘xtatmasin: o‘sha rasmiy image’ning AWS ECR Public nusxasi.
+        image: public.ecr.aws/docker/library/postgres:16-alpine
         env:
           POSTGRES_USER: puls
           POSTGRES_PASSWORD: puls
@@ -86,7 +88,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Docker image build
-        run: docker build --build-arg GIT_SHA=${{ github.sha }} --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 -t puls:ci .
+        run: docker build --build-arg NODE_IMAGE=public.ecr.aws/docker/library/node:22-alpine --build-arg GIT_SHA=${{ github.sha }} --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 -t puls:ci .
       - name: Image’ni ishga tushirish (migratsiyalar + server)
         run: |
           docker run -d --name puls --network host \
