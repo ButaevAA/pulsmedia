@@ -33,7 +33,7 @@ function Photo({ media, alt, className }: { media: Media; alt: string; className
   const caption = media.caption || null
   return (
     <figure className={`v6-photo p8-reading-photo ${className}`}>
-      <CoverImage media={media} alt={alt} eager />
+      <CoverImage media={media} alt={alt} priority />
       {caption ? (
         <figcaption>
           {captionParts(caption, media.credit).map((p, i) =>

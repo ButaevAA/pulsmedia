@@ -6,6 +6,8 @@
 import type { Locale } from './i18n'
 
 export const PHONE_ASSET = '/assets/v26/puls-phones-mockup.webp'
+/** 2x nusxa, 960×640 bilan bir xil nisbat (260px ko‘rinish uchun): maqola oxiridagi blokda srcset bilan. */
+export const PHONE_ASSET_522 = '/assets/v26/puls-phones-mockup-522.webp'
 export const CHANNEL_URL = 'https://t.me/pulsnotes'
 
 type PromoText = {
