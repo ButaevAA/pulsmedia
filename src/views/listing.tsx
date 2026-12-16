@@ -16,8 +16,8 @@ import type { Article } from '@/payload-types'
 /**
  * Bo‘lim va ro‘yxat sahifalari (/uz/banklar/, /uz/yangiliklar/?page=2).
  *
- * Ikki marshrut ishlatadi: [section] (1-sahifa, dinamik) va [section]/%5Fp/[page] (2+ sahifalar,
- * ISR; proxy.ts ?page=N ni shu yerga ichki rewrite qiladi). ISR’da NotFoundPage haqiqiy 404
+ * Asosiy marshrut: [section]/%5Fp/[page] (ISR; proxy.ts /{til}/{bo‘lim}/ ni /_p/1/ ga, ?page=N ni
+ * /_p/N/ ga ichki rewrite qiladi). [section] (dinamik) faqat proxy’siz holat uchun zaxira. ISR’da NotFoundPage haqiqiy 404
  * statusini va sayt qobig‘ini beradi; dinamik sahifadagi notFound() esa Next.js 16.3+ da bo‘sh
  * `__next_error__` qobig‘ini qaytaradi (qarang: components/site/NotFoundPage.tsx).
  */
