@@ -1,0 +1,56 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya",
+    "firibgarlik-va-karta-xavfsizligi"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "iiv",
+      "type": "government",
+      "website": "https://iiv.uz",
+      "name": {
+        "uz": "O‘zbekiston Ichki ishlar vazirligi (IIV)",
+        "ru": "МВД Узбекистана",
+        "en": "Ministry of Internal Affairs of Uzbekistan"
+      },
+      "aliases": [
+        "IIV",
+        "МВД"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "iiv"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "IIV buyrug‘i loyihasi",
+      "url": "https://regulation.adliya.uz/project/11945/40753?contentLang=uz",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Shaxsga doir ma’lumotlar to‘g‘risidagi qonun",
+      "url": "https://lex.uz/docs/-4396419",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Bank siri to‘g‘risidagi qonun",
+      "url": "https://lex.uz/docs/-41760",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": []
+}

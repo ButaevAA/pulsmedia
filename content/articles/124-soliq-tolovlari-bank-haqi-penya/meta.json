@@ -1,0 +1,45 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "soliq-qomitasi",
+      "type": "government",
+      "website": "https://soliq.uz",
+      "name": {
+        "uz": "Soliq qo‘mitasi",
+        "ru": "Налоговый комитет",
+        "en": "Tax Committee of Uzbekistan"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "soliq-qomitasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘RQ-1205-son qonun",
+      "url": "https://lex.uz/uz/docs/-8663065",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "avvalgi tahriri",
+      "url": "https://lex.uz/uz/acts/4674902?ONDATE=27.07.2026",
+      "kind": "secondary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": []
+}
