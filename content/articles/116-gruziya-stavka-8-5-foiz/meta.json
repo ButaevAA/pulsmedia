@@ -45,18 +45,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "Gruziya Milliy banki",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Gruziya Milliy banki asosiy stavkani 8,5 foizga oshirdi",
-      "ru": "Редакционная графика Puls: Нацбанк Грузии повысил ставку до 8,5%",
-      "en": "Puls editorial graphic: Georgia’s central bank lifts its policy rate to 8.5%"
+      "uz": "Tbilisidagi Jamoat xizmatlari uyi va Kura daryosi sohili kechqurun",
+      "ru": "Дом юстиции и набережная Куры в Тбилиси вечером",
+      "en": "Public Service Hall and the Kura embankment in Tbilisi at night"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Tbilisi, Kura daryosi bo‘yidagi Jamoat xizmatlari uyi. Foto: Gruziya Milliy banki.",
+      "ru": "Тбилиси, Дом юстиции на берегу Куры. Фото: Национальный банк Грузии.",
+      "en": "Tbilisi, the Public Service Hall on the Kura river. Photo: National Bank of Georgia."
     }
   }
 }
