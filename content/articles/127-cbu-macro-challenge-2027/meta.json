@@ -63,19 +63,19 @@
     }
   ],
   "cover": {
-    "file": "cover.jpg",
+    "file": "cover.webp",
     "credit": "Markaziy bank",
-    "rights": "licensed",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Markaziy bank CBU Macro Challenge 2027 tanloviga 15-yanvargacha ariza qabul qilmoqda",
-      "ru": "ЦБ Узбекистана принимает заявки на CBU Macro Challenge 2027 до 15 января",
-      "en": "Uzbekistan’s central bank opens CBU Macro Challenge 2027, applications until 15 January"
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "CBU Macro Challenge 2027 tanlovi e’loni. Foto: Markaziy bank",
-      "ru": "Анонс конкурса CBU Macro Challenge 2027. Фото: Центральный банк",
-      "en": "CBU Macro Challenge 2027 announcement. Photo: Central Bank of Uzbekistan"
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }
