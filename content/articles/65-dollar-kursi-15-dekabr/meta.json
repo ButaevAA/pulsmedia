@@ -41,18 +41,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Banknotlar va kalkulyator.",
-      "ru": "Банкноты и калькулятор.",
-      "en": "Banknotes and a calculator."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

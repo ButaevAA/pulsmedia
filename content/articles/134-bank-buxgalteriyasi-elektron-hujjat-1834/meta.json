@@ -63,18 +63,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Markaziy bank (cbu.uz) · https://cbu.uz/upload/media/images/social.jpg",
+    "credit": "Markaziy bank",
     "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Toshkentdagi Markaziy bank binosining ko‘k oynali ustunlari.",
-      "ru": "Колонны из синего стекла на здании Центрального банка в Ташкенте.",
-      "en": "Blue glass columns on the Central Bank building in Tashkent."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
       "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
-      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк Узбекистана.",
-      "en": "Central Bank building, Tashkent. Photo: Central Bank of Uzbekistan."
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

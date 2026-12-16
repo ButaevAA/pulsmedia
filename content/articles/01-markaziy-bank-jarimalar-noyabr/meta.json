@@ -32,19 +32,19 @@
   ],
   "geoCoverage": "uzbekistan",
   "cover": {
-    "file": "cover.jpg",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "O‘zbekiston bayrog‘i yonidagi zamonaviy bino tasviri.",
-      "ru": "Изображение современного здания рядом с флагом Узбекистана.",
-      "en": "Illustration of a modern building beside the flag of Uzbekistan."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   },
   "sources": [
