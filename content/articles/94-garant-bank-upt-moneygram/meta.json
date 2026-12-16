@@ -1,0 +1,54 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "garant-bank",
+      "type": "bank",
+      "website": "https://garantbank.uz",
+      "name": {
+        "uz": "Garant Bank",
+        "ru": "Гарант Банк",
+        "en": "Garant Bank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "garant-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Garant Bank",
+      "url": "https://garantbank.uz/uz/news/15-16-dekabr-kunlari-upt-va-moneygram-orqali-pul-otkazmalari-vaqtinca-toxtatiladi",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Garant Bank UPT va MoneyGram o‘tkazmalarini ikki kunga to‘xtatdi",
+      "ru": "Редакционная графика Puls: Garant Bank приостановил переводы UPT и MoneyGram на два дня",
+      "en": "Puls editorial graphic: Garant Bank pauses UPT and MoneyGram transfers for two days"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

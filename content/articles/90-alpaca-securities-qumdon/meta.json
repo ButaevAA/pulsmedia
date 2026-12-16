@@ -1,0 +1,68 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    },
+    {
+      "slug": "alpaca-securities",
+      "type": "fintech",
+      "website": "https://alpaca.markets",
+      "name": {
+        "uz": "Alpaca Securities",
+        "ru": "Alpaca Securities",
+        "en": "Alpaca Securities"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "istiqbolli-loyihalar-milliy-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "NAPP",
+      "url": "https://napp.uz/ru/news/alpaca-securities-llc-aqsh-kapital-bozori-sohasida-tartibga-solish-qumdoni-maxsus-huquqiy-rejimi-ishtirokchisi-sifatida-ro-yxatdan-o-tkazildi",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Alpaca Securities O‘zbekiston kapital bozori qumdoniga kirdi",
+      "ru": "Редакционная графика Puls: Alpaca Securities вошла в песочницу рынка капитала Узбекистана",
+      "en": "Puls editorial graphic: Alpaca Securities enters Uzbekistan’s capital-market sandbox"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

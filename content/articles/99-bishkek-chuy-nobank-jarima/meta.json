@@ -1,0 +1,57 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qirgiziston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbkr.kg",
+      "name": {
+        "uz": "Qirg‘iziston Respublikasi Milliy banki",
+        "ru": "Национальный банк Кыргызской Республики",
+        "en": "National Bank of the Kyrgyz Republic"
+      },
+      "aliases": [
+        "НБКР",
+        "NBKR"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qirgiziston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qirg‘iziston Milliy banki",
+      "url": "https://nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135554",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Bishkek va Chuyda 27 nobank moliya tashkiloti jarimaga tortildi",
+      "ru": "Редакционная графика Puls: В Бишкеке и Чуйской области оштрафовали 27 небанковских организаций",
+      "en": "Puls editorial graphic: Kyrgyz regulator fines 27 non-bank institutions in Bishkek and Chuy"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

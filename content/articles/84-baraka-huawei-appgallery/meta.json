@@ -1,0 +1,67 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "baraka",
+      "type": "government",
+      "website": "https://baraka.gov.uz",
+      "name": {
+        "uz": "Baraka (ijtimoiy karta)",
+        "ru": "Baraka (социальная карта)",
+        "en": "Baraka social card"
+      },
+      "aliases": [
+        "Baraka"
+      ]
+    },
+    {
+      "slug": "huawei",
+      "type": "international",
+      "website": "https://consumer.huawei.com",
+      "name": {
+        "uz": "Huawei",
+        "ru": "Huawei",
+        "en": "Huawei"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "baraka"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Baraka",
+      "url": "https://baraka.gov.uz/2026/12/16/baraka-ilovasi-endi-huawei-appgalleryda/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Baraka ilovasi Huawei AppGallery’ga chiqdi",
+      "ru": "Редакционная графика Puls: Приложение Baraka появилось в Huawei AppGallery",
+      "en": "Puls editorial graphic: Baraka social card app launches on Huawei AppGallery"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

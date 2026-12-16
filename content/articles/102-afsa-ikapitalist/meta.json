@@ -1,0 +1,67 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "afsa",
+      "type": "regulator",
+      "website": "https://afsa.aifc.kz",
+      "name": {
+        "uz": "AIFC moliyaviy xizmatlarni tartibga solish qo‘mitasi (AFSA)",
+        "ru": "Комитет МФЦА по регулированию финансовых услуг (AFSA)",
+        "en": "Astana Financial Services Authority"
+      },
+      "aliases": [
+        "AFSA"
+      ]
+    },
+    {
+      "slug": "ikapitalist",
+      "type": "fintech",
+      "website": "https://ikapitalist.kz",
+      "name": {
+        "uz": "iKapitalist",
+        "ru": "iKapitalist",
+        "en": "iKapitalist"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "afsa"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "AFSA",
+      "url": "https://afsa.aifc.kz/afsa-concludes-investigation-into-ikapitalist-ltd-and-requires-remedial-action/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: AFSA iKapitalist tekshiruvini yakunladi va tuzatish choralarini talab qildi",
+      "ru": "Редакционная графика Puls: AFSA завершило проверку iKapitalist и потребовало корректирующих мер",
+      "en": "Puls editorial graphic: AFSA ends iKapitalist probe and requires remedial action"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

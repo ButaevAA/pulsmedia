@@ -1,0 +1,52 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-ai-raqamli-rivojlanish-vazirligi",
+      "type": "government",
+      "website": "https://www.gov.kz/memleket/entities/maidd",
+      "name": {
+        "uz": "Qozog‘iston sun’iy intellekt va raqamli rivojlanish vazirligi",
+        "ru": "Министерство искусственного интеллекта и цифрового развития РК",
+        "en": "Kazakhstan’s Ministry of Artificial Intelligence and Digital Development"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-ai-raqamli-rivojlanish-vazirligi"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston sun’iy intellekt va raqamli rivojlanish vazirligi",
+      "url": "https://www.gov.kz/org/maidd/press/news/details/1348327?lang=en",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Silkroad Venture Fund uchun 50 mln dollarlik maqsad belgilandi",
+      "ru": "Редакционная графика Puls: Целевой размер Silkroad Venture Fund составит $50 млн",
+      "en": "Puls editorial graphic: Silkroad Venture Fund targets $50 million"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qirgiziston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbkr.kg",
+      "name": {
+        "uz": "Qirg‘iziston Respublikasi Milliy banki",
+        "ru": "Национальный банк Кыргызской Республики",
+        "en": "National Bank of the Kyrgyz Republic"
+      },
+      "aliases": [
+        "НБКР",
+        "NBKR"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qirgiziston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Milliy bank",
+      "url": "https://www.nbkr.kg/DOC/11122026/000000000068387.xls",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "economist.kg",
+      "url": "https://economist.kg/dengi/2026/12/15/denezhnye-perevody-v-kyrgyzstan-za-mesiats-sokratilis-na-12-3-do-240-3-mln/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Qirg‘izistonga oktabrda 240,3 mln dollar pul o‘tkazildi",
+      "ru": "Редакционная графика Puls: В Кыргызстан в октябре перевели $240,3 млн",
+      "en": "Puls editorial graphic: Kyrgyzstan received $240.3m in October remittances"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}
