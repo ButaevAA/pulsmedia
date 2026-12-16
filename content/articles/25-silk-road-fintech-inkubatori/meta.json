@@ -41,18 +41,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Kuwanishbek / Wikimedia Commons · CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) · https://commons.wikimedia.org/wiki/File:IT_Park_of_the_Republic_of_Karakalpakstan.jpg",
-    "rights": "cc",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Qoraqalpog‘istondagi IT Park binosi.",
-      "ru": "Здание IT Park в Каракалпакстане.",
-      "en": "The IT Park building in Karakalpakstan."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Qoraqalpog‘istondagi IT Park binosi. Foto: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
-      "ru": "Здание IT Park в Каракалпакстане. Фото: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
-      "en": "The IT Park building in Karakalpakstan. Photo: Kuwanishbek / Wikimedia Commons, CC0 1.0."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

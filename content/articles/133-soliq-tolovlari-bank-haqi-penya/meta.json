@@ -1,0 +1,61 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "soliq-qomitasi",
+      "type": "government",
+      "website": "https://soliq.uz",
+      "name": {
+        "uz": "Soliq qo‘mitasi",
+        "ru": "Налоговый комитет",
+        "en": "Tax Committee of Uzbekistan"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "soliq-qomitasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘RQ-1205-son qonun",
+      "url": "https://lex.uz/uz/docs/-8663065",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "avvalgi tahriri",
+      "url": "https://lex.uz/uz/acts/4674902?ONDATE=27.07.2026",
+      "kind": "secondary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "TJADPhClass / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Soliq_Binosi_Tashkent.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi sobiq soliq inspeksiyasi binosining g‘isht va tosh bezakli fasadi.",
+      "ru": "Кирпичный фасад с каменным декором бывшего здания налоговой инспекции в Ташкенте.",
+      "en": "Brick facade with stone ornament of the former tax inspectorate building in Tashkent."
+    },
+    "caption": {
+      "uz": "Sobiq soliq inspeksiyasi binosi, Toshkent, 2023-yil. Foto: TJADPhClass / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Бывшее здание налоговой инспекции, Ташкент, 2023 год. Фото: TJADPhClass / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Former tax inspectorate building, Tashkent, 2023. Photo: TJADPhClass / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
+}

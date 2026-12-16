@@ -41,18 +41,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Markaziy bank asosiy stavkani 14 foizda qoldirdi",
-      "ru": "Редакционная графика Puls: ЦБ Узбекистана сохранил ключевую ставку на уровне 14%",
-      "en": "Puls editorial graphic: Uzbekistan’s central bank holds its policy rate at 14%"
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

@@ -41,18 +41,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Bogdan Hoyaux / European Commission / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:P059743-876254.jpg",
-    "rights": "cc",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Smartfonni to‘lov terminaliga tutib to‘lov qilish.",
-      "ru": "Оплата смартфоном через платёжный терминал.",
-      "en": "Paying by holding a smartphone to a payment terminal."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Yevropada smartfon bilan to‘lov. Foto: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
-      "ru": "Оплата смартфоном в Европе. Фото: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0.",
-      "en": "Paying by smartphone in Europe. Photo: Bogdan Hoyaux / European Commission / Wikimedia Commons, CC BY 4.0."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

@@ -1,0 +1,72 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya",
+    "firibgarlik-va-karta-xavfsizligi"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "iiv",
+      "type": "government",
+      "website": "https://iiv.uz",
+      "name": {
+        "uz": "O‘zbekiston Ichki ishlar vazirligi (IIV)",
+        "ru": "МВД Узбекистана",
+        "en": "Ministry of Internal Affairs of Uzbekistan"
+      },
+      "aliases": [
+        "IIV",
+        "МВД"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "iiv"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "IIV buyrug‘i loyihasi",
+      "url": "https://regulation.adliya.uz/project/11945/40753?contentLang=uz",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Shaxsga doir ma’lumotlar to‘g‘risidagi qonun",
+      "url": "https://lex.uz/docs/-4396419",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Bank siri to‘g‘risidagi qonun",
+      "url": "https://lex.uz/docs/-41760",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Intel Free Press / Wikimedia Commons · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) · cropped · https://commons.wikimedia.org/wiki/File:Facial_login_as_password_using_laptop_camera.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Noutbuk kamerasi foydalanuvchi yuzini tanib, tizimga kiritmoqda.",
+      "ru": "Камера ноутбука распознаёт лицо пользователя для входа в систему.",
+      "en": "A laptop camera recognises the user’s face to log in."
+    },
+    "caption": {
+      "uz": "Noutbukka yuzni tanish orqali kirish, 2013-yil. Foto: Intel Free Press / Wikimedia Commons, CC BY-SA 2.0.",
+      "ru": "Вход в ноутбук по распознаванию лица, 2013 год. Фото: Intel Free Press / Wikimedia Commons, CC BY-SA 2.0.",
+      "en": "Logging in to a laptop with facial recognition, 2013. Photo: Intel Free Press / Wikimedia Commons, CC BY-SA 2.0."
+    }
+  }
+}

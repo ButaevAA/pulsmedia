@@ -54,18 +54,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Terence Ong / Wikimedia Commons · CC BY 2.5 (https://creativecommons.org/licenses/by/2.5/) · https://commons.wikimedia.org/wiki/File:Singapore_Management_University_8.JPG",
-    "rights": "cc",
+    "credit": "Markaziy bank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Singapore Management University kampusi.",
-      "ru": "Кампус Singapore Management University.",
-      "en": "The Singapore Management University campus."
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
     },
     "caption": {
-      "uz": "Dasturda qatnashuvchi Singapore Management University kampusi. Foto: Terence Ong / Wikimedia Commons, CC BY 2.5.",
-      "ru": "Кампус Singapore Management University, участника программы. Фото: Terence Ong / Wikimedia Commons, CC BY 2.5.",
-      "en": "The campus of Singapore Management University, a programme participant. Photo: Terence Ong / Wikimedia Commons, CC BY 2.5."
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
     }
   }
 }

@@ -1,0 +1,80 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya",
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank loyihasi",
+      "url": "https://regulation.adliya.uz/project/12430/40417",
+      "kind": "primary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "buxgalteriya yo‘riqnomasi",
+      "url": "https://lex.uz/docs/-1370900",
+      "kind": "secondary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Ilovani sharhlagan Bank Xabar",
+      "url": "https://t.me/bankxabar/10406",
+      "kind": "secondary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "hisobchilar.uz",
+      "url": "https://www.hisobchilar.uz/yangiliklar/markaziy-bank-1834-yoriqnoma-loyiha-elektron-hujjat-autsorsing-bosh-buxgalter",
+      "kind": "secondary",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
+    }
+  }
+}
