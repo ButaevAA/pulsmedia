@@ -2736,6 +2736,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Homepage {
   id: number;
+  /**
+   * Avtomatik rejimda “Kun markazida”, “So‘nggi yangiliklar”, “Muharrir tanlovi”, tahlil va izohlar har yangi nashrdan keyin o‘zi yangilanadi. Qo‘lda tanlov faqat “Qo‘lda” rejimida ishlaydi.
+   */
+  mode: 'auto' | 'manual';
   lead?: (number | null) | Article;
   /**
    * Bo‘sh bo‘lsa — eng yangi xabarlar avtomatik chiqadi.
@@ -2951,6 +2955,7 @@ export interface InfoPage {
  * via the `definition` "homepage_select".
  */
 export interface HomepageSelect<T extends boolean = true> {
+  mode?: T;
   lead?: T;
   latest?: T;
   editorsPicks?: T;

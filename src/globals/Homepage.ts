@@ -13,6 +13,21 @@ export const Homepage: GlobalConfig = {
   versions: { drafts: true, max: 50 },
   hooks: { afterChange: [async ({ doc }) => (await revalidateSite(), doc)] },
   fields: [
+    {
+      name: 'mode',
+      type: 'select',
+      defaultValue: 'auto',
+      required: true,
+      label: 'Yangiliklar bloklari',
+      options: [
+        { label: 'Avtomatik: eng so‘nggi O‘zbekiston yangiliklari tepada', value: 'auto' },
+        { label: 'Qo‘lda: quyidagi tanlov', value: 'manual' },
+      ],
+      admin: {
+        description:
+          'Avtomatik rejimda “Kun markazida”, “So‘nggi yangiliklar”, “Muharrir tanlovi”, tahlil va izohlar har yangi nashrdan keyin o‘zi yangilanadi. Qo‘lda tanlov faqat “Qo‘lda” rejimida ishlaydi.',
+      },
+    },
     { name: 'lead', type: 'relationship', relationTo: 'articles', label: 'Kun markazida' },
     {
       name: 'latest',
