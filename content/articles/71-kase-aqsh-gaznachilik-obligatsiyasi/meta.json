@@ -1,0 +1,56 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582635",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Nishkid64 / Wikimedia Commons · Public domain (https://commons.wikimedia.org/wiki/File:USTreasuryDeptPicture.jpg) · https://commons.wikimedia.org/wiki/File:USTreasuryDeptPicture.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Vashingtondagi AQSh Moliya vazirligi binosi (arxiv).",
+      "ru": "Здание Министерства финансов США в Вашингтоне (архив).",
+      "en": "The US Treasury Department building in Washington (file photo)."
+    },
+    "caption": {
+      "uz": "Arxiv surati: AQSh Moliya vazirligi binosi, Vashington, 2007-yil. Foto: Nishkid64 / Wikimedia Commons, jamoat mulki.",
+      "ru": "Архивное фото: здание Минфина США, Вашингтон, 2007 год. Фото: Nishkid64 / Wikimedia Commons, общественное достояние.",
+      "en": "File photo: US Treasury building, Washington, 2007. Photo: Nishkid64 / Wikimedia Commons, public domain."
+    }
+  }
+}

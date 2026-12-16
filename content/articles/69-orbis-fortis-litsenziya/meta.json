@@ -1,0 +1,68 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-moliya-bozori-agentligi",
+      "type": "regulator",
+      "website": "https://www.gov.kz/memleket/entities/ardfm",
+      "name": {
+        "uz": "Qozog‘iston moliya bozorini tartibga solish va rivojlantirish agentligi",
+        "ru": "Агентство Республики Казахстан по регулированию и развитию финансового рынка",
+        "en": "Agency of the Republic of Kazakhstan for Regulation and Development of the Financial Market"
+      },
+      "aliases": [
+        "ARDFM",
+        "АРРФР"
+      ]
+    },
+    {
+      "slug": "orbis-fortis",
+      "type": "other",
+      "website": "https://www.gov.kz/org/ardfm",
+      "name": {
+        "uz": "Orbis Fortis",
+        "ru": "Orbis Fortis",
+        "en": "Orbis Fortis"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-moliya-bozori-agentligi"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "ARDFM (Qozog‘iston)",
+      "url": "https://www.gov.kz/org/ardfm/press/news/details/1348895?lang=ru",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Bank binosi va ruxsat hujjati.",
+      "ru": "Здание банка и разрешительный документ.",
+      "en": "A bank building and a licence document."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}
