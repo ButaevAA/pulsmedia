@@ -91,19 +91,19 @@
     }
   ],
   "cover": {
-    "file": "cover.jpg",
-    "credit": "“Yangi Bank” AJ Tugatish komissiyasi",
+    "file": "cover.webp",
+    "credit": "E-auksion",
     "rights": "licensed",
     "isAIIllustration": false,
     "alt": {
-      "uz": "“Yangi Bank” 5-navbat kreditorlariga talablarning 100% ini to‘lashni boshladi",
-      "ru": "«Янги Банк» начал выплачивать кредиторам 5-й очереди 100% требований",
-      "en": "Yangi Bank starts paying 5th-priority creditors 100% of their claims"
+      "uz": "Yangi Bankning Toshkentdagi sobiq bosh ofisi",
+      "ru": "Бывший головной офис Yangi Bank в Ташкенте",
+      "en": "Former Yangi Bank headquarters in Tashkent"
     },
     "caption": {
-      "uz": "Tugatish komissiyasining 5-navbat kreditorlariga to‘lovlar haqidagi e’loni. Foto: “Yangi Bank” Tugatish komissiyasi",
-      "ru": "Объявление ликвидационной комиссии о выплатах кредиторам 5-й очереди. Фото: ликвидационная комиссия «Янги Банка»",
-      "en": "Liquidation commission notice on payments to 5th-priority creditors. Photo: Yangi Bank liquidation commission"
+      "uz": "Yangi Bankning Toshkentdagi sobiq bosh ofisi. Foto: E-auksion.",
+      "ru": "Бывший головной офис Yangi Bank в Ташкенте. Фото: E-auksion.",
+      "en": "Former Yangi Bank headquarters in Tashkent. Photo: E-auksion."
     }
   }
 }
