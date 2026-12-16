@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "Garant Bank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Garant Bank UPT va MoneyGram o‘tkazmalarini ikki kunga to‘xtatdi",
-      "ru": "Редакционная графика Puls: Garant Bank приостановил переводы UPT и MoneyGram на два дня",
-      "en": "Puls editorial graphic: Garant Bank pauses UPT and MoneyGram transfers for two days"
+      "uz": "Toshkentdagi Garant Bank binosi",
+      "ru": "Здание Garant Bank в Ташкенте",
+      "en": "Garant Bank building in Tashkent"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Garant Bank binosi, Toshkent. Foto: Garant Bank.",
+      "ru": "Здание Garant Bank, Ташкент. Фото: Garant Bank.",
+      "en": "Garant Bank building, Tashkent. Photo: Garant Bank."
     }
   }
 }
