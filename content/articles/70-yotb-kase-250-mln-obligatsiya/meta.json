@@ -1,0 +1,71 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    },
+    {
+      "slug": "yevroosiyo-taraqqiyot-banki",
+      "type": "international",
+      "website": "https://eabr.org",
+      "name": {
+        "uz": "Yevroosiyo taraqqiyot banki",
+        "ru": "Евразийский банк развития",
+        "en": "Eurasian Development Bank"
+      },
+      "aliases": [
+        "YeTB",
+        "ЕАБР",
+        "EDB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582613",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Infratuzilma va qimmatli qog‘ozlar.",
+      "ru": "Инфраструктура и ценные бумаги.",
+      "en": "Infrastructure and securities."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

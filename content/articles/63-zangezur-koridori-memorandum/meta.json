@@ -1,0 +1,52 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ozbekiston-transport-vazirligi",
+      "type": "government",
+      "website": "https://mintrans.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Transport vazirligi",
+        "ru": "Министерство транспорта Республики Узбекистан",
+        "en": "Ministry of Transport of Uzbekistan"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "ozbekiston-transport-vazirligi"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Rasmiy e’lon (gov.uz)",
+      "url": "https://soliq.gov.uz/oz/news/view/260091",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Tog‘lar oralig‘idagi temiryo‘l.",
+      "ru": "Железная дорога в горах.",
+      "en": "A railway running through mountains."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

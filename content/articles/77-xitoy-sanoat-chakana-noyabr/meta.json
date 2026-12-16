@@ -1,0 +1,54 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "xitoy-milliy-statistika-byurosi",
+      "type": "government",
+      "website": "https://www.stats.gov.cn",
+      "name": {
+        "uz": "Xitoy Milliy statistika byurosi",
+        "ru": "Национальное бюро статистики Китая",
+        "en": "National Bureau of Statistics of China"
+      },
+      "aliases": [
+        "NBS"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "xitoy-milliy-statistika-byurosi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Xitoy Milliy statistika byurosi",
+      "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261215_1966084.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Zavod va savdo rastalari.",
+      "ru": "Завод и торговые ряды.",
+      "en": "A factory and retail shelves."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

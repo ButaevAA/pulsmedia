@@ -1,0 +1,72 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "uzrvb",
+      "type": "other",
+      "website": "https://www.uzrvb.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublika valyuta birjasi",
+        "ru": "Узбекская республиканская валютная биржа",
+        "en": "Uzbek Republican Currency Exchange"
+      },
+      "aliases": [
+        "O‘zRVB",
+        "УзРВБ",
+        "UzRVB"
+      ]
+    },
+    {
+      "slug": "iqtisodiyot-va-moliya-vazirligi",
+      "type": "government",
+      "website": "https://imv.uz",
+      "name": {
+        "uz": "Iqtisodiyot va moliya vazirligi",
+        "ru": "Министерство экономики и финансов",
+        "en": "Ministry of Economy and Finance"
+      },
+      "aliases": [
+        "IMV",
+        "Минэкономфин"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "uzrvb"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zRVB",
+      "url": "https://www.uzrvb.uz/oz/press-center/yangiliklar-va-elonlar/2026-yil-15-dekabr-kuni-muomala-davri-357-kunlik-qisqa-muddatli-davlat-gaznachilik-majburiyatlarini-qoshimcha-joylashtirish-togrisida.htm",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Hujjatlar va taqvim.",
+      "ru": "Документы и календарь.",
+      "en": "Documents and a calendar."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

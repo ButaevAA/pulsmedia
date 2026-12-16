@@ -1,0 +1,67 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ub-assets-holding",
+      "type": "other",
+      "website": "https://uzse.uz/boards/4462",
+      "name": {
+        "uz": "UB Assets Holding",
+        "ru": "UB Assets Holding",
+        "en": "UB Assets Holding"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "toshkent-fond-birjasi",
+      "type": "other",
+      "website": "https://uzse.uz",
+      "name": {
+        "uz": "“Toshkent” respublika fond birjasi",
+        "ru": "Республиканская фондовая биржа «Тошкент»",
+        "en": "Toshkent Republican Stock Exchange"
+      },
+      "aliases": [
+        "UZSE"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "ub-assets-holding"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "“Toshkent” RFB — UB Assets Holding",
+      "url": "https://uzse.uz/boards/4462",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Ishbilarmonlik hududi va qimmatli qog‘oz tasviri.",
+      "ru": "Деловой квартал и ценная бумага.",
+      "en": "A business district and a bond certificate."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

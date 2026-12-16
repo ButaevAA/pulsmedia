@@ -1,0 +1,55 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ozbekiston-prezidenti",
+      "type": "government",
+      "website": "https://president.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Prezidenti",
+        "ru": "Президент Республики Узбекистан",
+        "en": "President of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "Shavkat Mirziyoyev",
+        "Шавкат Мирзиёев"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "ozbekiston-prezidenti"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Prezidenti matbuot xizmati",
+      "url": "https://www.president.uz/en/lists/view/9956",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Ricardo Stuckert / PR (Lula Oficial) · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:14.12.2026_-_Fotografia_de_família_dos_Líderes_do_G-20_(55707216097).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Mayamidagi G20 sammiti yetakchilarining guruh surati, 2026-yil 14-dekabr.",
+      "ru": "Групповое фото лидеров саммита G20 в Майами, 14 декабря 2026 года.",
+      "en": "Group photo of G20 leaders at the Miami summit, 14 December 2026."
+    },
+    "caption": {
+      "uz": "G20 sammiti ishtirokchilarining guruh surati, Mayami, 14-dekabr. Foto: Ricardo Stuckert / PR (Lula Oficial), CC BY-SA 4.0.",
+      "ru": "Групповое фото участников саммита G20, Майами, 14 декабря. Фото: Ricardo Stuckert / PR (Lula Oficial), CC BY-SA 4.0.",
+      "en": "Group photo of G20 summit participants, Miami, 14 December. Photo: Ricardo Stuckert / PR (Lula Oficial), CC BY-SA 4.0."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "monzo",
+      "type": "bank",
+      "website": "https://monzo.com",
+      "name": {
+        "uz": "Monzo",
+        "ru": "Monzo",
+        "en": "Monzo"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "gic",
+      "type": "international",
+      "website": "https://www.gic.com.sg",
+      "name": {
+        "uz": "GIC",
+        "ru": "GIC",
+        "en": "GIC"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "monzo"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "GIC",
+      "url": "https://www.gic.com.sg/newsroom/all/monzo-announces-500m-funding-round-at-9-4bn-valuation-to-turbocharge-growth-across-the-uk-and-europe/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Telefon, bank kartasi va London silueti.",
+      "ru": "Телефон, банковская карта и силуэт Лондона.",
+      "en": "A phone, a bank card and the London skyline."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

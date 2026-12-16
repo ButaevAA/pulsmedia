@@ -1,0 +1,54 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "google",
+      "type": "international",
+      "website": "https://workspace.google.com",
+      "name": {
+        "uz": "Google",
+        "ru": "Google",
+        "en": "Google"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "google"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Google",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Kalendar va xarid belgilari.",
+      "ru": "Календарь и значки покупок.",
+      "en": "A calendar with shopping icons."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

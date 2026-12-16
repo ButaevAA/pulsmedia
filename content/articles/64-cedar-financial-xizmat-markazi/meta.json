@@ -1,0 +1,65 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "it-park",
+      "type": "government",
+      "website": "https://www.it-park.uz",
+      "name": {
+        "uz": "IT Park Uzbekistan",
+        "ru": "IT Park Uzbekistan",
+        "en": "IT Park Uzbekistan"
+      },
+      "aliases": [
+        "IT Park"
+      ]
+    },
+    {
+      "slug": "cedar-financial",
+      "type": "fintech",
+      "website": "https://www.cedarfinancial.com",
+      "name": {
+        "uz": "Cedar Financial",
+        "ru": "Cedar Financial",
+        "en": "Cedar Financial"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "it-park"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "IT Park",
+      "url": "https://www.it-park.uz/ru/itpark/news/it-park-uzbekistan-i-cedar-financial-obsudili-sozdanie-tehnologicheskogo-haba-v-uzbekistane",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Ofis maydoni va joylashuv belgisi.",
+      "ru": "Офисное пространство и метка геолокации.",
+      "en": "Office space with a location pin."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

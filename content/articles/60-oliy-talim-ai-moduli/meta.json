@@ -1,0 +1,67 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "talim-va-ilm-fan-vazirligi",
+      "type": "government",
+      "website": "https://gov.uz/oz/edu",
+      "name": {
+        "uz": "Ta’lim va ilm-fan vazirligi",
+        "ru": "Министерство образования и науки",
+        "en": "Ministry of Education and Science"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "raqamli-texnologiyalar-vazirligi",
+      "type": "government",
+      "website": "https://digital.gov.uz",
+      "name": {
+        "uz": "Raqamli texnologiyalar vazirligi",
+        "ru": "Министерство цифровых технологий",
+        "en": "Ministry of Digital Technologies"
+      },
+      "aliases": [
+        "Минцифры"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "talim-va-ilm-fan-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Lex.uz — PQ-419-son qaror",
+      "url": "https://www.lex.uz/ru/docs/8663357",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Ochiq kitob va raqamli bog‘lanishlar tasviri.",
+      "ru": "Открытая книга и цифровые связи.",
+      "en": "An open book with digital connections."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

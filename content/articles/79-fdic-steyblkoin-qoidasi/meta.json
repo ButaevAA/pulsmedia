@@ -1,0 +1,56 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kriptovalyuta"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "fdic",
+      "type": "regulator",
+      "website": "https://www.fdic.gov",
+      "name": {
+        "uz": "AQSh Federal omonatlarni sug‘urtalash korporatsiyasi (FDIC)",
+        "ru": "Федеральная корпорация по страхованию вкладов США (FDIC)",
+        "en": "Federal Deposit Insurance Corporation"
+      },
+      "aliases": [
+        "FDIC"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "fdic"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Federal Register",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-14/pdf/2026-25361.pdf",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "G. Edward Johnson / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://commons.wikimedia.org/wiki/File:FDIC_entrance_Washington_DC_2025-05-03_14-48-42_1.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Vashingtondagi FDIC binosiga kirish (arxiv).",
+      "ru": "Вход в здание FDIC в Вашингтоне (архив).",
+      "en": "Entrance to the FDIC building in Washington (file photo)."
+    },
+    "caption": {
+      "uz": "Arxiv surati: FDIC binosiga kirish, Vashington, 2025-yil. Foto: G. Edward Johnson / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Архивное фото: вход в здание FDIC, Вашингтон, 2025 год. Фото: G. Edward Johnson / Wikimedia Commons, CC BY 4.0.",
+      "en": "File photo: entrance to the FDIC building, Washington, 2025. Photo: G. Edward Johnson / Wikimedia Commons, CC BY 4.0."
+    }
+  }
+}
