@@ -1,0 +1,64 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13830",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "uzdaily.uz",
+      "url": "https://www.uzdaily.uz/ru/ipoteka-i-mikrokredity-obespechili-rost-kreditovaniia-naseleniia/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Ipoteka va mikrokreditlar aholi kredit portfeli o‘sishining qariyb 74 foizini berdi",
+      "ru": "Редакционная графика Puls: Ипотека и микрокредиты обеспечили около 74% роста кредитного портфеля населения",
+      "en": "Puls editorial graphic: Mortgages and microloans drove about 74% of Uzbek household loan growth"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

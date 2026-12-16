@@ -1,0 +1,69 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "xvj",
+      "type": "international",
+      "website": "https://www.imf.org",
+      "name": {
+        "uz": "Xalqaro valyuta jamg‘armasi (XVJ)",
+        "ru": "Международный валютный фонд (МВФ)",
+        "en": "International Monetary Fund"
+      },
+      "aliases": [
+        "IMF",
+        "XVJ",
+        "МВФ"
+      ]
+    },
+    {
+      "slug": "armaniston-markaziy-banki",
+      "type": "regulator",
+      "website": "https://www.cba.am",
+      "name": {
+        "uz": "Armaniston Markaziy banki",
+        "ru": "Центральный банк Армении",
+        "en": "Central Bank of Armenia"
+      },
+      "aliases": [
+        "CBA"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "xvj"
+  ],
+  "geoCoverage": "cis",
+  "sources": [
+    {
+      "name": "Armaniston Markaziy banki",
+      "url": "https://www.cba.am/en/News/imf-armenia-sba-rsf/682/",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: XVJ Armaniston uchun qariyb 258 mln dollarlik barqarorlik moliyalashtiruvini ma’qulladi",
+      "ru": "Редакционная графика Puls: МВФ одобрил для Армении программу устойчивости примерно на $258 млн",
+      "en": "Puls editorial graphic: IMF approves about $258m in resilience financing for Armenia"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

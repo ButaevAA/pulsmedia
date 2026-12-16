@@ -1,0 +1,57 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "firibgarlik-va-karta-xavfsizligi"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qirgiziston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbkr.kg",
+      "name": {
+        "uz": "Qirg‘iziston Respublikasi Milliy banki",
+        "ru": "Национальный банк Кыргызской Республики",
+        "en": "National Bank of the Kyrgyz Republic"
+      },
+      "aliases": [
+        "НБКР",
+        "NBKR"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qirgiziston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Milliy bank xabari",
+      "url": "https://nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135551",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Qirg‘iziston banklari ayrim onlayn xizmatlarga tashqi kirishni vaqtincha chekladi",
+      "ru": "Редакционная графика Puls: Банки Кыргызстана временно ограничили внешний доступ к части сервисов",
+      "en": "Puls editorial graphic: Kyrgyz banks temporarily restrict external access to some online services"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

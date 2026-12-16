@@ -1,0 +1,75 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "baraka",
+      "type": "government",
+      "website": "https://baraka.gov.uz",
+      "name": {
+        "uz": "Baraka (ijtimoiy karta)",
+        "ru": "Baraka (социальная карта)",
+        "en": "Baraka social card"
+      },
+      "aliases": [
+        "Baraka"
+      ]
+    },
+    {
+      "slug": "aloqabank",
+      "type": "bank",
+      "website": "https://aloqabank.uz",
+      "name": {
+        "uz": "Aloqabank",
+        "ru": "Алокабанк",
+        "en": "Aloqabank"
+      },
+      "aliases": [
+        "Алокабанк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "baraka"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Baraka sahifasi",
+      "url": "https://baraka.gov.uz/2026/12/14/baraka-aloqabank-kartasi-endi-apple-payda-latin/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "baraka.gov.uz",
+      "url": "https://baraka.gov.uz/2026/12/14/baraka-aloqabank-kartasini-google-payga-qoshing-latin/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Aloqabankning Baraka ijtimoiy kartasi Apple Pay va Google Pay’ga qo‘shildi",
+      "ru": "Редакционная графика Puls: Социальную карту Baraka от Aloqabank добавили в Apple Pay и Google Pay",
+      "en": "Puls editorial graphic: Aloqabank’s Baraka social card adds Apple Pay and Google Pay"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

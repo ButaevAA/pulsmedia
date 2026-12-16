@@ -1,0 +1,71 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "humo",
+      "type": "other",
+      "website": "https://humocard.uz",
+      "name": {
+        "uz": "HUMO",
+        "ru": "HUMO",
+        "en": "HUMO"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "jcb",
+      "type": "international",
+      "website": "https://www.global.jcb",
+      "name": {
+        "uz": "JCB",
+        "ru": "JCB",
+        "en": "JCB"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "humo"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "LinkedIn’dagi",
+      "url": "https://uz.linkedin.com/company/humocarduz",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "uznews.uz",
+      "url": "https://uznews.uz/ru/news/115016",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: HUMO JCB kartalarini butun tarmoqda qabul qilishga kelishdi",
+      "ru": "Редакционная графика Puls: HUMO договорилась о приёме карт JCB во всей сети",
+      "en": "Puls editorial graphic: HUMO signs agreement to accept JCB cards across its network"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

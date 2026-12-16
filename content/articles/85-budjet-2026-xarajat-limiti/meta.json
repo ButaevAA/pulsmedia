@@ -1,0 +1,62 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qonunchilik-palatasi",
+      "type": "government",
+      "website": "https://parliament.gov.uz",
+      "name": {
+        "uz": "Oliy Majlis Qonunchilik palatasi",
+        "ru": "Законодательная палата Олий Мажлиса",
+        "en": "Legislative Chamber of the Oliy Majlis"
+      },
+      "aliases": [
+        "Qonunchilik palatasi",
+        "Законодательная палата",
+        "Legislative Chamber"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qonunchilik-palatasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Qonunchilik palatasi",
+      "url": "https://t.me/qonunchilikpalatasi/39921",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "kun.uz",
+      "url": "https://kun.uz/en/news/2026/12/16/parliament-approves-uzs-612-trillion-increase-in-2026-spending-just-16-days-before-year-end-65142",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Qonunchilik palatasi 2026-yil xarajatlar limitini oshirish loyihasini ma’qulladi",
+      "ru": "Редакционная графика Puls: Нижняя палата одобрила проект увеличения лимита расходов на 2026 год",
+      "en": "Puls editorial graphic: Uzbekistan’s lower house backs higher 2026 spending limits"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

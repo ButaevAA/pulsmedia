@@ -1,0 +1,56 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "toshkent-fond-birjasi",
+      "type": "other",
+      "website": "https://uzse.uz",
+      "name": {
+        "uz": "“Toshkent” respublika fond birjasi",
+        "ru": "Республиканская фондовая биржа «Тошкент»",
+        "en": "Toshkent Republican Stock Exchange"
+      },
+      "aliases": [
+        "UZSE"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "toshkent-fond-birjasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Toshkent fond birjasi",
+      "url": "https://www.uzse.uz/boards/4468",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Kapital bozori orqali 1,11 mlrd dollar jalb qilindi",
+      "ru": "Редакционная графика Puls: Через рынок капитала привлечено $1,11 млрд",
+      "en": "Puls editorial graphic: Uzbekistan reports $1.11bn raised through capital markets"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "meta",
+      "type": "international",
+      "website": "https://about.meta.com",
+      "name": {
+        "uz": "Meta",
+        "ru": "Meta",
+        "en": "Meta"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "ozbekiston-prezidenti",
+      "type": "government",
+      "website": "https://president.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Prezidenti",
+        "ru": "Президент Республики Узбекистан",
+        "en": "President of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "Shavkat Mirziyoyev",
+        "Шавкат Мирзиёев"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "meta"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Prezident matbuot xizmati",
+      "url": "https://www.president.uz/en/lists/view/9965",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Meta bilan Llama modelining o‘zbek tilini yaxshilash muhokama qilindi",
+      "ru": "Редакционная графика Puls: Meta и Узбекистан обсудили поддержку узбекского языка в Llama",
+      "en": "Puls editorial graphic: Meta and Uzbekistan discuss improving Llama’s Uzbek-language support"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

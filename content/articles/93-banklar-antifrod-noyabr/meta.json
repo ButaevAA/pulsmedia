@@ -1,0 +1,64 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "firibgarlik-va-karta-xavfsizligi"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13831",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "spot.uz",
+      "url": "https://www.spot.uz/oz/2026/12/14/antifrod/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Banklar noyabrda 5,69 mln yuqori xavfli sessiyani belgiladi",
+      "ru": "Редакционная графика Puls: Банки Узбекистана отметили 5,69 млн сессий высокого риска",
+      "en": "Puls editorial graphic: Uzbek banks flagged 5.69 million high-risk sessions in November"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

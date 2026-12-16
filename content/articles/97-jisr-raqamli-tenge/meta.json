@@ -1,0 +1,85 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kriptovalyuta"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-milliy-banki",
+      "type": "regulator",
+      "website": "https://nationalbank.kz",
+      "name": {
+        "uz": "Qozog‘iston Respublikasi Milliy banki",
+        "ru": "Национальный банк Республики Казахстан",
+        "en": "National Bank of Kazakhstan"
+      },
+      "aliases": [
+        "Нацбанк РК",
+        "NBK"
+      ]
+    },
+    {
+      "slug": "fortebank",
+      "type": "bank",
+      "website": "https://forte.kz",
+      "name": {
+        "uz": "ForteBank",
+        "ru": "ForteBank",
+        "en": "ForteBank"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "bank-centercredit",
+      "type": "bank",
+      "website": "https://www.bcc.kz",
+      "name": {
+        "uz": "Bank CenterCredit",
+        "ru": "Bank CenterCredit",
+        "en": "Bank CenterCredit"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston Milliy banki",
+      "url": "https://nationalbank.kz/en/news/informacionnye-soobshcheniya/20990",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "forte.kz",
+      "url": "https://forte.kz/en/news/forte-bank-odnim-iz-pervyh-v-kazahstane-perevel-czifrovoj-te-ge-za-rubezh",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: ForteBank va Bank CenterCredit Jisr orqali raqamli tenge sinovida qatnashdi",
+      "ru": "Редакционная графика Puls: ForteBank и Bank CenterCredit участвовали в испытании цифрового тенге через Jisr",
+      "en": "Puls editorial graphic: ForteBank and Bank CenterCredit join Jisr digital tenge tests"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "cognizant",
+      "type": "international",
+      "website": "https://www.cognizant.com",
+      "name": {
+        "uz": "Cognizant",
+        "ru": "Cognizant",
+        "en": "Cognizant"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "ohpen",
+      "type": "fintech",
+      "website": "https://ohpen.com",
+      "name": {
+        "uz": "Ohpen",
+        "ru": "Ohpen",
+        "en": "Ohpen"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "cognizant"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Cognizant",
+      "url": "https://investors.cognizant.com/news-and-events/news/news-details/2026/Cognizant-Launches-AI-Enabled-Mortgage-Utility-for-European-Financial-Institutions/default.aspx",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "ohpen.com",
+      "url": "https://ohpen.com/ohpen-joins-cognizant/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Cognizant Ohpen’ni sotib olib, Yevropada ipoteka platformasini ishga tushirdi",
+      "ru": "Редакционная графика Puls: Cognizant закрыла покупку Ohpen и запустила ипотечную платформу",
+      "en": "Puls editorial graphic: Cognizant closes Ohpen acquisition and launches mortgage platform"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

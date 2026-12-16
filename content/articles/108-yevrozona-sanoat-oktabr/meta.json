@@ -1,0 +1,52 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "eurostat",
+      "type": "international",
+      "website": "https://ec.europa.eu/eurostat",
+      "name": {
+        "uz": "Eurostat",
+        "ru": "Eurostat",
+        "en": "Eurostat"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "eurostat"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Eurostat",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-15122026-ap",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Yevrozonada sanoat ishlab chiqarishi oktabrda oyiga 0,2% o‘sdi",
+      "ru": "Редакционная графика Puls: Промышленность еврозоны выросла в октябре на 0,2% за месяц",
+      "en": "Puls editorial graphic: Euro area industrial output rose 0.2% in October"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

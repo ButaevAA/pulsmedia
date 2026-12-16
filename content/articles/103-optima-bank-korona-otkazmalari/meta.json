@@ -1,0 +1,73 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "optima-bank",
+      "type": "bank",
+      "website": "https://www.optimabank.kg",
+      "name": {
+        "uz": "Optima Bank",
+        "ru": "Оптима Банк",
+        "en": "Optima Bank"
+      },
+      "aliases": [
+        "Оптима Банк"
+      ]
+    },
+    {
+      "slug": "korona-pay",
+      "type": "fintech",
+      "website": "https://koronapay.com",
+      "name": {
+        "uz": "Korona",
+        "ru": "Korona",
+        "en": "Korona"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "optima-bank"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Optima Bank",
+      "url": "https://new.optimabank.kg/ru/news/deneznye-perevody-po-sisteme-korona-snova-dostupny-v-optima-banke",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "new.optimabank.kg",
+      "url": "https://new.optimabank.kg/ru/news/poradok-vydaci-denezhnyh-perevodov-postupivsih-v-dollarah-ssa",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Optima Bank Korona o‘tkazmalarini qayta tikladi",
+      "ru": "Редакционная графика Puls: Optima Bank возобновил переводы через Korona",
+      "en": "Puls editorial graphic: Optima Bank restores Korona transfers"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

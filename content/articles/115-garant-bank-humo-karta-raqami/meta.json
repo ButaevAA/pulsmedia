@@ -1,0 +1,65 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "garant-bank",
+      "type": "bank",
+      "website": "https://garantbank.uz",
+      "name": {
+        "uz": "Garant Bank",
+        "ru": "Гарант Банк",
+        "en": "Garant Bank"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "humo",
+      "type": "other",
+      "website": "https://humocard.uz",
+      "name": {
+        "uz": "HUMO",
+        "ru": "HUMO",
+        "en": "HUMO"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "garant-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Garant Bank",
+      "url": "https://www.garantbank.uz/ru/news/garant-bank-zapustil-oformlenie-kart-humo-s-krasivymi-nomerami",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Garant Bank tanlangan raqamli HUMO kartalarini chiqara boshladi",
+      "ru": "Редакционная графика Puls: Garant Bank начал выпуск карт HUMO с выбранным номером",
+      "en": "Puls editorial graphic: Garant Bank starts issuing HUMO cards with selectable numbers"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

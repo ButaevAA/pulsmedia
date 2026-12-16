@@ -1,0 +1,75 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    },
+    {
+      "slug": "kcsd",
+      "type": "other",
+      "website": "https://kacd.kz",
+      "name": {
+        "uz": "Qozog‘iston markaziy depozitariysi (KCSD)",
+        "ru": "Центральный депозитарий ценных бумаг (KCSD)",
+        "en": "Central Securities Depository of Kazakhstan"
+      },
+      "aliases": [
+        "KCSD"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582694",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "nationalbank.kz",
+      "url": "https://nationalbank.kz/en/news/informacionnye-soobshcheniya/21013",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: KASE va KCSD xorijiy investorlar uchun CapitalMarkets.kz portalini ochdi",
+      "ru": "Редакционная графика Puls: KASE и KCSD открыли CapitalMarkets.kz для иностранных инвесторов",
+      "en": "Puls editorial graphic: KASE and KCSD launch CapitalMarkets.kz for foreign investors"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

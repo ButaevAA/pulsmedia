@@ -1,0 +1,52 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yaponiya-bojxonasi",
+      "type": "government",
+      "website": "https://www.customs.go.jp",
+      "name": {
+        "uz": "Yaponiya bojxonasi",
+        "ru": "Таможня Японии",
+        "en": "Japan Customs"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "yaponiya-bojxonasi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Yaponiya bojxonasi",
+      "url": "https://www.customs.go.jp/toukei/shinbun/trade-st_e/2026/2026114e.pdf",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Yaponiya eksporti 11,5% o‘sdi, savdo balansi manfiy qoldi",
+      "ru": "Редакционная графика Puls: Экспорт Японии вырос на 11,5%, торговый баланс остался отрицательным",
+      "en": "Puls editorial graphic: Japan’s exports rose 11.5% but trade remained in deficit"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

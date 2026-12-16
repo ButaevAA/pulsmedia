@@ -1,0 +1,67 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "bnpl-va-nasiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "klarna",
+      "type": "fintech",
+      "website": "https://www.klarna.com",
+      "name": {
+        "uz": "Klarna",
+        "ru": "Klarna",
+        "en": "Klarna"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "ftc",
+      "type": "regulator",
+      "website": "https://www.ftc.gov",
+      "name": {
+        "uz": "AQSh Federal savdo komissiyasi (FTC)",
+        "ru": "Федеральная торговая комиссия США (FTC)",
+        "en": "Federal Trade Commission"
+      },
+      "aliases": [
+        "FTC"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "klarna"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "FTC",
+      "url": "https://www.ftc.gov/legal-library/browse/cases-proceedings/2523123-klarna-inc",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Klarna AQShda xaridor himoyasi ishi bo‘yicha 16 mln dollar to‘lashga kelishdi",
+      "ru": "Редакционная графика Puls: Klarna согласилась выплатить $16 млн по делу о защите покупателей",
+      "en": "Puls editorial graphic: Klarna agrees to pay $16m in US buyer protection case"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

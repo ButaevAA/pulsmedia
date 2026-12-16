@@ -1,0 +1,68 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qirgiziston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbkr.kg",
+      "name": {
+        "uz": "Qirg‘iziston Respublikasi Milliy banki",
+        "ru": "Национальный банк Кыргызской Республики",
+        "en": "National Bank of the Kyrgyz Republic"
+      },
+      "aliases": [
+        "НБКР",
+        "NBKR"
+      ]
+    },
+    {
+      "slug": "optima-bank",
+      "type": "bank",
+      "website": "https://www.optimabank.kg",
+      "name": {
+        "uz": "Optima Bank",
+        "ru": "Оптима Банк",
+        "en": "Optima Bank"
+      },
+      "aliases": [
+        "Оптима Банк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qirgiziston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qirg‘iziston Milliy banki",
+      "url": "https://nbkr.kg/newsout.jsp?item=31&lang=RUS&material=135588",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Qirg‘iziston Milliy banki Optima Bankning 97,14% aksiyasini sotib oldi",
+      "ru": "Редакционная графика Puls: Нацбанк Кыргызстана купил 97,14% акций Optima Bank",
+      "en": "Puls editorial graphic: Kyrgyz central bank buys 97.14% stake in Optima Bank"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}
