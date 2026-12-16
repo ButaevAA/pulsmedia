@@ -1,0 +1,57 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "iqtisodiyot-va-moliya-vazirligi",
+      "type": "government",
+      "website": "https://imv.uz",
+      "name": {
+        "uz": "Iqtisodiyot va moliya vazirligi",
+        "ru": "Министерство экономики и финансов",
+        "en": "Ministry of Economy and Finance"
+      },
+      "aliases": [
+        "IMV",
+        "Минэкономфин"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "iqtisodiyot-va-moliya-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Lex.uz’dagi hujjat",
+      "url": "https://lex.uz/pdffile/8668849",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Pul oqimlari hisobotining yangi milliy standarti 1-yanvardan kuchga kiradi",
+      "ru": "Редакционная графика Puls: Новый стандарт отчёта о движении денежных средств вступит в силу 1 января",
+      "en": "Puls editorial graphic: Uzbekistan’s new cash-flow reporting standard takes effect on 1 January"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

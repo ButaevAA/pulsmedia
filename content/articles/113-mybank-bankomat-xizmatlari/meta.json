@@ -1,0 +1,60 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "mybank",
+      "type": "bank",
+      "website": "https://mybank.uz",
+      "name": {
+        "uz": "MyBank",
+        "ru": "MyBank",
+        "en": "MyBank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "mybank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "MyBank",
+      "url": "https://t.me/s/mybank_uzb/617",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "xn--r1a.website",
+      "url": "https://xn--r1a.website/bankers_uz_live/7803",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: MyBank bankomat xizmatlari vaqtincha to‘xtatilganini ma’lum qildi",
+      "ru": "Редакционная графика Puls: MyBank сообщил о временной недоступности банкоматов",
+      "en": "Puls editorial graphic: MyBank announces temporary ATM unavailability"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

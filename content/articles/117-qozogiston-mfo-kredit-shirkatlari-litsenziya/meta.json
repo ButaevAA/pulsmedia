@@ -1,0 +1,57 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-moliya-bozori-agentligi",
+      "type": "regulator",
+      "website": "https://www.gov.kz/memleket/entities/ardfm",
+      "name": {
+        "uz": "Qozog‘iston moliya bozorini tartibga solish va rivojlantirish agentligi",
+        "ru": "Агентство Республики Казахстан по регулированию и развитию финансового рынка",
+        "en": "Agency of the Republic of Kazakhstan for Regulation and Development of the Financial Market"
+      },
+      "aliases": [
+        "ARDFM",
+        "АРРФР"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-moliya-bozori-agentligi"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston moliya bozori agentligi",
+      "url": "https://www.gov.kz/org/ardfm/press/news/details/1349574?lang=ru",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Qozog‘iston mikromoliya tashkiloti va ikki kredit shirkatining litsenziyasini bekor qildi",
+      "ru": "Редакционная графика Puls: Казахстан лишил лицензий МФО и два кредитных товарищества",
+      "en": "Puls editorial graphic: Kazakhstan revokes licences of three microfinance providers"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

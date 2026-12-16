@@ -31,8 +31,8 @@
   "geoCoverage": "uzbekistan",
   "sources": [
     {
-      "name": "Lex.uz’dagi qaror",
-      "url": "https://lex.uz/uz/docs/8668016",
+      "name": "LexUZ’dagi asl hujjat",
+      "url": "https://lex.uz/pdffile/8668016",
       "kind": "primary",
       "publishedAt": "2026-12-15",
       "checkedAt": "2026-12-16"

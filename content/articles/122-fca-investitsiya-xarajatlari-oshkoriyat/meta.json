@@ -1,0 +1,56 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "fca",
+      "type": "regulator",
+      "website": "https://www.fca.org.uk",
+      "name": {
+        "uz": "Britaniya Moliyaviy xatti-harakatlar boshqarmasi (FCA)",
+        "ru": "Управление по финансовому регулированию и надзору Великобритании (FCA)",
+        "en": "Financial Conduct Authority"
+      },
+      "aliases": [
+        "FCA"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "fca"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "FCA",
+      "url": "https://www.fca.org.uk/news/press-releases/fca-makes-investment-costs-clearer-and-simpler",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Britaniya regulyatori investitsiya xarajatlarini ko‘rsatish qoidalarini soddalashtirdi",
+      "ru": "Редакционная графика Puls: FCA упростило правила раскрытия инвестиционных расходов",
+      "en": "Puls editorial graphic: UK regulator simplifies investment cost disclosures"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

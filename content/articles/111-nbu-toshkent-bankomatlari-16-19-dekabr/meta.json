@@ -1,0 +1,57 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ozbekiston-milliy-banki",
+      "type": "bank",
+      "website": "https://nbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Milliy banki",
+        "ru": "Национальный банк Узбекистана",
+        "en": "National Bank of Uzbekistan"
+      },
+      "aliases": [
+        "NBU",
+        "Milliy bank"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "ozbekiston-milliy-banki"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Milliy bank",
+      "url": "https://t.me/nbu_official/6895",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Milliy bank Toshkentdagi ayrim tarmoq bankomatlarini 16–19-dekabrda vaqtincha to‘xtatadi",
+      "ru": "Редакционная графика Puls: НБУ предупредил об отключении части банкоматов в Ташкенте 16–19 декабря",
+      "en": "Puls editorial graphic: NBU flags Tashkent ATM interruptions from 16 to 19 December"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

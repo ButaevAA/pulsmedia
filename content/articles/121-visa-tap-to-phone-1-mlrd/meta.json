@@ -1,0 +1,54 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "visa",
+      "type": "payments",
+      "website": "https://www.visa.com",
+      "name": {
+        "uz": "Visa",
+        "ru": "Visa",
+        "en": "Visa"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "visa"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Visa",
+      "url": "https://corporate.visa.com/en/sites/visa-perspectives/newsroom/tap-to-phone-one-billion-transactions.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Visa Tap to Phone orqali to‘lovlar soni 1 milliarddan oshdi",
+      "ru": "Редакционная графика Puls: Число платежей Visa Tap to Phone превысило 1 млрд",
+      "en": "Puls editorial graphic: Visa Tap to Phone passes one billion transactions"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}

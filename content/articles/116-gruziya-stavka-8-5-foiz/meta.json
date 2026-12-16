@@ -1,0 +1,62 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "gruziya-milliy-banki",
+      "type": "regulator",
+      "website": "https://nbg.gov.ge",
+      "name": {
+        "uz": "Gruziya Milliy banki",
+        "ru": "Национальный банк Грузии",
+        "en": "National Bank of Georgia"
+      },
+      "aliases": [
+        "NBG"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "gruziya-milliy-banki"
+  ],
+  "geoCoverage": "cis",
+  "sources": [
+    {
+      "name": "Gruziya Milliy banki",
+      "url": "https://nbg.gov.ge/en/media/news/the-national-bank-of-georgia-raises-the-monetary-policy-rate-by-0-25-percentage-points-1",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "cba.am",
+      "url": "https://www.cba.am/en/press-releases/11019/",
+      "kind": "secondary",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (tahririy grafika)",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Puls tahririy grafikasi: Gruziya Milliy banki asosiy stavkani 8,5 foizga oshirdi",
+      "ru": "Редакционная графика Puls: Нацбанк Грузии повысил ставку до 8,5%",
+      "en": "Puls editorial graphic: Georgia’s central bank lifts its policy rate to 8.5%"
+    },
+    "caption": {
+      "uz": "Puls tahririy grafikasi.",
+      "ru": "Редакционная графика Puls.",
+      "en": "Puls editorial graphic."
+    }
+  }
+}
