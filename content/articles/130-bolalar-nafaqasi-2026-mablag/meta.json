@@ -109,21 +109,5 @@
       "announcedAt": "2026-12-14",
       "verified": true
     }
-  ],
-  "cover": {
-    "file": "cover.jpg",
-    "credit": "Yevgeniy Sorochin / Gazeta.uz",
-    "rights": "licensed",
-    "isAIIllustration": false,
-    "alt": {
-      "uz": "Bolalar nafaqasiga ajratilgan 5,2 trln so‘mdan 3,2 trln so‘mi ishlatiladi",
-      "ru": "Из 5,2 трлн сумов на детские пособия будет израсходовано 3,2 трлн",
-      "en": "Uzbekistan to spend UZS 3.2 trn of the 5.2 trn set aside for child benefits"
-    },
-    "caption": {
-      "uz": "Bola bilan ko‘chada ketayotgan oila. Foto: Yevgeniy Sorochin / Gazeta.uz",
-      "ru": "Семья с ребёнком на улице. Фото: Евгений Сорочин / Gazeta.uz",
-      "en": "A family with a child in the street. Photo: Yevgeniy Sorochin / Gazeta.uz"
-    }
-  }
+  ]
 }
