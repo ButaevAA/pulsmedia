@@ -1,0 +1,67 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yevropa-bank-boshqarmasi",
+      "type": "regulator",
+      "website": "https://www.eba.europa.eu",
+      "name": {
+        "uz": "Yevropa bank boshqarmasi (EBA)",
+        "ru": "Европейское банковское управление (EBA)",
+        "en": "European Banking Authority"
+      },
+      "aliases": [
+        "EBA"
+      ]
+    },
+    {
+      "slug": "isda",
+      "type": "international",
+      "website": "https://www.isda.org",
+      "name": {
+        "uz": "ISDA",
+        "ru": "ISDA",
+        "en": "ISDA"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "yevropa-bank-boshqarmasi"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "EBA",
+      "url": "https://eba.europa.eu/publications-and-media/press-releases/eba-completes-initial-validation-isda-simm-and-publishes-key-regulatory-products-initial-margin",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Hisob jadvallari va garov belgilari.",
+      "ru": "Таблицы расчётов и значки обеспечения.",
+      "en": "Spreadsheets with collateral icons."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

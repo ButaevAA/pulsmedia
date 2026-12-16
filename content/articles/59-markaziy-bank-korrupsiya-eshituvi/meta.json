@@ -1,0 +1,58 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/press_center/releases/5186684/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Mikrofonlar o‘rnatilgan yig‘ilish zali.",
+      "ru": "Зал заседаний с микрофонами.",
+      "en": "A meeting hall with microphones."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

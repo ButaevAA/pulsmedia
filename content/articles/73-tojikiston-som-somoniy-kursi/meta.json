@@ -1,0 +1,57 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "pul-otkazmalari"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "tojikiston-milliy-banki",
+      "type": "regulator",
+      "website": "https://www.nbt.tj",
+      "name": {
+        "uz": "Tojikiston Milliy banki",
+        "ru": "Национальный банк Таджикистана",
+        "en": "National Bank of Tajikistan"
+      },
+      "aliases": [
+        "NBT",
+        "НБТ"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "tojikiston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Tojikiston Milliy banki",
+      "url": "https://www.nbt.tj/ru/kurs/kurs.php?date=12.15.2026",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Ikki xil banknot va kalkulyator.",
+      "ru": "Банкноты двух валют и калькулятор.",
+      "en": "Banknotes of two currencies and a calculator."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

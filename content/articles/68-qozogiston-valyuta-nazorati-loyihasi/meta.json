@@ -1,0 +1,57 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "qozogiston-milliy-banki",
+      "type": "regulator",
+      "website": "https://nationalbank.kz",
+      "name": {
+        "uz": "Qozog‘iston Respublikasi Milliy banki",
+        "ru": "Национальный банк Республики Казахстан",
+        "en": "National Bank of Kazakhstan"
+      },
+      "aliases": [
+        "Нацбанк РК",
+        "NBK"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "qozogiston-milliy-banki"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Qozog‘iston Milliy banki",
+      "url": "https://nationalbank.kz/ru/news/informacionnye-soobshcheniya/21010",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Yuk terminali, shartnoma va lupa.",
+      "ru": "Грузовой терминал, договор и лупа.",
+      "en": "A cargo terminal, a contract and a magnifying glass."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

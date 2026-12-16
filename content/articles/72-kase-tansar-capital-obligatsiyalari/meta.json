@@ -1,0 +1,67 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    },
+    {
+      "slug": "tansar-capital",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Tansar Capital",
+        "ru": "Tansar Capital",
+        "en": "Tansar Capital"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582631",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Ofis minorasi va qimmatli qog‘oz.",
+      "ru": "Офисная башня и ценная бумага.",
+      "en": "An office tower and a bond certificate."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

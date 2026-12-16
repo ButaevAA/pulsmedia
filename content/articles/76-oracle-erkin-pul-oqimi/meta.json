@@ -1,0 +1,54 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "oracle",
+      "type": "international",
+      "website": "https://www.oracle.com",
+      "name": {
+        "uz": "Oracle",
+        "ru": "Oracle",
+        "en": "Oracle"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "oracle"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Oracle",
+      "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Serverlar va moliyaviy grafik.",
+      "ru": "Серверы и финансовый график.",
+      "en": "Servers and a financial chart."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}

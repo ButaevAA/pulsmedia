@@ -1,0 +1,54 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "cardxabar",
+      "type": "fintech",
+      "website": "https://cardxabar.uz",
+      "name": {
+        "uz": "CardXabar",
+        "ru": "CardXabar",
+        "en": "CardXabar"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "cardxabar"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "CardXabar — ommaviy oferta",
+      "url": "https://cardxabar.uz/ru/page/ommaviy-taklif",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-15"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls. (AI illyustratsiya)",
+    "rights": "own",
+    "isAIIllustration": true,
+    "alt": {
+      "uz": "Telefon ekranidagi bank kartasi xabarnomalari.",
+      "ru": "Уведомления по банковской карте на экране телефона.",
+      "en": "Bank card alerts on a phone screen."
+    },
+    "caption": {
+      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
+      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
+      "en": "Illustration created with the help of artificial intelligence."
+    }
+  }
+}
