@@ -1,0 +1,108 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ozbekiston-prezidenti",
+      "type": "government",
+      "website": "https://president.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Prezidenti",
+        "ru": "Президент Республики Узбекистан",
+        "en": "President of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "Shavkat Mirziyoyev",
+        "Шавкат Мирзиёев"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "ozbekiston-prezidenti"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Respublikasi Prezidenti",
+      "url": "https://president.uz/oz/lists/view/9967",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "O‘zbekiston Respublikasi Prezidenti",
+      "url": "https://president.uz/oz/lists/view/9954",
+      "kind": "primary",
+      "publishedAt": "2026-12-13",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Yangi shartnoma va loyihalar to‘plami",
+        "ru": "Новый пакет соглашений и проектов",
+        "en": "New package of deals and projects"
+      },
+      "claimType": "fact",
+      "value": 33,
+      "unit": "mlrd dollar",
+      "period": "2026-12",
+      "sourceUrl": "https://president.uz/oz/lists/view/9967",
+      "locator": "yakuniy xatboshi",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "2025-yilgi hamkorlik dasturi",
+        "ru": "Программа сотрудничества 2025 года",
+        "en": "2025 cooperation programme"
+      },
+      "claimType": "fact",
+      "value": 35,
+      "unit": "mlrd dollar",
+      "period": "2025",
+      "sourceUrl": "https://president.uz/oz/lists/view/9954",
+      "locator": "4-xatboshi",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Amalga oshirilgan loyihalar",
+        "ru": "Реализованные проекты",
+        "en": "Projects implemented"
+      },
+      "claimType": "fact",
+      "value": 9,
+      "unit": "mlrd dollar",
+      "period": "2026-12",
+      "sourceUrl": "https://president.uz/oz/lists/view/9954",
+      "locator": "4-xatboshi",
+      "announcedAt": "2026-12-15",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.jpg",
+    "credit": "O‘zbekiston Respublikasi Prezidenti matbuot xizmati",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Prezident Shavkat Mirziyoyev Mayamidagi O‘zbekiston–AQSh biznes forumida",
+      "ru": "Президент Шавкат Мирзиёев на бизнес-форуме Узбекистан — США в Майами",
+      "en": "President Shavkat Mirziyoyev at the Uzbekistan–US business forum in Miami"
+    },
+    "caption": {
+      "uz": "Prezident Shavkat Mirziyoyev Mayamidagi O‘zbekiston–AQSh biznes forumida so‘zlamoqda. Foto: Prezident matbuot xizmati",
+      "ru": "Президент Шавкат Мирзиёев выступает на бизнес-форуме Узбекистан — США в Майами. Фото: пресс-служба президента",
+      "en": "President Shavkat Mirziyoyev speaks at the Uzbekistan–US business forum in Miami. Photo: presidential press service"
+    }
+  }
+}

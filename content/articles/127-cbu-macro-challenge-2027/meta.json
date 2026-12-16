@@ -1,0 +1,81 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/research/hub/news/5186821/",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13834",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "Umumiy pul mukofoti",
+        "ru": "Общий призовой фонд",
+        "en": "Total prize money"
+      },
+      "claimType": "fact",
+      "value": 300000000,
+      "unit": "so‘m",
+      "period": "2027",
+      "sourceUrl": "https://t.me/centralbankuzbekistan/13834",
+      "locator": "e’lon matni",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-12-17/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-12-02/",
+      "kind": "primary",
+      "publishedAt": "2026-12-01",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "O‘zbekiston Respublikasi Markaziy banki",
+      "url": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-01-01/",
+      "kind": "primary",
+      "publishedAt": "2025-12-30",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "17-dekabr uchun rasmiy dollar kursi",
+        "ru": "Официальный курс доллара на 17 декабря",
+        "en": "Official dollar rate for 17 December"
+      },
+      "claimType": "fact",
+      "value": 12212.25,
+      "unit": "so‘m",
+      "period": "2026-12-17",
+      "sourceUrl": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-12-17/",
+      "locator": "Rate maydoni",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Kursning kunlik o‘zgarishi",
+        "ru": "Дневное изменение курса",
+        "en": "Daily change"
+      },
+      "claimType": "fact",
+      "value": -0.83,
+      "unit": "so‘m",
+      "period": "2026-12-17",
+      "sourceUrl": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-12-17/",
+      "locator": "Diff maydoni",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "2-dekabrdagi kurs",
+        "ru": "Курс на 2 декабря",
+        "en": "Rate on 2 December"
+      },
+      "claimType": "fact",
+      "value": 12021.82,
+      "unit": "so‘m",
+      "period": "2026-12-02",
+      "sourceUrl": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-12-02/",
+      "locator": "Rate maydoni",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Yil boshidagi kurs",
+        "ru": "Курс на начало года",
+        "en": "Rate at the start of the year"
+      },
+      "claimType": "fact",
+      "value": 12025.33,
+      "unit": "so‘m",
+      "period": "2026-01-01",
+      "sourceUrl": "https://cbu.uz/uz/arkhiv-kursov-valyut/json/USD/2026-01-01/",
+      "locator": "Rate maydoni",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
+    }
+  }
+}

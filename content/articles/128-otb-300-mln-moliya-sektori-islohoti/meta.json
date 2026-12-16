@@ -1,0 +1,104 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "osiyo-taraqqiyot-banki",
+      "type": "international",
+      "website": "https://www.adb.org",
+      "name": {
+        "uz": "Osiyo taraqqiyot banki",
+        "ru": "Азиатский банк развития",
+        "en": "Asian Development Bank"
+      },
+      "aliases": [
+        "OTB",
+        "АБР",
+        "ADB"
+      ]
+    },
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "osiyo-taraqqiyot-banki"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Osiyo taraqqiyot banki",
+      "url": "https://www.adb.org/uz/news/adb-approves-300-million-loan-strengthen-and-diversify-uzbekistan-finance-sector",
+      "kind": "primary",
+      "publishedAt": "2026-12-04",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "OTB ma’qullagan siyosatga asoslangan kredit",
+        "ru": "Одобренный АБР программный кредит",
+        "en": "Policy-based loan approved by ADB"
+      },
+      "claimType": "fact",
+      "value": 300,
+      "unit": "mln dollar",
+      "period": "2026-12",
+      "sourceUrl": "https://www.adb.org/uz/news/adb-approves-300-million-loan-strengthen-and-diversify-uzbekistan-finance-sector",
+      "locator": "1-xatboshi",
+      "announcedAt": "2026-12-04",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "O‘zbekiston iqtisodiyotining 2025-yilgi o‘sishi",
+        "ru": "Рост экономики Узбекистана в 2025 году",
+        "en": "Uzbekistan’s economic growth in 2025"
+      },
+      "claimType": "fact",
+      "value": 7.7,
+      "unit": "%",
+      "period": "2025",
+      "sourceUrl": "https://www.adb.org/uz/news/adb-approves-300-million-loan-strengthen-and-diversify-uzbekistan-finance-sector",
+      "locator": "kontekst bo‘limi",
+      "announcedAt": "2026-12-04",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentdagi Markaziy bank binosi",
+      "ru": "Здание Центрального банка в Ташкенте",
+      "en": "Central Bank of Uzbekistan building in Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
+    }
+  }
+}

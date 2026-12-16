@@ -1,0 +1,113 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "iqtisodiyot-va-moliya-vazirligi",
+      "type": "government",
+      "website": "https://imv.uz",
+      "name": {
+        "uz": "Iqtisodiyot va moliya vazirligi",
+        "ru": "Министерство экономики и финансов",
+        "en": "Ministry of Economy and Finance"
+      },
+      "aliases": [
+        "IMV",
+        "Минэкономфин"
+      ]
+    },
+    {
+      "slug": "ijtimoiy-himoya-milliy-agentligi",
+      "type": "government",
+      "website": "https://ijtimoiyhimoya.uz",
+      "name": {
+        "uz": "Ijtimoiy himoya milliy agentligi",
+        "ru": "Национальное агентство социальной защиты",
+        "en": "National Agency for Social Protection"
+      },
+      "aliases": [
+        "IHMA"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "iqtisodiyot-va-moliya-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Gazeta.uz (Iqtisodiyot va moliya vazirligi va Ijtimoiy himoya milliy agentligi ma’lumotlari)",
+      "url": "https://www.gazeta.uz/uz/2026/12/14/benefits-for-children/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "2026-yilda bolalar nafaqasi va moddiy yordamga ajratilgan mablag‘",
+        "ru": "Выделено на детские пособия и материальную помощь в 2026 году",
+        "en": "2026 allocation for child benefits and material aid"
+      },
+      "claimType": "fact",
+      "value": 5.2,
+      "unit": "trln so‘m",
+      "period": "2026",
+      "sourceUrl": "https://www.gazeta.uz/uz/2026/12/14/benefits-for-children/",
+      "locator": "IMV ma’lumotnomasi",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Yil yakunigacha kutilayotgan sarf",
+        "ru": "Ожидаемые расходы до конца года",
+        "en": "Expected spending by year-end"
+      },
+      "claimType": "fact",
+      "value": 3.2,
+      "unit": "trln so‘m",
+      "period": "2026",
+      "sourceUrl": "https://www.gazeta.uz/uz/2026/12/14/benefits-for-children/",
+      "locator": "IMV ma’lumotnomasi",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "Oila daromadi sababli rad etishlar ulushi (2026)",
+        "ru": "Доля отказов из-за дохода семьи (2026)",
+        "en": "Share of refusals due to family income (2026)"
+      },
+      "claimType": "fact",
+      "value": 65,
+      "unit": "%",
+      "period": "2026",
+      "sourceUrl": "https://www.gazeta.uz/uz/2026/12/14/benefits-for-children/",
+      "locator": "IHMA, 11-dekabr izohi",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "2027-yil loyihasida ajratilgan mablag‘",
+        "ru": "Предусмотрено в проекте бюджета 2027 года",
+        "en": "Allocation in the 2027 draft budget"
+      },
+      "claimType": "fact",
+      "value": 3.66,
+      "unit": "trln so‘m",
+      "period": "2027",
+      "sourceUrl": "https://www.gazeta.uz/uz/2026/12/14/benefits-for-children/",
+      "locator": "2027-yil budjet loyihasi",
+      "announcedAt": "2026-12-14",
+      "verified": true
+    }
+  ]
+}

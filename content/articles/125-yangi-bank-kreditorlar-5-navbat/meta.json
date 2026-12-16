@@ -1,0 +1,109 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yangi-bank",
+      "type": "bank",
+      "website": "https://t.me/yangibank_official",
+      "name": {
+        "uz": "“Yangi Bank” AJ",
+        "ru": "АО «Янги Банк»",
+        "en": "Yangi Bank JSC"
+      },
+      "aliases": [
+        "Yangi Bank",
+        "Янги Банк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "yangi-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "“Yangi Bank” AJ Tugatish komissiyasi",
+      "url": "https://t.me/yangibank_official/1169",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "“Yangi Bank” AJ Tugatish komissiyasi",
+      "url": "https://t.me/yangibank_official/1167",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "“Yangi Bank” AJ Tugatish komissiyasi",
+      "url": "https://t.me/yangibank_official/1166",
+      "kind": "primary",
+      "publishedAt": "2026-12-12",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "“Yangi Bank” AJ Tugatish komissiyasi",
+      "url": "https://t.me/yangibank_official/1163",
+      "kind": "primary",
+      "publishedAt": "2026-10-09",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [
+    {
+      "claim": {
+        "uz": "5-navbat kreditorlariga to‘lov miqdori",
+        "ru": "Размер выплаты кредиторам 5-й очереди",
+        "en": "Payout to 5th-priority creditors"
+      },
+      "claimType": "fact",
+      "value": 100,
+      "unit": "%",
+      "period": "2026-12-15",
+      "sourceUrl": "https://t.me/yangibank_official/1169",
+      "locator": "“To‘lov miqdori” bandi",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    },
+    {
+      "claim": {
+        "uz": "4-navbatga oktabrdagi oraliq to‘lov",
+        "ru": "Промежуточная выплата 4-й очереди в октябре",
+        "en": "Interim payout to the 4th priority in October"
+      },
+      "claimType": "fact",
+      "value": 15,
+      "unit": "%",
+      "period": "2026-10",
+      "sourceUrl": "https://t.me/yangibank_official/1163",
+      "locator": "“Размер выплаты” bandi",
+      "announcedAt": "2026-12-16",
+      "verified": true
+    }
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "E-auksion",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Yangi Bankning Toshkentdagi sobiq bosh ofisi",
+      "ru": "Бывший головной офис Yangi Bank в Ташкенте",
+      "en": "Former Yangi Bank headquarters in Tashkent"
+    },
+    "caption": {
+      "uz": "Yangi Bankning Toshkentdagi sobiq bosh ofisi. Foto: E-auksion.",
+      "ru": "Бывший головной офис Yangi Bank в Ташкенте. Фото: E-auksion.",
+      "en": "Former Yangi Bank headquarters in Tashkent. Photo: E-auksion."
+    }
+  }
+}

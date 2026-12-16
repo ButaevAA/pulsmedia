@@ -1,0 +1,88 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "goinvest",
+      "type": "fintech",
+      "website": "https://goinvest.uz",
+      "name": {
+        "uz": "GOINVEST",
+        "ru": "GOINVEST",
+        "en": "GOINVEST"
+      },
+      "aliases": [
+        "GoInvest"
+      ]
+    },
+    {
+      "slug": "paynet",
+      "type": "payments",
+      "website": "https://paynet.uz",
+      "name": {
+        "uz": "Paynet",
+        "ru": "Paynet",
+        "en": "Paynet"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "goinvest"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "GOINVEST",
+      "url": "https://t.me/goinvestuz/747",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Spot.uz",
+      "url": "https://www.spot.uz/ru/2026/11/14/shares-rules",
+      "kind": "secondary",
+      "publishedAt": "2026-11-14",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "KAP DEPO",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "GoInvest delegatsiyasi Nyu-Yorkdagi Nasdaq ekrani oldida",
+      "ru": "Делегация GoInvest у экрана Nasdaq в Нью-Йорке",
+      "en": "GoInvest delegation in front of the Nasdaq screen in New York"
+    },
+    "caption": {
+      "uz": "GoInvest delegatsiyasi Nyu-Yorkdagi Nasdaq binosi yonida, 15-dekabr. Foto: KAP DEPO.",
+      "ru": "Делегация GoInvest у здания Nasdaq в Нью-Йорке, 15 декабря. Фото: KAP DEPO.",
+      "en": "GoInvest delegation outside Nasdaq in New York, 15 December. Photo: KAP DEPO."
+    }
+  }
+}
