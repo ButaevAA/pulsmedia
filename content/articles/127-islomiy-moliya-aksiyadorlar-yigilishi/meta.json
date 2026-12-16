@@ -1,0 +1,94 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "islomiy-moliya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "agrobank",
+      "type": "bank",
+      "website": "https://agrobank.uz",
+      "name": {
+        "uz": "Agrobank",
+        "ru": "Агробанк",
+        "en": "Agrobank"
+      },
+      "aliases": [
+        "Агробанк"
+      ]
+    },
+    {
+      "slug": "trastbank",
+      "type": "bank",
+      "website": "https://trustbank.uz",
+      "name": {
+        "uz": "Trastbank",
+        "ru": "Трастбанк",
+        "en": "Trustbank"
+      },
+      "aliases": [
+        "Trustbank"
+      ]
+    },
+    {
+      "slug": "universalbank",
+      "type": "bank",
+      "website": "https://universalbank.uz",
+      "name": {
+        "uz": "Universalbank",
+        "ru": "Универсалбанк",
+        "en": "Universalbank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "agrobank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Trastbank",
+      "url": "https://trustbank.uz/uz/press_center/news/diqqat-e-lon27111/",
+      "kind": "primary",
+      "publishedAt": "2026-11-27",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Agrobank",
+      "url": "https://agrobank.uz/uz/about/press-center/agrobank-aksiyadorlari-diqqatiga-30-11-2026",
+      "kind": "secondary",
+      "publishedAt": "2026-11-30",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "name": "Universalbank",
+      "url": "https://new.openinfo.uz/en/announce/21576",
+      "kind": "secondary",
+      "publishedAt": "2026-12-01",
+      "checkedAt": "2026-12-16"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Kuwanishbek / Wikimedia Commons, CC0 1.0",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Nukusdagi Agrobank binosi",
+      "ru": "Здание Агробанка в Нукусе",
+      "en": "Agrobank building in Nukus"
+    },
+    "caption": {
+      "uz": "Nukusdagi Agrobank binosi, 2024-yil may. Foto: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "ru": "Здание Агробанка в Нукусе, май 2024 года. Фото: Kuwanishbek / Wikimedia Commons, CC0 1.0.",
+      "en": "Agrobank building in Nukus, May 2024. Photo: Kuwanishbek / Wikimedia Commons, CC0 1.0."
+    }
+  }
+}
