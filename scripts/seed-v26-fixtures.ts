@@ -394,6 +394,7 @@ await payload.updateGlobal({
   slug: 'homepage',
   locale: 'uz',
   data: {
+    mode: 'manual',
     lead: ids[data.home.hero],
     latest: pick(data.home.latest.filter((id) => id !== data.home.hero)),
     editorsPicks: pick(data.home.editors),

@@ -29,7 +29,10 @@ export async function getHome(locale: Locale, draft = false): Promise<HomeData> 
   // Avtomatik to‘ldirishda avval O‘zbekistonga oid eng yangi materiallar, keyin qolganlari (har guruh ichida -publishedAt).
   const pool = homeOrder(await recentPool(locale))
   // Jonli ko‘rinishda (draft) qoralamalar ham ko‘rinadi.
-  const live = (list: unknown) => asDocs<Article>(list).filter((a) => (draft || a._status !== 'draft') && isLiveIn(a, locale))
+  // “Avtomatik” rejimda (standart) yangilik bloklari doim eng so‘nggi nashrlardan: qo‘lda tanlov qotib qolmaydi.
+  const manual = (g as { mode?: string | null }).mode === 'manual'
+  const liveAll = (list: unknown) => asDocs<Article>(list).filter((a) => (draft || a._status !== 'draft') && isLiveIn(a, locale))
+  const live = (list: unknown) => (manual ? liveAll(list) : [])
   const used = new Set<number>()
   const take = (picked: Article[], fallback: (a: Article) => boolean, n: number) => {
     const out = (picked.length ? picked : pool.filter((a) => !used.has(a.id) && fallback(a))).slice(0, n)
@@ -54,7 +57,7 @@ export async function getHome(locale: Locale, draft = false): Promise<HomeData> 
   if (!topics.length || !follow.length) {
     fallbackTopics = (await payload.find({ collection: 'topics', locale, depth: 1, limit: 6, sort: ['order', 'id'], where: { followable: { equals: true } } })).docs
   }
-  const timelineItems = live(g.timeline?.items).sort((a, b) => Date.parse(a.publishedAt ?? '') - Date.parse(b.publishedAt ?? ''))
+  const timelineItems = liveAll(g.timeline?.items).sort((a, b) => Date.parse(a.publishedAt ?? '') - Date.parse(b.publishedAt ?? ''))
   const timelineTopic = asDocs<Topic>([g.timeline?.topic])[0]
   const timelineTitle = g.timeline?.title || timelineTopic?.name || ''
 
