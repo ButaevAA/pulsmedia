@@ -97,7 +97,7 @@ export type OrgInput = {
 }
 
 /** puls. — NewsMediaOrganization. sameAs: SiteSettings.organizationSameAs + telegramUrl; alternateName faqat SiteSettings’dan (T13). */
-export function organizationNode({ settings, founder, locale }: OrgInput): Node {
+export function organizationNode({ settings, locale }: OrgInput): Node {
   const s = settings ?? {}
   const sameAs = uniq([s.telegramUrl || TELEGRAM_URL, ...(s.organizationSameAs ?? []).map((x) => x.url)])
   const alternateName = uniq((s.alternateNames ?? []).map((x) => x.value))
@@ -115,7 +115,6 @@ export function organizationNode({ settings, founder, locale }: OrgInput): Node 
         ? { '@type': 'ImageObject', url: absFile(logo.url), ...(logo.width ? { width: logo.width } : {}), ...(logo.height ? { height: logo.height } : {}) }
         : { '@type': 'ImageObject', url: abs(FALLBACK_LOGO.path), width: FALLBACK_LOGO.width, height: FALLBACK_LOGO.height },
     sameAs,
-    ...(founder ? { founder: ref(authorId(founder)) } : {}),
     publishingPrinciples: abs(href(locale, 'policy')),
     correctionsPolicy: abs(href(locale, 'corrections')),
   }
@@ -132,10 +131,13 @@ export function websiteNode(settings: Partial<SiteSetting> | null | undefined): 
   }
 }
 
-/** Tashkilot + sayt + (havola qilingan) asoschi tugunlari. */
+/**
+ * Tashkilot + sayt tugunlari. Asoschi (founder) yashirin structured data'ga
+ * qo'shilmaydi (Abdulla qarori, 2026-12-16): uning ismi faqat sahifada ko'rinadigan
+ * joylarda (footer, “Biz haqimizda”, o'z profil sahifasi) qoladi.
+ */
 function identityNodes(input: OrgInput): Node[] {
-  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
-  return [organizationNode({ ...input, founder }), websiteNode(input.settings), founder ? personNode(founder, input.locale) : null].filter(Boolean) as Node[]
+  return [organizationNode(input), websiteNode(input.settings)]
 }
 
 // ——— Sahifalar ———
@@ -334,9 +336,8 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
   const crumbs: Crumb[] = [{ name: input.homeName, path: href(locale) }]
   if (section) crumbs.push({ name: section.name, path: href(locale, section.key) })
 
-  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
-  const persons = people.filter((p) => !founder || authorId(p) !== authorId(founder)).map((p) => personNode(p, locale))
-  return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, founder, locale }), ...persons)
+  const persons = people.map((p) => personNode(p, locale))
+  return graph(article, breadcrumbNode(url, crumbs), ...identityNodes({ settings: input.settings, locale }), ...persons)
 }
 
 // ——— Bilimlar bazasi: tashkilot entity’si (PLAN.md 12.3 PR 9) ———
@@ -606,7 +607,6 @@ export function infoPageGraph(input: {
   founder?: Author | null
 }): Graph {
   const url = abs(input.path)
-  const founder = input.founder && !isEditorialAuthor(input.founder) ? input.founder : null
   return graph(
     {
       '@type': input.type ?? 'WebPage',
@@ -624,7 +624,7 @@ export function infoPageGraph(input: {
       { name: input.homeName, path: href(input.locale) },
       { name: input.name, path: input.path },
     ]),
-    organizationNode({ settings: input.settings, founder, locale: input.locale }),
+    organizationNode({ settings: input.settings, locale: input.locale }),
   )
 }
 

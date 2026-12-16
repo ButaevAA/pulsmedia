@@ -88,24 +88,22 @@ describe('JSON-LD: barqaror ID’lar', () => {
     expect(authorId({ ...founder, jsonLdId: null })).toBe(FOUNDER_ID)
     expect(authorId(guest)).toBe('https://pulsnotes.uz/uz/authors/dilnoza-karimova/#person')
   })
-  it('tashkilot: sameAs (Telegram + CMS), alternateName faqat CMSdan, founder → Person @id', () => {
+  it('tashkilot: sameAs (Telegram + CMS), alternateName faqat CMSdan, asoschi yashirin ma’lumotda yo‘q', () => {
     const org = organizationNode({ settings, founder, locale: 'uz' })
     expect(org['@type']).toBe('NewsMediaOrganization')
     expect(org.sameAs).toEqual(['https://t.me/pulsnotes', 'https://www.wikidata.org/wiki/Q1'])
     expect(org.alternateName).toEqual(['Puls'])
-    expect(org.founder).toEqual({ '@id': FOUNDER_ID })
+    expect(org.founder).toBeUndefined()
     expect(organizationNode({ settings: { siteName: 'puls.' }, founder, locale: 'uz' }).alternateName).toBeUndefined()
   })
-  it('bosh sahifa: WebPage + tashkilot + sayt + asoschi; entity ID va sahifa URL aralashmaydi', () => {
+  it('bosh sahifa: WebPage + tashkilot + sayt, asoschi Person yo‘q; entity ID va sahifa URL aralashmaydi', () => {
     const g = homeGraph({ settings, founder, locale: 'ru' })
     const page = byType(g, 'WebPage')
     expect(page['@id']).toBe(`${SITE}/ru/#webpage`)
     expect(page.url).toBe(`${SITE}/ru/`)
     expect(byType(g, 'WebSite')).toMatchObject({ '@id': WEBSITE_ID, publisher: { '@id': ORG_ID } })
-    const person = byType(g, 'Person')
-    expect(person['@id']).toBe(FOUNDER_ID)
-    expect(person.url).toBe(`${SITE}/ru/authors/abdulla-butaev/`)
-    expect(person.sameAs).toEqual(['https://uz.linkedin.com/in/abdulla-butaev'])
+    expect(nodes(g).filter((n) => n['@type'] === 'Person')).toHaveLength(0)
+    expect(JSON.stringify(g)).not.toContain('abdulla-butaev')
     for (const n of nodes(g)) expect(String(n.url ?? '')).not.toContain('#')
   })
   it('profil: ProfilePage.mainEntity → Person @id, uch tilda bitta ID', () => {
@@ -179,9 +177,10 @@ describe('JSON-LD: maqola', () => {
     const g = make({}, [guest])
     const author = byType(g, 'NewsArticle').author as { '@id': string }[]
     expect(author.map((a) => a['@id'])).toEqual(['https://pulsnotes.uz/uz/authors/dilnoza-karimova/#person'])
-    // Asoschi founder sifatida graphda qoladi, lekin muallif emas.
-    expect(byType(g, 'NewsMediaOrganization').founder).toEqual({ '@id': FOUNDER_ID })
-    expect(nodes(g).filter((n) => n['@type'] === 'Person').map((n) => n['@id'])).toEqual([FOUNDER_ID, 'https://pulsnotes.uz/uz/authors/dilnoza-karimova/#person'])
+    // Asoschi yashirin ma'lumotga qo'shilmaydi: na founder, na Person tugun.
+    expect(byType(g, 'NewsMediaOrganization').founder).toBeUndefined()
+    expect(nodes(g).filter((n) => n['@type'] === 'Person').map((n) => n['@id'])).toEqual(['https://pulsnotes.uz/uz/authors/dilnoza-karimova/#person'])
+    expect(JSON.stringify(g)).not.toContain('abdulla-butaev')
   })
 
   it('BreadcrumbList ko‘rinadigan breadcrumb bilan bir xil: Bosh sahifa / Bo‘lim', () => {
