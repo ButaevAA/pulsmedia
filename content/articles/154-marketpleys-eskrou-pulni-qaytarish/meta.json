@@ -1,0 +1,64 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "istiqbolli-loyihalar-milliy-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Lex.uz",
+      "url": "https://lex.uz/docs/-6213382",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Lex.uz",
+      "url": "https://lex.uz/docs/-8468724",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Toshkentda elektron tijoratga bag‘ishlangan matbuot tadbiri ishtirokchilari",
+      "ru": "Участники пресс-мероприятия по электронной коммерции в Ташкенте",
+      "en": "Attendees at an e-commerce press event in Tashkent"
+    },
+    "caption": {
+      "uz": "Toshkentdagi elektron tijorat bo‘yicha matbuot tadbiri. Foto: Spot.",
+      "ru": "Пресс-мероприятие по электронной коммерции в Ташкенте. Фото: Spot.",
+      "en": "An e-commerce press event in Tashkent. Photo: Spot."
+    }
+  }
+}

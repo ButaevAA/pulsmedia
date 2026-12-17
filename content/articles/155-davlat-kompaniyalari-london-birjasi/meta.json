@@ -1,0 +1,110 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "buyuk-britaniya-hukumati",
+      "type": "government",
+      "website": "https://www.gov.uk",
+      "name": {
+        "uz": "Buyuk Britaniya hukumati",
+        "ru": "Правительство Великобритании",
+        "en": "UK Government"
+      },
+      "aliases": [
+        "GOV.UK"
+      ]
+    },
+    {
+      "slug": "london-stock-exchange",
+      "type": "other",
+      "website": "https://www.londonstockexchange.com",
+      "name": {
+        "uz": "London fond birjasi",
+        "ru": "Лондонская фондовая биржа",
+        "en": "London Stock Exchange"
+      },
+      "aliases": [
+        "LSE"
+      ]
+    },
+    {
+      "slug": "uznif",
+      "type": "other",
+      "website": "https://uznif.uz",
+      "name": {
+        "uz": "O‘zbekiston Milliy investitsiya jamg‘armasi (UzNIF)",
+        "ru": "Национальный инвестиционный фонд Узбекистана (UzNIF)",
+        "en": "National Investment Fund of Uzbekistan (UzNIF)"
+      },
+      "aliases": [
+        "UzNIF"
+      ]
+    },
+    {
+      "slug": "ozbekiston-prezidenti",
+      "type": "government",
+      "website": "https://president.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Prezidenti",
+        "ru": "Президент Республики Узбекистан",
+        "en": "President of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "Shavkat Mirziyoyev",
+        "Шавкат Мирзиёев"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "buyuk-britaniya-hukumati"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Buyuk Britaniya hukumati",
+      "url": "https://www.gov.uk/government/news/britain-backs-business-london-chosen-for-landmark-kazakh-and-uzbek-listings-worth-up-to-65bn",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "O‘zbekiston Prezidenti matbuot xizmati",
+      "url": "https://president.uz/oz/lists/view/9957",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "London fond birjasi",
+      "url": "https://www.londonstockexchange.com/en/news/new-listings/2026/london-stock-exchange-welcomes-listing-national-investment-fund-republic-uzbekistan-uznif",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "O‘zbekiston Respublikasi Prezidenti matbuot xizmati",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Shavkat Mirziyoyev va Endi Byornem Mayamidagi G20 uchrashuvida qo‘l berib ko‘rishmoqda",
+      "ru": "Шавкат Мирзиёев и Энди Бёрнем пожимают руки на встрече в Майами",
+      "en": "Shavkat Mirziyoyev and Andy Burnham shake hands at their G20 meeting in Miami"
+    },
+    "caption": {
+      "uz": "Shavkat Mirziyoyev va Endi Byornem Mayamidagi uchrashuvda, 14-dekabr. Foto: O‘zbekiston Prezidenti matbuot xizmati.",
+      "ru": "Шавкат Мирзиёев и Энди Бёрнем на встрече в Майами, 14 декабря. Фото: пресс-служба Президента Узбекистана.",
+      "en": "Shavkat Mirziyoyev and Andy Burnham meet in Miami, 14 December. Photo: Press Service of the President of Uzbekistan."
+    }
+  }
+}

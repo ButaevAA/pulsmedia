@@ -1,0 +1,71 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "pensiya-jamgarmasi",
+      "type": "government",
+      "website": "https://gov.uz/oz/pj",
+      "name": {
+        "uz": "Budjetdan tashqari Pensiya jamg‘armasi",
+        "ru": "Внебюджетный Пенсионный фонд",
+        "en": "Extra-Budgetary Pension Fund"
+      },
+      "aliases": [
+        "Pensiya jamg‘armasi",
+        "Пенсионный фонд"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "pensiya-jamgarmasi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=uz.fb.pensiya",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "App Store",
+      "url": "https://apps.apple.com/uz/app/mening-pensiyam/id6810804795",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Pensiya jamg‘armasi",
+      "url": "https://gov.uz/oz/pj/news/view/226187",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Pensiya jamg‘armasi / gov.uz",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Pensiya jamg‘armasi va xalqaro tashkilotlar vakillari stol atrofida yig‘ilgan",
+      "ru": "Представители Пенсионного фонда и международных организаций за столом переговоров",
+      "en": "Pension Fund and international organisation representatives meeting around a table"
+    },
+    "caption": {
+      "uz": "Pensiya jamg‘armasi va xalqaro tashkilotlar vakillari uchrashuvi, 2026-yil fevral. Foto: Pensiya jamg‘armasi.",
+      "ru": "Встреча представителей Пенсионного фонда и международных организаций, февраль 2026 года. Фото: Пенсионный фонд.",
+      "en": "Pension Fund and international organisation representatives meet, February 2026. Photo: Pension Fund of Uzbekistan."
+    }
+  }
+}
