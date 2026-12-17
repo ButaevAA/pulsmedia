@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { isEditorOrAdmin } from '../access'
-import { revalidateSite } from '../hooks/revalidate'
+import { revalidateHome } from '../hooks/revalidate'
 import { previewLocale, previewURL } from '../lib/preview'
 
 /** Bosh sahifa tanlovi (V26 bloklari tartibida). */
@@ -11,7 +11,8 @@ export const Homepage: GlobalConfig = {
   admin: { group: 'Kontent', livePreview: { url: ({ locale }) => previewURL(`/${previewLocale(locale)}/`) } },
   access: { read: () => true, update: isEditorOrAdmin },
   versions: { drafts: true, max: 50 },
-  hooks: { afterChange: [async ({ doc }) => (await revalidateSite(), doc)] },
+  // Faqat bosh sahifalar; draft saqlash saytga ta’sir qilmaydi.
+  hooks: { afterChange: [async ({ doc }) => (doc?._status === 'draft' ? doc : (await revalidateHome(), doc))] },
   fields: [
     {
       name: 'mode',

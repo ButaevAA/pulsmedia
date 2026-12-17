@@ -114,11 +114,14 @@ describe('proxy on hub host', () => {
 
 describe('proxy on main host (o‘zgarmagan)', () => {
   it('mavjud yo‘llar avvalgidek', () => {
-    for (const p of ['/uz/', '/uz/banklar/', '/ru/banki/', '/uz/banklar/maqola/', '/robots.txt', '/sitemap.xml', '/assets/x', '/favicon.ico']) {
+    for (const p of ['/uz/', '/uz/mavzular/', '/uz/banklar/maqola/', '/robots.txt', '/sitemap.xml', '/assets/x', '/favicon.ico']) {
       const r = main(p)
       expect(r.location, p).toBeNull()
       expect(r.rewrite, p).toBeNull()
     }
+    // Ro‘yxatlarning 1-sahifasi ISR marshrutiga (proxy.ts 3-band).
+    expect(main('/uz/banklar/').rewrite).toContain('/uz/banklar/_p/1/')
+    expect(main('/ru/banki/').rewrite).toContain('/ru/banki/_p/1/')
     expect(main('/uz/banklar/?page=2').rewrite).toContain('/uz/banklar/_p/2/')
     expect(main('/xx/').rewrite).toContain('/uz/_/_/_/')
     // Hub bo‘lim nomlari asosiy saytda maxsus ma’noga ega emas.

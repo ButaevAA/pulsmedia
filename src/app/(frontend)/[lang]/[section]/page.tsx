@@ -69,7 +69,7 @@ export default async function SectionPage(props: { params: Params; searchParams:
   const { lang, section } = await props.params
   const r = await resolveListing(lang, section)
   if (!r) notFound()
-  // 2+ sahifalar proxy.ts orqali ISR marshrutiga ([section]/%5Fp/[page]) boradi; bu yerda odatda 1-sahifa.
+  // Ro‘yxatlar proxy.ts orqali ISR marshrutiga ([section]/%5Fp/[page]) boradi; bu — proxy’siz zaxira.
   const page = Math.max(1, Number((await props.searchParams).page) || 1)
   const out = await ListingPage({ r, page })
   if (!out) notFound()

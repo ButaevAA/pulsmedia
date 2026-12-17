@@ -19,8 +19,9 @@ import { keyForSegment, sectionKeyForSegment } from '@/lib/routes'
  *    - noma’lum til: /xx/, /xx/yy/ (tilsiz, zaxiralanmagan birinchi bo‘lak);
  *    - noma’lum bir bo‘lakli manzil: /{til}/xyz/ (routes.ts dagi pathSegments’da yo‘q);
  *    - ichki manzillarga to‘g‘ridan-to‘g‘ri kirish: /{til}/_/..., /{til}/{bo‘lim}/_p/N/.
- * 3. Ro‘yxat sahifalari: /{til}/{bo‘lim}/?page=N (N ≥ 2) → ISR’li [section]/%5Fp/[page] marshruti,
- *    chegaradan tashqari sahifa (?page=999) ham sayt qobig‘i bilan haqiqiy 404 oladi.
+ * 3. Ro‘yxat sahifalari (bo‘limlar, lenta, janrlar, muharrir tanlovi): /{til}/{bo‘lim}/ va ?page=N →
+ *    ISR’li [section]/%5Fp/[page] marshruti (1-sahifa /_p/1/), chegaradan tashqari sahifa (?page=999)
+ *    sayt qobig‘i bilan haqiqiy 404 oladi.
  * 4. Maqola uchun Accept muzokarasi (bir xil URL, PLAN.md 12.3 PR 11): /{til}/{bo‘lim}/{slug}/ ga
  *    text/markdown’ni text/html’dan aniq ustun qo‘ygan so‘rov ichki /_md/{til}/{bo‘lim}/{slug}/
  *    marshrutiga rewrite qilinadi; HTML javobga `Vary: Accept`. User-Agent hech qachon hisobga olinmaydi.
@@ -145,13 +146,16 @@ export function proxy(request: NextRequest) {
   // 2b. Noma’lum bir bo‘lakli manzil.
   if (!key) return rewriteTo(request, notFoundPath(lang))
 
-  // 3. ?page=N (N ≥ 2) → ISR ro‘yxat sahifasi.
+  // 3. Ro‘yxatlar ISR orqali: ?page=N (N ≥ 2) → /_p/N/, 1-sahifa (page yo‘q yoki 1) → /_p/1/.
+  // 1-sahifa ham keshdan beriladi: ilgari u har tashrifda serverda qayta yig‘ilardi (menyu sekinligi).
   const page = request.nextUrl.searchParams.get('page')
-  if (page && /^\d+$/.test(page) && Number(page) >= 2 && (PAGINATED.has(key) || sectionKeyForSegment(lang, decoded))) {
+  const paginated = PAGINATED.has(key) || !!sectionKeyForSegment(lang, decoded)
+  if (page && /^\d+$/.test(page) && Number(page) >= 2 && paginated) {
     // Juda katta raqam — bunday sahifa yo‘q (kesh yozuvlari ko‘paymasin).
     if (page.length > 6) return rewriteTo(request, notFoundPath(lang))
     return rewriteTo(request, `/${lang}/${segment}/_p/${Number(page)}/`)
   }
+  if (paginated || key === 'editors') return rewriteTo(request, `/${lang}/${segment}/_p/1/`)
   return NextResponse.next()
 }
 

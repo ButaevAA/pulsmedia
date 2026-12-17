@@ -55,7 +55,7 @@ describe('proxy', () => {
   })
 
   it('fayllar, public/ va ildiz marshrutlariga tegmaydi', () => {
-    for (const p of ['/assets/img/logo.svg', '/assets/x', '/favicon.ico', '/sitemap.xml', '/robots.txt', '/preview/', '/rss/', '/uz/', '/uz/banklar/', '/uz/banklar/maqola/']) {
+    for (const p of ['/assets/img/logo.svg', '/assets/x', '/favicon.ico', '/sitemap.xml', '/robots.txt', '/preview/', '/rss/', '/uz/', '/uz/mavzular/', '/uz/qidiruv/', '/uz/banklar/maqola/']) {
       expect(run(`http://localhost:3000${p}`).rewrite, p).toBeNull()
     }
   })
@@ -63,8 +63,16 @@ describe('proxy', () => {
   it('?page=N (N ≥ 2) → ISR ro‘yxat sahifasi', () => {
     expect(run('http://localhost:3000/uz/banklar/?page=999').rewrite).toContain('/uz/banklar/_p/999/')
     expect(run('http://localhost:3000/uz/yangiliklar/?page=2').rewrite).toContain('/uz/yangiliklar/_p/2/')
-    expect(run('http://localhost:3000/uz/banklar/?page=1').rewrite).toBeNull()
-    expect(run('http://localhost:3000/uz/banklar/?page=abc').rewrite).toBeNull()
     expect(run('http://localhost:3000/uz/banklar/?page=12345678').rewrite).toContain('/uz/_/_/_/')
+  })
+
+  it('ro‘yxatlarning 1-sahifasi ham ISR (/_p/1/), boshqa sahifalar o‘zgarmaydi', () => {
+    for (const p of ['/uz/banklar/', '/uz/banklar/?page=1', '/uz/banklar/?page=abc', '/uz/banklar/?utm_source=telegram', '/ru/banki/', '/en/banks/', '/uz/si/', '/uz/yangiliklar/', '/uz/tahlil/', '/uz/amaliy-izoh/', '/uz/muharrir-tanlovi/']) {
+      const seg = p.split('/')[2]
+      expect(run(`http://localhost:3000${p}`).rewrite, p).toContain(`/${p.split('/')[1]}/${seg}/_p/1/`)
+    }
+    for (const p of ['/uz/mavzular/', '/uz/qidiruv/?q=bank', '/uz/data/', '/uz/premium/', '/uz/haqida/']) {
+      expect(run(`http://localhost:3000${p}`).rewrite, p).toBeNull()
+    }
   })
 })

@@ -9,6 +9,7 @@ import { checkReadiness, type ArticleVariant } from '../lib/readiness'
 import { writeSeoGeoAudits, type SeoGeoAuditInput } from '../lib/seo-geo-audit'
 import { hostOf, scoreArticle, type ScoreArticle, type ScoreFact, type ScoreSource, type ScoreVariant } from '../lib/seo-geo-score'
 import { pathSegments } from '../lib/routes'
+import { applyCachePlan, articleCachePlan } from '../lib/revalidation'
 import { slugify } from '../lib/slugify'
 import { approvalStamp, exceptionChangeError, isEditorRole, publishError, workflowTransitionError } from '../lib/workflow'
 
@@ -379,11 +380,18 @@ export const articleAfterChange: CollectionAfterChangeHook = async ({ doc, req }
   const before = req.context[key] as Snapshot | undefined
   delete req.context[key]
   if (!before) {
-    if (doc._status === 'published') await revalidate([...((doc.liveLocales ?? []) as Locale[])].map((l) => ({ locale: l, path: null })))
+    // Yangi hujjat darhol nashr qilindi (create + published).
+    if (doc._status !== 'published') return doc
+    const after = await mainSnapshot(req, doc.id)
+    if (!after) return doc
+    const k = await sectionKey(req, after.section)
+    await revalidate(req, doc, after.liveLocales.map((l) => ({ locale: l, path: articlePath(l, k, after.slug[l]) })))
     return doc
   }
   const after = await mainSnapshot(req, doc.id)
   if (!after) return doc
+  // Draft/autosave saqlash (nashr qilingan maqolada ham): saytdagi holat (asosiy jadval) o‘zgarmadi — kesh tegilmaydi.
+  if (doc._status !== 'published' && after.status === before.status) return doc
   const fixture = !!req.context?.fixture
   const userId = (req.user as User)?.id ?? null
   const paths: Array<{ locale: Locale; path: string | null }> = []
@@ -392,9 +400,16 @@ export const articleAfterChange: CollectionAfterChangeHook = async ({ doc, req }
     const prevKey = await sectionKey(req, before.section)
     const nowKey = before.section === after.section ? prevKey : await sectionKey(req, after.section)
     for (const l of locales) {
-      if (!before.liveLocales.includes(l) || !after.liveLocales.includes(l)) continue
+      const was = before.liveLocales.includes(l)
+      const is = after.liveLocales.includes(l)
       const from = articlePath(l, prevKey, before.slug[l])
       const to = articlePath(l, nowKey, after.slug[l])
+      // Til qo‘shildi yoki olib tashlandi: o‘sha tildagi sahifa va ro‘yxatlar ham yangilansin.
+      if (!was || !is) {
+        if (is) paths.push({ locale: l, path: to })
+        if (was) paths.push({ locale: l, path: from })
+        continue
+      }
       paths.push({ locale: l, path: to })
       if (!from || !to || from === to) continue
       await upsertRedirect(req, from, to)
@@ -420,18 +435,36 @@ export const articleAfterChange: CollectionAfterChangeHook = async ({ doc, req }
     const k = await sectionKey(req, after.section)
     for (const l of after.liveLocales) paths.push({ locale: l, path: articlePath(l, k, after.slug[l]) })
   }
-  await revalidate(paths)
+  await revalidate(req, doc, paths)
   return doc
 }
 
-async function revalidate(paths: Array<{ locale: Locale; path: string | null }>) {
+/**
+ * Faqat shu maqola ko‘rinadigan sahifalar keshini yangilaydi (lib/revalidation.ts): maqola, bosh sahifa,
+ * ro‘yxatlar, mavzu va muallif sahifalari. Butun til bo‘limi (layout) endi yangilanmaydi.
+ */
+async function revalidate(req: PayloadRequest, doc: Record<string, unknown>, paths: Array<{ locale: Locale; path: string | null }>) {
+  if (!paths.length) return
+  const affected = [...new Set(paths.map((p) => p.locale))]
+  let topicSlugs: Partial<Record<Locale, string[]>> = {}
+  let authorSlugs: string[] = []
   try {
-    const { revalidatePath } = await import('next/cache')
-    for (const p of paths) if (p.path) revalidatePath(p.path)
-    for (const l of new Set(paths.map((p) => p.locale))) revalidatePath(`/${l}/`, 'layout')
+    const topicIds = ((doc.topics as unknown[] | null) ?? []).map(idOf).filter((v) => v != null)
+    const authorIds = ((doc.authors as unknown[] | null) ?? []).map(idOf).filter((v) => v != null)
+    if (topicIds.length) {
+      const topics = await req.payload.find({ collection: 'topics', where: { id: { in: topicIds } }, locale: 'all', depth: 0, limit: topicIds.length, pagination: false, req: isolatedReq(req) })
+      topicSlugs = Object.fromEntries(
+        affected.map((l) => [l, topics.docs.map((t) => ((t.slug as unknown as Partial<Record<Locale, string>>) ?? {})[l]).filter((x): x is string => !!x)]),
+      )
+    }
+    if (authorIds.length) {
+      const authors = await req.payload.find({ collection: 'authors', where: { id: { in: authorIds } }, depth: 0, limit: authorIds.length, pagination: false, req: isolatedReq(req) })
+      authorSlugs = authors.docs.map((a) => a.slug).filter((x): x is string => !!x)
+    }
   } catch {
-    // Next.js tashqarisida (CLI, seed) cache yo‘q.
+    // Mavzu/muallif topilmasa ham maqola, bosh sahifa va ro‘yxatlar yangilanadi.
   }
+  await applyCachePlan(articleCachePlan({ locales: affected, articlePaths: paths.map((p) => p.path), topicSlugs, authorSlugs }))
 }
 
 /** Audit: tasdiq, nashr va istisno bilan nashr (kim, qachon, qaysi tillar, sabab). */
