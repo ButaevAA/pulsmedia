@@ -1,0 +1,78 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "uzex",
+      "type": "other",
+      "website": "https://www.uzex.uz",
+      "name": {
+        "uz": "O‘zbekiston respublika tovar-xom ashyo birjasi",
+        "ru": "Узбекская республиканская товарно-сырьевая биржа",
+        "en": "Uzbek Republican Commodity Exchange"
+      },
+      "aliases": [
+        "UZEX",
+        "O‘zRTXB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "uzex"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "UZEX",
+      "url": "https://www.uzex.uz/News/the-uzex-spot-mobile-app-has-been-launched-on-the-exchange",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "UZEX Spot",
+      "url": "https://spot.uzex.uz/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "App Store",
+      "url": "https://apps.apple.com/us/app/uzex-spot/id6757430309",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Google Play",
+      "url": "https://play.google.com/store/apps/details?id=dev.soul.spotmobile",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "O‘zbekiston tovar-xom ashyo birjasi / Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Kirish qismida Uzbek Commodity Exchange yozuvi ko‘rinadigan birja binosi",
+      "ru": "Здание биржи с надписью Uzbek Commodity Exchange у входа",
+      "en": "Uzbek Commodity Exchange building with its name above the entrance"
+    },
+    "caption": {
+      "uz": "O‘zbekiston tovar-xom ashyo birjasi binosi, Toshkent. Foto: UZEX / Spot.",
+      "ru": "Здание Узбекской товарно-сырьевой биржи, Ташкент. Фото: UZEX / Spot.",
+      "en": "The Uzbek Commodity Exchange building, Tashkent. Photo: UZEX / Spot."
+    }
+  }
+}

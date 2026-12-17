@@ -1,0 +1,77 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "ozbekneftgaz",
+      "type": "other",
+      "website": "https://www.ung.uz",
+      "name": {
+        "uz": "O‘zbekneftgaz",
+        "ru": "Узбекнефтегаз",
+        "en": "Uzbekneftegaz"
+      },
+      "aliases": [
+        "UNG"
+      ]
+    },
+    {
+      "slug": "uzex",
+      "type": "other",
+      "website": "https://www.uzex.uz",
+      "name": {
+        "uz": "O‘zbekiston respublika tovar-xom ashyo birjasi",
+        "ru": "Узбекская республиканская товарно-сырьевая биржа",
+        "en": "Uzbek Republican Commodity Exchange"
+      },
+      "aliases": [
+        "UZEX",
+        "O‘zRTXB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "ozbekneftgaz"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "O‘zbekneftgaz",
+      "url": "https://t.me/ao_uzbekneftegaz/14811",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "O‘zbekneftgaz",
+      "url": "https://t.me/ao_uzbekneftegaz/14772",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "O‘zbekneftgaz",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "O‘zbekneftgazning ko‘chma yoqilg‘i quyish shoxobchasi va avtomobillar",
+      "ru": "Передвижная заправка «Узбекнефтегаза» и автомобили",
+      "en": "An Uzbekneftegaz mobile filling station and cars"
+    },
+    "caption": {
+      "uz": "O‘zbekneftgazning ko‘chma yoqilg‘i quyish shoxobchasi. Foto: O‘zbekneftgaz.",
+      "ru": "Передвижная заправка «Узбекнефтегаза». Фото: «Узбекнефтегаз».",
+      "en": "An Uzbekneftegaz mobile filling station. Photo: Uzbekneftegaz."
+    }
+  }
+}

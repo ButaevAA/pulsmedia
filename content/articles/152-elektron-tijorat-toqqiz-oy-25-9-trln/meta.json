@@ -1,0 +1,71 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "istiqbolli-loyihalar-milliy-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://t.me/napp_uz/2886",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Spot",
+      "url": "https://www.spot.uz/ru/2026/12/17/e-commerce/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/pages/register-of-electronic-commerce-operators",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Matbuot anjumani ishtirokchilari mikrofonlar o‘rnatilgan stol atrofida",
+      "ru": "Участники пресс-конференции за столом с микрофонами",
+      "en": "Press conference participants at a table with microphones"
+    },
+    "caption": {
+      "uz": "Istiqbolli loyihalar milliy agentligining matbuot anjumani, 17-dekabr. Foto: Spot.",
+      "ru": "Пресс-конференция Национального агентства перспективных проектов, 17 декабря. Фото: Spot.",
+      "en": "The National Agency for Prospective Projects press conference, 17 December. Photo: Spot."
+    }
+  }
+}

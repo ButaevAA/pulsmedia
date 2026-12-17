@@ -1,0 +1,85 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    },
+    {
+      "slug": "osiyo-taraqqiyot-banki",
+      "type": "international",
+      "website": "https://www.adb.org",
+      "name": {
+        "uz": "Osiyo taraqqiyot banki",
+        "ru": "Азиатский банк развития",
+        "en": "Asian Development Bank"
+      },
+      "aliases": [
+        "OTB",
+        "АБР",
+        "ADB"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582697",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582700",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/operations/advertisement/5204491/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Inbusiness.kz",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "KASE peshlavhalari o‘rnatilgan Qozog‘iston fond birjasi binosining kirish qismi",
+      "ru": "Вход в здание Казахстанской фондовой биржи с вывесками KASE",
+      "en": "Entrance to the Kazakhstan Stock Exchange building with KASE signage"
+    },
+    "caption": {
+      "uz": "Qozog‘iston fond birjasi (KASE) binosining kirish qismi, Almati. Foto: Inbusiness.kz.",
+      "ru": "Вход в здание Казахстанской фондовой биржи (KASE), Алматы. Фото: Inbusiness.kz.",
+      "en": "Entrance to the Kazakhstan Stock Exchange (KASE) building, Almaty. Photo: Inbusiness.kz."
+    }
+  }
+}

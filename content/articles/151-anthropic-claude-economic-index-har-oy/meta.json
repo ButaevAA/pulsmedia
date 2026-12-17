@@ -1,0 +1,61 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [
+    "moliyaviy-ai"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "anthropic",
+      "type": "other",
+      "website": "https://www.anthropic.com",
+      "name": {
+        "uz": "Anthropic",
+        "ru": "Anthropic",
+        "en": "Anthropic"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "anthropic"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "Anthropic",
+      "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Anthropic / Hugging Face",
+      "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Alecsandra Dragoi / DSIT · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · resized · https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54098999333).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Piter Kaylning San-Fransiskodagi Anthropic ofisiga 2024-yilgi tashrifi",
+      "ru": "Визит Питера Кайла в офис Anthropic в Сан-Франциско в 2024 году",
+      "en": "Peter Kyle visits Anthropic’s San Francisco office in 2024"
+    },
+    "caption": {
+      "uz": "Buyuk Britaniya vaziri Piter Kaylning San-Fransiskodagi Anthropic ofisiga tashrifi, 2024-yil oktabr. Foto: Alecsandra Dragoi / DSIT, CC BY 2.0.",
+      "ru": "Визит британского министра Питера Кайла в офис Anthropic в Сан-Франциско, октябрь 2024 года. Фото: Alecsandra Dragoi / DSIT, CC BY 2.0.",
+      "en": "UK minister Peter Kyle visits Anthropic’s San Francisco office, October 2024. Photo: Alecsandra Dragoi / DSIT, CC BY 2.0."
+    }
+  }
+}

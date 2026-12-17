@@ -1,0 +1,76 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "kartalar-va-p2p"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "american-express",
+      "type": "payments",
+      "website": "https://www.americanexpress.com",
+      "name": {
+        "uz": "American Express",
+        "ru": "American Express",
+        "en": "American Express"
+      },
+      "aliases": [
+        "Amex"
+      ]
+    },
+    {
+      "slug": "fiserv",
+      "type": "fintech",
+      "website": "https://www.fiserv.com",
+      "name": {
+        "uz": "Fiserv",
+        "ru": "Fiserv",
+        "en": "Fiserv"
+      },
+      "aliases": [
+        "Clover"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "american-express"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "American Express",
+      "url": "https://www.americanexpress.com/en-us/newsroom/company-financial-news/fiserv-expanded-strategic-partnership/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "American Express",
+      "url": "https://www.americanexpress.com/us/merchant/optblue.html",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "King of Hearts / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · resized · https://commons.wikimedia.org/wiki/File:Brookfield_Place_New_York_August_2017_003.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Nyu-Yorkdagi Brookfield Place majmuasi, American Express joylashgan minora bilan",
+      "ru": "Комплекс Brookfield Place в Нью-Йорке с башней, где находится American Express",
+      "en": "Brookfield Place in New York, including the tower that houses American Express"
+    },
+    "caption": {
+      "uz": "Nyu-Yorkdagi Brookfield Place majmuasi, American Express joylashgan minora bilan, 2017-yil. Foto: King of Hearts / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Комплекс Brookfield Place в Нью-Йорке с башней American Express, 2017 год. Фото: King of Hearts / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Brookfield Place in New York, including the American Express tower, 2017. Photo: King of Hearts / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
+}

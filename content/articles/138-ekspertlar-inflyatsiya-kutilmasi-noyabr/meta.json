@@ -1,0 +1,72 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13843",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/inflationary-expectations/survey-results/5195682/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/publications/press-releases/5204267/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "puls.",
+    "rights": "own",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Markaziy bankning bosh kirish qismi: shisha minoralar, oltin rangli soyabon va bank nomi yozilgan devorlar, Toshkent",
+      "ru": "Главный вход Центрального банка: стеклянные башни, золотистый козырёк и стены с названием банка, Ташкент",
+      "en": "The main entrance of the Central Bank of Uzbekistan: glass towers, a gold canopy and the bank's name on the walls, Tashkent"
+    },
+    "caption": {
+      "uz": "Markaziy bankning bosh kirishi, Toshkent. Foto: Puls.",
+      "ru": "Главный вход Центрального банка, Ташкент. Фото: Puls.",
+      "en": "The main entrance of the Central Bank of Uzbekistan, Tashkent. Photo: Puls."
+    }
+  }
+}

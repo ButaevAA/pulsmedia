@@ -1,0 +1,73 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka",
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "oceanfirst-bank",
+      "type": "bank",
+      "website": "https://oceanfirst.com",
+      "name": {
+        "uz": "OceanFirst Bank",
+        "ru": "OceanFirst Bank",
+        "en": "OceanFirst Bank"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "fis",
+      "type": "fintech",
+      "website": "https://www.fisglobal.com",
+      "name": {
+        "uz": "FIS",
+        "ru": "FIS",
+        "en": "FIS"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "oceanfirst-bank"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "FIS",
+      "url": "https://www.fisglobal.com/about-us/media-room/press-release/2026/oceanfirst-bank-selects-fis-commercial-loan-servicing",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "SEC EDGAR (OceanFirst)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1004702/000100470226000125/ocfc-20260930.htm",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "OceanFirst Bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "OceanFirst Bank yozuvi tushirilgan filial binosi",
+      "ru": "Здание отделения с вывеской OceanFirst Bank",
+      "en": "OceanFirst Bank branch building with bank signage"
+    },
+    "caption": {
+      "uz": "OceanFirst Bank filiali binosi. Foto: OceanFirst Bank.",
+      "ru": "Здание отделения OceanFirst Bank. Фото: OceanFirst Bank.",
+      "en": "An OceanFirst Bank branch building. Photo: OceanFirst Bank."
+    }
+  }
+}
