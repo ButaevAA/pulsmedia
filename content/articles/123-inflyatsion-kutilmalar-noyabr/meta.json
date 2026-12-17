@@ -115,19 +115,19 @@
     }
   ],
   "cover": {
-    "file": "cover.jpg",
-    "credit": "Markaziy bank",
-    "rights": "licensed",
+    "file": "cover.webp",
+    "credit": "puls.",
+    "rights": "own",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Aholi kelgusi yil inflyatsiyani 9,1% kutmoqda, rasmiy ko‘rsatkich 7%",
-      "ru": "Население ждёт инфляцию 9,1% на год вперёд при официальных 7%",
-      "en": "Uzbek households expect 9.1% inflation a year ahead, above the official 7%"
+      "uz": "Markaziy bank binosi va kirish oldidagi bank nomi yozilgan devor, Toshkent",
+      "ru": "Здание Центрального банка и стена с названием банка у входа, Ташкент",
+      "en": "The Central Bank of Uzbekistan building and the name wall at its entrance, Tashkent"
     },
     "caption": {
-      "uz": "Markaziy bankning aholi va tadbirkorlar inflyatsion kutilmalari grafigi. Foto: Markaziy bank",
-      "ru": "График ЦБ Узбекистана по инфляционным ожиданиям населения и бизнеса. Фото: Центральный банк",
-      "en": "Central bank chart of household and business inflation expectations. Photo: Central Bank of Uzbekistan"
+      "uz": "Markaziy bank binosi, Toshkent. Foto: Puls.",
+      "ru": "Здание Центрального банка, Ташкент. Фото: Puls.",
+      "en": "The Central Bank of Uzbekistan building, Tashkent. Photo: Puls."
     }
   }
 }
