@@ -46,6 +46,7 @@ COPY --from=build --chown=puls:puls /app/dist/migrate-prod.mjs ./migrate.mjs
 COPY --from=build --chown=puls:puls /app/dist/seed-prod.mjs ./seed.mjs
 COPY --from=build --chown=puls:puls /app/dist/import-articles-prod.mjs ./import-articles.mjs
 COPY --from=build --chown=puls:puls /app/dist/indexing-prod.mjs ./indexing.mjs
+COPY --from=build --chown=puls:puls /app/dist/editorial-api-keys-prod.mjs ./editorial-api-keys.mjs
 COPY --chown=puls:puls scripts/docker-entrypoint.sh ./docker-entrypoint.sh
 # media/ — mahalliy media fayllari (volume); .next/cache — ISR keshi.
 RUN mkdir -p media .next/cache && chown puls:puls media .next/cache && chmod +x docker-entrypoint.sh

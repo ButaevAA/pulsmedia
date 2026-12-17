@@ -43,6 +43,9 @@ export interface Config {
     'benchmark-prompts': BenchmarkPrompt;
     'benchmark-runs': BenchmarkRun;
     'benchmark-responses': BenchmarkResponse;
+    'editorial-api-keys': EditorialApiKey;
+    'editorial-api-log': EditorialApiLog;
+    'editorial-api-idempotency': EditorialApiIdempotency;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -74,6 +77,9 @@ export interface Config {
     'benchmark-prompts': BenchmarkPromptsSelect<false> | BenchmarkPromptsSelect<true>;
     'benchmark-runs': BenchmarkRunsSelect<false> | BenchmarkRunsSelect<true>;
     'benchmark-responses': BenchmarkResponsesSelect<false> | BenchmarkResponsesSelect<true>;
+    'editorial-api-keys': EditorialApiKeysSelect<false> | EditorialApiKeysSelect<true>;
+    'editorial-api-log': EditorialApiLogSelect<false> | EditorialApiLogSelect<true>;
+    'editorial-api-idempotency': EditorialApiIdempotencySelect<false> | EditorialApiIdempotencySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -211,6 +217,12 @@ export interface Article {
   ogTitle?: string | null;
   ogDescription?: string | null;
   ogImage?: (number | null) | Media;
+  keywords?:
+    | {
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
   /**
    * O‘quvchi yoki qidiruv beradigan savol, tabiiy tilda. Masalan: “Markaziy bank asosiy stavkani o‘zgartirdimi?”
    */
@@ -372,6 +384,10 @@ export interface Article {
    * Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.
    */
   workflow?: ('draft' | 'in_review' | 'approved') | null;
+  /**
+   * Ma’lum bo‘lsa: voqea sodir bo‘lgan sana (nashr vaqti emas).
+   */
+  eventDate?: string | null;
   publishedAt?: string | null;
   publishedAt_tz?: SupportedTimezones;
   /**
@@ -410,6 +426,20 @@ export interface Media {
   credit?: string | null;
   rights?: ('own' | 'licensed' | 'press' | 'cc') | null;
   isAIIllustration?: boolean | null;
+  /**
+   * Surat olingan sahifa yoki fayl manzili.
+   */
+  sourceUrl?: string | null;
+  imageKind?: ('event_photo' | 'archive_photo') | null;
+  /**
+   * Kim tekshirdi, qachon va qaysi asosda foydalanamiz (litsenziya, kelishuv, matbuot materiali).
+   */
+  provenance?: {
+    checkedBy?: string | null;
+    checkedAt?: string | null;
+    usageBasis?: string | null;
+  };
+  uploadedVia?: ('cms' | 'editorial_api') | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -904,6 +934,10 @@ export interface User {
   id: number;
   name?: string | null;
   role: 'admin' | 'editor' | 'author';
+  /**
+   * Belgilansa, parol bilan kirish yopiladi. Kalitlar: Tizim → API kalitlari.
+   */
+  serviceAccount?: boolean | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1571,6 +1605,91 @@ export interface BenchmarkResponse {
   createdAt: string;
 }
 /**
+ * Nashr API’si kalitlari (masalan, Hamdam). Yangi kalit va almashtirish — CLI: scripts/editorial-api-keys.ts. Bu yerda faqat bekor qilish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-keys".
+ */
+export interface EditorialApiKey {
+  id: number;
+  name: string;
+  keyId: string;
+  secretHash: string;
+  environment: 'test' | 'live';
+  scopes: ('media:write' | 'articles:read' | 'articles:draft:write' | 'articles:publish')[];
+  serviceUser: number | User;
+  expiresAt?: string | null;
+  /**
+   * Belgilansa, kalit darhol ishlamaydi. Qaytarib bo‘lmaydi.
+   */
+  revoked?: boolean | null;
+  revokedAt?: string | null;
+  replacedBy?: string | null;
+  lastUsedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Nashr API’si so‘rovlari: kim, qaysi amal, qachon, qaysi material, natija va so‘rov ID. Yozuvlar avtomatik.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-log".
+ */
+export interface EditorialApiLog {
+  id: number;
+  requestId?: string | null;
+  apiKey?: (number | null) | EditorialApiKey;
+  keyId?: string | null;
+  serviceUser?: (number | null) | User;
+  action?:
+    | (
+        | 'whoami'
+        | 'media.upload'
+        | 'media.read'
+        | 'article.create'
+        | 'article.read'
+        | 'article.update'
+        | 'article.publish'
+        | 'unknown'
+      )
+    | null;
+  method?: string | null;
+  path?: string | null;
+  status?: number | null;
+  outcome?: string | null;
+  article?: (number | null) | Article;
+  media?: (number | null) | Media;
+  idempotencyReplay?: boolean | null;
+  durationMs?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-idempotency".
+ */
+export interface EditorialApiIdempotency {
+  id: number;
+  keyId: string;
+  idemKey: string;
+  operation: string;
+  requestHash: string;
+  state: 'pending' | 'done';
+  status?: number | null;
+  response?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  expiresAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -1777,6 +1896,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'benchmark-responses';
         value: number | BenchmarkResponse;
+      } | null)
+    | ({
+        relationTo: 'editorial-api-keys';
+        value: number | EditorialApiKey;
+      } | null)
+    | ({
+        relationTo: 'editorial-api-log';
+        value: number | EditorialApiLog;
+      } | null)
+    | ({
+        relationTo: 'editorial-api-idempotency';
+        value: number | EditorialApiIdempotency;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1859,6 +1990,12 @@ export interface ArticlesSelect<T extends boolean = true> {
   ogTitle?: T;
   ogDescription?: T;
   ogImage?: T;
+  keywords?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
   intent?: T;
   targetEntities?: T;
   relatedEntities?: T;
@@ -1930,6 +2067,7 @@ export interface ArticlesSelect<T extends boolean = true> {
   regulations?: T;
   isPremium?: T;
   workflow?: T;
+  eventDate?: T;
   publishedAt?: T;
   publishedAt_tz?: T;
   dateOnly?: T;
@@ -2338,6 +2476,16 @@ export interface MediaSelect<T extends boolean = true> {
   credit?: T;
   rights?: T;
   isAIIllustration?: T;
+  sourceUrl?: T;
+  imageKind?: T;
+  provenance?:
+    | T
+    | {
+        checkedBy?: T;
+        checkedAt?: T;
+        usageBasis?: T;
+      };
+  uploadedVia?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2432,6 +2580,7 @@ export interface RedirectsSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   name?: T;
   role?: T;
+  serviceAccount?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -2656,6 +2805,62 @@ export interface BenchmarkResponsesSelect<T extends boolean = true> {
         reviewedAt?: T;
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-keys_select".
+ */
+export interface EditorialApiKeysSelect<T extends boolean = true> {
+  name?: T;
+  keyId?: T;
+  secretHash?: T;
+  environment?: T;
+  scopes?: T;
+  serviceUser?: T;
+  expiresAt?: T;
+  revoked?: T;
+  revokedAt?: T;
+  replacedBy?: T;
+  lastUsedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-log_select".
+ */
+export interface EditorialApiLogSelect<T extends boolean = true> {
+  requestId?: T;
+  apiKey?: T;
+  keyId?: T;
+  serviceUser?: T;
+  action?: T;
+  method?: T;
+  path?: T;
+  status?: T;
+  outcome?: T;
+  article?: T;
+  media?: T;
+  idempotencyReplay?: T;
+  durationMs?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "editorial-api-idempotency_select".
+ */
+export interface EditorialApiIdempotencySelect<T extends boolean = true> {
+  keyId?: T;
+  idemKey?: T;
+  operation?: T;
+  requestHash?: T;
+  state?: T;
+  status?: T;
+  response?: T;
+  expiresAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

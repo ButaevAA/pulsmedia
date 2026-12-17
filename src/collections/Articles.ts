@@ -137,6 +137,14 @@ export const Articles: CollectionConfig = {
             { name: 'ogDescription', type: 'textarea', label: 'OG description', localized: true },
             { name: 'ogImage', type: 'upload', relationTo: 'media', label: 'Ulashish rasmi', localized: true },
             {
+              // Kalit iboralar (Nashr API’si): JSON-LD `keywords`; sahifa dizayniga ta’sir qilmaydi.
+              name: 'keywords',
+              type: 'array',
+              label: 'Kalit iboralar',
+              localized: true,
+              fields: [{ name: 'value', type: 'text', required: true }],
+            },
+            {
               type: 'collapsible',
               label: 'GEO: savol va entity’lar',
               admin: { initCollapsed: false, description: 'Material qaysi savolga javob beradi va kim haqida (addendum 4.3). Faqat ichki: sahifada ko‘rinmaydi.' },
@@ -368,6 +376,7 @@ export const Articles: CollectionConfig = {
       // O‘tish qoidalari serverda (src/lib/workflow.ts, articleBeforeChange): muallif — Draft → Tahrirda; tasdiq — muharrir/admin.
       admin: { position: 'sidebar', description: 'Draft → Tahrirda → Tasdiqlangan → Rejalashtirilgan / Nashr qilingan.' },
     },
+    { name: 'eventDate', type: 'date', label: 'Voqea sanasi', admin: { position: 'sidebar', description: 'Ma’lum bo‘lsa: voqea sodir bo‘lgan sana (nashr vaqti emas).', date: { pickerAppearance: 'dayOnly' } } },
     { name: 'publishedAt', type: 'date', label: 'Nashr vaqti', timezone: true, admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },
     {
       name: 'dateOnly',

@@ -390,6 +390,17 @@ so‘rovlar Traefik → `edge` (ichki Caddy, `deploy/Caddyfile.traefik`) → `ap
   (10.1 dagi `git archive`), lekin `GIT_SHA` ni **ishlab turgan image** SHA’siga qo‘ying:
   `GIT_SHA=<joriy-sha> $C up -d --no-build`.
 
+## 11. Nashr API’si (Hamdam)
+
+Servis hisoblari uchun alohida API: `/api/editorial/v1/` (rasm yuklash, uch tilli qoralama, uch tilni birga nashr).
+Topshirish hujjati, kalitlar, sozlamalar: [`docs/editorial-api/API_HANDOFF.md`](editorial-api/API_HANDOFF.md);
+migratsiya va orqaga qaytarish: [`docs/editorial-api/MIGRATION_ROLLBACK.md`](editorial-api/MIGRATION_ROLLBACK.md).
+
+- Asosiy saytda `EDITORIAL_API_ENV` qo‘yilmaydi (standart `live`); sinov serverida `EDITORIAL_API_ENV=test`.
+- Kalitlar faqat server ichida: `docker compose -f docker-compose.traefik.yml exec -T app node editorial-api-keys.mjs …`
+  (`out=` fayliga yoziladi, 600 ruxsat; ekranga chiqmaydi). Bazada faqat xesh saqlanadi.
+- O‘chirish: `.env` ga `EDITORIAL_API_ENABLED=0` va `up -d app`.
+
 ## Ilova: lokal tekshiruv
 
 ```sh

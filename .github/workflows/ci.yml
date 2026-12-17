@@ -26,6 +26,8 @@ jobs:
       # V26 dagi MB kurslari (tashqi tarmoqsiz, vizual taqqoslash uchun).
       CBU_FIXTURE: tests/fixtures/cbu-v26.json
       PULS_TODAY: '2026-12-01'
+      # Nashr API’si (Hamdam): `next start` production rejimida standart `live`; E2E test kalitlari `test`.
+      EDITORIAL_API_ENV: test
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
