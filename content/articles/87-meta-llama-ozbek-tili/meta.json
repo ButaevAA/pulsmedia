@@ -51,18 +51,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "O‘zbekiston Respublikasi Prezidenti matbuot xizmati",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Meta bilan Llama modelining o‘zbek tilini yaxshilash muhokama qilindi",
-      "ru": "Редакционная графика Puls: Meta и Узбекистан обсудили поддержку узбекского языка в Llama",
-      "en": "Puls editorial graphic: Meta and Uzbekistan discuss improving Llama’s Uzbek-language support"
+      "uz": "Shavkat Mirziyoyevning Meta rahbariyati bilan uchrashuvi, Mayami, 2026-yil dekabr",
+      "ru": "Встреча Шавката Мирзиёева с руководством Meta, Майами, декабрь 2026 года",
+      "en": "Shavkat Mirziyoyev meets Meta’s leadership, Miami, December 2026"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Shavkat Mirziyoyevning Meta rahbariyati bilan uchrashuvi, Mayami, 2026-yil dekabr. Foto: O‘zbekiston Prezidenti matbuot xizmati.",
+      "ru": "Встреча Шавката Мирзиёева с руководством Meta, Майами, декабрь 2026 года. Фото: пресс-служба Президента Узбекистана.",
+      "en": "Shavkat Mirziyoyev meets Meta’s leadership, Miami, December 2026. Photo: Press Service of the President of Uzbekistan."
     }
   }
 }

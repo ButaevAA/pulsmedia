@@ -120,5 +120,21 @@
       "period": "2026",
       "eventDate": "2026-12-13"
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Raqamli texnologiyalar vazirligi",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "President Tech Award va President AI Award taqdimoti, 2026-yil 1-iyul",
+      "ru": "Презентация President Tech Award и President AI Award, 1 июля 2026 года",
+      "en": "Presentation of the President Tech Award and President AI Award, 1 July 2026"
+    },
+    "caption": {
+      "uz": "President Tech Award va President AI Award taqdimoti, 2026-yil 1-iyul. Foto: Raqamli texnologiyalar vazirligi.",
+      "ru": "Презентация President Tech Award и President AI Award, 1 июля 2026 года. Фото: Министерство цифровых технологий.",
+      "en": "Presentation of the President Tech Award and President AI Award, 1 July 2026. Photo: Ministry of Digital Technologies."
+    }
+  }
 }

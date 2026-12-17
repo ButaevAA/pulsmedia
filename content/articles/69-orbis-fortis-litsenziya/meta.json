@@ -51,18 +51,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Jjm2311 / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:210719_View_from_Palace_of_Peace_and_Reconciliation_to_Skyline.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Bank binosi va ruxsat hujjati.",
-      "ru": "Здание банка и разрешительный документ.",
-      "en": "A bank building and a licence document."
+      "uz": "Ostona manzarasi, Qozog‘iston, 2021-yil iyul",
+      "ru": "Вид на Астану, Казахстан, июль 2021 года",
+      "en": "Astana skyline, Kazakhstan, July 2021"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Ostona manzarasi, Qozog‘iston, 2021-yil iyul. Foto: Jjm2311 / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Вид на Астану, Казахстан, июль 2021 года. Фото: Jjm2311 / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Astana skyline, Kazakhstan, July 2021. Photo: Jjm2311 / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

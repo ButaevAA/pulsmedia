@@ -88,5 +88,21 @@
       "verified": true,
       "eventDate": "2026-12-09"
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "O‘zbekiston Respublikasi Oliy Majlisi Senati",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Senat yalpi majlisi, Toshkent",
+      "ru": "Пленарное заседание Сената, Ташкент",
+      "en": "Plenary session of the Senate, Tashkent"
+    },
+    "caption": {
+      "uz": "Senat yalpi majlisi, Toshkent. Foto: Oliy Majlis Senati.",
+      "ru": "Пленарное заседание Сената, Ташкент. Фото: Сенат Олий Мажлиса.",
+      "en": "Plenary session of the Senate, Tashkent. Photo: Senate of the Oliy Majlis."
+    }
+  }
 }

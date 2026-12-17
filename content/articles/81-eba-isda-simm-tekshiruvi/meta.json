@@ -50,18 +50,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Poissons1957 / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Courbevoie_et_La_D%C3%A9fense_vus_du_pont_de_Levallois.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Hisob jadvallari va garov belgilari.",
-      "ru": "Таблицы расчётов и значки обеспечения.",
-      "en": "Spreadsheets with collateral icons."
+      "uz": "La Défense mavzesi va Sena daryosi, Parij yaqini, 2024-yil aprel",
+      "ru": "Квартал Дефанс и Сена близ Парижа, апрель 2024 года",
+      "en": "La Défense and the Seine near Paris, April 2024"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "La Défense mavzesi va Sena daryosi, Parij yaqini, 2024-yil aprel. Foto: Poissons1957 / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Квартал Дефанс и Сена близ Парижа, апрель 2024 года. Фото: Poissons1957 / Wikimedia Commons, CC BY 4.0.",
+      "en": "La Défense and the Seine near Paris, April 2024. Photo: Poissons1957 / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

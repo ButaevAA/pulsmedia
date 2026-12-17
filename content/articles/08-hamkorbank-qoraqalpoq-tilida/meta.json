@@ -90,19 +90,19 @@
     }
   ],
   "cover": {
-    "file": "cover.jpg",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "file": "cover.webp",
+    "credit": "Hamkorbank",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Garnitura taqqan masofaviy xizmat maslahatchisi.",
-      "ru": "Консультант службы дистанционной поддержки в гарнитуре.",
-      "en": "A remote support adviser wearing a headset."
+      "uz": "Hamkorbank binosi",
+      "ru": "Здание Hamkorbank",
+      "en": "A Hamkorbank building"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Hamkorbank binosi. Foto: Hamkorbank.",
+      "ru": "Здание Hamkorbank. Фото: Hamkorbank.",
+      "en": "A Hamkorbank building. Photo: Hamkorbank."
     }
   }
 }

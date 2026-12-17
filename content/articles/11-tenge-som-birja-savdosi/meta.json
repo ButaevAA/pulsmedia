@@ -101,5 +101,21 @@
       "verified": true,
       "announcedAt": "2026-12-10"
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "O‘zRVB",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "O‘zRVBda svop bo‘yicha amaliy seminar, Toshkent",
+      "ru": "Практический семинар по свопам в УзРВБ, Ташкент",
+      "en": "A practical seminar on swaps at the Uzbek Republican Currency Exchange, Tashkent"
+    },
+    "caption": {
+      "uz": "O‘zRVBda svop bo‘yicha amaliy seminar, Toshkent. Foto: O‘zRVB.",
+      "ru": "Практический семинар по свопам в УзРВБ, Ташкент. Фото: УзРВБ.",
+      "en": "A practical seminar on swaps at the Uzbek Republican Currency Exchange, Tashkent. Photo: UZCE."
+    }
+  }
 }

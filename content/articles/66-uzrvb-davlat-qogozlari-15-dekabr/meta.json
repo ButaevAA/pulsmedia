@@ -55,18 +55,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "O‘zRVB",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Hujjatlar va taqvim.",
-      "ru": "Документы и календарь.",
-      "en": "Documents and a calendar."
+      "uz": "O‘zRVBdagi UZCE Trading Lab uchrashuvi ishtirokchilari, Toshkent",
+      "ru": "Участники встречи UZCE Trading Lab в УзРВБ, Ташкент",
+      "en": "Participants of a UZCE Trading Lab meeting at the Uzbek Republican Currency Exchange, Tashkent"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "O‘zRVBdagi UZCE Trading Lab uchrashuvi ishtirokchilari, Toshkent. Foto: O‘zRVB.",
+      "ru": "Участники встречи UZCE Trading Lab в УзРВБ, Ташкент. Фото: УзРВБ.",
+      "en": "Participants of a UZCE Trading Lab meeting at the Uzbek Republican Currency Exchange, Tashkent. Photo: UZCE."
     }
   }
 }

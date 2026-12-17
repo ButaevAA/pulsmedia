@@ -40,18 +40,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Kalpak Travel / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · cropped · https://commons.wikimedia.org/wiki/File:Kazakhstan,_Almaty_view.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Hujjat, muhr va lupa.",
-      "ru": "Документ, печать и лупа.",
-      "en": "A document, a stamp and a magnifying glass."
+      "uz": "Almati manzarasi, Qozog‘iston, 2019-yil",
+      "ru": "Вид на Алматы, Казахстан, 2019 год",
+      "en": "View of Almaty, Kazakhstan, 2019"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Almati manzarasi, Qozog‘iston, 2019-yil. Foto: Kalpak Travel / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Вид на Алматы, Казахстан, 2019 год. Фото: Kalpak Travel / Wikimedia Commons, CC BY 2.0.",
+      "en": "View of Almaty, Kazakhstan, 2019. Photo: Kalpak Travel / Wikimedia Commons, CC BY 2.0."
     }
   }
 }

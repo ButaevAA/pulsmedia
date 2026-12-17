@@ -35,18 +35,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Soliq qo‘mitasi",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Tog‘lar oralig‘idagi temiryo‘l.",
-      "ru": "Железная дорога в горах.",
-      "en": "A railway running through mountains."
+      "uz": "O‘zbekiston va Ozarbayjon vakillari hujjatlarni imzolamoqda, 2026-yil dekabr",
+      "ru": "Представители Узбекистана и Азербайджана подписывают документы, декабрь 2026 года",
+      "en": "Representatives of Uzbekistan and Azerbaijan sign documents, December 2026"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "O‘zbekiston va Ozarbayjon vakillari hujjatlarni imzolamoqda, 2026-yil dekabr. Foto: Soliq qo‘mitasi.",
+      "ru": "Представители Узбекистана и Азербайджана подписывают документы, декабрь 2026 года. Фото: Налоговый комитет.",
+      "en": "Representatives of Uzbekistan and Azerbaijan sign documents, December 2026. Photo: Tax Committee of Uzbekistan."
     }
   }
 }

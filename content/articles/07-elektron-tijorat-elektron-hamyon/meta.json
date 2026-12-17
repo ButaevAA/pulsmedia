@@ -133,19 +133,19 @@
     }
   ],
   "cover": {
-    "file": "cover.jpg",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "file": "cover.webp",
+    "credit": "European Commission / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:P059743-518704.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Onlayn buyurtma qutisi yonidagi smartfon.",
-      "ru": "Смартфон рядом с коробкой онлайн-заказа.",
-      "en": "A smartphone beside a parcel from an online order."
+      "uz": "Smartfon orqali kontaktsiz to‘lov, 2022-yil",
+      "ru": "Бесконтактная оплата смартфоном, 2022 год",
+      "en": "Contactless payment with a smartphone, 2022"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Smartfon orqali kontaktsiz to‘lov, 2022-yil. Foto: European Commission / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Бесконтактная оплата смартфоном, 2022 год. Фото: European Commission / Wikimedia Commons, CC BY 4.0.",
+      "en": "Contactless payment with a smartphone, 2022. Photo: European Commission / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Hnapel / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Oracle_Corporation_headquarters_hnapel_December_2016_05.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Serverlar va moliyaviy grafik.",
-      "ru": "Серверы и финансовый график.",
-      "en": "Servers and a financial chart."
+      "uz": "Oracle binolari majmuasi, Redvud-Shors, Kaliforniya, 2016-yil",
+      "ru": "Комплекс зданий Oracle, Редвуд-Шорс, Калифорния, 2016 год",
+      "en": "Oracle campus, Redwood Shores, California, 2016"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Oracle binolari majmuasi, Redvud-Shors, Kaliforniya, 2016-yil. Foto: Hnapel / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Комплекс зданий Oracle, Редвуд-Шорс, Калифорния, 2016 год. Фото: Hnapel / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Oracle campus, Redwood Shores, California, 2016. Photo: Hnapel / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

@@ -50,18 +50,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Мазур Владимир / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Almaty_Towers_2019_01.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Ofis minorasi va qimmatli qog‘oz.",
-      "ru": "Офисная башня и ценная бумага.",
-      "en": "An office tower and a bond certificate."
+      "uz": "KASE ofisi joylashgan Almaty Towers majmuasi, Almati, 2019-yil fevral",
+      "ru": "Комплекс Almaty Towers, где расположен офис KASE, Алматы, февраль 2019 года",
+      "en": "Almaty Towers, home to the KASE office, Almaty, February 2019"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "KASE ofisi joylashgan Almaty Towers majmuasi, Almati, 2019-yil fevral. Foto: Мазур Владимир / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Комплекс Almaty Towers, где расположен офис KASE, Алматы, февраль 2019 года. Фото: Мазур Владимир / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Almaty Towers, home to the KASE office, Almaty, February 2019. Photo: Мазур Владимир / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

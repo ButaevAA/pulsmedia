@@ -40,18 +40,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "МаратД / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:The_building_of_the_National_Bank_of_the_Republic_of_Kazakhstan_in_Almaty.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Yuk terminali, shartnoma va lupa.",
-      "ru": "Грузовой терминал, договор и лупа.",
-      "en": "A cargo terminal, a contract and a magnifying glass."
+      "uz": "Qozog‘iston Milliy bankining Almatidagi binosi, 2016-yil",
+      "ru": "Здание Национального банка Казахстана в Алматы, 2016 год",
+      "en": "National Bank of Kazakhstan building in Almaty, 2016"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Qozog‘iston Milliy bankining Almatidagi binosi, 2016-yil. Foto: МаратД / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Здание Национального банка Казахстана в Алматы, 2016 год. Фото: МаратД / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "National Bank of Kazakhstan building in Almaty, 2016. Photo: МаратД / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

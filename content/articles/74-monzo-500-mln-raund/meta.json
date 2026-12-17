@@ -48,18 +48,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "The wub / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Liverpool_Street_and_Broadgate_from_Horizon_22.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Telefon, bank kartasi va London silueti.",
-      "ru": "Телефон, банковская карта и силуэт Лондона.",
-      "en": "A phone, a bank card and the London skyline."
+      "uz": "London, Broadgate biznes mavzesi: Monzo bosh ofisi shu yerda, 2023-yil",
+      "ru": "Лондон, деловой квартал Broadgate, где находится головной офис Monzo, 2023 год",
+      "en": "London’s Broadgate business district, where Monzo is headquartered, 2023"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "London, Broadgate biznes mavzesi: Monzo bosh ofisi shu yerda, 2023-yil. Foto: The wub / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Лондон, деловой квартал Broadgate, где находится головной офис Monzo, 2023 год. Фото: The wub / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "London’s Broadgate business district, where Monzo is headquartered, 2023. Photo: The wub / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }
