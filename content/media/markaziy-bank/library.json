@@ -1,0 +1,70 @@
+{
+  "organization": "markaziy-bank",
+  "note": "Abdulla, 2026-12-17: Markaziy bank haqidagi maqolalarda shu suratlarni navbatma-navbat ishlating.",
+  "photos": [
+    {
+      "file": "markaziy-bank-1.webp",
+      "credit": "puls.",
+      "rights": "own",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Markaziy bank binosi va kirish oldidagi bank nomi yozilgan devor, Toshkent",
+        "ru": "Здание Центрального банка и стена с названием банка у входа, Ташкент",
+        "en": "The Central Bank of Uzbekistan building and the name wall at its entrance, Tashkent"
+      },
+      "caption": {
+        "uz": "Markaziy bank binosi, Toshkent. Foto: Puls.",
+        "ru": "Здание Центрального банка, Ташкент. Фото: Puls.",
+        "en": "The Central Bank of Uzbekistan building, Tashkent. Photo: Puls."
+      }
+    },
+    {
+      "file": "markaziy-bank-2.webp",
+      "credit": "puls.",
+      "rights": "own",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Markaziy bank nomi yozilgan devor va O‘zbekiston bayroqlari, Toshkent",
+        "ru": "Стена с названием Центрального банка и флаги Узбекистана, Ташкент",
+        "en": "The Central Bank name wall and Uzbek flags, Tashkent"
+      },
+      "caption": {
+        "uz": "Markaziy bank binosi oldidagi bayroqlar, Toshkent. Foto: Puls.",
+        "ru": "Флаги у здания Центрального банка, Ташкент. Фото: Puls.",
+        "en": "Flags outside the Central Bank of Uzbekistan, Tashkent. Photo: Puls."
+      }
+    },
+    {
+      "file": "markaziy-bank-3.webp",
+      "credit": "puls.",
+      "rights": "own",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Markaziy bankning oynali minorasi, Toshkent",
+        "ru": "Стеклянная башня Центрального банка, Ташкент",
+        "en": "The glass tower of the Central Bank of Uzbekistan, Tashkent"
+      },
+      "caption": {
+        "uz": "Markaziy bankning bosh binosi, Toshkent. Foto: Puls.",
+        "ru": "Главное здание Центрального банка, Ташкент. Фото: Puls.",
+        "en": "The Central Bank of Uzbekistan headquarters, Tashkent. Photo: Puls."
+      }
+    },
+    {
+      "file": "markaziy-bank-4.webp",
+      "credit": "puls.",
+      "rights": "own",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Markaziy bankning bosh kirish qismi: shisha minoralar, oltin rangli soyabon va bank nomi yozilgan devorlar, Toshkent",
+        "ru": "Главный вход Центрального банка: стеклянные башни, золотистый козырёк и стены с названием банка, Ташкент",
+        "en": "The main entrance of the Central Bank of Uzbekistan: glass towers, a gold canopy and the bank's name on the walls, Tashkent"
+      },
+      "caption": {
+        "uz": "Markaziy bankning bosh kirishi, Toshkent. Foto: Puls.",
+        "ru": "Главный вход Центрального банка, Ташкент. Фото: Puls.",
+        "en": "The main entrance of the Central Bank of Uzbekistan, Tashkent. Photo: Puls."
+      }
+    }
+  ]
+}
