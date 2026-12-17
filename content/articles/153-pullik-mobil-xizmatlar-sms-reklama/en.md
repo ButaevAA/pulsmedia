@@ -5,7 +5,7 @@ lead: "From March 17, 2027, Uzbek mobile operators will be prohibited from autom
 seoTitle: "Uzbekistan’s paid mobile and SMS ad rules from March 17"
 seoDescription: "Uzbekistan’s March 2027 telecom rules address consent for free-to-paid services, SMS marketing hours and free disabling of content-service access."
 ogTitle: "Uzbekistan updates rules on paid mobile services and SMS advertising from March 17"
-ogDescription: "From March 17, 2027, Uzbek mobile operators will be prohibited from automatically activating paid services or converting initially free services into paid ones without subscriber confirmation. Promotional texts require prior consent, and advertising messages and calls are limited to 09:00–18:00 The changes are set out in the [Digital Technologies Ministry’s order registered as No. 3762-1](https://www.lex.uz/uz/docs/8669157)."
+ogDescription: "From March 17, 2027, Uzbek mobile operators will be prohibited from automatically activating paid services or converting initially free services into paid ones without subscriber confirmation. Promotional texts require prior consent, and advertising messages and calls are limited to 09:00–18:00 The changes are set out in the Digital Technologies Ministry’s order registered as No. 3762-1."
 intent: "What happened: Uzbekistan updates rules on paid mobile services and SMS advertising from March 17"
 keyPoints:
   - "Before activation, operators must disclose the price, billing frequency and any free-period terms, then record the subscriber’s confirmation."

@@ -1,11 +1,11 @@
 ---
 title: "O‘zbekistonda elektron tijorat aylanmasi to‘qqiz oyda 25,9 trln so‘mga yetdi"
 slug: "ozbekiston-elektron-tijorat-2026-toqqiz-oy"
-lead: "2026-yil yanvar–sentabrida O‘zbekistonda elektron tijorat aylanmasi 25,9 trln so‘mga yetdi. Istiqbolli loyihalar milliy agentligi (ILMA) 17-dekabrdagi [matbuot anjumanida](https://t.me/napp_uz/2886) o‘tgan yilning mos davriga nisbatan qariyb 40% o‘sishni ma’lum qildi."
+lead: "2026-yil yanvar–sentabrida O‘zbekistonda elektron tijorat aylanmasi 25,9 trln so‘mga yetdi. Istiqbolli loyihalar milliy agentligi (ILMA) 17-dekabrdagi matbuot anjumanida o‘tgan yilning mos davriga nisbatan qariyb 40% o‘sishni ma’lum qildi."
 seoTitle: "O‘zbekistonda elektron tijorat 25,9 trln so‘mga yetdi"
 seoDescription: "2026-yilning to‘qqiz oyida O‘zbekiston elektron tijorat aylanmasi 25,9 trln so‘mga yetdi. Marketpleys va agregatorlar o‘sishga qancha hissa qo‘shdi?"
 ogTitle: "O‘zbekistonda elektron tijorat aylanmasi to‘qqiz oyda 25,9 trln so‘mga yetdi"
-ogDescription: "2026-yil yanvar–sentabrida O‘zbekistonda elektron tijorat aylanmasi 25,9 trln so‘mga yetdi. Istiqbolli loyihalar milliy agentligi (ILMA) 17-dekabrdagi [matbuot anjumanida](https://t.me/napp_uz/2886) o‘tgan yilning mos davriga nisbatan qariyb 40% o‘sishni ma’lum qildi."
+ogDescription: "2026-yil yanvar–sentabrida O‘zbekistonda elektron tijorat aylanmasi 25,9 trln so‘mga yetdi. Istiqbolli loyihalar milliy agentligi (ILMA) 17-dekabrdagi matbuot anjumanida o‘tgan yilning mos davriga nisbatan qariyb 40% o‘sishni ma’lum qildi."
 intent: "Nima bo‘ldi: O‘zbekistonda elektron tijorat aylanmasi to‘qqiz oyda 25,9 trln so‘mga yetdi"
 keyPoints:
   - "Bir yil avval shu davrda aylanma 18,6 trln so‘mni tashkil etgan."

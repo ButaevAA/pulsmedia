@@ -1,11 +1,11 @@
 ---
 title: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in the first nine months"
 slug: "uzbekistan-ecommerce-turnover-first-nine-months-2026"
-lead: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in January–September 2026. The National Agency of Perspective Projects (NAPP) reported growth of nearly 40% year on year at a [December 17 press conference](https://t.me/napp_uz/2886)."
+lead: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in January–September 2026. The National Agency of Perspective Projects (NAPP) reported growth of nearly 40% year on year at a December 17 press conference."
 seoTitle: "Uzbekistan e-commerce turnover reaches UZS 25.9 trillion"
 seoDescription: "Uzbekistan reported UZS 25.9 trillion in e-commerce turnover for January–September 2026. See how much marketplaces and ordering platforms added."
 ogTitle: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in the first nine months"
-ogDescription: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in January–September 2026. The National Agency of Perspective Projects (NAPP) reported growth of nearly 40% year on year at a [December 17 press conference](https://t.me/napp_uz/2886)."
+ogDescription: "Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in January–September 2026. The National Agency of Perspective Projects (NAPP) reported growth of nearly 40% year on year at a December 17 press conference."
 intent: "What happened: Uzbekistan’s e-commerce turnover reached UZS 25.9 trillion in the first nine months"
 keyPoints:
   - "Turnover was UZS 18.6 trillion in the same period a year earlier."

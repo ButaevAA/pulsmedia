@@ -5,7 +5,7 @@ lead: "2027-yil 17-martdan mobil aloqa operatorlari pullik xizmatlarni avtomatik
 seoTitle: "17-martdan pullik mobil xizmat va SMS reklama qoidalari"
 seoDescription: "O‘zbekistonda 17-martdan pullik mobil xizmatlarni avtomatik ulash taqiqlanadi. SMS reklama, bepul sinov va xizmatni o‘chirish tartibi qanday o‘zgaradi?"
 ogTitle: "O‘zbekistonda 17-martdan pullik mobil xizmatlar va SMS reklama qoidalari o‘zgaradi"
-ogDescription: "2027-yil 17-martdan mobil aloqa operatorlari pullik xizmatlarni avtomatik ulay olmaydi, dastlab bepul bo‘lgan xizmatni esa abonent tasdiqlamasdan pullikka o‘tkaza olmaydi. Reklama SMSlari uchun oldindan rozilik kerak, reklama SMS va qo‘ng‘iroqlari 09:00–18:00 oralig‘i bilan cheklanadi. Raqamli texnologiyalar vazirining [3762-1-son bilan ro‘yxatdan o‘tgan buyrug‘i](https://www.lex.uz/uz/docs/8669157) bu o‘zgarishlarni belgilaydi."
+ogDescription: "2027-yil 17-martdan mobil aloqa operatorlari pullik xizmatlarni avtomatik ulay olmaydi, dastlab bepul bo‘lgan xizmatni esa abonent tasdiqlamasdan pullikka o‘tkaza olmaydi. Reklama SMSlari uchun oldindan rozilik kerak, reklama SMS va qo‘ng‘iroqlari 09:00–18:00 oralig‘i bilan cheklanadi. Raqamli texnologiyalar vazirining 3762-1-son bilan ro‘yxatdan o‘tgan buyrug‘i bu o‘zgarishlarni belgilaydi."
 intent: "Nima bo‘ldi: O‘zbekistonda 17-martdan pullik mobil xizmatlar va SMS reklama qoidalari o‘zgaradi"
 keyPoints:
   - "Operator narx va to‘lov davriyligini, shu jumladan bepul davr shartlarini ko‘rsatishi va olingan rozilikni qayd etishi kerak."
