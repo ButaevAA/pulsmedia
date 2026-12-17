@@ -52,18 +52,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "APK / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:International_Monetary_Fund_headquarters.jpg",
+    "rights": "cc",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: XVJ Armaniston uchun qariyb 258 mln dollarlik barqarorlik moliyalashtiruvini ma’qulladi",
-      "ru": "Редакционная графика Puls: МВФ одобрил для Армении программу устойчивости примерно на $258 млн",
-      "en": "Puls editorial graphic: IMF approves about $258m in resilience financing for Armenia"
+      "uz": "Vashingtondagi Xalqaro valyuta jamg‘armasi bosh qarorgohi",
+      "ru": "Штаб-квартира Международного валютного фонда в Вашингтоне",
+      "en": "International Monetary Fund headquarters in Washington, D.C."
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "XVJ bosh qarorgohi, Vashington, 2026-yil mart. Foto: APK / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Штаб-квартира МВФ, Вашингтон, март 2026 года. Фото: APK / Wikimedia Commons, CC BY 4.0.",
+      "en": "IMF headquarters, Washington, D.C., March 2026. Photo: APK / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

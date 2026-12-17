@@ -43,18 +43,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "MyBank",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: MyBank bankomat xizmatlari vaqtincha to‘xtatilganini ma’lum qildi",
-      "ru": "Редакционная графика Puls: MyBank сообщил о временной недоступности банкоматов",
-      "en": "Puls editorial graphic: MyBank announces temporary ATM unavailability"
+      "uz": "MyBank ofisiga kirish joyi va bank bayroqlari",
+      "ru": "Вход в офис MyBank и флаги банка",
+      "en": "Entrance to a MyBank office with the bank’s flags"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "MyBank ofisi. Foto: MyBank.",
+      "ru": "Офис MyBank. Фото: MyBank.",
+      "en": "A MyBank office. Photo: MyBank."
     }
   }
 }

@@ -40,18 +40,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "Or2008 / Wikimedia Commons · CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) · cropped · https://commons.wikimedia.org/wiki/File:Toshkent_Building_of_NBU.jpg",
+    "rights": "cc",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Milliy bank Toshkentdagi ayrim tarmoq bankomatlarini 16–19-dekabrda vaqtincha to‘xtatadi",
-      "ru": "Редакционная графика Puls: НБУ предупредил об отключении части банкоматов в Ташкенте 16–19 декабря",
-      "en": "Puls editorial graphic: NBU flags Tashkent ATM interruptions from 16 to 19 December"
+      "uz": "Toshkentdagi Milliy bank (NBU) binosi",
+      "ru": "Здание Национального банка (NBU) в Ташкенте",
+      "en": "National Bank of Uzbekistan (NBU) building in Tashkent"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Milliy bank (NBU) binosi, Toshkent, 2007-yil. Foto: Or2008 / Wikimedia Commons, CC BY-SA 3.0.",
+      "ru": "Здание НБУ, Ташкент, 2007 год. Фото: Or2008 / Wikimedia Commons, CC BY-SA 3.0.",
+      "en": "NBU building, Tashkent, 2007. Photo: Or2008 / Wikimedia Commons, CC BY-SA 3.0."
     }
   }
 }
