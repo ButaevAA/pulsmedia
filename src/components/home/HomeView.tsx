@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
 
-import { CoverImage } from '@/components/article/CoverImage'
+import { COVER_SIZES, CoverImage } from '@/components/article/CoverImage'
 import { SaveButton } from '@/components/article/SaveButton'
 import { CardShare } from '@/components/article/ShareBar'
 import { TelegramEnd } from '@/components/article/StoryFooter'
@@ -150,7 +150,7 @@ function Lead({ ctx, a, briefs }: { ctx: Ctx; a: Article; briefs: Article[] }) {
         <CardShare id={String(a.id)} url={SITE + path} title={a.title ?? ''} labels={cardShareLabels(t)} end={false} />
       </div>
       <Link className="v5-lead-art" style={{ display: 'block' }} href={path} aria-label={a.title ?? ''}>
-        {cover ? <Cover media={cover} alt={a.title ?? ''} t={t} eager /> : null}
+        {cover ? <Cover media={cover} alt={a.title ?? ''} t={t} priority sizes={COVER_SIZES.homeLead} /> : null}
       </Link>
       <section className="p8-cta-mini" data-p7-cta="home_compact" aria-label={h.ctaAria}>
         <div>
@@ -260,7 +260,7 @@ function Dossiers({ ctx, topics }: { ctx: Ctx; topics: Topic[] }) {
           return (
             <article className="v6-dossier-card" key={topic.id}>
               <Link className="v6-dossier-photo" href={url}>
-                {cover ? <Cover media={cover} alt={topic.name} t={t} /> : null}
+                {cover ? <Cover media={cover} alt={topic.name} t={t} sizes={COVER_SIZES.wideCard} /> : null}
               </Link>
               <div>
                 <div className="v5-kicker">{h.dossierKicker}</div>
@@ -297,10 +297,24 @@ function CardBlock({ ctx, title, more, items }: { ctx: Ctx; title: string; more:
   )
 }
 
-function Cover({ media, alt, t, eager = false }: { media: Media; alt: string; t: ArticleDictionary; eager?: boolean }) {
+function Cover({
+  media,
+  alt,
+  t,
+  eager = false,
+  priority = false,
+  sizes,
+}: {
+  media: Media
+  alt: string
+  t: ArticleDictionary
+  eager?: boolean
+  priority?: boolean
+  sizes?: string
+}) {
   return (
     <>
-      <CoverImage media={media} alt={media.isAIIllustration ? `${alt} — ${t.aiIllustration}` : alt} eager={eager} />
+      <CoverImage media={media} alt={media.isAIIllustration ? `${alt} — ${t.aiIllustration}` : alt} eager={eager} priority={priority} sizes={sizes} />
       {media.isAIIllustration ? <span className="v6-ai">{t.aiIllustration}</span> : null}
     </>
   )

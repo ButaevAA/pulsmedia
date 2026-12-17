@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { CoverImage } from '@/components/article/CoverImage'
+import { COVER_SIZES, CoverImage } from '@/components/article/CoverImage'
 import { SaveButton } from '@/components/article/SaveButton'
 import { CardShare } from '@/components/article/ShareBar'
 import { authorsOf, coverOf, readingMinutesOf, sectionOf, topicsOf } from '@/lib/articles'
@@ -59,7 +59,7 @@ export function StoryCard({ article: a, locale, t, eager = false }: { article: A
       <Link className="v5-card-art" href={path} aria-label={a.title ?? ''}>
         {cover ? (
           <>
-            <CoverImage media={cover} alt={`${a.title} — ${t.aiIllustration}`} eager={eager} />
+            <CoverImage media={cover} alt={`${a.title} — ${t.aiIllustration}`} eager={eager} sizes={COVER_SIZES.card} />
             {cover.isAIIllustration ? <span className="v6-ai">{t.aiIllustration}</span> : null}
           </>
         ) : null}
