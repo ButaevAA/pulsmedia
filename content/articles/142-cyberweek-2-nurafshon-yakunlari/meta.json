@@ -1,0 +1,65 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "firibgarlik-va-karta-xavfsizligi"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "uzcard",
+      "type": "payments",
+      "website": "https://uzcard.uz",
+      "name": {
+        "uz": "UZCARD",
+        "ru": "UZCARD",
+        "en": "UZCARD"
+      },
+      "aliases": [
+        "Uzcard",
+        "Yagona umumrespublika protsessing markazi",
+        "ЕОПЦ"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "uzcard"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "UZCARD",
+      "url": "https://uzcard.uz/uz/news/results_of_digital_literacy_initiative",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "UZCARD",
+      "url": "https://uzcard.uz/news/nurafshon_results_of_cyberweek",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "UZCARD",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Nurafshondagi CyberWeek 2.0 yakuniy seminarining ishtirokchilari",
+      "ru": "Участники итогового семинара CyberWeek 2.0 в Нурафшоне",
+      "en": "Attendees at the CyberWeek 2.0 closing seminar in Nurafshon"
+    },
+    "caption": {
+      "uz": "Nurafshondagi CyberWeek 2.0 yakuniy seminari ishtirokchilari, 16-dekabr. Foto: UZCARD.",
+      "ru": "Участники итогового семинара CyberWeek 2.0 в Нурафшоне, 16 декабря. Фото: UZCARD.",
+      "en": "Attendees at the CyberWeek 2.0 closing seminar in Nurafshon, 16 December. Photo: UZCARD."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://t.me/centralbankuzbekistan/13843",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/inflationary-expectations/survey-results/5195682/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/publications/press-releases/5204267/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Hiddenname888 / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · resized · https://commons.wikimedia.org/wiki/File:Credit_Bureau_Media_Briefing_at_the_Central_Bank_of_Uzbekistan_%E2%80%93_February_2025.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Markaziy bankdagi kredit byurolariga oid brifing, 2025-yil fevral",
+      "ru": "Брифинг о кредитных бюро в Центральном банке, февраль 2025 года",
+      "en": "February 2025 credit bureau briefing at Uzbekistan’s central bank"
+    },
+    "caption": {
+      "uz": "Markaziy bankdagi kredit byurolari brifingi, 2025-yil fevral. Foto: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Брифинг о кредитных бюро в Центральном банке, февраль 2025 года. Фото: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "A credit bureau briefing at the Central Bank of Uzbekistan, February 2025. Photo: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "raqamli-banking"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "bereke-bank",
+      "type": "bank",
+      "website": "https://berekebank.kz",
+      "name": {
+        "uz": "Bereke Bank",
+        "ru": "Bereke Bank",
+        "en": "Bereke Bank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "bereke-bank"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "Bereke Bank",
+      "url": "https://berekebank.kz/ru/about/press_center/news/445",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/press_center/releases/5168918/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Radmir Faxrutdinov / Liter.kz",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Bereke Bank filialining shisha fasadi va kirish yo‘lagi",
+      "ru": "Стеклянный фасад и вход в отделение Bereke Bank",
+      "en": "Glass frontage and entrance to a Bereke Bank branch"
+    },
+    "caption": {
+      "uz": "Bereke Bank filialining kirish qismi. Foto: Radmir Faxrutdinov / Liter.kz.",
+      "ru": "Вход в отделение Bereke Bank. Фото: Радмир Фахрутдинов / Liter.kz.",
+      "en": "Entrance to a Bereke Bank branch. Photo: Radmir Fakhrutdinov / Liter.kz."
+    }
+  }
+}

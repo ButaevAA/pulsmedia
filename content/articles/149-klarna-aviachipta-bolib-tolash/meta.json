@@ -1,0 +1,72 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "bnpl-va-nasiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "klarna",
+      "type": "fintech",
+      "website": "https://www.klarna.com",
+      "name": {
+        "uz": "Klarna",
+        "ru": "Klarna",
+        "en": "Klarna"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "uatp",
+      "type": "payments",
+      "website": "https://uatp.com",
+      "name": {
+        "uz": "UATP",
+        "ru": "UATP",
+        "en": "UATP"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "klarna"
+  ],
+  "geoCoverage": "global",
+  "sources": [
+    {
+      "name": "PR Newswire (UATP)",
+      "url": "https://www.prnewswire.com/news-releases/uatp-and-citcon-bring-klarnas-flexible-payment-options-to-airlines-302967330.html",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "UATP",
+      "url": "https://uatp.com/news/uatp-partners-with-klarna-to-offer-flexible-payments-for-airlines/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Klarna AB / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · https://commons.wikimedia.org/wiki/File:Klarna-Entrance-003.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Stokgolmdagi Klarna bosh ofisining kirish qismi",
+      "ru": "Вход в главный офис Klarna в Стокгольме",
+      "en": "Entrance to Klarna’s Stockholm headquarters"
+    },
+    "caption": {
+      "uz": "Stokgolmdagi Klarna bosh ofisining kirish qismi, 2020-yil. Foto: Klarna AB / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Вход в главный офис Klarna в Стокгольме, 2020 год. Фото: Klarna AB / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Entrance to Klarna’s Stockholm headquarters, 2020. Photo: Klarna AB / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
+}

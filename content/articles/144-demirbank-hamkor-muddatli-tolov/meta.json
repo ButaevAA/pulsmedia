@@ -1,0 +1,63 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "bnpl-va-nasiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "demirbank",
+      "type": "bank",
+      "website": "https://demirbank.kg",
+      "name": {
+        "uz": "DemirBank",
+        "ru": "DemirBank",
+        "en": "DemirBank"
+      },
+      "aliases": [
+        "Демир Банк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "demirbank"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "DemirBank",
+      "url": "https://demirbank.kg/ru/news/partner-installment",
+      "kind": "primary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Kapitalbank",
+      "url": "https://kapitalbank.uz/en/press_center/news/0-installment-plan-for-toyota-cars-at-kapitalbank/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Vaqt.uz",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "DemirBank peshlavhasi o‘rnatilgan bank binosi",
+      "ru": "Здание банка с вывеской DemirBank",
+      "en": "Bank building with DemirBank signage"
+    },
+    "caption": {
+      "uz": "DemirBank peshlavhasi o‘rnatilgan bank binosi. Foto: Vaqt.uz.",
+      "ru": "Здание банка с вывеской DemirBank. Фото: Vaqt.uz.",
+      "en": "A bank building with DemirBank signage. Photo: Vaqt.uz."
+    }
+  }
+}

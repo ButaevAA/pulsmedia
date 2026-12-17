@@ -1,0 +1,61 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "chiqindilar-agentligi",
+      "type": "government",
+      "website": "https://gov.uz/oz/sanitation",
+      "name": {
+        "uz": "Chiqindilarni boshqarish va sirkulyar iqtisodiyotni rivojlantirish agentligi",
+        "ru": "Агентство по управлению отходами и развитию циркулярной экономики",
+        "en": "Agency for Waste Management and Circular Economy Development"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "chiqindilar-agentligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Chiqindilarni boshqarish agentligi",
+      "url": "https://t.me/sanitationuz/5840",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Chiqindilarni boshqarish agentligi",
+      "url": "https://gov.uz/oz/sanitation/news/view/67915",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Jaloliddin Rajabov / Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Smartfon ekranida elektr energiyasi bo‘yicha shaxsiy hisob balansi",
+      "ru": "Баланс лицевого счёта за электричество на экране телефона",
+      "en": "An electricity account balance displayed on a phone"
+    },
+    "caption": {
+      "uz": "Smartfon ekranida elektr energiyasi hisobi balansi. Foto: Jaloliddin Rajabov / Spot.",
+      "ru": "Баланс лицевого счёта за электричество на экране смартфона. Фото: Жалолиддин Ражабов / Spot.",
+      "en": "An electricity account balance on a smartphone screen. Photo: Jaloliddin Rajabov / Spot."
+    }
+  }
+}

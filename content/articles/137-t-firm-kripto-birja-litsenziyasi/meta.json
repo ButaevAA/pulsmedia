@@ -1,0 +1,83 @@
+{
+  "section": "fintech",
+  "format": "news",
+  "topics": [
+    "kriptovalyuta",
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "t-firm",
+      "type": "fintech",
+      "website": "https://napp.uz/oz/pages/erlsp",
+      "name": {
+        "uz": "T-FIRM",
+        "ru": "T-FIRM",
+        "en": "T-FIRM"
+      },
+      "aliases": []
+    },
+    {
+      "slug": "istiqbolli-loyihalar-milliy-agentligi",
+      "type": "regulator",
+      "website": "https://napp.uz",
+      "name": {
+        "uz": "Istiqbolli loyihalar milliy agentligi",
+        "ru": "Национальное агентство перспективных проектов",
+        "en": "National Agency of Perspective Projects"
+      },
+      "aliases": [
+        "NAPP",
+        "НАПП"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "t-firm"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/news/kripto-birja-faoliyatini-amalga-oshirish-uchun-litsenziya-berildi-2",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/oz/pages/erlsp",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Istiqbolli loyihalar milliy agentligi",
+      "url": "https://napp.uz/storage/files/shares/licences/CS0009.pdf",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Istiqbolli loyihalar milliy agentligi",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "ILMA seminarida stol atrofida o‘tirgan tinglovchilar",
+      "ru": "Участники семинара НАПП за столом",
+      "en": "Attendees seated at a NAPP seminar"
+    },
+    "caption": {
+      "uz": "Istiqbolli loyihalar milliy agentligi seminari, 2026-yil 10-dekabr. Foto: Istiqbolli loyihalar milliy agentligi.",
+      "ru": "Семинар Национального агентства перспективных проектов, 10 декабря 2026 года. Фото: НАПП.",
+      "en": "A National Agency for Prospective Projects seminar, 10 December 2026. Photo: NAPP."
+    }
+  }
+}

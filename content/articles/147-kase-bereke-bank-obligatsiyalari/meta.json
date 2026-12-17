@@ -1,0 +1,81 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "kase",
+      "type": "other",
+      "website": "https://kase.kz",
+      "name": {
+        "uz": "Qozog‘iston fond birjasi (KASE)",
+        "ru": "Казахстанская фондовая биржа (KASE)",
+        "en": "Kazakhstan Stock Exchange (KASE)"
+      },
+      "aliases": [
+        "KASE"
+      ]
+    },
+    {
+      "slug": "bereke-bank",
+      "type": "bank",
+      "website": "https://berekebank.kz",
+      "name": {
+        "uz": "Bereke Bank",
+        "ru": "Bereke Bank",
+        "en": "Bereke Bank"
+      },
+      "aliases": []
+    }
+  ],
+  "targetEntities": [
+    "kase"
+  ],
+  "geoCoverage": "central-asia",
+  "sources": [
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582764",
+      "kind": "primary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "KASE",
+      "url": "https://kase.kz/ru/information/news/show/1582557",
+      "kind": "secondary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/operations/advertisement/5204491/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-14",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Bereke Bank / Forbes Kazakhstan",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Almatidagi Bereke Bank binosining fasadi va peshlavhasi",
+      "ru": "Фасад здания Bereke Bank в Алматы с вывеской банка",
+      "en": "Facade and signage of the Bereke Bank building in Almaty"
+    },
+    "caption": {
+      "uz": "Almatidagi Bereke Bank binosi. Foto: Bereke Bank / Forbes Kazakhstan.",
+      "ru": "Здание Bereke Bank в Алматы. Фото: Bereke Bank / Forbes Kazakhstan.",
+      "en": "The Bereke Bank building in Almaty. Photo: Bereke Bank / Forbes Kazakhstan."
+    }
+  }
+}

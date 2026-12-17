@@ -1,0 +1,73 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "stavka-va-inflyatsiya",
+    "ipo-va-fond-bozori"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "markaziy-bank",
+      "type": "regulator",
+      "website": "https://cbu.uz",
+      "name": {
+        "uz": "O‘zbekiston Respublikasi Markaziy banki",
+        "ru": "Центральный банк Республики Узбекистан",
+        "en": "Central Bank of the Republic of Uzbekistan"
+      },
+      "aliases": [
+        "MB",
+        "ЦБ",
+        "CBU"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "markaziy-bank"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/operations/advertisement/5204491/",
+      "kind": "primary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/ru/monetary-policy/operations/absorb-liquidity/bonds/?=2&by=&mobile=Y&order=",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Markaziy bank",
+      "url": "https://cbu.uz/uz/monetary-policy/operations/advertisement/5204327/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Markaziy bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "O‘zbekiston Respublikasi Markaziy banki kirish qismi",
+      "ru": "Вход в Центральный банк Узбекистана",
+      "en": "Entrance to the Central Bank of Uzbekistan"
+    },
+    "caption": {
+      "uz": "Markaziy bank binosi kirish qismi, Toshkent. Foto: Markaziy bank.",
+      "ru": "Вход в здание Центрального банка, Ташкент. Фото: Центральный банк.",
+      "en": "Entrance to the Central Bank of Uzbekistan, Tashkent. Photo: Central Bank of Uzbekistan."
+    }
+  }
+}

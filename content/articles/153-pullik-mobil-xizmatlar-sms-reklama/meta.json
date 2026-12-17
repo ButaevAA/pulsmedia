@@ -1,0 +1,70 @@
+{
+  "section": "payments",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "raqamli-texnologiyalar-vazirligi",
+      "type": "government",
+      "website": "https://digital.gov.uz",
+      "name": {
+        "uz": "Raqamli texnologiyalar vazirligi",
+        "ru": "Министерство цифровых технологий",
+        "en": "Ministry of Digital Technologies"
+      },
+      "aliases": [
+        "Минцифры"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "raqamli-texnologiyalar-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Lex.uz",
+      "url": "https://www.lex.uz/uz/docs/8669157",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Lex.uz",
+      "url": "https://www.lex.uz/uz/docs/8017766?ONDATE=28.04.2026",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Lex.uz",
+      "url": "https://lex.uz/pdffile/8669157",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Ilya Semendeyev / Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Noutbuk yonida smartfon ushlab turgan kishi",
+      "ru": "Человек держит смартфон рядом с ноутбуком",
+      "en": "A person holds a smartphone beside a laptop"
+    },
+    "caption": {
+      "uz": "Noutbuk yonida smartfon ushlab turgan kishi. Foto: Ilya Semendeyev / Spot.",
+      "ru": "Человек держит смартфон рядом с ноутбуком. Фото: Илья Семендеев / Spot.",
+      "en": "A person holds a smartphone beside a laptop. Photo: Ilya Semendeyev / Spot."
+    }
+  }
+}
