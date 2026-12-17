@@ -47,18 +47,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Markaziy bank",
-    "rights": "press",
+    "credit": "puls.",
+    "rights": "own",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Toshkentdagi Markaziy bank binosi",
-      "ru": "Здание Центрального банка в Ташкенте",
-      "en": "Central Bank of Uzbekistan building in Tashkent"
+      "uz": "Markaziy bankning bosh kirish qismi: shisha minoralar, oltin rangli soyabon va bank nomi yozilgan devorlar, Toshkent",
+      "ru": "Главный вход Центрального банка: стеклянные башни, золотистый козырёк и стены с названием банка, Ташкент",
+      "en": "The main entrance of the Central Bank of Uzbekistan: glass towers, a gold canopy and the bank's name on the walls, Tashkent"
     },
     "caption": {
-      "uz": "Markaziy bank binosi, Toshkent. Foto: Markaziy bank.",
-      "ru": "Здание Центрального банка, Ташкент. Фото: Центральный банк.",
-      "en": "Central Bank of Uzbekistan building, Tashkent. Photo: Central Bank of Uzbekistan."
+      "uz": "Markaziy bankning bosh kirishi, Toshkent. Foto: Puls.",
+      "ru": "Главный вход Центрального банка, Ташкент. Фото: Puls.",
+      "en": "The main entrance of the Central Bank of Uzbekistan, Tashkent. Photo: Puls."
     }
   }
 }
