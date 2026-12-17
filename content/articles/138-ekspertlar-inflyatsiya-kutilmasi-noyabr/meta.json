@@ -55,18 +55,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "Hiddenname888 / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · resized · https://commons.wikimedia.org/wiki/File:Credit_Bureau_Media_Briefing_at_the_Central_Bank_of_Uzbekistan_%E2%80%93_February_2025.jpg",
-    "rights": "cc",
+    "credit": "puls.",
+    "rights": "own",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Markaziy bankdagi kredit byurolariga oid brifing, 2025-yil fevral",
-      "ru": "Брифинг о кредитных бюро в Центральном банке, февраль 2025 года",
-      "en": "February 2025 credit bureau briefing at Uzbekistan’s central bank"
+      "uz": "Markaziy bank nomi yozilgan devor va O‘zbekiston bayroqlari, Toshkent",
+      "ru": "Стена с названием Центрального банка и флаги Узбекистана, Ташкент",
+      "en": "The Central Bank name wall and Uzbek flags, Tashkent"
     },
     "caption": {
-      "uz": "Markaziy bankdagi kredit byurolari brifingi, 2025-yil fevral. Foto: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0.",
-      "ru": "Брифинг о кредитных бюро в Центральном банке, февраль 2025 года. Фото: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0.",
-      "en": "A credit bureau briefing at the Central Bank of Uzbekistan, February 2025. Photo: Hiddenname888 / Wikimedia Commons, CC BY-SA 4.0."
+      "uz": "Markaziy bank binosi oldidagi bayroqlar, Toshkent. Foto: Puls.",
+      "ru": "Флаги у здания Центрального банка, Ташкент. Фото: Puls.",
+      "en": "Flags outside the Central Bank of Uzbekistan, Tashkent. Photo: Puls."
     }
   }
 }
