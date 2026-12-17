@@ -68,5 +68,21 @@
       "verified": true,
       "announcedAt": "2026-12-11"
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "UZCARD",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Ko‘rgazmadagi “Life, made easy” yozuvli UZCARD stendi",
+      "ru": "Стенд UZCARD с надписью «Life, made easy» на выставке",
+      "en": "A UZCARD stand reading “Life, made easy” at an exhibition"
+    },
+    "caption": {
+      "uz": "UZCARD’ning ko‘rgazmadagi stendi. Foto: UZCARD.",
+      "ru": "Стенд UZCARD на выставке. Фото: UZCARD.",
+      "en": "UZCARD’s exhibition stand. Photo: UZCARD."
+    }
+  }
 }
