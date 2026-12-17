@@ -1,0 +1,38 @@
+{
+  "organization": "asia-alliance-bank",
+  "photos": [
+    {
+      "file": "asia-alliance-bank-mirobod.webp",
+      "credit": "Asia Alliance Bank",
+      "rights": "press",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Asia Alliance Bankning Mirobod filiali binosi",
+        "ru": "Здание Мирабадского филиала Asia Alliance Bank",
+        "en": "Asia Alliance Bank’s Mirobod branch building"
+      },
+      "caption": {
+        "uz": "Asia Alliance Bankning Mirobod filiali, Toshkent. Foto: Asia Alliance Bank.",
+        "ru": "Мирабадский филиал Asia Alliance Bank, Ташкент. Фото: Asia Alliance Bank.",
+        "en": "Asia Alliance Bank’s Mirobod branch, Tashkent. Photo: Asia Alliance Bank."
+      }
+    },
+    {
+      "file": "asia-alliance-bank-mirzo-ulugbek.webp",
+      "credit": "Asia Alliance Bank",
+      "rights": "press",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Asia Alliance Bankning Mirzo Ulug‘bek mintaqaviy bank xizmatlari ofisi",
+        "ru": "Офис региональных банковских услуг Asia Alliance Bank «Мирзо Улугбек»",
+        "en": "Asia Alliance Bank’s Mirzo Ulugbek regional banking office"
+      },
+      "caption": {
+        "uz": "Asia Alliance Bankning Mirzo Ulug‘bek mintaqaviy bank xizmatlari ofisi, Toshkent. Foto: Asia Alliance Bank.",
+        "ru": "Офис региональных банковских услуг Asia Alliance Bank «Мирзо Улугбек», Ташкент. Фото: Asia Alliance Bank.",
+        "en": "Asia Alliance Bank’s Mirzo Ulugbek regional banking office, Tashkent. Photo: Asia Alliance Bank."
+      }
+    }
+  ],
+  "note": "Ikki surat: keyingi maqolalarda navbat bilan ishlating."
+}
