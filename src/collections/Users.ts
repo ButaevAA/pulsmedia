@@ -1,4 +1,4 @@
-import type { CollectionAfterChangeHook, CollectionBeforeChangeHook, CollectionConfig } from 'payload'
+import { APIError, type CollectionAfterChangeHook, type CollectionBeforeChangeHook, type CollectionBeforeLoginHook, type CollectionConfig } from 'payload'
 
 import { writeAudit } from '../lib/audit'
 
@@ -32,13 +32,19 @@ export const firstUserIsAdmin: CollectionBeforeChangeHook = async ({ data, opera
   return totalDocs === 0 ? { ...data, role: 'admin' } : data
 }
 
+/** Servis hisobi (Nashr API’si) CMS’ga parol bilan kira olmaydi: u faqat API kaliti orqali ishlaydi. */
+export const serviceAccountNoLogin: CollectionBeforeLoginHook = ({ user }) => {
+  if ((user as { serviceAccount?: boolean } | null)?.serviceAccount) throw new APIError('Bu servis hisobi: CMS’ga kirish yopiq.', 403)
+  return user
+}
+
 export const Users: CollectionConfig = {
   slug: 'users',
   admin: {
     useAsTitle: 'email',
     group: 'Tizim',
   },
-  hooks: { beforeChange: [firstUserIsAdmin], afterChange: [userRoleAudit] },
+  hooks: { beforeChange: [firstUserIsAdmin], afterChange: [userRoleAudit], beforeLogin: [serviceAccountNoLogin] },
   auth: {
     maxLoginAttempts: 5,
     lockTime: 15 * 60 * 1000,
@@ -68,6 +74,15 @@ export const Users: CollectionConfig = {
         update: ({ req }) => req.user?.role === 'admin',
       },
       saveToJWT: true,
+    },
+    {
+      // Nashr API’si servis hisobi (masalan, Hamdam): CMS’ga kira olmaydi, faqat API kaliti bilan ishlaydi.
+      name: 'serviceAccount',
+      type: 'checkbox',
+      label: 'Servis hisobi (API)',
+      defaultValue: false,
+      access: { create: ({ req }) => req.user?.role === 'admin', update: ({ req }) => req.user?.role === 'admin' },
+      admin: { position: 'sidebar', description: 'Belgilansa, parol bilan kirish yopiladi. Kalitlar: Tizim → API kalitlari.' },
     },
   ],
 }

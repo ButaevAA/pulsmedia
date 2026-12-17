@@ -19,6 +19,14 @@ export type E2EState = {
   authorId: number
   topicId: number
   orgId: number
+  /** Nashr API’si (docs/editorial-api): servis hisobi va sinov kalitlari (faqat shu vaqtinchalik faylda). */
+  api?: {
+    serviceUser: { id: number; email: string }
+    authorSlug: string
+    topicSlug: string
+    orgSlug: string
+    keys: { draft: string; publish: string; revoked: string; expired: string; otherEnv: string }
+  }
 }
 
 export function readState(): E2EState {

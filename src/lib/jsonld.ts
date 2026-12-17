@@ -328,6 +328,8 @@ export function articleGraph(input: ArticleJsonLdInput): Graph {
     publisher: ref(ORG_ID),
     isPartOf: ref(WEBSITE_ID),
     ...(section?.name ? { articleSection: section.name } : {}),
+    // Kalit iboralar (Nashr API’si orqali kiritilgan bo‘lsa); bo‘sh bo‘lsa — xususiyat yo‘q (mavjud maqolalar o‘zgarmaydi).
+    ...(a.keywords?.length ? { keywords: a.keywords.map((k) => k.value).filter(Boolean).join(', ') } : {}),
     ...(gated
       ? { isAccessibleForFree: false, hasPart: { '@type': 'WebPageElement', isAccessibleForFree: false, cssSelector: input.premiumSelector } }
       : {}),

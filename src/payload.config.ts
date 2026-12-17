@@ -11,6 +11,7 @@ import { AnalyticsDaily } from './collections/AnalyticsDaily'
 import { Articles } from './collections/Articles'
 import { AuditLog } from './collections/AuditLog'
 import { CrawlImports } from './collections/CrawlImports'
+import { EditorialApiIdempotency, EditorialApiKeys, EditorialApiLog } from './collections/EditorialApi'
 import { SeoGeoAudits } from './collections/SeoGeoAudits'
 import { Authors } from './collections/Authors'
 import { BenchmarkPrompts } from './collections/BenchmarkPrompts'
@@ -80,7 +81,7 @@ export default buildConfig({
   },
   // Admin interfeysi: Payload’da o‘zbekcha tarjima yo‘q; maydon nomlari o‘zbekcha yozilgan.
   i18n: { supportedLanguages: { en, ru }, fallbackLanguage: 'en' },
-  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms, AnalyticsDaily, CrawlImports, BenchmarkPrompts, BenchmarkRuns, BenchmarkResponses],
+  collections: [Articles, Digests, Sources, Authors, Topics, Organizations, Regulations, Datasets, DatasetVersions, Observations, Sections, Media, Redirects, Users, AuditLog, SeoGeoAudits, FinancialProducts, GlossaryTerms, AnalyticsDaily, CrawlImports, BenchmarkPrompts, BenchmarkRuns, BenchmarkResponses, EditorialApiKeys, EditorialApiLog, EditorialApiIdempotency],
   globals: [Homepage, SiteSettings, AboutPage, PremiumPage, InfoPages],
   jobs: {
     // Rejalashtirilgan nashr (Asia/Samarkand). Server ishga tushganda har daqiqa tekshiriladi.
