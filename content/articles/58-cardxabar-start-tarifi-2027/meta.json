@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "European Commission / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:P059743-15224.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Telefon ekranidagi bank kartasi xabarnomalari.",
-      "ru": "Уведомления по банковской карте на экране телефона.",
-      "en": "Bank card alerts on a phone screen."
+      "uz": "Bank kartasi bilan kontaktsiz to‘lov, 2022-yil",
+      "ru": "Бесконтактная оплата банковской картой, 2022 год",
+      "en": "Contactless payment with a bank card, 2022"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Bank kartasi bilan kontaktsiz to‘lov, 2022-yil. Foto: European Commission / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Бесконтактная оплата банковской картой, 2022 год. Фото: European Commission / Wikimedia Commons, CC BY 4.0.",
+      "en": "Contactless payment with a bank card, 2022. Photo: European Commission / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

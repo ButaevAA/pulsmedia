@@ -48,18 +48,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "IT Park Uzbekistan",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Ofis maydoni va joylashuv belgisi.",
-      "ru": "Офисное пространство и метка геолокации.",
-      "en": "Office space with a location pin."
+      "uz": "IT Park Uzbekistan va Cedar Financial vakillari uchrashuvi, 2026-yil dekabr",
+      "ru": "Встреча представителей IT Park Uzbekistan и Cedar Financial, декабрь 2026 года",
+      "en": "IT Park Uzbekistan and Cedar Financial representatives meet, December 2026"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "IT Park Uzbekistan va Cedar Financial vakillari uchrashuvi, 2026-yil dekabr. Foto: IT Park Uzbekistan.",
+      "ru": "Встреча представителей IT Park Uzbekistan и Cedar Financial, декабрь 2026 года. Фото: IT Park Uzbekistan.",
+      "en": "IT Park Uzbekistan and Cedar Financial representatives meet, December 2026. Photo: IT Park Uzbekistan."
     }
   }
 }

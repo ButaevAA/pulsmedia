@@ -39,18 +39,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "“Toshkent” RFB",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Kapital bozori orqali 1,11 mlrd dollar jalb qilindi",
-      "ru": "Редакционная графика Puls: Через рынок капитала привлечено $1,11 млрд",
-      "en": "Puls editorial graphic: Uzbekistan reports $1.11bn raised through capital markets"
+      "uz": "“Toshkent” fond birjasi va Nasdaq Stockholm memorandumi imzolangach",
+      "ru": "После подписания меморандума фондовой биржи «Тошкент» и Nasdaq Stockholm",
+      "en": "After the Tashkent Stock Exchange and Nasdaq Stockholm signed a memorandum"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "“Toshkent” fond birjasi va Nasdaq Stockholm memorandumi imzolangach. Foto: “Toshkent” RFB.",
+      "ru": "После подписания меморандума фондовой биржи «Тошкент» и Nasdaq Stockholm. Фото: РФБ «Тошкент».",
+      "en": "After the Tashkent Stock Exchange and Nasdaq Stockholm signed a memorandum. Photo: Tashkent Stock Exchange."
     }
   }
 }

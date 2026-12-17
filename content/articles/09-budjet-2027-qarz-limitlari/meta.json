@@ -115,5 +115,21 @@
         "en": "Growth forecast"
       }
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Yodgor Sharipov / Wikimedia Commons, CC0 1.0 · cropped · https://commons.wikimedia.org/wiki/File:Oliy_Majlis_(2475).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Oliy Majlis Qonunchilik palatasi binosi, Toshkent, 2020-yil",
+      "ru": "Здание Законодательной палаты Олий Мажлиса, Ташкент, 2020 год",
+      "en": "Legislative Chamber of the Oliy Majlis, Tashkent, 2020"
+    },
+    "caption": {
+      "uz": "Oliy Majlis Qonunchilik palatasi binosi, Toshkent, 2020-yil. Foto: Yodgor Sharipov / Wikimedia Commons, CC0 1.0.",
+      "ru": "Здание Законодательной палаты Олий Мажлиса, Ташкент, 2020 год. Фото: Yodgor Sharipov / Wikimedia Commons, CC0 1.0.",
+      "en": "Legislative Chamber of the Oliy Majlis, Tashkent, 2020. Photo: Yodgor Sharipov / Wikimedia Commons, CC0 1.0."
+    }
+  }
 }

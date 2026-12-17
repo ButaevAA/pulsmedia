@@ -1,0 +1,21 @@
+{
+  "organization": "alpaca-securities",
+  "photos": [
+    {
+      "file": "alpaca-logo.webp",
+      "credit": "Alpaca",
+      "rights": "press",
+      "isAIIllustration": false,
+      "alt": {
+        "uz": "Alpaca logotipi sariq fonda",
+        "ru": "Логотип Alpaca на жёлтом фоне",
+        "en": "The Alpaca logo on a yellow background"
+      },
+      "caption": {
+        "uz": "Alpaca logotipi. Foto: Alpaca.",
+        "ru": "Логотип Alpaca. Фото: Alpaca.",
+        "en": "The Alpaca logo. Image: Alpaca."
+      }
+    }
+  ]
+}

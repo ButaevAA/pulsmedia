@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Chris from Shenzhen / Wikimedia Commons · CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/) · cropped · https://commons.wikimedia.org/wiki/File:G.Tech_Technology_Factory_Zhuhai_China_(2).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Zavod va savdo rastalari.",
-      "ru": "Завод и торговые ряды.",
-      "en": "A factory and retail shelves."
+      "uz": "Xitoyning Chjuxay shahridagi G.Tech zavodi, 2015-yil",
+      "ru": "Завод G.Tech в Чжухае, Китай, 2015 год",
+      "en": "G.Tech factory in Zhuhai, China, 2015"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Xitoyning Chjuxay shahridagi G.Tech zavodi, 2015-yil. Foto: Chris from Shenzhen / Wikimedia Commons, CC BY-SA 2.0.",
+      "ru": "Завод G.Tech в Чжухае, Китай, 2015 год. Фото: Chris from Shenzhen / Wikimedia Commons, CC BY-SA 2.0.",
+      "en": "G.Tech factory in Zhuhai, China, 2015. Photo: Chris from Shenzhen / Wikimedia Commons, CC BY-SA 2.0."
     }
   }
 }

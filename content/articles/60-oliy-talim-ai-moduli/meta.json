@@ -50,18 +50,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Husancheg / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:PC_Lab_TEAM.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Ochiq kitob va raqamli bog‘lanishlar tasviri.",
-      "ru": "Открытая книга и цифровые связи.",
-      "en": "An open book with digital connections."
+      "uz": "Toshkentdagi TEAM universitetining kompyuter xonasi, 2021-yil",
+      "ru": "Компьютерный класс университета TEAM в Ташкенте, 2021 год",
+      "en": "Computer lab at TEAM University, Tashkent, 2021"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Toshkentdagi TEAM universitetining kompyuter xonasi, 2021-yil. Foto: Husancheg / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Компьютерный класс университета TEAM в Ташкенте, 2021 год. Фото: Husancheg / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Computer lab at TEAM University, Tashkent, 2021. Photo: Husancheg / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

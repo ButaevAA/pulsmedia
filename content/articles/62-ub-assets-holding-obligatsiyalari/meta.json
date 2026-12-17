@@ -50,18 +50,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "“Toshkent” RFB",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Ishbilarmonlik hududi va qimmatli qog‘oz tasviri.",
-      "ru": "Деловой квартал и ценная бумага.",
-      "en": "A business district and a bond certificate."
+      "uz": "“Toshkent” fond birjasida sukuk masalalari muhokamasi, 2026-yil dekabr",
+      "ru": "Обсуждение вопросов сукук на фондовой бирже «Тошкент», декабрь 2026 года",
+      "en": "Discussion of sukuk at the Tashkent Stock Exchange, December 2026"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "“Toshkent” fond birjasida sukuk masalalari muhokamasi, 2026-yil dekabr. Foto: “Toshkent” RFB.",
+      "ru": "Обсуждение вопросов сукук на фондовой бирже «Тошкент», декабрь 2026 года. Фото: РФБ «Тошкент».",
+      "en": "Discussion of sukuk at the Tashkent Stock Exchange, December 2026. Photo: Tashkent Stock Exchange."
     }
   }
 }

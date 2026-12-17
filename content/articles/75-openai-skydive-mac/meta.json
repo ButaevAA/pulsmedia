@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Coolcaesar / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:1515_Third_Street.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Noutbuk ekranidagi kursor.",
-      "ru": "Курсор на экране ноутбука.",
-      "en": "A cursor on a laptop screen."
+      "uz": "OpenAI bosh ofisi joylashgan bino, San-Fransisko, 2025-yil iyun",
+      "ru": "Здание штаб-квартиры OpenAI, Сан-Франциско, июнь 2025 года",
+      "en": "OpenAI headquarters building, San Francisco, June 2025"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "OpenAI bosh ofisi joylashgan bino, San-Fransisko, 2025-yil iyun. Foto: Coolcaesar / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Здание штаб-квартиры OpenAI, Сан-Франциско, июнь 2025 года. Фото: Coolcaesar / Wikimedia Commons, CC BY 4.0.",
+      "en": "OpenAI headquarters building, San Francisco, June 2025. Photo: Coolcaesar / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

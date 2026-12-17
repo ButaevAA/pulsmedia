@@ -51,18 +51,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (tahririy grafika)",
-    "rights": "own",
+    "credit": "Alpaca",
+    "rights": "press",
     "isAIIllustration": false,
     "alt": {
-      "uz": "Puls tahririy grafikasi: Alpaca Securities O‘zbekiston kapital bozori qumdoniga kirdi",
-      "ru": "Редакционная графика Puls: Alpaca Securities вошла в песочницу рынка капитала Узбекистана",
-      "en": "Puls editorial graphic: Alpaca Securities enters Uzbekistan’s capital-market sandbox"
+      "uz": "Alpaca logotipi sariq fonda",
+      "ru": "Логотип Alpaca на жёлтом фоне",
+      "en": "The Alpaca logo on a yellow background"
     },
     "caption": {
-      "uz": "Puls tahririy grafikasi.",
-      "ru": "Редакционная графика Puls.",
-      "en": "Puls editorial graphic."
+      "uz": "Alpaca logotipi. Foto: Alpaca.",
+      "ru": "Логотип Alpaca. Фото: Alpaca.",
+      "en": "The Alpaca logo. Image: Alpaca."
     }
   }
 }

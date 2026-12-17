@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Håkan Dahlström / Wikimedia Commons · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · cropped · https://commons.wikimedia.org/wiki/File:Google_1600_Amphitheatre_(4136750386).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Kalendar va xarid belgilari.",
-      "ru": "Календарь и значки покупок.",
-      "en": "A calendar with shopping icons."
+      "uz": "Google bosh ofisi kirishidagi lavha, Mauntin-Vyu, Kaliforniya, 2009-yil",
+      "ru": "Вывеска у штаб-квартиры Google, Маунтин-Вью, Калифорния, 2009 год",
+      "en": "Sign at Google headquarters, Mountain View, California, 2009"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Google bosh ofisi kirishidagi lavha, Mauntin-Vyu, Kaliforniya, 2009-yil. Foto: Håkan Dahlström / Wikimedia Commons, CC BY 2.0.",
+      "ru": "Вывеска у штаб-квартиры Google, Маунтин-Вью, Калифорния, 2009 год. Фото: Håkan Dahlström / Wikimedia Commons, CC BY 2.0.",
+      "en": "Sign at Google headquarters, Mountain View, California, 2009. Photo: Håkan Dahlström / Wikimedia Commons, CC BY 2.0."
     }
   }
 }

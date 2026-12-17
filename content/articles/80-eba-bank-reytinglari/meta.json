@@ -53,18 +53,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "François Goglins / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Courbevoie-FR-92-La_D%C3%A9fense-04.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Bank fasadi va kapital qalqoni.",
-      "ru": "Фасад банка и щит капитала.",
-      "en": "A bank facade with a capital shield."
+      "uz": "EBA ofisi joylashgan La Défense mavzesi, Parij yaqini, 2017-yil",
+      "ru": "Деловой квартал Дефанс близ Парижа, где находится EBA, 2017 год",
+      "en": "La Défense near Paris, the business district where the EBA is based, 2017"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "EBA ofisi joylashgan La Défense mavzesi, Parij yaqini, 2017-yil. Foto: François Goglins / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Деловой квартал Дефанс близ Парижа, где находится EBA, 2017 год. Фото: François Goglins / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "La Défense near Paris, the business district where the EBA is based, 2017. Photo: François Goglins / Wikimedia Commons, CC BY-SA 4.0."
     }
   }
 }

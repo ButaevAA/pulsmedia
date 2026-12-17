@@ -115,5 +115,21 @@
         "en": "Borrowing cap for investment projects"
       }
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "APK / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:1100_New_York_Avenue_NW.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Vashingtondagi 1100 New York Avenue binosi, DFC bosh ofisi manzili, 2023-yil",
+      "ru": "Здание 1100 New York Avenue в Вашингтоне, адрес штаб-квартиры DFC, 2023 год",
+      "en": "1100 New York Avenue NW in Washington, D.C., the DFC’s head office address, 2023"
+    },
+    "caption": {
+      "uz": "Vashingtondagi 1100 New York Avenue binosi, DFC bosh ofisi manzili, 2023-yil. Foto: APK / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Здание 1100 New York Avenue в Вашингтоне, адрес штаб-квартиры DFC, 2023 год. Фото: APK / Wikimedia Commons, CC BY 4.0.",
+      "en": "1100 New York Avenue NW in Washington, D.C., the DFC’s head office address, 2023. Photo: APK / Wikimedia Commons, CC BY 4.0."
+    }
+  }
 }

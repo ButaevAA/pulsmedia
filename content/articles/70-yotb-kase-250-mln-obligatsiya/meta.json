@@ -54,18 +54,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Yevroosiyo taraqqiyot banki",
+    "rights": "press",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Infratuzilma va qimmatli qog‘ozlar.",
-      "ru": "Инфраструктура и ценные бумаги.",
-      "en": "Infrastructure and securities."
+      "uz": "AAOIFI va IsDB konferensiyasi, 2026-yil dekabr",
+      "ru": "Конференция AAOIFI и ИБР, декабрь 2026 года",
+      "en": "AAOIFI and IsDB conference, December 2026"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "AAOIFI va IsDB konferensiyasi, 2026-yil dekabr. Foto: Yevroosiyo taraqqiyot banki.",
+      "ru": "Конференция AAOIFI и ИБР, декабрь 2026 года. Фото: Евразийский банк развития.",
+      "en": "AAOIFI and IsDB conference, December 2026. Photo: Eurasian Development Bank."
     }
   }
 }

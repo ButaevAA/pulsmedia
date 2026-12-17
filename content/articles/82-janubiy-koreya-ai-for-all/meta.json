@@ -37,18 +37,18 @@
   "facts": [],
   "cover": {
     "file": "cover.webp",
-    "credit": "puls. (AI illyustratsiya)",
-    "rights": "own",
-    "isAIIllustration": true,
+    "credit": "Seoul Institute / Wikimedia Commons · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Government_Complex_Seoul_Main_Building.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
     "alt": {
-      "uz": "Shahar ko‘chasidagi raqamli terminal.",
-      "ru": "Цифровой терминал на городской улице.",
-      "en": "A digital kiosk on a city street."
+      "uz": "Seul hukumat majmuasining bosh binosi, 2014-yil",
+      "ru": "Главное здание Правительственного комплекса в Сеуле, 2014 год",
+      "en": "Government Complex Seoul, main building, 2014"
     },
     "caption": {
-      "uz": "Sun’iy intellekt yordamida yaratilgan illyustratsiya.",
-      "ru": "Иллюстрация создана с помощью искусственного интеллекта.",
-      "en": "Illustration created with the help of artificial intelligence."
+      "uz": "Seul hukumat majmuasining bosh binosi, 2014-yil. Foto: Seoul Institute / Wikimedia Commons, CC BY 4.0.",
+      "ru": "Главное здание Правительственного комплекса в Сеуле, 2014 год. Фото: Seoul Institute / Wikimedia Commons, CC BY 4.0.",
+      "en": "Government Complex Seoul, main building, 2014. Photo: Seoul Institute / Wikimedia Commons, CC BY 4.0."
     }
   }
 }

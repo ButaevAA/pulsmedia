@@ -106,5 +106,21 @@
       "verified": true,
       "announcedAt": "2026-12-10"
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Asia Alliance Bank",
+    "rights": "press",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Asia Alliance Bankning Mirobod filiali binosi",
+      "ru": "Здание Мирабадского филиала Asia Alliance Bank",
+      "en": "Asia Alliance Bank’s Mirobod branch building"
+    },
+    "caption": {
+      "uz": "Asia Alliance Bankning Mirobod filiali, Toshkent. Foto: Asia Alliance Bank.",
+      "ru": "Мирабадский филиал Asia Alliance Bank, Ташкент. Фото: Asia Alliance Bank.",
+      "en": "Asia Alliance Bank’s Mirobod branch, Tashkent. Photo: Asia Alliance Bank."
+    }
+  }
 }

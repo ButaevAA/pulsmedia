@@ -135,5 +135,21 @@
         "en": "The 2027 budget"
       }
     }
-  ]
+  ],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Carl Ha / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · cropped · https://commons.wikimedia.org/wiki/File:Tashkent_City_from_Hotel_Shodlik_Palace_(cropped).jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Tashkent City binolari, Toshkent, 2025-yil sentabr",
+      "ru": "Здания Tashkent City, Ташкент, сентябрь 2025 года",
+      "en": "Tashkent City towers, Tashkent, September 2025"
+    },
+    "caption": {
+      "uz": "Tashkent City binolari, Toshkent, 2025-yil sentabr. Foto: Carl Ha / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Здания Tashkent City, Ташкент, сентябрь 2025 года. Фото: Carl Ha / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Tashkent City towers, Tashkent, September 2025. Photo: Carl Ha / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
 }
