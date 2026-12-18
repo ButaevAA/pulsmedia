@@ -123,7 +123,8 @@ const DESC_MIN = 50
 const DESC_MAX = 170
 const TITLE_MIN = 20
 const TITLE_MAX = 110
-const SEO_TITLE_MAX = 70
+// Sayt <title> ni 60 belgida qisqartiradi (src/lib/seo.ts fitTitle); SEO title shu hajmga sig‘sin.
+const SEO_TITLE_MAX = 60
 const PARAGRAPH_MAX_WORDS = 120
 /** Manba sanasi nashrdan shuncha kundan eski bo‘lsa — eskirgan. */
 const SOURCE_STALE_DAYS = 365

@@ -44,6 +44,7 @@ COPY --from=build --chown=puls:puls /app/.next/static ./.next/static
 COPY --from=build --chown=puls:puls /app/public ./public
 COPY --from=build --chown=puls:puls /app/dist/migrate-prod.mjs ./migrate.mjs
 COPY --from=build --chown=puls:puls /app/dist/seed-prod.mjs ./seed.mjs
+COPY --from=build --chown=puls:puls /app/dist/seed-pages-prod.mjs ./seed-pages.mjs
 COPY --from=build --chown=puls:puls /app/dist/import-articles-prod.mjs ./import-articles.mjs
 COPY --from=build --chown=puls:puls /app/dist/indexing-prod.mjs ./indexing.mjs
 COPY --from=build --chown=puls:puls /app/dist/editorial-api-keys-prod.mjs ./editorial-api-keys.mjs

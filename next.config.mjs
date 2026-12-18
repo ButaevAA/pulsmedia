@@ -40,7 +40,13 @@ const nextConfig = {
   },
   async redirects() {
     // Knowledge Hub hostida (agents.*) `/` → 302 /uz/ proxy’da (PLAN.md 12.3 PR 13); bu yerdagi 308 faqat asosiy sayt uchun.
-    return [{ source: '/', missing: [{ type: 'host', value: hubHostPattern }], destination: '/uz/', permanent: true }]
+    const site = [{ type: 'host', value: hubHostPattern }]
+    return [
+      { source: '/', missing: site, destination: '/uz/', permanent: true },
+      // Valyuta sahifalari faqat kod bo‘yicha (/uz/valyuta/usd/); ildiz alohida sahifa emas — asosiy (USD) sahifaga 308.
+      { source: '/:lang(uz|ru)/valyuta/', missing: site, destination: '/:lang/valyuta/usd/', permanent: true },
+      { source: '/en/currency/', missing: site, destination: '/en/currency/usd/', permanent: true },
+    ]
   },
 }
 

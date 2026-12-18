@@ -7,6 +7,7 @@ import { getPayload } from 'payload'
 
 import config from '../src/payload.config'
 import { pathSegments } from '../src/lib/routes'
+import { seedPages } from './seed-pages'
 
 const payload = await getPayload({ config })
 type L = { uz: string; ru: string; en: string }
@@ -89,6 +90,10 @@ await payload.updateGlobal({
 // Sarlavha shablonlari V26 formatida ('… | puls.'); tashkilot shabloni har til o‘z matni bilan.
 await payload.updateGlobal({ slug: 'site-settings', locale: 'ru', data: { tagline: 'Банки, платежи и финтех.', organizationTitleTemplate: '{name}: новости | puls.' } })
 await payload.updateGlobal({ slug: 'site-settings', locale: 'en', data: { tagline: 'Banks, payments and fintech.', organizationTitleTemplate: '{name} news | puls.' } })
+
+// Footer sahifalari (Loyiha haqida, Premium, Tahririy siyosat, Tuzatishlar, Aloqa): faqat bo‘sh bo‘lsa.
+const pages = await seedPages(payload)
+if (pages.length) console.log(`Sahifalar to‘ldirildi: ${pages.join(', ')}`)
 
 console.log(`Seed tayyor: ${sections.length} bo‘lim, 2 muallif, ${topics.length} mavzu. (${Object.keys(pathSegments).length} URL bo‘lagi)`)
 process.exit(0)

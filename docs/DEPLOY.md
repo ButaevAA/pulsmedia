@@ -70,6 +70,8 @@ curl -s https://pulsnotes.uz/healthz/                  # {"ok":true,"db":"up","v
 
 # 5) Boshlang‘ich ma’lumotlar: bo‘limlar, mualliflar, mavzular, sayt sozlamalari (idempotent)
 docker compose -f docker-compose.prod.yml exec app node seed.mjs
+# Footer sahifalari matni (faqat bo‘sh bo‘lsa; CMSdagi matnni hech qachon ustidan yozmaydi)
+docker compose -f docker-compose.prod.yml exec app node seed-pages.mjs
 ```
 
 Seed’siz bo‘lim sahifalari (`/uz/banklar/` va h.k.) ochilmaydi — bo‘limlar bazada bo‘lishi shart.
@@ -355,6 +357,7 @@ C="docker compose -f docker-compose.traefik.yml"
 GIT_SHA=$(cat REVISION) $C up -d --no-build
 $C ps                                     # app: healthy
 $C exec app node seed.mjs                 # bo‘limlar, mualliflar, mavzular (idempotent; demo yo‘q)
+$C exec app node seed-pages.mjs           # footer sahifalari matni (Loyiha haqida, Premium, siyosat, tuzatishlar, aloqa) — faqat bo‘sh bo‘lsa
 curl -s https://pulsnotes.uz/healthz/     # {"ok":true,"db":"up","version":"<sha>"}
 curl -sI https://www.pulsnotes.uz/ | head -3   # 301 → https://pulsnotes.uz/
 ```
