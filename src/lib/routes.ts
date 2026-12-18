@@ -1,4 +1,4 @@
-import type { Locale } from './i18n'
+import { isLocale, type Locale } from './i18n'
 
 /**
  * Har til uchun URL bo‘laklari (ASCII slug, PLAN.md 7.1 / T10).
@@ -46,6 +46,24 @@ export function href(locale: Locale, key?: PathKey, ...rest: string[]): string {
 /** URL bo‘lagidan ichki nomni topadi (sahifa marshrutlari uchun). */
 export function keyForSegment(locale: Locale, segment: string): PathKey | undefined {
   return (Object.keys(pathSegments) as PathKey[]).find((k) => pathSegments[k][locale] === segment)
+}
+
+/** Faqat ichki sahifalari bor bo‘laklar: /{til}/{bo‘lak}/ ildizida sahifa yo‘q (404). */
+const NO_ROOT_PAGE: readonly PathKey[] = ['topic', 'organization', 'currency', 'authors', 'product', 'document']
+
+/**
+ * Til tanlovining zaxira manzili (sahifa o‘z tarjimalarini bermaganda, masalan server HTML’ida).
+ * Bo‘lim/ro‘yxat sahifasi — o‘sha tildagi shu sahifa; valyuta — o‘sha kod (kodlar tillarda bir xil);
+ * ildizi yo‘q boshqa sahifalar (muallif, tashkilot, mavzu…) — o‘sha tilning bosh sahifasi, 404 havola emas.
+ */
+export function switchLocaleFallback(pathname: string, target: Locale): string {
+  const [, current, first, second] = pathname.split('/')
+  if (!isLocale(current) || !first) return href(target)
+  const key = keyForSegment(current, decodeURIComponent(first))
+  if (!key) return href(target)
+  if (!NO_ROOT_PAGE.includes(key)) return href(target, key)
+  if (key === 'currency' && second) return href(target, key, decodeURIComponent(second))
+  return href(target)
 }
 
 export const TELEGRAM_URL = 'https://t.me/pulsnotes'

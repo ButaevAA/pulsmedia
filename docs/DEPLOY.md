@@ -70,6 +70,8 @@ curl -s https://pulsnotes.uz/healthz/                  # {"ok":true,"db":"up","v
 
 # 5) Boshlang‘ich ma’lumotlar: bo‘limlar, mualliflar, mavzular, sayt sozlamalari (idempotent)
 docker compose -f docker-compose.prod.yml exec app node seed.mjs
+# Footer sahifalari matni (faqat bo‘sh bo‘lsa; CMSdagi matnni hech qachon ustidan yozmaydi)
+docker compose -f docker-compose.prod.yml exec app node seed-pages.mjs
 ```
 
 Seed’siz bo‘lim sahifalari (`/uz/banklar/` va h.k.) ochilmaydi — bo‘limlar bazada bo‘lishi shart.
@@ -355,6 +357,7 @@ C="docker compose -f docker-compose.traefik.yml"
 GIT_SHA=$(cat REVISION) $C up -d --no-build
 $C ps                                     # app: healthy
 $C exec app node seed.mjs                 # bo‘limlar, mualliflar, mavzular (idempotent; demo yo‘q)
+$C exec app node seed-pages.mjs           # footer sahifalari matni (Loyiha haqida, Premium, siyosat, tuzatishlar, aloqa) — faqat bo‘sh bo‘lsa
 curl -s https://pulsnotes.uz/healthz/     # {"ok":true,"db":"up","version":"<sha>"}
 curl -sI https://www.pulsnotes.uz/ | head -3   # 301 → https://pulsnotes.uz/
 ```
@@ -389,6 +392,17 @@ so‘rovlar Traefik → `edge` (ichki Caddy, `deploy/Caddyfile.traefik`) → `ap
 - Faqat compose/Caddyfile o‘zgarganda app image qayta yig‘ilmaydi: yangi fayllarni keltiring
   (10.1 dagi `git archive`), lekin `GIT_SHA` ni **ishlab turgan image** SHA’siga qo‘ying:
   `GIT_SHA=<joriy-sha> $C up -d --no-build`.
+
+## 11. Nashr API’si (Hamdam)
+
+Servis hisoblari uchun alohida API: `/api/editorial/v1/` (rasm yuklash, uch tilli qoralama, uch tilni birga nashr).
+Topshirish hujjati, kalitlar, sozlamalar: [`docs/editorial-api/API_HANDOFF.md`](editorial-api/API_HANDOFF.md);
+migratsiya va orqaga qaytarish: [`docs/editorial-api/MIGRATION_ROLLBACK.md`](editorial-api/MIGRATION_ROLLBACK.md).
+
+- Asosiy saytda `EDITORIAL_API_ENV` qo‘yilmaydi (standart `live`); sinov serverida `EDITORIAL_API_ENV=test`.
+- Kalitlar faqat server ichida: `docker compose -f docker-compose.traefik.yml exec -T app node editorial-api-keys.mjs …`
+  (`out=` fayliga yoziladi, 600 ruxsat; ekranga chiqmaydi). Bazada faqat xesh saqlanadi.
+- O‘chirish: `.env` ga `EDITORIAL_API_ENABLED=0` va `up -d app`.
 
 ## Ilova: lokal tekshiruv
 

@@ -44,5 +44,39 @@ export const Media: CollectionConfig = {
       ],
     },
     { name: 'isAIIllustration', type: 'checkbox', label: 'AI illustratsiya', defaultValue: false },
+    // Kelib chiqish yozuvi (Nashr API’si, docs/editorial-api): API surat haqiqiyligini isbotlay olmaydi —
+    // tahririyat tekshirgani va foydalanish asosi shu yerda qayd etiladi; API orqali nashrda majburiy.
+    { name: 'sourceUrl', type: 'text', label: 'Surat manbasi (URL)', admin: { description: 'Surat olingan sahifa yoki fayl manzili.' } },
+    {
+      name: 'imageKind',
+      type: 'select',
+      label: 'Surat turi',
+      options: [
+        { label: 'Voqea surati', value: 'event_photo' },
+        { label: 'Arxiv surati', value: 'archive_photo' },
+      ],
+    },
+    {
+      name: 'provenance',
+      type: 'group',
+      label: 'Kelib chiqishi tekshiruvi',
+      admin: { description: 'Kim tekshirdi, qachon va qaysi asosda foydalanamiz (litsenziya, kelishuv, matbuot materiali).' },
+      fields: [
+        { name: 'checkedBy', type: 'text', label: 'Tekshirgan (tahririyat)' },
+        { name: 'checkedAt', type: 'date', label: 'Tekshirilgan vaqt', admin: { date: { pickerAppearance: 'dayAndTime' } } },
+        { name: 'usageBasis', type: 'textarea', label: 'Foydalanish asosi' },
+      ],
+    },
+    {
+      name: 'uploadedVia',
+      type: 'select',
+      label: 'Qayerdan yuklangan',
+      defaultValue: 'cms',
+      options: [
+        { label: 'CMS', value: 'cms' },
+        { label: 'Nashr API’si', value: 'editorial_api' },
+      ],
+      admin: { readOnly: true, position: 'sidebar' },
+    },
   ],
 }

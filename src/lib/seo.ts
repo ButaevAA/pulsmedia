@@ -22,6 +22,36 @@ export const NOINDEX_ROBOTS = { index: false, follow: true } as const
 /** V26: document.title = (title ? title + ' | ' : '') + 'puls.' */
 export const TITLE_TEMPLATE = '%s | puls.'
 export const SITE_NAME = 'puls.'
+/** Brauzer/qidiruv sarlavhasining eng uzun hajmi (Bing “Title too long”, Google ~60 belgidan keyin qisqartiradi). */
+export const TITLE_MAX = 60
+const TITLE_SUFFIX = TITLE_TEMPLATE.replace('%s', '')
+
+/** Matnni so‘z chegarasida `max` belgigacha qisqartiradi (oxiriga “…”). */
+export function clipTitle(text: string, max = TITLE_MAX): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const room = t.slice(0, max - 1)
+  const cut = room.lastIndexOf(' ')
+  const head = (cut >= max / 2 ? room.slice(0, cut) : room).replace(/[\s,.;:!?\-–—|·(«“"']+$/u, '')
+  return head + '…'
+}
+
+/**
+ * Yakuniy <title>: “Sarlavha | puls.” 60 belgiga sig‘sa — shablon bilan; sig‘masa “ | puls.” tushiriladi;
+ * sarlavhaning o‘zi ham uzun bo‘lsa so‘z chegarasida qisqartiriladi. Qisqa sarlavha avvalgidek satr bo‘lib qoladi
+ * (layout shabloni qo‘shadi), aks holda `absolute`.
+ */
+export function fitTitle(t: PageSeo['title']): PageSeo['title'] {
+  if (!t) return t
+  if (typeof t === 'string') {
+    const name = t.replace(/\s+/g, ' ').trim()
+    return name.length + TITLE_SUFFIX.length <= TITLE_MAX ? name : { absolute: clipTitle(name) }
+  }
+  const full = t.absolute.replace(/\s+/g, ' ').trim()
+  if (full.length <= TITLE_MAX) return { absolute: full }
+  const bare = full.endsWith(TITLE_SUFFIX) ? full.slice(0, -TITLE_SUFFIX.length) : full
+  return { absolute: clipTitle(bare) }
+}
 
 export type PageSeo = {
   locale: Locale
@@ -69,7 +99,7 @@ const titleText = (t: PageSeo['title']) => (t ? (typeof t === 'string' ? t : t.a
 
 export function buildMetadata(p: PageSeo, ctx: SeoContext = {}): Metadata {
   const s = ctx.settings ?? null
-  const title = p.title ? (typeof p.title === 'string' ? p.title : { absolute: p.title.absolute }) : undefined
+  const title = fitTitle(p.title) || undefined
   const description = p.description || undefined
   const ogTitle = p.ogTitle || titleText(p.title) || SITE_NAME
   const ogDescription = p.ogDescription || description

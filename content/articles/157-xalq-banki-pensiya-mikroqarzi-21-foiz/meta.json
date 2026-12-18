@@ -1,0 +1,70 @@
+{
+  "section": "banks",
+  "format": "news",
+  "topics": [
+    "kredit-va-ipoteka"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "xalq-banki",
+      "type": "bank",
+      "website": "https://xb.uz",
+      "name": {
+        "uz": "Xalq banki",
+        "ru": "Народный банк",
+        "en": "Xalq Bank"
+      },
+      "aliases": [
+        "Народный банк"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "xalq-banki"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Xalq banki",
+      "url": "https://xb.uz/page/pensiya-mikroqarzi",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Xalq banki",
+      "url": "https://xb.uz/page/onlayn-mikroqarz",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Xalq banki Telegram",
+      "url": "https://t.me/xalqbankinfo/5664",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Carl Ha / Wikimedia Commons · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · resized · https://commons.wikimedia.org/wiki/File:Uzbekistan,_Urgench,_XalqBanki.jpg",
+    "rights": "cc",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Urganchdagi Xalq bankining ko‘k oynali binosi va peshlavhasi",
+      "ru": "Здание Xalq Bank с синим остеклением и вывеской в Ургенче",
+      "en": "Xalq Bank’s blue-glass building and signage in Urgench"
+    },
+    "caption": {
+      "uz": "Urganchdagi Xalq banki binosi, 2025-yil sentabr. Foto: Carl Ha / Wikimedia Commons, CC BY-SA 4.0.",
+      "ru": "Здание Xalq Bank в Ургенче, сентябрь 2025 года. Фото: Carl Ha / Wikimedia Commons, CC BY-SA 4.0.",
+      "en": "Xalq Bank’s building in Urgench, September 2025. Photo: Carl Ha / Wikimedia Commons, CC BY-SA 4.0."
+    }
+  }
+}

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { parseCbuDate, parseCbuResponse } from '../../src/lib/cbu'
 import { formatDate, formatNumber, formatSigned } from '../../src/lib/format'
-import { href, keyForSegment, pathSegments } from '../../src/lib/routes'
+import { href, keyForSegment, pathSegments, switchLocaleFallback } from '../../src/lib/routes'
 
 describe('format (V26 bilan bir xil)', () => {
   it('sanalar', () => {
@@ -55,5 +55,26 @@ describe('routes', () => {
       for (const s of all) expect(s).toMatch(/^[a-z0-9-]+$/)
       expect(new Set(all).size).toBe(all.length)
     }
+  })
+})
+
+describe('til tanlovi zaxira manzili (404 havola bermaydi)', () => {
+  it('bo‘lim va ro‘yxat sahifalari — o‘sha tildagi shu sahifa', () => {
+    expect(switchLocaleFallback('/uz/banklar/', 'ru')).toBe('/ru/banki/')
+    expect(switchLocaleFallback('/uz/banklar/biror-maqola/', 'en')).toBe('/en/banks/')
+    expect(switchLocaleFallback('/ru/o-proekte/', 'uz')).toBe('/uz/haqida/')
+  })
+  it('valyuta — o‘sha kod, ildizi (/uz/valyuta/) emas', () => {
+    expect(switchLocaleFallback('/uz/valyuta/usd/', 'en')).toBe('/en/currency/usd/')
+    expect(switchLocaleFallback('/en/currency/eur/', 'ru')).toBe('/ru/valyuta/eur/')
+  })
+  it('ildizi yo‘q sahifalar — bosh sahifa', () => {
+    expect(switchLocaleFallback('/uz/authors/abdulla-butaev/', 'ru')).toBe('/ru/')
+    expect(switchLocaleFallback('/uz/tashkilot/markaziy-bank/', 'en')).toBe('/en/')
+    expect(switchLocaleFallback('/uz/mavzu/regulyatsiya/', 'ru')).toBe('/ru/')
+  })
+  it('bosh sahifa va noma’lum yo‘l', () => {
+    expect(switchLocaleFallback('/uz/', 'ru')).toBe('/ru/')
+    expect(switchLocaleFallback('/uz/nimadir/', 'en')).toBe('/en/')
   })
 })

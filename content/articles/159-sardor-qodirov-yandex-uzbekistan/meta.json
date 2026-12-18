@@ -1,0 +1,69 @@
+{
+  "section": "ai",
+  "format": "news",
+  "topics": [],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "yandex",
+      "type": "international",
+      "website": "https://yandex.cloud",
+      "name": {
+        "uz": "Yandex",
+        "ru": "Яндекс",
+        "en": "Yandex"
+      },
+      "aliases": [
+        "Yandex Cloud",
+        "Яндекс"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "yandex"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "Sardor Qodirov (LinkedIn)",
+      "url": "https://www.linkedin.com/posts/sardor-qodirov-863130252_yandex-uzbekistan-vitse-prezidenti-lavozimidagi-share-7538233347064496128-ZaPO/",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Spot",
+      "url": "https://www.spot.uz/oz/2026/12/17/sardor-qodirov/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Yandex Uzbekistan",
+      "url": "https://yandex.uz/company/uz/sustainability/highlights",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Sardor Qodirov / LinkedIn, Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Sardor Qodirov mikrofon bilan tinglovchilar oldida chiqish qilmoqda",
+      "ru": "Сардор Кодиров выступает перед аудиторией с микрофоном",
+      "en": "Sardor Qodirov speaks to an audience with a microphone"
+    },
+    "caption": {
+      "uz": "Sardor Qodirov tinglovchilar oldida chiqish qilmoqda. Foto: Sardor Qodirov / LinkedIn, Spot.",
+      "ru": "Сардор Кодиров выступает перед аудиторией. Фото: Сардор Кодиров / LinkedIn, Spot.",
+      "en": "Sardor Qodirov speaks to an audience. Photo: Sardor Qodirov / LinkedIn, Spot."
+    }
+  }
+}

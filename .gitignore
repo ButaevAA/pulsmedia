@@ -9,6 +9,8 @@ next-env.d.ts
 .env.local
 media/
 !content/media/
+# Kod papkalari (masalan, nashr API’sining /media/ endpointi) yuklangan fayllar emas.
+!src/**/media/
 test-results/
 playwright-report/
 tests/visual/baselines/

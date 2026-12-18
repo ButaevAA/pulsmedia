@@ -1,0 +1,1360 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "puls. Editorial API",
+    "version": "1.0.0",
+    "description": "Pulsnotes.uz nashr API’si (Hamdam kabi servis hisoblari uchun): haqiqiy surat yuklash, UZ/RU/EN maqolani bitta qoralama sifatida saqlash va nashr huquqi bilan uch tilni birga e’lon qilish. Barcha yo‘llar oxirida “/” bilan. Autentifikatsiya: `Authorization: Bearer <kalit>`. POST so‘rovlarda `Idempotency-Key` majburiy. Batafsil: docs/editorial-api/API_HANDOFF.md."
+  },
+  "servers": [
+    {
+      "url": "https://pulsnotes.uz",
+      "description": "Asosiy sayt (faqat live kalit)"
+    },
+    {
+      "url": "http://localhost:3000",
+      "description": "Lokal / sinov (test kalit)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/editorial/v1/": {
+      "get": {
+        "operationId": "whoami",
+        "summary": "Kalitni tekshirish (servis hisobi, muhit, ruxsatlar)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WhoAmI"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/editorial/v1/media/": {
+      "post": {
+        "operationId": "uploadMedia",
+        "summary": "Haqiqiy surat yuklash (media:write)",
+        "description": "JPEG/PNG/WebP, tur fayl mazmunidan tekshiriladi. Standart chegaralar: 15 MB, 50 Mpx, kamida 800×450. Saqlashda WebP’ga o‘giriladi. JSON varianti ChatGPT GPT Actions uchun (openaiFileIdRefs).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaUploadForm"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MediaUploadJson"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Yaratildi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Media"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/editorial/v1/media/{id}/": {
+      "get": {
+        "operationId": "getMedia",
+        "summary": "Surat yozuvi (media:write yoki articles:read)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Media"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/editorial/v1/articles/": {
+      "post": {
+        "operationId": "createArticleDraft",
+        "summary": "Uch tilli qoralama yaratish (articles:draft:write). Hech qachon nashr qilmaydi.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Qoralama yaratildi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/editorial/v1/articles/{id}/": {
+      "get": {
+        "operationId": "getArticle",
+        "summary": "Holat, maydonlar, URL’lar (articles:read)",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ArticleId"
+          },
+          {
+            "name": "check_pages",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            },
+            "description": "1 — nashr qilingan sahifalar ochilishini tekshirish."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateArticleDraft",
+        "summary": "Faqat hali nashr qilinmagan qoralamani yangilash (articles:draft:write)",
+        "description": "Berilgan maydonlar almashtiriladi; translations.{til} ichida faqat berilgan maydonlar. Massivlar to‘liq almashtiriladi.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ArticleId"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 200
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Yangilandi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Article"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/api/editorial/v1/articles/{id}/publish/": {
+      "post": {
+        "operationId": "publishArticle",
+        "summary": "Nashr tekshiruvlari va UZ/RU/EN ni birga e’lon qilish (articles:publish)",
+        "description": "200 — bazada nashr qilindi va uchala sahifa 200 bilan ochildi. 202 — bazada nashr qilindi, lekin sahifalar hali tayyor emas: status_url ni (GET …?check_pages=1) 30 s dan keyin tekshiring. 422 — hech narsa nashr qilinmadi (errors’da til va maydon).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/ArticleId"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Nashr qilindi",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Nashr qilindi, sahifalar tayyorlanmoqda",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublishResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "puls_<test|live>_<kalitID>_<maxfiy>"
+      }
+    },
+    "parameters": {
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_\\-:.]{8,200}$"
+        },
+        "description": "Har yangi so‘rov uchun yangi qiymat (masalan UUID). Takror urinishda o‘sha qiymat: avvalgi 2xx javob qaytadi; boshqa mazmun bilan — 409."
+      },
+      "ArticleId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "integer"
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "Xato",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "request_id"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "unauthorized",
+                  "invalid_api_key",
+                  "api_key_revoked",
+                  "api_key_expired",
+                  "insufficient_scope",
+                  "https_required",
+                  "forbidden",
+                  "not_found",
+                  "method_not_allowed",
+                  "idempotency_key_required",
+                  "idempotency_key_reused",
+                  "idempotency_in_progress",
+                  "slug_conflict",
+                  "already_published",
+                  "article_not_editable",
+                  "payload_too_large",
+                  "unsupported_media_type",
+                  "invalid_json",
+                  "validation_failed",
+                  "publish_requirements_not_met",
+                  "publish_gate_failed",
+                  "rate_limited",
+                  "internal"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "errors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "locale": {
+                      "type": "string",
+                      "enum": [
+                        "uz",
+                        "ru",
+                        "en"
+                      ]
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "WhoAmI": {
+        "type": "object",
+        "properties": {
+          "service_account": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              }
+            }
+          },
+          "key_id": {
+            "type": "string"
+          },
+          "key_name": {
+            "type": "string"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "test",
+              "live"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "media:write",
+                "articles:read",
+                "articles:draft:write",
+                "articles:publish"
+              ]
+            }
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Localized": {
+        "type": "object",
+        "properties": {
+          "uz": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ru": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "MediaUploadForm": {
+        "type": "object",
+        "required": [
+          "file",
+          "source_url",
+          "credit",
+          "image_kind",
+          "alt_uz",
+          "alt_ru",
+          "alt_en"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "credit": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "image_kind": {
+            "type": "string",
+            "enum": [
+              "event_photo",
+              "archive_photo"
+            ]
+          },
+          "alt_uz": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "alt_ru": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "alt_en": {
+            "type": "string",
+            "maxLength": 300
+          },
+          "caption_uz": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Nashr uchun majburiy: nima tasvirlangan + “Foto: …”."
+          },
+          "caption_ru": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Nashr uchun majburiy: nima tasvirlangan + “Foto: …”."
+          },
+          "caption_en": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "Nashr uchun majburiy: nima tasvirlangan + “Foto: …”."
+          },
+          "rights": {
+            "type": "string",
+            "enum": [
+              "own",
+              "licensed",
+              "press",
+              "cc"
+            ],
+            "default": "licensed"
+          },
+          "provenance_checked_by": {
+            "type": "string",
+            "description": "Kim tekshirdi (tahririyat). Nashr uchun majburiy."
+          },
+          "provenance_checked_at": {
+            "type": "string",
+            "description": "ISO sana/vaqt. Nashr uchun majburiy."
+          },
+          "provenance_usage_basis": {
+            "type": "string",
+            "description": "Foydalanish asosi (litsenziya, kelishuv…). Nashr uchun majburiy."
+          }
+        }
+      },
+      "MediaUploadJson": {
+        "type": "object",
+        "required": [
+          "openaiFileIdRefs",
+          "source_url",
+          "credit",
+          "image_kind",
+          "alt"
+        ],
+        "properties": {
+          "openaiFileIdRefs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "id": {
+                  "type": "string"
+                },
+                "mime_type": {
+                  "type": "string"
+                },
+                "download_link": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            }
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "image_kind": {
+            "type": "string",
+            "enum": [
+              "event_photo",
+              "archive_photo"
+            ]
+          },
+          "alt": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "caption": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "rights": {
+            "type": "string",
+            "enum": [
+              "own",
+              "licensed",
+              "press",
+              "cc"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "checked_by": {
+                "type": "string"
+              },
+              "checked_at": {
+                "type": "string"
+              },
+              "usage_basis": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Media": {
+        "type": "object",
+        "properties": {
+          "media_id": {
+            "type": "integer"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "format": {
+            "type": "string"
+          },
+          "mime_type": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "credit": {
+            "type": "string"
+          },
+          "image_kind": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "is_ai_illustration": {
+            "type": "boolean"
+          },
+          "alt": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "caption": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "provenance": {
+            "type": "object",
+            "properties": {
+              "checked_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "checked_at": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "usage_basis": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "uploaded_via": {
+            "type": "string"
+          },
+          "original_format": {
+            "type": "string"
+          },
+          "original_width": {
+            "type": "integer"
+          },
+          "original_height": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string"
+          }
+        }
+      },
+      "Source": {
+        "type": "object",
+        "required": [
+          "url",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "primary",
+              "secondary",
+              null
+            ]
+          }
+        }
+      },
+      "Fact": {
+        "type": "object",
+        "required": [
+          "claim"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {
+            "type": "object",
+            "properties": {
+              "uz": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "ru": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "en": {
+                "type": "string",
+                "maxLength": 300
+              }
+            }
+          },
+          "claim_type": {
+            "type": "string",
+            "enum": [
+              "fact",
+              "calculation",
+              "estimate",
+              "forecast"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "event_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "verified": {
+            "type": "boolean"
+          }
+        }
+      },
+      "TranslationInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "lead": {
+            "type": "string",
+            "maxLength": 600,
+            "description": "Kirish (lead): 60–300 belgi tavsiya."
+          },
+          "key_points": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 300
+            },
+            "minItems": 2,
+            "maxItems": 8
+          },
+          "body_markdown": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "Markdown. H1, xom HTML, rasm va javascript:/data: havolalar taqiqlangan (422). Manbani matn ichida havola bilan keltiring."
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 96
+          },
+          "seo_title": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "70 belgigacha tavsiya."
+          },
+          "meta_description": {
+            "type": "string",
+            "maxLength": 320,
+            "description": "50–170 belgi tavsiya."
+          },
+          "og_title": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "og_description": {
+            "type": "string",
+            "maxLength": 320
+          },
+          "keywords": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "maxItems": 15
+          },
+          "intent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 300,
+            "description": "Material javob beradigan asosiy savol (ichki, SEO/GEO bahosi uchun)."
+          }
+        }
+      },
+      "ArticleInput": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "banks",
+              "fintech",
+              "payments",
+              "economy",
+              "ai"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "news",
+              "digest",
+              "analysis",
+              "opinion",
+              "numbers",
+              "explainer",
+              "review",
+              "case",
+              "interview",
+              "update",
+              "research"
+            ],
+            "default": "news"
+          },
+          "author_id": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Mavjud CMS muallifi: id yoki slug (yangiliklar uchun “puls-tahririyati”)."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "description": "Mavjud mavzu sluglari (uz)."
+          },
+          "organizations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 10,
+            "description": "Mavjud tashkilot sluglari (ixtiyoriy). Birinchisi — asosiy entity."
+          },
+          "event_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "geo_coverage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "uzbekistan",
+              "central-asia",
+              "cis",
+              "global",
+              null
+            ]
+          },
+          "cover_media_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "facts": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "$ref": "#/components/schemas/Fact"
+            }
+          },
+          "translations": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "uz": {
+                "$ref": "#/components/schemas/TranslationInput"
+              },
+              "ru": {
+                "$ref": "#/components/schemas/TranslationInput"
+              },
+              "en": {
+                "$ref": "#/components/schemas/TranslationInput"
+              }
+            }
+          }
+        }
+      },
+      "Article": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          },
+          "cms_edit_url": {
+            "type": "string"
+          },
+          "urls": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "pages": {
+            "type": "object",
+            "description": "Faqat ?check_pages=1 bilan."
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "format": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "author_id": {},
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "organizations": {
+            "type": "array",
+            "items": {}
+          },
+          "event_date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "geo_coverage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cover_media_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cover": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Media"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          },
+          "translations": {
+            "type": "object",
+            "properties": {
+              "uz": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TranslationInput"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "missing",
+                          "draft",
+                          "review",
+                          "ready"
+                        ]
+                      },
+                      "missing_fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "ru": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TranslationInput"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "missing",
+                          "draft",
+                          "review",
+                          "ready"
+                        ]
+                      },
+                      "missing_fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "en": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/TranslationInput"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "status": {
+                        "type": "string",
+                        "enum": [
+                          "missing",
+                          "draft",
+                          "review",
+                          "ready"
+                        ]
+                      },
+                      "missing_fields": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "publish_check": {
+            "type": "object",
+            "properties": {
+              "ready": {
+                "type": "boolean"
+              },
+              "problems": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "readiness": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "CMS tayyorlik va SEO/GEO bahosi (har til ≥ 9 kerak) va tuzatish vazifalari."
+          }
+        }
+      },
+      "PublishResult": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "publishing"
+            ]
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "urls": {
+            "$ref": "#/components/schemas/Localized"
+          },
+          "cms_edit_url": {
+            "type": "string"
+          },
+          "pages_verified": {
+            "type": "boolean"
+          },
+          "pages": {
+            "type": "object"
+          },
+          "status_url": {
+            "type": "string"
+          },
+          "retry_after_seconds": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

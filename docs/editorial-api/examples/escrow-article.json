@@ -1,0 +1,65 @@
+{
+  "category": "banks",
+  "format": "news",
+  "author_id": "puls-tahririyati",
+  "tags": ["kredit-va-ipoteka", "regulyatsiya"],
+  "event_date": "2026-12-16",
+  "geo_coverage": "uzbekistan",
+  "cover_media_id": 0,
+  "sources": [
+    { "url": "https://cbu.uz/uz/press_center/news/", "name": "Markaziy bank", "published_at": "2026-12-16", "kind": "primary" }
+  ],
+  "translations": {
+    "uz": {
+      "title": "Eskrou hisobvarag‘i: xaridor puli shartlar bajarilguncha qanday saqlanadi (sinov)",
+      "lead": "Eskrou hisobvarag‘ida xaridor puli bankda turadi va sotuvchiga faqat kelishilgan shartlar bajarilgach o‘tadi, deb tushuntiradi Markaziy bank materiallari.",
+      "key_points": [
+        "Eskrou — xaridor, sotuvchi va bank ishtirokidagi uch tomonlama hisobvaraq.",
+        "Pul sotuvchiga faqat shartnomadagi shart bajarilgach o‘tkaziladi.",
+        "Shart bajarilmasa, mablag‘ xaridorga qaytariladi."
+      ],
+      "body_markdown": "## Eskrou qanday ishlaydi\n\nEskrou hisobvarag‘ida xaridor to‘lagan pul to‘g‘ridan-to‘g‘ri sotuvchiga emas, bankdagi alohida hisobvaraqqa tushadi. [Markaziy bank](https://cbu.uz/uz/press_center/news/) materiallarida bu usul xaridor va sotuvchi o‘rtasidagi ishonchni oshiradigan vosita sifatida tilga olinadi.\n\nBank pulni shartnomada yozilgan shart bajarilganini tasdiqlovchi hujjat kelgandan keyingina sotuvchiga o‘tkazadi. Masalan, uy-joy savdosida bu — uy topshirilgani haqidagi dalolatnoma bo‘lishi mumkin.\n\n## Xaridor uchun nima o‘zgaradi\n\nShart bajarilmasa, mablag‘ xaridorga qaytariladi. Shu sababli eskrou katta summali xaridlarda, ayniqsa qurilish bosqichidagi uy-joyda xaridor xavfini kamaytiradi. Bu sinov muhiti uchun namunaviy material.",
+      "slug": "eskrou-hisobvaragi-sinov",
+      "seo_title": "Eskrou hisobvarag‘i qanday ishlaydi: xaridor puli himoyasi",
+      "meta_description": "Eskrou hisobvarag‘ida pul bankda turadi va sotuvchiga faqat shartnoma sharti bajarilgach o‘tadi. Xaridor uchun nima o‘zgaradi.",
+      "og_title": "Eskrou: pul shart bajarilguncha bankda turadi",
+      "og_description": "Uch tomonlama hisobvaraq xaridor va sotuvchi o‘rtasidagi xavfni qanday kamaytiradi.",
+      "keywords": ["eskrou", "eskrou hisobvarag‘i", "uy-joy xaridi"],
+      "intent": "Eskrou hisobvarag‘i nima va u xaridor pulini qanday himoya qiladi?"
+    },
+    "ru": {
+      "title": "Эскроу-счёт: как деньги покупателя хранятся до выполнения условий (тест)",
+      "lead": "На эскроу-счёте деньги покупателя остаются в банке и переходят продавцу только после выполнения согласованных условий, поясняют материалы Центрального банка.",
+      "key_points": [
+        "Эскроу — трёхсторонний счёт с участием покупателя, продавца и банка.",
+        "Деньги переводятся продавцу только после выполнения условия договора.",
+        "Если условие не выполнено, средства возвращаются покупателю."
+      ],
+      "body_markdown": "## Как работает эскроу\n\nНа эскроу-счёте деньги покупателя поступают не напрямую продавцу, а на отдельный счёт в банке. В материалах [Центрального банка](https://cbu.uz/uz/press_center/news/) этот механизм упоминается как инструмент, который повышает доверие между покупателем и продавцом.\n\nБанк переводит деньги продавцу только после документа, подтверждающего выполнение условия договора. Например, при покупке жилья это может быть акт передачи квартиры.\n\n## Что меняется для покупателя\n\nЕсли условие не выполнено, средства возвращаются покупателю. Поэтому эскроу снижает риск покупателя при крупных покупках, особенно жилья на этапе строительства. Это образец материала для тестовой среды.",
+      "slug": "eskrou-schet-test",
+      "seo_title": "Как работает эскроу-счёт: защита денег покупателя",
+      "meta_description": "На эскроу-счёте деньги остаются в банке и переходят продавцу только после выполнения условия договора. Что это даёт покупателю.",
+      "og_title": "Эскроу: деньги ждут в банке до выполнения условия",
+      "og_description": "Как трёхсторонний счёт снижает риск между покупателем и продавцом.",
+      "keywords": ["эскроу", "эскроу-счёт", "покупка жилья"],
+      "intent": "Что такое эскроу-счёт и как он защищает деньги покупателя?"
+    },
+    "en": {
+      "title": "Escrow accounts: how a buyer’s money is held until conditions are met (test)",
+      "lead": "In an escrow account the buyer’s money stays at the bank and goes to the seller only after the agreed conditions are met, Central Bank materials explain.",
+      "key_points": [
+        "Escrow is a three-party account involving the buyer, the seller and a bank.",
+        "Money is released to the seller only once the contract condition is met.",
+        "If the condition is not met, the funds go back to the buyer."
+      ],
+      "body_markdown": "## How escrow works\n\nWith an escrow account, the buyer’s payment does not go straight to the seller but into a separate account at a bank. Materials from the [Central Bank](https://cbu.uz/uz/press_center/news/) describe it as a tool that builds trust between buyer and seller.\n\nThe bank releases the money to the seller only after it receives a document confirming that the contract condition has been met. In a home purchase, for example, this can be the handover certificate for the flat.\n\n## What changes for the buyer\n\nIf the condition is not met, the funds go back to the buyer. That is why escrow reduces the buyer’s risk in large purchases, especially homes still under construction. This is a sample article for the test environment.",
+      "slug": "escrow-account-test",
+      "seo_title": "How an escrow account works: protecting the buyer’s money",
+      "meta_description": "In escrow, money stays at the bank and reaches the seller only after the contract condition is met. What this means for buyers.",
+      "og_title": "Escrow: the money waits at the bank until the condition is met",
+      "og_description": "How a three-party account reduces risk between buyer and seller.",
+      "keywords": ["escrow", "escrow account", "home purchase"],
+      "intent": "What is an escrow account and how does it protect the buyer’s money?"
+    }
+  }
+}

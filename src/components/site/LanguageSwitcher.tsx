@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { isLocale, localeMeta, locales, type Locale } from '@/lib/i18n'
-import { href, keyForSegment } from '@/lib/routes'
+import { switchLocaleFallback } from '@/lib/routes'
 
 import { useAlternates, type Alternates } from './alternates'
 
@@ -44,10 +44,7 @@ export function LanguageSwitcher({ locale, label }: { locale: Locale; label: str
   const targetFor = (target: Locale): string => {
     if (alternates && alternates[target]) return alternates[target]!
     if (headAlternates && headAlternates[target]) return headAlternates[target]!
-    const [, current, first] = pathname.split('/')
-    if (!isLocale(current) || !first) return href(target)
-    const key = keyForSegment(current, decodeURIComponent(first))
-    return key ? href(target, key) : href(target)
+    return switchLocaleFallback(pathname, target)
   }
 
   return (

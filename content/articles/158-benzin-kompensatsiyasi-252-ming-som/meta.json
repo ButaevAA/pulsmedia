@@ -1,0 +1,106 @@
+{
+  "section": "economy",
+  "format": "news",
+  "topics": [
+    "regulyatsiya"
+  ],
+  "authors": [
+    "puls-tahririyati"
+  ],
+  "editor": "abdulla-butaev",
+  "organizations": [
+    {
+      "slug": "energetika-vazirligi",
+      "type": "government",
+      "website": "https://minenergy.uz",
+      "name": {
+        "uz": "Energetika vazirligi",
+        "ru": "Министерство энергетики",
+        "en": "Ministry of Energy of Uzbekistan"
+      },
+      "aliases": [
+        "Energy Ministry",
+        "Минэнерго",
+        "Energetika vazirligi"
+      ]
+    },
+    {
+      "slug": "pensiya-jamgarmasi",
+      "type": "government",
+      "website": "https://gov.uz/oz/pj",
+      "name": {
+        "uz": "Budjetdan tashqari Pensiya jamg‘armasi",
+        "ru": "Внебюджетный Пенсионный фонд",
+        "en": "Extra-Budgetary Pension Fund"
+      },
+      "aliases": [
+        "Pensiya jamg‘armasi",
+        "Пенсионный фонд"
+      ]
+    },
+    {
+      "slug": "ozbekneftgaz",
+      "type": "other",
+      "website": "https://www.ung.uz",
+      "name": {
+        "uz": "O‘zbekneftgaz",
+        "ru": "Узбекнефтегаз",
+        "en": "Uzbekneftegaz"
+      },
+      "aliases": [
+        "UNG"
+      ]
+    }
+  ],
+  "targetEntities": [
+    "energetika-vazirligi"
+  ],
+  "geoCoverage": "uzbekistan",
+  "sources": [
+    {
+      "name": "NHH loyihalari muhokamasi portali",
+      "url": "https://regulation.adliya.uz/project/10413/40302?contentLang=uz",
+      "kind": "primary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Lex.uz",
+      "url": "https://www.lex.uz/docs/-8283656?type=pdf",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Spot",
+      "url": "https://www.spot.uz/oz/2026/12/17/gasoline-subsidies/",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "name": "Lex.uz",
+      "url": "https://lex.uz/docs/-1076015",
+      "kind": "secondary",
+      "publishedAt": "2026-12-17",
+      "checkedAt": "2026-12-17"
+    }
+  ],
+  "facts": [],
+  "cover": {
+    "file": "cover.webp",
+    "credit": "Yevgeniy Sorochin / Spot",
+    "rights": "licensed",
+    "isAIIllustration": false,
+    "alt": {
+      "uz": "Yoqilg‘i quyish shoxobchasida benzin narxlari yozilgan tablo",
+      "ru": "Табло с ценами на бензин на автозаправочной станции",
+      "en": "Petrol price display at a filling station"
+    },
+    "caption": {
+      "uz": "Yoqilg‘i quyish shoxobchasidagi benzin narxlari tablosi, 2024-yil. Foto: Yevgeniy Sorochin / Spot.",
+      "ru": "Табло с ценами на бензин на заправке, 2024 год. Фото: Евгений Сорочин / Spot.",
+      "en": "A petrol price board at a filling station, 2024. Photo: Yevgeniy Sorochin / Spot."
+    }
+  }
+}
