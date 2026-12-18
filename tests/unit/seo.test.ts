@@ -17,7 +17,7 @@ import {
   WEBSITE_ID,
 } from '../../src/lib/jsonld'
 import { articleHref, href } from '../../src/lib/routes'
-import { buildMetadata, templateTitle } from '../../src/lib/seo'
+import { buildMetadata, clipTitle, fitTitle, templateTitle, TITLE_MAX } from '../../src/lib/seo'
 import type { Article, Author, Media, SiteSetting } from '../../src/payload-types'
 
 const founder = {
@@ -267,5 +267,42 @@ describe('metadata', () => {
   it('SiteSettings sarlavha shabloni', () => {
     expect(templateTitle('{name} | puls.', 'Banklar')).toEqual({ absolute: 'Banklar | puls.' })
     expect(templateTitle(null, 'Banklar')).toBe('Banklar')
+  })
+})
+
+describe('sarlavha 60 belgigacha (Bing “Title too long”)', () => {
+  const full = (t: ReturnType<typeof fitTitle>) => (typeof t === 'string' ? `${t} | puls.` : t?.absolute)
+  it('qisqa sarlavha: shablon bilan, avvalgidek satr', () => {
+    expect(fitTitle('Banklar')).toBe('Banklar')
+    expect(full(fitTitle('Markaziy bank to‘rtta tashkilotni jarimaga tortdi'))).toBe('Markaziy bank to‘rtta tashkilotni jarimaga tortdi | puls.')
+  })
+  it('shablon bilan sig‘masa “ | puls.” tushiriladi', () => {
+    const t = 'Cedar Financial O‘zbekistonda xizmat markazi ochmoqchi emas'
+    expect(t.length).toBeGreaterThan(60 - 8)
+    expect(fitTitle(t)).toEqual({ absolute: t })
+  })
+  it('sarlavhaning o‘zi uzun bo‘lsa so‘z chegarasida qisqartiriladi', () => {
+    const t = 'Qirg‘iziston Milliy banki Optima Bankning 97,14% aksiyasini sotib oldi va boshqalar'
+    const out = full(fitTitle(t))!
+    expect(out.length).toBeLessThanOrEqual(TITLE_MAX)
+    expect(out.endsWith('…')).toBe(true)
+    expect(t.startsWith(out.slice(0, -1))).toBe(true)
+    expect(out).not.toMatch(/\s…$/)
+  })
+  it('SiteSettings shabloni (absolute): uzun bo‘lsa qo‘shimcha tushadi', () => {
+    expect(fitTitle({ absolute: 'Banklar | puls.' })).toEqual({ absolute: 'Banklar | puls.' })
+    const name = 'O‘zbekiston Respublikasi Markaziy banki: yangiliklar va tahlil'
+    expect(fitTitle({ absolute: `${name} | puls.` })).toEqual({ absolute: clipTitle(name) })
+  })
+  it('buildMetadata har doim 60 belgidan oshmaydigan sarlavha beradi', () => {
+    for (const t of ['A', 'x'.repeat(52), 'x'.repeat(53), 'so‘z '.repeat(40)]) {
+      const m = buildMetadata({ locale: 'uz', path: '/uz/', title: t })
+      const out = typeof m.title === 'string' ? `${m.title} | puls.` : (m.title as { absolute: string }).absolute
+      expect(out.length).toBeLessThanOrEqual(TITLE_MAX)
+    }
+  })
+  it('OG sarlavha to‘liq qoladi', () => {
+    const t = 'Qirg‘iziston Milliy banki Optima Bankning 97,14% aksiyasini sotib oldi va boshqalar'
+    expect(buildMetadata({ locale: 'uz', path: '/uz/', title: t }).openGraph).toMatchObject({ title: t })
   })
 })

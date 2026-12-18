@@ -74,6 +74,8 @@ Nashr qilinganda CMS audit jurnalida “Nashr qilindi — Hamdam” yoziladi.
 ### Nashr shartlari (API tekshiradi)
 
 - Uch til ham to‘liq: `title, lead, key_points (≥2), body_markdown, slug, seo_title, meta_description, og_title, og_description, keywords`.
+- `seo_title` — har tilda **60 belgigacha** yozing. Sayt `<title>` ni 60 belgiga sig‘diradi: sig‘masa “ | puls.” tushiriladi,
+  baribir uzun bo‘lsa so‘z chegarasida “…” bilan qisqartiriladi (Bing “Title too long” beradi).
 - Umumiy: `category`, `format`, mavjud CMS muallifi (`author_id`), kamida bitta teg (mavjud mavzu slugi),
   kamida bitta `kind: "primary"` manba (nom + http(s) URL; sana ma’lum bo‘lsa).
 - Muqova: haqiqiy surat (`image_kind: event_photo | archive_photo`), `source_url`, `credit`, UZ/RU/EN `alt` va `caption`,
