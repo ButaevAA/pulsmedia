@@ -9,7 +9,7 @@ import { CHANNEL_URL, PHONE_ASSET, PHONE_ASSET_522, plane, promoText } from '@/l
 import { articleHref, href } from '@/lib/routes'
 import type { Article, Author } from '@/payload-types'
 
-import { CoverImage } from './CoverImage'
+import { COVER_SIZES, CoverImage } from './CoverImage'
 
 /** V26 inlinePlane(): Telegram qog‘oz samolyoti. */
 export function Plane({ size, color }: { size: number; color: string }) {
@@ -34,7 +34,7 @@ export function TelegramEnd({ locale, t, home = false }: { locale: Locale; t: Ar
         className="p25-end-phone"
         src={PHONE_ASSET}
         srcSet={`${PHONE_ASSET_522} 522w, ${PHONE_ASSET} 960w`}
-        sizes="260px"
+        sizes="(max-width: 760px) 150px, 260px"
         alt={t.phoneAlt}
         width={960}
         height={640}
@@ -144,7 +144,7 @@ export function NextReads({ locale, t, items }: { locale: Locale; t: ArticleDict
               <Link className="p18-next-image" href={url} tabIndex={-1} aria-hidden="true" {...p18('next_read', id, 'next_read')}>
                 {cover ? (
                   <>
-                    <CoverImage media={cover} alt={`${x.title} — ${t.aiIllustration}`} />
+                    <CoverImage media={cover} alt={`${x.title} — ${t.aiIllustration}`} sizes={COVER_SIZES.wideCard} />
                     {cover.isAIIllustration ? <span className="v6-ai">{t.aiIllustration}</span> : null}
                   </>
                 ) : null}

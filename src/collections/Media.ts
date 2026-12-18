@@ -16,6 +16,8 @@ export const Media: CollectionConfig = {
     crop: true,
     imageSizes: [
       { name: 'card', width: 640 },
+      // Mobil telefonlar (360–430px × DPR 2) uchun: 640 yetmaydi, 1200 esa ortiqcha.
+      { name: 'medium', width: 800 },
       { name: 'feature', width: 1200 },
       { name: 'wide', width: 1600 },
       // JSON-LD uchun 16:9, 4:3, 1:1 (PLAN.md 7.9, T4)
