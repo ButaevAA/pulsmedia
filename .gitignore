@@ -18,3 +18,4 @@ tests/visual/output/
 .DS_Store
 backups/
 tests/e2e/.state/
+__pycache__/
