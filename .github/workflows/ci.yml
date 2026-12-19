@@ -38,6 +38,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm test
+      - name: LinkedIn tool tests (Hamdam)
+        run: python3 -m unittest -v tools/linkedin/test_puls_linkedin.py
       - run: pnpm migrate
       - run: pnpm seed
       - run: pnpm smoke:publish
